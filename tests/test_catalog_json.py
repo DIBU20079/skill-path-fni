@@ -1,0 +1,272 @@
+"""Pruebas de integridad estructural y referencial del catálogo curricular JSON."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+MATERIAS_DIR = DATA_DIR / "materias"
+RED_PATH = DATA_DIR / "red_conocimientos.json"
+
+
+def _cargar_json(ruta: Path) -> dict[str, Any]:
+    contenido = json.loads(ruta.read_text(encoding="utf-8"))
+    assert isinstance(contenido, dict), f"{ruta.name} debe tener un objeto JSON en la raíz."
+    return contenido
+
+
+def test_archivos_legacy_eliminados() -> None:
+    """Verifica que los archivos legacy pre_u.json y facultad.json ya no existan."""
+    assert not (DATA_DIR / "pre_u.json").exists(), "data/pre_u.json debe haberse eliminado."
+    assert not (DATA_DIR / "facultad.json").exists(), "data/facultad.json debe haberse eliminado."
+
+
+def test_materias_json_validos_y_campos_obligatorios() -> None:
+    """Valida que cada archivo en data/materias/*.json sea válido y cumpla el esquema curricular."""
+    archivos = sorted(MATERIAS_DIR.glob("*.json"))
+    assert len(archivos) >= 5, "Deben existir al menos las 5 materias base en data/materias/."
+
+    campos_materia = {
+        "id",
+        "nombre",
+        "codigo",
+        "nivel",
+        "etapa",
+        "area",
+        "icono",
+        "color",
+        "descripcion",
+        "unidades",
+        "skills",
+        "preguntas_examen",
+    }
+    campos_unidad = {"id", "titulo", "descripcion", "bases_requeridas", "nodos_ids"}
+    campos_skill = {
+        "id",
+        "ranking_criticidad",
+        "prioridad",
+        "frecuencia_examen",
+        "materia",
+        "unidad",
+        "nombre",
+        "area",
+        "prerrequisito_id",
+        "xp",
+        "tip_auxiliar",
+        "guia_aprendizaje",
+        "paso1_concepto",
+        "paso2_practica",
+        "paso3_reto_foto",
+    }
+    campos_guia = {"idea_clave", "formulas", "receta", "ejemplo_guiado", "trampas_examen"}
+    campos_paso1 = {"titulo", "enunciado_latex", "opciones", "respuesta_correcta", "explicacion"}
+    campos_paso2 = {"titulo", "enunciado_latex", "respuesta_correcta", "respuestas_aceptadas", "pista"}
+    campos_paso3 = {"titulo", "enunciado_latex", "prerrequisito_evaluado", "instrucciones"}
+    campos_pregunta = {
+        "id",
+        "skill_id",
+        "nivel_nodo",
+        "area",
+        "tema",
+        "enunciado_latex",
+        "opciones",
+        "respuesta_correcta",
+        "explicacion_breve",
+        "tiempo_segundos",
+    }
+
+    materias_cargadas: dict[str, dict[str, Any]] = {}
+    ids_nodos_globales: dict[str, str] = {}
+    ids_unidades_globales: set[str] = set()
+    ids_preguntas_globales: set[str] = set()
+
+    for ruta in archivos:
+        mat = _cargar_json(ruta)
+        faltantes_mat = campos_materia - set(mat.keys())
+        assert not faltantes_mat, f"{ruta.name} no tiene campos obligatorios: {faltantes_mat}"
+
+        mat_id = str(mat["id"]).strip()
+        assert mat_id, f"{ruta.name} tiene 'id' vacío."
+        assert mat_id not in materias_cargadas, f"ID de materia duplicado: {mat_id}"
+        materias_cargadas[mat_id] = mat
+
+        assert mat["etapa"] in {"pre_u", "facultad"}, f"{mat_id}: etapa inválida {mat['etapa']}"
+        assert isinstance(mat["unidades"], list) and len(mat["unidades"]) > 0, (
+            f"{mat_id} debe tener al menos una unidad."
+        )
+        assert isinstance(mat["skills"], list) and len(mat["skills"]) > 0, (
+            f"{mat_id} debe tener al menos un skill/nodo."
+        )
+        assert isinstance(mat["preguntas_examen"], list) and len(mat["preguntas_examen"]) > 0, (
+            f"{mat_id} debe tener al menos una pregunta de examen."
+        )
+
+        ids_nodos_materia: set[str] = set()
+        for skill in mat["skills"]:
+            assert isinstance(skill, dict)
+            faltantes_skill = campos_skill - set(skill.keys())
+            assert not faltantes_skill, f"Skill en {mat_id} sin campos: {faltantes_skill}"
+
+            skill_id = str(skill["id"]).strip()
+            assert skill_id, f"Skill en {mat_id} con 'id' vacío."
+            assert skill_id not in ids_nodos_globales, (
+                f"ID de nodo duplicado '{skill_id}' en {mat_id} y {ids_nodos_globales[skill_id]}"
+            )
+            ids_nodos_globales[skill_id] = mat_id
+            ids_nodos_materia.add(skill_id)
+
+            assert isinstance(skill["xp"], int) and skill["xp"] > 0, (
+                f"{skill_id}: xp debe ser entero positivo."
+            )
+
+            guia = skill["guia_aprendizaje"]
+            assert isinstance(guia, dict) and not (campos_guia - set(guia.keys())), (
+                f"{skill_id}: guia_aprendizaje incompleta."
+            )
+            assert isinstance(guia["ejemplo_guiado"], dict)
+            assert {"enunciado", "pasos", "resultado_final"} <= set(guia["ejemplo_guiado"].keys())
+
+            p1 = skill["paso1_concepto"]
+            assert isinstance(p1, dict) and not (campos_paso1 - set(p1.keys())), (
+                f"{skill_id}: paso1_concepto incompleto."
+            )
+            assert isinstance(p1["opciones"], list) and len(p1["opciones"]) >= 2
+
+            p2 = skill["paso2_practica"]
+            assert isinstance(p2, dict) and not (campos_paso2 - set(p2.keys())), (
+                f"{skill_id}: paso2_practica incompleto."
+            )
+            assert isinstance(p2["respuestas_aceptadas"], list) and len(p2["respuestas_aceptadas"]) >= 1
+
+            p3 = skill["paso3_reto_foto"]
+            assert isinstance(p3, dict) and not (campos_paso3 - set(p3.keys())), (
+                f"{skill_id}: paso3_reto_foto incompleto."
+            )
+
+        nodos_en_unidades: set[str] = set()
+        for unit in mat["unidades"]:
+            assert isinstance(unit, dict)
+            faltantes_u = campos_unidad - set(unit.keys())
+            assert not faltantes_u, f"Unidad en {mat_id} sin campos: {faltantes_u}"
+
+            unit_id = str(unit["id"]).strip()
+            assert unit_id and unit_id not in ids_unidades_globales, (
+                f"ID de unidad inválido o duplicado: {unit_id}"
+            )
+            ids_unidades_globales.add(unit_id)
+
+            nodos_ids = unit["nodos_ids"]
+            assert isinstance(nodos_ids, list) and len(nodos_ids) > 0, (
+                f"Unidad {unit_id} sin nodos_ids."
+            )
+            for nid in nodos_ids:
+                assert nid in ids_nodos_materia, (
+                    f"Unidad {unit_id} referencia nodo '{nid}' inexistente en {mat_id}."
+                )
+                nodos_en_unidades.add(nid)
+
+        assert nodos_en_unidades == ids_nodos_materia, (
+            f"Desajuste entre nodos en unidades y skills en {mat_id}: "
+            f"{ids_nodos_materia ^ nodos_en_unidades}"
+        )
+
+        for q in mat["preguntas_examen"]:
+            assert isinstance(q, dict)
+            faltantes_q = campos_pregunta - set(q.keys())
+            assert not faltantes_q, f"Pregunta en {mat_id} sin campos: {faltantes_q}"
+            qid = str(q["id"]).strip()
+            assert qid and qid not in ids_preguntas_globales, (
+                f"ID de pregunta inválido o duplicado: {qid}"
+            )
+            ids_preguntas_globales.add(qid)
+            assert q["skill_id"] in ids_nodos_materia, (
+                f"Pregunta {qid} referencia skill_id '{q['skill_id']}' inexistente en {mat_id}."
+            )
+            assert isinstance(q["opciones"], list) and len(q["opciones"]) >= 2
+
+    # Validación cruzada de prerrequisitos y bases_requeridas entre materias
+    for mat_id, mat in materias_cargadas.items():
+        for skill in mat["skills"]:
+            prereq = skill["prerrequisito_id"]
+            if prereq is not None:
+                assert prereq in ids_nodos_globales, (
+                    f"Skill {skill['id']} ({mat_id}) referencia prerrequisito_id '{prereq}' inexistente."
+                )
+        for unit in mat["unidades"]:
+            for base in unit["bases_requeridas"]:
+                assert isinstance(base, dict)
+                base_id = str(base.get("id") or "").strip()
+                assert base_id in ids_nodos_globales, (
+                    f"Unidad {unit['id']} ({mat_id}) referencia base '{base_id}' inexistente."
+                )
+                assert str(base.get("nombre") or "").strip(), (
+                    f"Unidad {unit['id']} ({mat_id}) tiene base sin nombre para '{base_id}'."
+                )
+
+
+def test_red_conocimientos_conexiones_y_temas_clave() -> None:
+    """Valida red_conocimientos.json y confirma que conexiones y temas_clave apunten a IDs reales."""
+    assert RED_PATH.exists(), "Debe existir data/red_conocimientos.json."
+    red = _cargar_json(RED_PATH)
+
+    assert isinstance(red.get("materias"), list) and len(red["materias"]) > 0
+    assert isinstance(red.get("conexiones"), list) and len(red["conexiones"]) > 0
+
+    nodos_por_materia: dict[str, set[str]] = {}
+    for ruta in sorted(MATERIAS_DIR.glob("*.json")):
+        mat = _cargar_json(ruta)
+        nodos_por_materia[mat["id"]] = {s["id"] for s in mat["skills"]}
+
+    materias_red: set[str] = set()
+    for entry in red["materias"]:
+        assert {"id", "nombre", "codigo", "nivel", "etapa", "area", "archivo", "descripcion"} <= set(
+            entry.keys()
+        )
+        mat_id = entry["id"]
+        assert mat_id not in materias_red, f"Materia duplicada en red_conocimientos.json: {mat_id}"
+        materias_red.add(mat_id)
+        archivo_materia = MATERIAS_DIR / entry["archivo"]
+        assert archivo_materia.exists(), (
+            f"red_conocimientos.json referencia archivo inexistente: {entry['archivo']}"
+        )
+        assert mat_id in nodos_por_materia
+
+    assert materias_red == set(nodos_por_materia.keys()), (
+        "Todas las materias en data/materias/*.json deben estar registradas en red_conocimientos.json."
+    )
+
+    ids_conexiones: set[str] = set()
+    for conn in red["conexiones"]:
+        assert {"id", "origen", "destino", "tipo", "etiqueta", "descripcion", "temas_clave"} <= set(
+            conn.keys()
+        )
+        conn_id = str(conn["id"]).strip()
+        assert conn_id and conn_id not in ids_conexiones, (
+            f"ID de conexión inválido o duplicado: {conn_id}"
+        )
+        ids_conexiones.add(conn_id)
+
+        origen = conn["origen"]
+        destino = conn["destino"]
+        assert origen in nodos_por_materia, f"Conexión {conn_id}: origen '{origen}' no existe."
+        assert destino in nodos_por_materia, f"Conexión {conn_id}: destino '{destino}' no existe."
+        assert origen != destino, f"Conexión {conn_id} no puede apuntar a sí misma."
+        assert conn["tipo"] in {"prerrequisito", "correquisito"}
+
+        temas_clave = conn["temas_clave"]
+        assert isinstance(temas_clave, list) and len(temas_clave) > 0, (
+            f"Conexión {conn_id} debe incluir al menos un tema_clave."
+        )
+        for tema in temas_clave:
+            assert {"materia_id", "nodo_id", "nombre"} <= set(tema.keys())
+            m_id = tema["materia_id"]
+            n_id = tema["nodo_id"]
+            assert m_id in nodos_por_materia, (
+                f"Conexión {conn_id} tema_clave referencia materia_id '{m_id}' inexistente."
+            )
+            assert n_id in nodos_por_materia[m_id], (
+                f"Conexión {conn_id} tema_clave referencia nodo_id '{n_id}' inexistente en '{m_id}'."
+            )
+            assert str(tema["nombre"]).strip()

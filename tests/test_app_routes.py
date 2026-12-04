@@ -1,0 +1,198 @@
+"""Pruebas de rutas Flask completamente aisladas de Supabase y Gemini."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+import requests
+from google import genai
+
+import routes.api_ai as api_ai_module
+import services.ai_client as ai_client_module
+import services.db_cloud as db_cloud_module
+from app import app
+
+
+@pytest.fixture(autouse=True)
+def aislar_servicios_externos(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Impide llamadas reales a Supabase/Gemini y redirige fallback local a tmp_path."""
+    monkeypatch.setenv("SUPABASE_URL", "")
+    monkeypatch.setenv("SUPABASE_KEY", "")
+    monkeypatch.setenv("GEMINI_API_KEY", "")
+    monkeypatch.setattr(db_cloud_module, "_supabase_credentials", lambda: ("", ""))
+    monkeypatch.setattr(
+        db_cloud_module,
+        "FALLBACK_DB_PATH",
+        tmp_path / "usuarios_fallback.json",
+    )
+
+    def _bloquear_red(*_args: Any, **_kwargs: Any) -> Any:
+        raise AssertionError("Los tests no deben realizar llamadas de red reales.")
+
+    monkeypatch.setattr(requests, "get", _bloquear_red)
+    monkeypatch.setattr(requests, "post", _bloquear_red)
+    monkeypatch.setattr(requests, "patch", _bloquear_red)
+    monkeypatch.setattr(requests, "put", _bloquear_red)
+    monkeypatch.setattr(requests, "delete", _bloquear_red)
+    monkeypatch.setattr(genai, "Client", _bloquear_red)
+    monkeypatch.setattr(ai_client_module, "_get_client", _bloquear_red)
+
+
+@pytest.fixture()
+def client():
+    """Entrega un test_client de Flask en modo testing."""
+    app.config["TESTING"] = True
+    with app.test_client() as test_client:
+        yield test_client
+
+
+def test_index_devuelve_200(client) -> None:
+    """GET / debe renderizar la interfaz principal con HTTP 200."""
+    resp = client.get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert "Skill-Path" in html
+    assert "main.js" in html
+
+
+def test_api_skills_devuelve_catalogo_unificado(client) -> None:
+    """GET /api/skills debe responder 200 con materias, red_conocimientos y etapas."""
+    resp = client.get("/api/skills")
+    assert resp.status_code == 200
+
+    data = resp.get_json()
+    assert isinstance(data, dict)
+    assert {"materias", "red_conocimientos", "pre_u", "facultad"} <= set(data.keys())
+
+    materias = data["materias"]
+    assert isinstance(materias, list)
+    assert len(materias) == 5
+
+    ids_esperados = {
+        "algebra_base",
+        "trigonometria",
+        "geometria_analitica",
+        "calculo_1",
+        "fisica_1",
+    }
+    assert {m["id"] for m in materias} == ids_esperados
+
+    red = data["red_conocimientos"]
+    assert isinstance(red, dict)
+    assert len(red.get("materias", [])) == 5
+    assert len(red.get("conexiones", [])) >= 1
+
+    assert data["pre_u"]["id"] == "pre_u"
+    assert len(data["pre_u"]["materias"]) == 3
+    assert len(data["pre_u"]["diagnostico"]) > 0
+
+    assert data["facultad"]["id"] == "facultad"
+    assert len(data["facultad"]["materias"]) == 2
+    assert len(data["facultad"]["diagnostico"]) > 0
+
+
+def test_api_auth_aislada_en_fallback_temporal(client) -> None:
+    """Valida estado de almacenamiento sin Supabase y flujo de sesión en tmp_path."""
+    status_resp = client.get("/api/auth/status")
+    assert status_resp.status_code == 200
+    status_data = status_resp.get_json()
+    assert status_data["cloud_enabled"] is False
+    assert status_data["mode"] == "local_fallback"
+
+    me_unauth = client.get("/api/me")
+    assert me_unauth.status_code == 401
+
+    reg_resp = client.post(
+        "/api/register",
+        json={
+            "nombre": "Estudiante Test",
+            "username": "estudiante_test",
+            "password": "password123",
+            "etapa": "pre_u",
+        },
+    )
+    assert reg_resp.status_code == 201
+    reg_data = reg_resp.get_json()
+    assert reg_data["username"] == "estudiante_test"
+    assert "password_hash" not in reg_data
+
+    me_auth = client.get("/api/me")
+    assert me_auth.status_code == 200
+    assert me_auth.get_json()["username"] == "estudiante_test"
+
+
+def test_api_evaluar_mockeada_sin_gemini(client, monkeypatch: pytest.MonkeyPatch) -> None:
+    """POST /api/evaluar valida entrada y responde usando un mock en lugar de Gemini."""
+    bad_resp = client.post("/api/evaluar", json={"texto_usuario": "x = 2"})
+    assert bad_resp.status_code == 400
+
+    respuesta_simulada = {
+        "aprobado": False,
+        "tipo_error": "error_operativo",
+        "progreso_detectado": "",
+        "ubicacion_error": "Línea 2",
+        "explicacion_error": "Signo invertido al despejar.",
+        "pista_socratica": "¿Qué ocurre con el signo cuando pasas el término al otro miembro?",
+        "requiere_repetir_modulo": False,
+        "resumen_baul": "Error de signo al despejar",
+    }
+
+    monkeypatch.setattr(
+        api_ai_module,
+        "auditar_resolucion",
+        lambda **_kwargs: respuesta_simulada,
+    )
+
+    ok_resp = client.post(
+        "/api/evaluar",
+        json={
+            "enunciado": "Resuelve 2x - 4 = 0",
+            "texto_usuario": "2x = -4 -> x = -2",
+        },
+    )
+    assert ok_resp.status_code == 200
+    assert ok_resp.get_json() == respuesta_simulada
+
+
+def test_api_generar_ejercicio_mockeada_sin_gemini(
+    client, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """POST /api/generar-ejercicio usa mock y nunca llama a la API de Gemini."""
+    ejercicio_simulado = {
+        "dificultad": "base",
+        "paso1_concepto": {
+            "titulo": "Concepto",
+            "enunciado_latex": "¿Cuál es la derivada de $x^2$?",
+            "opciones": ["$2x$", "$x$"],
+            "respuesta_correcta": 0,
+            "explicacion": "Por regla de la potencia.",
+        },
+        "paso2_practica": {
+            "titulo": "Práctica",
+            "enunciado_latex": "Calcula $d/dx(3x^2)$ en $x=1$.",
+            "respuesta_correcta": "6",
+            "respuestas_aceptadas": ["6"],
+            "pista": "Multiplica coeficiente por exponente.",
+        },
+        "paso3_reto_foto": {
+            "titulo": "Reto",
+            "enunciado_latex": "Deriva $f(x)=x^3-2x$ paso a paso.",
+            "prerrequisito_evaluado": "Potencias",
+            "instrucciones": "Muestra cada paso en tu hoja.",
+        },
+    }
+
+    monkeypatch.setattr(
+        api_ai_module,
+        "generar_ejercicio_dinamico",
+        lambda **_kwargs: ejercicio_simulado,
+    )
+
+    resp = client.post(
+        "/api/generar-ejercicio",
+        json={"materia": "Cálculo I", "tema": "Derivadas"},
+    )
+    assert resp.status_code == 200
+    assert resp.get_json() == ejercicio_simulado

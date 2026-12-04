@@ -28,13 +28,22 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 
 ```text
 .
+├── .github/
+│   ├── pull_request_template.md  # Plantilla de checklist para Pull Requests
+│   └── workflows/
+│       └── ci.yml                # GitHub Actions CI: Python 3.11 + pytest en push/PR a main
 ├── AGENTS.md
 ├── README.md
 ├── .env.example
 ├── .gitattributes
 ├── .gitignore
+├── pytest.ini
 ├── requirements.txt
-├── app.py                        # Inicialización minimalista de Flask, CORS, error 413 y Blueprints
+├── requirements-dev.txt
+├── app.py                        # Inicialización minimalista de Flask, CORS, host LAN, error 413 y Blueprints
+├── docs/
+│   └── specs/
+│       └── README.md             # Guía para especificaciones cortas previas a nuevas features
 ├── routes/
 │   ├── __init__.py               # Exporta los 4 Blueprints
 │   ├── views.py                  # GET / -> renderiza index.html
@@ -80,6 +89,9 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
         ├── skilltree.js          # Inicio de materia, Camino de nodos, Materias (Red/Niveles), Mis Skills y Baúl
         ├── challenge.js          # Modal 3 pasos, generación IA, subida foto, auditoría continua
         └── main.js               # Orquestador inicialización, navegación, perfil, red interactiva y eventos
+└── tests/
+    ├── test_catalog_json.py      # Validación de esquema e integridad referencial del catálogo JSON
+    └── test_app_routes.py        # Pruebas de rutas Flask aisladas de Supabase y Gemini
 ```
 
 ---
@@ -195,3 +207,11 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 - **XP Permanente, Rangos, Medallas y Baúl Activo**: `state.xp` nunca se resta; 5 Rangos; 6 Medallas; Baúl Activo con `id` y `superado` (**+30 XP**).
 - **Estado Rojo (`blocker`)**: Cuando `/api/evaluar` detecta `requiere_repetir_modulo: true`, el prerrequisito pasa a rojo para refuerzo guiado con retorno automático.
 - **KaTeX**: Ejecutar `renderMathInElement` tras cada cambio de pestaña, paso revelado, formulario desplegable o respuesta IA; `.katex-display` mantiene `overflow-x: auto; max-width: 100%;`.
+
+---
+
+## 6. Flujo de Trabajo Git, Pruebas y Seguridad
+
+- **Ramas obligatorias**: Trabajar siempre en ramas nuevas con prefijos descriptivos (`feat/`, `fix/`, `chore/`, `content/`) y **nunca** hacer push directo a `main`.
+- **Verificación con `pytest`**: Ejecutar `pytest` antes de cerrar cualquier tarea para garantizar integridad del catálogo JSON y de las rutas Flask (sin llamadas reales a Supabase ni a Gemini).
+- **Protección contra comandos Git destructivos o de publicación**: Nunca ejecutar `git push`, `git reset`, `git checkout -- .`, `git restore` ni `git clean` automáticamente sin aprobación explícita del usuario.
