@@ -935,104 +935,166 @@ body.has-app-nav .app-main {
 }
 
 /* ==========================================================================
-   Autenticación Cloud (Login, Registro y Demo Jurados)
+   Autenticación Cloud (Iniciar Sesión y Crear Cuenta)
    ========================================================================== */
 
 .auth-card {
-  max-width: 500px;
+  max-width: 480px;
 }
 
 .auth-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.45rem;
-  background-color: var(--bg-subtle);
+  gap: 0.5rem;
+  background-color: #e2e8f0;
   padding: 0.35rem;
   border-radius: 16px;
-  border: 2px solid var(--border-soft);
+  border: 2px solid var(--border-strong);
 }
 
 .auth-tab-btn {
-  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  border: 2px solid transparent;
   background: transparent;
-  color: var(--text-muted);
+  color: #475569;
   font-family: "Nunito", sans-serif;
   font-weight: 800;
-  font-size: 0.92rem;
-  padding: 0.58rem 0.75rem;
+  font-size: 0.94rem;
+  padding: 0.6rem 0.65rem;
   border-radius: 12px;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.auth-tab-btn:hover:not(.active) {
+  background-color: rgba(255, 255, 255, 0.62);
+  color: #0f172a;
 }
 
 .auth-tab-btn.active {
   background-color: #ffffff;
-  color: var(--duo-blue-dark);
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+  color: #15803d;
+  border-color: var(--duo-green);
+  box-shadow: 0 2px 0 var(--duo-green-dark), 0 4px 10px rgba(15, 23, 42, 0.08);
 }
 
-.auth-stage-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
-
-.auth-stage-label {
-  display: block;
-  cursor: pointer;
-  margin: 0;
-}
-
-.auth-stage-radio {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.auth-stage-option {
-  display: block;
-  text-align: center;
-  padding: 0.85rem 0.65rem;
-  border-radius: 16px;
-  border: 2px solid var(--border-soft);
-  border-bottom-width: 4px;
-  background-color: #ffffff;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-}
-
-.auth-stage-emoji {
-  display: block;
-  font-size: 1.55rem;
-  line-height: 1.1;
-  margin-bottom: 0.2rem;
-}
-
-.auth-stage-radio:checked + .auth-stage-option {
+.auth-tab-register.active {
+  color: #0369a1;
   border-color: var(--duo-blue);
-  background-color: var(--duo-blue-soft);
+  box-shadow: 0 2px 0 var(--duo-blue-dark), 0 4px 10px rgba(15, 23, 42, 0.08);
 }
 
-.auth-stage-radio:focus-visible + .auth-stage-option {
-  outline: 3px solid rgba(28, 176, 246, 0.35);
+.auth-form-guide {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  text-align: center;
 }
 
-.auth-divider {
+.auth-form-guide-login {
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1.5px solid #bbf7d0;
+}
+
+.auth-form-guide-register {
+  background-color: #f0f9ff;
+  color: #075985;
+  border: 1.5px solid #bae6fd;
+}
+
+.auth-password-group {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: #64748b;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  align-items: stretch;
+  width: 100%;
+  border-radius: 14px;
+  transition: box-shadow 0.15s ease;
 }
 
-.auth-divider::before,
-.auth-divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background-color: var(--border-soft);
+.auth-password-group .duo-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+
+.auth-password-input::-ms-reveal,
+.auth-password-input::-ms-clear {
+  display: none;
+}
+
+.btn-password-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 46px;
+  padding: 0 0.85rem;
+  background-color: #f8fafc;
+  border: 2px solid var(--border-soft);
+  border-left: 1px solid var(--border-soft);
+  border-radius: 0 14px 14px 0;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-password-toggle:hover {
+  background-color: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.btn-password-toggle:focus-visible {
+  outline: none;
+}
+
+.auth-password-group:focus-within {
+  box-shadow: 0 0 0 0.2rem rgba(28, 176, 246, 0.18);
+}
+
+.auth-password-group:focus-within .duo-input {
+  border-color: var(--duo-blue);
+  box-shadow: none;
+}
+
+.auth-password-group:focus-within .btn-password-toggle {
+  border-color: var(--duo-blue);
+  color: var(--duo-blue-dark);
+}
+
+.auth-switch-btn {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.87rem;
+  font-weight: 600;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.auth-switch-accent {
+  color: var(--duo-blue-dark);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.auth-switch-btn:hover {
+  color: var(--text-main);
+  background-color: var(--bg-subtle);
+}
+
+.auth-switch-btn:hover .auth-switch-accent {
+  color: #0284c7;
 }
 
 .btn-duo-logout {
@@ -1289,7 +1351,29 @@ body.has-app-nav .app-main {
     height: 250px;
   }
 
-  .auth-stage-grid {
-    grid-template-columns: 1fr;
+  .hero-emblem {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+    font-size: 1.7rem;
+  }
+
+  .hero-subtitle {
+    font-size: 0.95rem;
+  }
+
+  .auth-tab-btn {
+    font-size: 0.85rem;
+    padding: 0.54rem 0.4rem;
+    white-space: nowrap;
+  }
+
+  .auth-form-guide {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .auth-card .duo-input::placeholder {
+    font-size: 0.87rem;
   }
 }

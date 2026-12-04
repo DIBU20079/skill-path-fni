@@ -49,12 +49,27 @@ def client():
 
 
 def test_index_devuelve_200(client) -> None:
-    """GET / debe renderizar la interfaz principal con HTTP 200."""
+    """GET / debe renderizar la interfaz principal simplificada con HTTP 200."""
     resp = client.get("/")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
     assert "Skill-Path" in html
     assert "main.js" in html
+    assert '<h1 class="hero-title mt-2 mb-3">Skill-Path</h1>' in html
+    assert (
+        "Domina cada tema paso a paso con práctica guiada y sincronización en la nube."
+        in html
+    )
+    assert "btn-auth-demo-login" not in html
+    assert "o prueba al instante" not in html.lower()
+    assert 'name="auth_reg_stage"' not in html
+    assert "Valeria Quispe" not in html
+    assert "valeria_ing" not in html
+    assert "Ingresa con tu usuario y contraseña" in html
+    assert "Crea tu cuenta gratis en segundos para guardar tu progreso" in html
+    assert "btn-auth-go-register" in html
+    assert "btn-toggle-login-password" in html
+    assert "btn-toggle-reg-password" in html
 
 
 def test_api_skills_devuelve_catalogo_unificado(client) -> None:
@@ -121,6 +136,27 @@ def test_api_auth_aislada_en_fallback_temporal(client) -> None:
     me_auth = client.get("/api/me")
     assert me_auth.status_code == 200
     assert me_auth.get_json()["username"] == "estudiante_test"
+
+    # Registro sin selector de etapa debe usar el valor por defecto "pre_u"
+    client.post("/api/logout")
+    reg_sin_etapa = client.post(
+        "/api/register",
+        json={
+            "nombre": "Nuevo Usuario",
+            "username": "nuevo_usuario",
+            "password": "password123",
+        },
+    )
+    assert reg_sin_etapa.status_code == 201
+    reg_sin_etapa_data = reg_sin_etapa.get_json()
+    assert reg_sin_etapa_data["etapa"] == "pre_u"
+    assert reg_sin_etapa_data["estado_json"]["etapa"] == "pre_u"
+
+    # La ruta /api/demo-login sigue operativa en backend
+    client.post("/api/logout")
+    demo_resp = client.post("/api/demo-login")
+    assert demo_resp.status_code == 200
+    assert demo_resp.get_json()["username"] == "jurado_demo"
 
 
 def test_api_evaluar_mockeada_sin_gemini(client, monkeypatch: pytest.MonkeyPatch) -> None:

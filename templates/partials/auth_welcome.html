@@ -1,5 +1,5 @@
       <!-- =========================================================
-           PANTALLA DE ACCESO: LOGIN, REGISTRO Y DEMO JURADOS
+           PANTALLA DE ACCESO: INICIAR SESIÓN Y CREAR CUENTA
            ========================================================= -->
       <section id="view-stage-selector" class="app-view">
         <div class="welcome-hero text-center mx-auto mb-4">
@@ -7,9 +7,9 @@
             <i class="bi bi-compass-fill"></i>
           </div>
           <span class="hero-kicker">SKILL-PATH · TUTOR SOCRÁTICO CON IA</span>
-          <h1 class="hero-title mt-2 mb-3">Skill-Path: Ciencias Básicas de Ingeniería</h1>
+          <h1 class="hero-title mt-2 mb-3">Skill-Path</h1>
           <p class="hero-subtitle mx-auto">
-            Tu progreso se sincroniza en la nube para continuar sin interrupciones desde celular, tablet o computadora.
+            Domina cada tema paso a paso con práctica guiada y sincronización en la nube.
           </p>
         </div>
 
@@ -24,22 +24,24 @@
           </div>
 
           <!-- Pestañas Iniciar Sesión / Crear Cuenta -->
-          <div class="auth-tabs mb-4" role="tablist" aria-label="Acceso de estudiante">
+          <div class="auth-tabs mb-3" role="tablist" aria-label="Acceso de estudiante">
             <button
               type="button"
               id="tab-auth-login"
-              class="auth-tab-btn active"
+              class="auth-tab-btn auth-tab-login active"
               role="tab"
               aria-selected="true"
+              aria-controls="form-auth-login"
             >
               <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
             </button>
             <button
               type="button"
               id="tab-auth-register"
-              class="auth-tab-btn"
+              class="auth-tab-btn auth-tab-register"
               role="tab"
               aria-selected="false"
+              aria-controls="form-auth-register"
             >
               <i class="bi bi-person-plus-fill me-1"></i>Crear Cuenta
             </button>
@@ -47,6 +49,10 @@
 
           <!-- Formulario: Iniciar Sesión -->
           <form id="form-auth-login" novalidate>
+            <p class="auth-form-guide auth-form-guide-login mb-3">
+              Ingresa con tu usuario y contraseña
+            </p>
+
             <div class="mb-3">
               <label for="auth-login-username" class="form-label fw-bold small text-secondary">
                 Usuario
@@ -55,7 +61,7 @@
                 type="text"
                 id="auth-login-username"
                 class="form-control duo-input"
-                placeholder="ej: valeria_ing"
+                placeholder="Tu nombre de usuario"
                 autocomplete="username"
                 autocapitalize="none"
                 required
@@ -66,14 +72,26 @@
               <label for="auth-login-password" class="form-label fw-bold small text-secondary">
                 Contraseña
               </label>
-              <input
-                type="password"
-                id="auth-login-password"
-                class="form-control duo-input"
-                placeholder="Tu contraseña"
-                autocomplete="current-password"
-                required
-              >
+              <div class="auth-password-group">
+                <input
+                  type="password"
+                  id="auth-login-password"
+                  class="form-control duo-input auth-password-input"
+                  placeholder="Tu contraseña"
+                  autocomplete="current-password"
+                  required
+                >
+                <button
+                  type="button"
+                  id="btn-toggle-login-password"
+                  class="btn-password-toggle"
+                  data-target-input="auth-login-password"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
             </div>
 
             <div id="auth-login-error" class="alert alert-danger py-2 px-3 small fw-semibold d-none mb-3" role="alert"></div>
@@ -85,10 +103,20 @@
                 Verificando...
               </span>
             </button>
+
+            <div class="text-center mt-3">
+              <button type="button" id="btn-auth-go-register" class="auth-switch-btn">
+                ¿Aún no tienes cuenta? <span class="auth-switch-accent">Regístrate aquí</span>
+              </button>
+            </div>
           </form>
 
           <!-- Formulario: Crear Cuenta -->
           <form id="form-auth-register" class="d-none" novalidate>
+            <p class="auth-form-guide auth-form-guide-register mb-3">
+              Crea tu cuenta gratis en segundos para guardar tu progreso
+            </p>
+
             <div class="mb-3">
               <label for="auth-reg-nombre" class="form-label fw-bold small text-secondary">
                 Nombre completo o apodo
@@ -98,7 +126,7 @@
                 id="auth-reg-nombre"
                 class="form-control duo-input"
                 maxlength="50"
-                placeholder="ej: Valeria Quispe"
+                placeholder="Tu nombre completo o apodo"
                 autocomplete="name"
                 required
               >
@@ -113,7 +141,7 @@
                 id="auth-reg-username"
                 class="form-control duo-input"
                 maxlength="32"
-                placeholder="ej: valeria_ing"
+                placeholder="Elige un nombre de usuario (sin espacios)"
                 autocomplete="username"
                 autocapitalize="none"
                 required
@@ -124,51 +152,25 @@
               <label for="auth-reg-password" class="form-label fw-bold small text-secondary">
                 Contraseña <span class="fw-normal">(mínimo 4 caracteres)</span>
               </label>
-              <input
-                type="password"
-                id="auth-reg-password"
-                class="form-control duo-input"
-                placeholder="Crea una contraseña"
-                autocomplete="new-password"
-                required
-              >
-            </div>
-
-            <div class="mb-3">
-              <span class="form-label fw-bold small text-secondary d-block mb-2">
-                Elige tu punto de partida sugerido <span class="fw-normal">(las 5 materias están abiertas)</span>
-              </span>
-              <div class="auth-stage-grid">
-                <label class="auth-stage-label" for="auth-reg-stage-preu">
-                  <input
-                    type="radio"
-                    id="auth-reg-stage-preu"
-                    name="auth_reg_stage"
-                    value="pre_u"
-                    class="auth-stage-radio"
-                    checked
-                  >
-                  <span class="auth-stage-option">
-                    <span class="auth-stage-emoji" aria-hidden="true">🎓</span>
-                    <span class="fw-black d-block text-dark small">Nivel 0 · Fundamentos</span>
-                    <span class="text-secondary" style="font-size: 0.74rem;">Álgebra, Trig. y Geom.</span>
-                  </span>
-                </label>
-
-                <label class="auth-stage-label" for="auth-reg-stage-facultad">
-                  <input
-                    type="radio"
-                    id="auth-reg-stage-facultad"
-                    name="auth_reg_stage"
-                    value="facultad"
-                    class="auth-stage-radio"
-                  >
-                  <span class="auth-stage-option">
-                    <span class="auth-stage-emoji" aria-hidden="true">🚀</span>
-                    <span class="fw-black d-block text-dark small">Nivel 1 · Ciencias Básicas</span>
-                    <span class="text-secondary" style="font-size: 0.74rem;">Cálculo I &amp; Física I</span>
-                  </span>
-                </label>
+              <div class="auth-password-group">
+                <input
+                  type="password"
+                  id="auth-reg-password"
+                  class="form-control duo-input auth-password-input"
+                  placeholder="Crea una contraseña"
+                  autocomplete="new-password"
+                  required
+                >
+                <button
+                  type="button"
+                  id="btn-toggle-reg-password"
+                  class="btn-password-toggle"
+                  data-target-input="auth-reg-password"
+                  aria-label="Mostrar contraseña"
+                  aria-pressed="false"
+                >
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
               </div>
             </div>
 
@@ -182,20 +184,5 @@
               </span>
             </button>
           </form>
-
-          <div class="auth-divider my-3">
-            <span>o prueba al instante</span>
-          </div>
-
-          <button type="button" id="btn-auth-demo-login" class="btn btn-duo btn-duo-amber w-100 py-2">
-            <span id="btn-auth-demo-label">⚡ Acceso Rápido Demo (Jurados)</span>
-            <span id="btn-auth-demo-spinner" class="d-none">
-              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
-              Cargando sesión demo...
-            </span>
-          </button>
-          <div class="text-center text-secondary mt-2" style="font-size: 0.76rem;">
-            Cuenta precargada en la nube con 320 XP, 4 días de racha, 2 temas dominados y Baúl de Errores.
-          </div>
         </div>
       </section>

@@ -420,6 +420,40 @@ function loadDemoProfile() {
    Autenticación Cloud, Sesiones y Enlace de Eventos
    ======================================================================== */
 
+function setPasswordInputVisible(inputEl, toggleBtn, visible) {
+  if (!inputEl || !toggleBtn) return;
+  inputEl.type = visible ? "text" : "password";
+  toggleBtn.setAttribute("aria-pressed", String(visible));
+  toggleBtn.setAttribute(
+    "aria-label",
+    visible ? "Ocultar contraseña" : "Mostrar contraseña"
+  );
+  const icon = toggleBtn.querySelector("i");
+  if (icon) {
+    icon.classList.toggle("bi-eye", !visible);
+    icon.classList.toggle("bi-eye-slash", visible);
+  }
+}
+
+function resetAuthPasswordToggles() {
+  setPasswordInputVisible(
+    dom["auth-login-password"],
+    dom["btn-toggle-login-password"],
+    false
+  );
+  setPasswordInputVisible(
+    dom["auth-reg-password"],
+    dom["btn-toggle-reg-password"],
+    false
+  );
+}
+
+function togglePasswordVisibility(inputEl, toggleBtn) {
+  if (!inputEl || !toggleBtn) return;
+  const shouldShow = inputEl.type === "password";
+  setPasswordInputVisible(inputEl, toggleBtn, shouldShow);
+}
+
 function switchAuthTab(mode) {
   const isRegister = mode === "register";
   dom["tab-auth-login"]?.classList.toggle("active", !isRegister);
@@ -430,6 +464,7 @@ function switchAuthTab(mode) {
   dom["form-auth-register"]?.classList.toggle("d-none", !isRegister);
   dom["auth-login-error"]?.classList.add("d-none");
   dom["auth-reg-error"]?.classList.add("d-none");
+  resetAuthPasswordToggles();
 }
 
 function setAuthLoading(kind, isLoading) {
@@ -558,6 +593,7 @@ async function handleLoginSubmit(event) {
   try {
     const user = await apiLogin(username, password);
     if (dom["auth-login-password"]) dom["auth-login-password"].value = "";
+    resetAuthPasswordToggles();
     await applyAuthenticatedUser(user);
   } catch (error) {
     showAuthBoxError(errorEl, error.message || "No se pudo iniciar sesión.");
@@ -574,7 +610,8 @@ async function handleRegisterSubmit(event) {
   const nombre = (dom["auth-reg-nombre"]?.value || "").trim();
   const username = (dom["auth-reg-username"]?.value || "").trim().toLowerCase();
   const password = dom["auth-reg-password"]?.value || "";
-  const etapa = dom["auth-reg-stage-facultad"]?.checked ? "facultad" : "pre_u";
+  const selectedStage = document.querySelector('input[name="auth_reg_stage"]:checked');
+  const etapa = selectedStage?.value === "facultad" ? "facultad" : "pre_u";
 
   if (nombre.length < 2) {
     showAuthBoxError(errorEl, "Ingresa un nombre de al menos 2 caracteres.");
@@ -599,6 +636,7 @@ async function handleRegisterSubmit(event) {
   try {
     const user = await apiRegister({ nombre, username, password, etapa });
     if (dom["auth-reg-password"]) dom["auth-reg-password"].value = "";
+    resetAuthPasswordToggles();
     await applyAuthenticatedUser(user);
   } catch (error) {
     showAuthBoxError(errorEl, error.message || "No se pudo crear la cuenta.");
@@ -651,12 +689,29 @@ async function handleLogoutClick() {
   updateTopbar();
   switchAuthTab("login");
   showView("stage-selector");
+  window.scrollTo(0, 0);
 }
 
 function bindEvents() {
-  // Autenticación: pestañas, formularios y Demo Jurados
+  // Autenticación: pestañas, formularios, cambio rápido y visibilidad de contraseña
   dom["tab-auth-login"]?.addEventListener("click", () => switchAuthTab("login"));
   dom["tab-auth-register"]?.addEventListener("click", () => switchAuthTab("register"));
+  dom["btn-auth-go-register"]?.addEventListener("click", () => {
+    switchAuthTab("register");
+    dom["auth-reg-nombre"]?.focus();
+  });
+  dom["btn-toggle-login-password"]?.addEventListener("click", () =>
+    togglePasswordVisibility(
+      dom["auth-login-password"],
+      dom["btn-toggle-login-password"]
+    )
+  );
+  dom["btn-toggle-reg-password"]?.addEventListener("click", () =>
+    togglePasswordVisibility(
+      dom["auth-reg-password"],
+      dom["btn-toggle-reg-password"]
+    )
+  );
   dom["form-auth-login"]?.addEventListener("submit", handleLoginSubmit);
   dom["form-auth-register"]?.addEventListener("submit", handleRegisterSubmit);
   dom["btn-auth-demo-login"]?.addEventListener("click", handleDemoLoginClick);

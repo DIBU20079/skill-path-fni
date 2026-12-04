@@ -154,11 +154,17 @@ export async function apiLogin(username, password) {
   return data;
 }
 
-export async function apiRegister({ nombre, username, password, etapa }) {
+export async function apiRegister({
+  nombre,
+  username,
+  password,
+  etapa = "pre_u",
+}) {
+  const cleanEtapa = typeof etapa === "string" && etapa.trim() ? etapa.trim() : "pre_u";
   const { response, data } = await requestJson("/api/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ nombre, username, password, etapa }),
+    body: JSON.stringify({ nombre, username, password, etapa: cleanEtapa }),
   });
   if (!response.ok || !data) {
     const detail = data?.detalle || data?.error || `HTTP ${response.status}`;
