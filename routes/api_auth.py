@@ -373,7 +373,8 @@ def register():
         nombre = str(datos.get("nombre") or "").strip()
         raw_username = str(datos.get("username") or "").strip().lower()
         password = str(datos.get("password") or "")
-        etapa = str(datos.get("etapa") or "pre_u").strip()
+        raw_etapa = str(datos.get("etapa") or "").strip()
+        etapa = raw_etapa if raw_etapa else "pre_u"
 
         if len(nombre) < 2:
             return (
