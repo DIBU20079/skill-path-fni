@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 Thumbs.db
 data/usuarios_fallback.json
+.pytest_cache/
