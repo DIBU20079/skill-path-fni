@@ -1130,27 +1130,63 @@ function updateModalStepperUI() {
    Paso 3: Dropzone de Foto + POST /api/evaluar
    ======================================================================== */
 
+function getStep3PhotoElements() {
+  return {
+    dropzone: dom["photo-dropzone"] || document.getElementById("photo-dropzone"),
+    cameraInput:
+      dom["step3-camera-input"] || document.getElementById("step3-camera-input"),
+    galleryInput:
+      dom["step3-gallery-input"] || document.getElementById("step3-gallery-input"),
+    cameraBtn: dom["btn-photo-camera"] || document.getElementById("btn-photo-camera"),
+    galleryBtn:
+      dom["btn-photo-gallery"] || document.getElementById("btn-photo-gallery"),
+    removeBtn: dom["btn-remove-photo"] || document.getElementById("btn-remove-photo"),
+  };
+}
+
+function clearPhotoInputValues() {
+  const { cameraInput, galleryInput } = getStep3PhotoElements();
+  if (cameraInput) cameraInput.value = "";
+  if (galleryInput) galleryInput.value = "";
+  if (dom["step3-photo-input"]) dom["step3-photo-input"].value = "";
+}
+
 export function setupPhotoDropzoneEvents() {
-  const dropzone = dom["photo-dropzone"];
-  const fileInput = dom["step3-photo-input"];
-  const removeBtn = dom["btn-remove-photo"];
-  if (!dropzone || !fileInput) return;
+  const {
+    dropzone,
+    cameraInput,
+    galleryInput,
+    cameraBtn,
+    galleryBtn,
+    removeBtn,
+  } = getStep3PhotoElements();
+  if (!dropzone || (!cameraInput && !galleryInput)) return;
 
-  dropzone.addEventListener("click", (event) => {
-    if (removeBtn && removeBtn.contains(event.target)) return;
-    fileInput.click();
-  });
+  const triggerPhotoInput = (inputEl) => {
+    if (!inputEl) return;
+    inputEl.value = "";
+    inputEl.click();
+  };
 
-  dropzone.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      fileInput.click();
-    }
-  });
-
-  fileInput.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
+  const handlePhotoInputChange = (inputEl) => {
+    const file = inputEl?.files?.[0];
     if (file) handleSelectedPhotoFile(file);
+  };
+
+  cameraBtn?.addEventListener("click", () => {
+    triggerPhotoInput(cameraInput);
+  });
+
+  galleryBtn?.addEventListener("click", () => {
+    triggerPhotoInput(galleryInput);
+  });
+
+  cameraInput?.addEventListener("change", () => {
+    handlePhotoInputChange(cameraInput);
+  });
+
+  galleryInput?.addEventListener("change", () => {
+    handlePhotoInputChange(galleryInput);
   });
 
   dropzone.addEventListener("dragover", (event) => {
@@ -1158,8 +1194,10 @@ export function setupPhotoDropzoneEvents() {
     dropzone.classList.add("drag-over");
   });
 
-  dropzone.addEventListener("dragleave", () => {
-    dropzone.classList.remove("drag-over");
+  dropzone.addEventListener("dragleave", (event) => {
+    if (!event.relatedTarget || !dropzone.contains(event.relatedTarget)) {
+      dropzone.classList.remove("drag-over");
+    }
   });
 
   dropzone.addEventListener("drop", (event) => {
@@ -1172,16 +1210,21 @@ export function setupPhotoDropzoneEvents() {
   removeBtn?.addEventListener("click", (event) => {
     event.stopPropagation();
     clearSelectedPhoto();
+    hideStep3Error();
+    cameraBtn?.focus();
   });
 }
 
 function handleSelectedPhotoFile(file) {
   hideStep3Error();
-  if (!file.type.startsWith("image/")) {
+  const mimeType = String(file?.type || "");
+  if (!file || !mimeType.startsWith("image/")) {
+    clearPhotoInputValues();
     showStep3Error("Por favor selecciona un archivo de imagen válido (JPG, PNG o WEBP).");
     return;
   }
   if (file.size > MAX_IMAGE_BYTES) {
+    clearPhotoInputValues();
     showStep3Error("La imagen supera el límite máximo permitido de 10 MB.");
     return;
   }
@@ -1194,7 +1237,7 @@ function handleSelectedPhotoFile(file) {
     dom["step3-photo-preview"].src = modalSession.previewObjectUrl;
   }
   if (dom["step3-photo-filename"]) {
-    dom["step3-photo-filename"].textContent = file.name;
+    dom["step3-photo-filename"].textContent = file.name || "foto_procedimiento.jpg";
   }
   dom["photo-dropzone-empty"]?.classList.add("d-none");
   dom["photo-preview-wrapper"]?.classList.remove("d-none");
@@ -1203,7 +1246,7 @@ function handleSelectedPhotoFile(file) {
 function clearSelectedPhoto() {
   revokePreviewUrl();
   modalSession.step3File = null;
-  if (dom["step3-photo-input"]) dom["step3-photo-input"].value = "";
+  clearPhotoInputValues();
   if (dom["step3-photo-preview"]) dom["step3-photo-preview"].src = "";
   dom["photo-preview-wrapper"]?.classList.add("d-none");
   dom["photo-dropzone-empty"]?.classList.remove("d-none");
@@ -1226,6 +1269,7 @@ function stopAuditLoadingRotation() {
 export function cleanupModalResources() {
   stopAuditLoadingRotation();
   revokePreviewUrl();
+  clearPhotoInputValues();
 }
 
 function setAuditLoading(isLoading) {
@@ -1761,10 +1805,11 @@ function unlockNextSkillAfter(completedSkillId) {
 }
 
 export function resetStep3ForCorrection() {
+  const { dropzone, cameraBtn } = getStep3PhotoElements();
   clearSelectedPhoto();
   hideStep3Error();
   dom["ai-audit-result-card"]?.classList.add("d-none");
   updateAuditButtonLabel();
-  dom["photo-dropzone"]?.focus();
-  dom["photo-dropzone"]?.scrollIntoView({ behavior: "smooth", block: "center" });
+  dropzone?.scrollIntoView({ behavior: "smooth", block: "center" });
+  cameraBtn?.focus({ preventScroll: true });
 }
