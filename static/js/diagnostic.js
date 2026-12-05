@@ -1314,6 +1314,50 @@ function renderSkipResults({
   );
 }
 
+function getRadarThemePalette() {
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (isDark) {
+    return {
+      fill: "rgba(56, 189, 248, 0.26)",
+      border: "#38bdf8",
+      pointBg: "#58cc02",
+      pointBorder: "#0f172a",
+      ticks: "#94a3b8",
+      grid: "rgba(148, 163, 184, 0.28)",
+      angleLines: "rgba(148, 163, 184, 0.28)",
+      pointLabels: "#f1f5f9",
+    };
+  }
+  return {
+    fill: "rgba(28, 176, 246, 0.22)",
+    border: "#1cb0f6",
+    pointBg: "#58cc02",
+    pointBorder: "#ffffff",
+    ticks: "#64748b",
+    grid: "#cbd5e1",
+    angleLines: "#cbd5e1",
+    pointLabels: "#0f172a",
+  };
+}
+
+export function refreshDiagnosticRadarForTheme() {
+  const chart = appContext.diagRadarChartInstance;
+  if (!chart || !chart.options?.scales?.r) return;
+  const palette = getRadarThemePalette();
+  const ds = chart.data?.datasets?.[0];
+  if (ds) {
+    ds.backgroundColor = palette.fill;
+    ds.borderColor = palette.border;
+    ds.pointBackgroundColor = palette.pointBg;
+    ds.pointBorderColor = palette.pointBorder;
+  }
+  chart.options.scales.r.ticks.color = palette.ticks;
+  chart.options.scales.r.grid.color = palette.grid;
+  chart.options.scales.r.angleLines.color = palette.angleLines;
+  chart.options.scales.r.pointLabels.color = palette.pointLabels;
+  chart.update("none");
+}
+
 export function renderRadarOnCanvas(
   canvas,
   previousInstance,
@@ -1336,6 +1380,7 @@ export function renderRadarOnCanvas(
       ? options.fullLabels
       : null;
   const labelFontSize = labels.length >= 8 ? 10 : 11;
+  const palette = getRadarThemePalette();
 
   return new window.Chart(canvas.getContext("2d"), {
     type: "radar",
@@ -1346,11 +1391,11 @@ export function renderRadarOnCanvas(
           label: "Dominio (%)",
           data: values,
           fill: true,
-          backgroundColor: "rgba(28, 176, 246, 0.22)",
-          borderColor: "#1cb0f6",
+          backgroundColor: palette.fill,
+          borderColor: palette.border,
           borderWidth: 3,
-          pointBackgroundColor: "#58cc02",
-          pointBorderColor: "#ffffff",
+          pointBackgroundColor: palette.pointBg,
+          pointBorderColor: palette.pointBorder,
           pointBorderWidth: 2,
           pointRadius: 5,
           pointHoverRadius: 7,
@@ -1367,13 +1412,13 @@ export function renderRadarOnCanvas(
           ticks: {
             stepSize: 20,
             backdropColor: "transparent",
-            color: "#64748b",
+            color: palette.ticks,
             font: { size: 10, weight: "600" },
           },
-          grid: { color: "#cbd5e1" },
-          angleLines: { color: "#cbd5e1" },
+          grid: { color: palette.grid },
+          angleLines: { color: palette.angleLines },
           pointLabels: {
-            color: "#0f172a",
+            color: palette.pointLabels,
             padding: 6,
             font: { family: "Nunito, sans-serif", size: labelFontSize, weight: "800" },
           },

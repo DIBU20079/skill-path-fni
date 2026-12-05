@@ -551,9 +551,13 @@ export function renderCriticalRanking(skills = getActiveMateriaSkills()) {
       </div>
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-1 mt-1">
         <span class="priority-pill ${priority.badgeClass}">${escapeHtml(priority.label)}</span>
-        <span class="fw-bold" style="font-size: 0.76rem; color: ${
-          isBlocker ? "#b91c1c" : isUnlocked ? "#3f6212" : "#475569"
-        };">${escapeHtml(prog.label)}</span>
+        <span class="fw-bold small ${
+          isBlocker
+            ? "progress-label-blocker"
+            : isUnlocked
+              ? "progress-label-unlocked"
+              : "progress-label-default"
+        }">${escapeHtml(prog.label)}</span>
       </div>
       <div class="ranking-progress-bar" aria-hidden="true">
         <div class="ranking-progress-fill ${prog.barClass}" style="width: ${prog.barWidth}%;"></div>
@@ -1023,13 +1027,13 @@ function renderSkillsTopicsBreakdown(selectedMat, skills) {
         <div class="ranking-progress-bar flex-grow-1 mt-0" aria-hidden="true">
           <div class="ranking-progress-fill ${prog.barClass}" style="width: ${prog.barWidth}%;"></div>
         </div>
-        <span class="fw-bold flex-shrink-0" style="font-size: 0.76rem; color: ${
+        <span class="fw-bold small flex-shrink-0 ${
           prog.status === "blocker"
-            ? "#b91c1c"
+            ? "progress-label-blocker"
             : prog.status === "unlocked"
-              ? "#3f6212"
-              : "#475569"
-        };">${escapeHtml(prog.label)}</span>
+              ? "progress-label-unlocked"
+              : "progress-label-default"
+        }">${escapeHtml(prog.label)}</span>
       </div>
     `;
 
@@ -1097,6 +1101,36 @@ export function renderSkillsSection() {
 
   renderSkillsTopicsBreakdown(selectedMat, skills);
   renderErrorVault();
+}
+
+export function refreshSkillsRadarForTheme() {
+  if (appContext.activeSection !== "skills" && !appContext.skillsRadarChartInstance) {
+    return;
+  }
+  const selectedMat = getSkillsSelectedMateria();
+  if (!selectedMat) return;
+  const skills = getMateriaSkills(selectedMat);
+
+  const labels = [];
+  const scoreMap = {};
+  const fullLabels = {};
+  skills.forEach((skill) => {
+    let shortName = getShortSkillLabel(skill);
+    if (Object.prototype.hasOwnProperty.call(scoreMap, shortName)) {
+      shortName = `${shortName} (${skill.ranking_criticidad})`;
+    }
+    labels.push(shortName);
+    scoreMap[shortName] = obtenerProgresoNodo(skill.id, state).percent;
+    fullLabels[shortName] = `#${skill.ranking_criticidad} ${skill.nombre}`;
+  });
+
+  appContext.skillsRadarChartInstance = renderRadarOnCanvas(
+    dom["skills-radar-chart"],
+    appContext.skillsRadarChartInstance,
+    labels,
+    scoreMap,
+    { fullLabels }
+  );
 }
 
 export function setVaultFilterScope(scope = "subject") {
