@@ -16,6 +16,7 @@ import {
   checkStep1,
   checkStep2,
   cleanupModalResources,
+  closeNodeModal,
   configureChallengeHandlers,
   goToModalStep,
   handleAuditWithAI,
@@ -26,6 +27,7 @@ import {
   handleShowAnalogousExample,
   modalSession,
   openNodeModal,
+  renderModalMath,
   resetStep3ForCorrection,
   revealAllGuidedSteps,
   revealNextGuidedStep,
@@ -821,9 +823,20 @@ function bindEvents() {
   });
 
   // Modal de 2 pestañas (Aprender / Practicar) + Generación IA + Baúl Activo
+  dom["btn-close-lesson-modal"]?.addEventListener("click", closeNodeModal);
   dom["tab-modal-learn"]?.addEventListener("click", () => switchModalTab("learn"));
   dom["tab-modal-practice"]?.addEventListener("click", () => switchModalTab("practice"));
   dom["btn-learn-go-practice"]?.addEventListener("click", () => switchModalTab("practice"));
+  dom["learn-receta-details"]?.addEventListener("toggle", () => {
+    if (dom["learn-receta-details"]?.open) {
+      renderModalMath(dom["learn-receta-details"]);
+    }
+  });
+  dom["learn-traps-details"]?.addEventListener("toggle", () => {
+    if (dom["learn-traps-details"]?.open) {
+      renderModalMath(dom["learn-traps-details"]);
+    }
+  });
   dom["btn-reveal-next-step"]?.addEventListener("click", revealNextGuidedStep);
   dom["btn-reveal-all-steps"]?.addEventListener("click", revealAllGuidedSteps);
   dom["btn-gen-guided-example"]?.addEventListener("click", handleGenerateGuidedExample);
@@ -853,7 +866,7 @@ function bindEvents() {
 
   dom["btn-step2-hint"]?.addEventListener("click", () => {
     dom["step2-hint-box"]?.classList.toggle("d-none");
-    renderMath(dom["step2-hint-box"]);
+    renderModalMath(dom["step2-hint-box"]);
   });
   dom["btn-step2-check"]?.addEventListener("click", checkStep2);
   dom["step2-answer-input"]?.addEventListener("keydown", (event) => {

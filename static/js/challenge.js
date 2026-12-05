@@ -21,6 +21,7 @@ import {
   getHistorialResumenes,
   getMateriaSkills,
   getStageMaterias,
+  hideBootstrapModal,
   incrementMedallaCounter,
   launchConfetti,
   marcarErrorSuperado,
@@ -66,6 +67,8 @@ export const modalSession = {
   previewObjectUrl: null,
   isAuditing: false,
   isGenerating: false,
+  isGeneratingFull: false,
+  isGeneratingStep3: false,
   isLoadingAnalogous: false,
   isLoadingGuided: false,
   attempts: [],
@@ -79,6 +82,731 @@ export const modalSession = {
 let refreshActiveSectionHandler = () => {};
 let renderErrorVaultHandler = () => {};
 
+export function closeNodeModal() {
+  const modalEl =
+    dom["nodeLessonModal"] || document.getElementById("nodeLessonModal");
+  hideBootstrapModal(modalEl);
+}
+
+const JS_LATEX_CMD_NAMES = [
+  "frac",
+  "dfrac",
+  "tfrac",
+  "cfrac",
+  "sqrt",
+  "left",
+  "right",
+  "sum",
+  "prod",
+  "int",
+  "iint",
+  "iiint",
+  "oint",
+  "lim",
+  "sin",
+  "cos",
+  "tan",
+  "cot",
+  "sec",
+  "csc",
+  "arcsin",
+  "arccos",
+  "arctan",
+  "sinh",
+  "cosh",
+  "tanh",
+  "ln",
+  "log",
+  "exp",
+  "vec",
+  "overrightarrow",
+  "hat",
+  "bar",
+  "overline",
+  "underline",
+  "tilde",
+  "dot",
+  "ddot",
+  "mathbf",
+  "mathrm",
+  "mathbb",
+  "mathcal",
+  "text",
+  "textbf",
+  "textit",
+  "textrm",
+  "binom",
+  "pm",
+  "mp",
+  "times",
+  "div",
+  "cdot",
+  "leq",
+  "le",
+  "geq",
+  "ge",
+  "neq",
+  "ne",
+  "approx",
+  "equiv",
+  "sim",
+  "propto",
+  "infty",
+  "partial",
+  "nabla",
+  "forall",
+  "exists",
+  "in",
+  "notin",
+  "subset",
+  "subseteq",
+  "cup",
+  "cap",
+  "emptyset",
+  "to",
+  "rightarrow",
+  "Rightarrow",
+  "leftrightarrow",
+  "iff",
+  "implies",
+  "alpha",
+  "beta",
+  "gamma",
+  "delta",
+  "epsilon",
+  "varepsilon",
+  "zeta",
+  "eta",
+  "theta",
+  "vartheta",
+  "kappa",
+  "lambda",
+  "mu",
+  "nu",
+  "xi",
+  "pi",
+  "rho",
+  "sigma",
+  "tau",
+  "upsilon",
+  "phi",
+  "varphi",
+  "chi",
+  "psi",
+  "omega",
+  "Delta",
+  "Gamma",
+  "Theta",
+  "Lambda",
+  "Pi",
+  "Sigma",
+  "Phi",
+  "Psi",
+  "Omega",
+  "langle",
+  "rangle",
+  "lceil",
+  "rceil",
+  "lfloor",
+  "rfloor",
+  "quad",
+  "qquad",
+  "begin",
+  "end",
+].sort((a, b) => b.length - a.length);
+
+const JS_LATEX_CMD_SET = new Set(JS_LATEX_CMD_NAMES);
+const JS_LATEX_CMD_RE = new RegExp(
+  `\\\\(?:${JS_LATEX_CMD_NAMES.join("|")})(?![a-zA-Z])`
+);
+const JS_EXISTING_MATH_RE =
+  /(\$\$[\s\S]*?\$\$|\$(?!\$)(?:\\.|[^$\\])+\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\))/g;
+
+const JS_LEFT_MAP = {
+  "(": ")",
+  "[": "]",
+  "\\{": "\\}",
+  "|": "|",
+  "\\|": "\\|",
+  "\\langle": "\\rangle",
+  "\\lceil": "\\rceil",
+  "\\lfloor": "\\lfloor",
+  ".": ".",
+};
+
+function recoverControlCharsLatex(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/\r\n/g, "\n")
+    .replace(/\x0c(?=[a-zA-Z])/g, "\\f")
+    .replace(/\x08(?=[a-zA-Z])/g, "\\b")
+    .replace(/\x0d(?=[a-zA-Z])/g, "\\r")
+    .replace(
+      /\x09(?=(?:imes|ext(?:bf|it|rm|sf|tt)?|heta|anh?\b|au\b|frac|ilde|riangle(?:left|right)?|herefore|op\b|o\b))/g,
+      "\\t"
+    )
+    .replace(/\x0a(?=(?:eq|abla|otin|less|gtr|leq|geq)\b)/g, "\\n");
+}
+
+function readJsOpenDelim(s, pos) {
+  let i = pos;
+  while (i < s.length && /\s/.test(s[i])) i += 1;
+  if (i >= s.length) return [null, pos];
+  for (const tok of ["\\{", "\\|", "\\langle", "\\lceil", "\\lfloor"]) {
+    if (s.startsWith(tok, i)) return [tok, i + tok.length];
+  }
+  const ch = s[i];
+  if (ch === "(" || ch === "[" || ch === "|" || ch === ".") return [ch, i + 1];
+  if (ch === "{") return ["\\{", i + 1];
+  return [null, pos];
+}
+
+function readJsCloseDelim(s, pos) {
+  let i = pos;
+  while (i < s.length && /\s/.test(s[i])) i += 1;
+  if (i >= s.length) return [null, pos];
+  for (const tok of ["\\}", "\\|", "\\rangle", "\\rceil", "\\rfloor"]) {
+    if (s.startsWith(tok, i)) return [tok, i + tok.length];
+  }
+  const ch = s[i];
+  if (ch === ")" || ch === "]" || ch === "|" || ch === ".") return [ch, i + 1];
+  if (ch === "}" || ch === "{") return ["\\}", i + 1];
+  if (ch === "(") return [")", i + 1];
+  if (ch === "[") return ["]", i + 1];
+  return [null, pos];
+}
+
+function hasLaterRightAtDepthZero(s, pos) {
+  let depth = 0;
+  for (let i = pos; i < s.length; i += 1) {
+    if (
+      s.startsWith("\\right", i) &&
+      (i + 6 >= s.length || !/[a-zA-Z]/.test(s[i + 6]))
+    ) {
+      if (depth === 0) return true;
+      i += 5;
+      continue;
+    }
+    if (s.startsWith("\\{", i) || s.startsWith("\\}", i)) {
+      i += 1;
+      continue;
+    }
+    if (s[i] === "{") depth += 1;
+    else if (s[i] === "}") {
+      if (depth === 0) return false;
+      depth -= 1;
+    }
+  }
+  return false;
+}
+
+function repairLeftRightDelimitersJs(expr) {
+  if (!expr || (!expr.includes("\\left") && !expr.includes("\\right"))) {
+    return expr;
+  }
+  const out = [];
+  const stack = [];
+  let groupDepth = 0;
+  const escapedOpenByDepth = new Map();
+  let i = 0;
+
+  while (i < expr.length) {
+    if (
+      expr.startsWith("\\left", i) &&
+      (i + 5 >= expr.length || !/[a-zA-Z]/.test(expr[i + 5]))
+    ) {
+      const [delim, nextI] = readJsOpenDelim(expr, i + 5);
+      if (delim) {
+        stack.push({
+          opener: delim,
+          expected: JS_LEFT_MAP[delim],
+          groupDepth,
+          innerParens: 0,
+          innerBrackets: 0,
+        });
+        out.push(`\\left${delim}`);
+        i = nextI;
+        continue;
+      }
+      i += 5;
+      continue;
+    }
+
+    if (
+      expr.startsWith("\\right", i) &&
+      (i + 6 >= expr.length || !/[a-zA-Z]/.test(expr[i + 6]))
+    ) {
+      const [closer, nextI] = readJsCloseDelim(expr, i + 6);
+      if (!closer) {
+        if (stack.length && stack[stack.length - 1].groupDepth === groupDepth) {
+          const top = stack.pop();
+          out.push(`\\right${top.expected !== "." ? top.expected : "."}`);
+        }
+        i += 6;
+        continue;
+      }
+      if (stack.length && stack[stack.length - 1].groupDepth === groupDepth) {
+        const top = stack.pop();
+        const halfOpen =
+          (top.opener === "(" && closer === "]") ||
+          (top.opener === "[" && closer === ")");
+        const finalCloser =
+          top.opener === "." || closer === "." || halfOpen || closer === top.expected
+            ? closer
+            : top.expected !== "."
+              ? top.expected
+              : closer;
+        out.push(`\\right${finalCloser}`);
+      } else if (closer !== ".") {
+        out.push(closer);
+      }
+      i = nextI;
+      continue;
+    }
+
+    if (expr.startsWith("\\{", i)) {
+      escapedOpenByDepth.set(
+        groupDepth,
+        (escapedOpenByDepth.get(groupDepth) || 0) + 1
+      );
+      out.push("\\{");
+      i += 2;
+      continue;
+    }
+
+    if (expr.startsWith("\\}", i)) {
+      const openLit = escapedOpenByDepth.get(groupDepth) || 0;
+      if (openLit > 0) {
+        escapedOpenByDepth.set(groupDepth, openLit - 1);
+        out.push("\\}");
+      } else if (
+        stack.length &&
+        stack[stack.length - 1].groupDepth === groupDepth
+      ) {
+        const top = stack.pop();
+        out.push(`\\right${top.expected !== "." ? top.expected : "\\}"}`);
+      } else {
+        out.push("\\}");
+      }
+      i += 2;
+      continue;
+    }
+
+    if (expr[i] === "\\" && i + 1 < expr.length) {
+      if (/[a-zA-Z]/.test(expr[i + 1])) {
+        let j = i + 1;
+        while (j < expr.length && /[a-zA-Z]/.test(expr[j])) j += 1;
+        out.push(expr.slice(i, j));
+        i = j;
+        continue;
+      }
+      out.push(expr.slice(i, i + 2));
+      i += 2;
+      continue;
+    }
+
+    const ch = expr[i];
+    if (ch === "{") {
+      groupDepth += 1;
+      out.push("{");
+      i += 1;
+      continue;
+    }
+    if (ch === "}") {
+      if (groupDepth === 0) {
+        if (stack.length && stack[stack.length - 1].groupDepth === 0) {
+          const top = stack.pop();
+          out.push(`\\right${top.expected !== "." ? top.expected : "."}`);
+        } else {
+          out.push("}");
+        }
+        i += 1;
+        continue;
+      }
+      while (stack.length && stack[stack.length - 1].groupDepth === groupDepth) {
+        const top = stack.pop();
+        out.push(`\\right${top.expected !== "." ? top.expected : "."}`);
+      }
+      escapedOpenByDepth.delete(groupDepth);
+      groupDepth -= 1;
+      out.push("}");
+      i += 1;
+      continue;
+    }
+
+    if (ch === "(") {
+      if (stack.length && stack[stack.length - 1].groupDepth === groupDepth) {
+        stack[stack.length - 1].innerParens += 1;
+      }
+      out.push("(");
+      i += 1;
+      continue;
+    }
+    if (ch === ")") {
+      if (stack.length && stack[stack.length - 1].groupDepth === groupDepth) {
+        const top = stack[stack.length - 1];
+        if (top.innerParens > 0) {
+          top.innerParens -= 1;
+          out.push(")");
+        } else if (
+          (top.opener === "(" || top.opener === "[") &&
+          !hasLaterRightAtDepthZero(expr, i + 1)
+        ) {
+          stack.pop();
+          out.push("\\right)");
+        } else {
+          out.push(")");
+        }
+      } else {
+        out.push(")");
+      }
+      i += 1;
+      continue;
+    }
+
+    if (ch === "[") {
+      if (stack.length && stack[stack.length - 1].groupDepth === groupDepth) {
+        stack[stack.length - 1].innerBrackets += 1;
+      }
+      out.push("[");
+      i += 1;
+      continue;
+    }
+    if (ch === "]") {
+      if (stack.length && stack[stack.length - 1].groupDepth === groupDepth) {
+        const top = stack[stack.length - 1];
+        if (top.innerBrackets > 0) {
+          top.innerBrackets -= 1;
+          out.push("]");
+        } else if (
+          (top.opener === "[" || top.opener === "(") &&
+          !hasLaterRightAtDepthZero(expr, i + 1)
+        ) {
+          stack.pop();
+          out.push("\\right]");
+        } else {
+          out.push("]");
+        }
+      } else {
+        out.push("]");
+      }
+      i += 1;
+      continue;
+    }
+
+    out.push(ch);
+    i += 1;
+  }
+
+  while (stack.length) {
+    const top = stack.pop();
+    out.push(`\\right${top.expected !== "." ? top.expected : "."}`);
+  }
+  return out.join("");
+}
+
+function consumeBalancedGroupJs(s, pos, openCh, closeCh) {
+  let depth = 0;
+  for (let i = pos; i < s.length; i += 1) {
+    if (s[i] === "\\" && i + 1 < s.length) {
+      i += 1;
+      continue;
+    }
+    if (s[i] === openCh) depth += 1;
+    else if (s[i] === closeCh) {
+      depth -= 1;
+      if (depth === 0) return i + 1;
+    }
+  }
+  return s.length;
+}
+
+function wrapBareLatexSegmentJs(seg) {
+  if (!seg.includes("\\") || !JS_LATEX_CMD_RE.test(seg)) return seg;
+  const repaired = repairLeftRightDelimitersJs(seg);
+  const tokens = [];
+  let i = 0;
+
+  while (i < repaired.length) {
+    if (/\s/.test(repaired[i])) {
+      let j = i;
+      while (j < repaired.length && /\s/.test(repaired[j])) j += 1;
+      tokens.push({ kind: "space", text: repaired.slice(i, j) });
+      i = j;
+      continue;
+    }
+    if (repaired[i] === "\\" && i + 1 < repaired.length) {
+      const start = i;
+      if (/[a-zA-Z]/.test(repaired[i + 1])) {
+        let j = i + 1;
+        while (j < repaired.length && /[a-zA-Z]/.test(repaired[j])) j += 1;
+        const cmd = repaired.slice(i + 1, j);
+        const known = JS_LATEX_CMD_SET.has(cmd);
+        if (cmd === "left" || cmd === "right") {
+          const [, jDelim] =
+            cmd === "left"
+              ? readJsOpenDelim(repaired, j)
+              : readJsCloseDelim(repaired, j);
+          if (jDelim > j) j = jDelim;
+        }
+        while (j < repaired.length) {
+          let k = j;
+          while (k < repaired.length && repaired[k] === " ") k += 1;
+          if (k < repaired.length && repaired[k] === "[") {
+            j = consumeBalancedGroupJs(repaired, k, "[", "]");
+          } else if (k < repaired.length && repaired[k] === "{") {
+            j = consumeBalancedGroupJs(repaired, k, "{", "}");
+          } else if (repaired[j] === "^" || repaired[j] === "_") {
+            j += 1;
+            if (j < repaired.length && repaired[j] === "{") {
+              j = consumeBalancedGroupJs(repaired, j, "{", "}");
+            } else if (j < repaired.length && /[a-zA-Z0-9]/.test(repaired[j])) {
+              j += 1;
+            }
+          } else {
+            break;
+          }
+        }
+        tokens.push({ kind: known ? "latex" : "other", text: repaired.slice(start, j) });
+        i = j;
+        continue;
+      }
+      tokens.push({
+        kind: "{},;:! |".includes(repaired[i + 1]) ? "latex_sym" : "other",
+        text: repaired.slice(i, i + 2),
+      });
+      i += 2;
+      continue;
+    }
+    if (repaired[i] === "{") {
+      const j = consumeBalancedGroupJs(repaired, i, "{", "}");
+      const chunk = repaired.slice(i, j);
+      tokens.push({
+        kind: JS_LATEX_CMD_RE.test(chunk) ? "latex" : "math_atom",
+        text: chunk,
+      });
+      i = j;
+      continue;
+    }
+    if (/[0-9]/.test(repaired[i])) {
+      let j = i;
+      while (
+        j < repaired.length &&
+        (/[0-9]/.test(repaired[j]) ||
+          (repaired[j] === "." && /[0-9]/.test(repaired[j + 1] || "")))
+      ) {
+        j += 1;
+      }
+      tokens.push({ kind: "number", text: repaired.slice(i, j) });
+      i = j;
+      continue;
+    }
+    if (/[a-zA-ZáéíóúñÁÉÍÓÚÑ]/.test(repaired[i])) {
+      let j = i;
+      while (j < repaired.length && /[a-zA-ZáéíóúñÁÉÍÓÚÑ]/.test(repaired[j])) j += 1;
+      const word = repaired.slice(i, j);
+      if (word.length === 1 && (repaired[j] === "^" || repaired[j] === "_")) {
+        let k = j + 1;
+        if (repaired[k] === "{") k = consumeBalancedGroupJs(repaired, k, "{", "}");
+        else if (/[a-zA-Z0-9]/.test(repaired[k] || "")) k += 1;
+        tokens.push({ kind: "math_var_power", text: repaired.slice(i, k) });
+        i = k;
+        continue;
+      }
+      tokens.push({
+        kind: word.length === 1 && /[a-zA-Z]/.test(word) ? "single_letter" : "word",
+        text: word,
+      });
+      i = j;
+      continue;
+    }
+    if ("=+-*/<>^_|()[]".includes(repaired[i])) {
+      tokens.push({ kind: "op", text: repaired[i] });
+      i += 1;
+      continue;
+    }
+    tokens.push({ kind: "punct", text: repaired[i] });
+    i += 1;
+  }
+
+  const m = tokens.length;
+  const isMath = tokens.map((t) => t.kind === "latex");
+  if (!isMath.some(Boolean)) return repaired;
+
+  const prevNonSpace = (idx) => {
+    for (let k = idx - 1; k >= 0; k -= 1) if (tokens[k].kind !== "space") return k;
+    return -1;
+  };
+  const nextNonSpace = (idx) => {
+    for (let k = idx + 1; k < m; k += 1) if (tokens[k].kind !== "space") return k;
+    return m;
+  };
+
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (let idx = 0; idx < m; idx += 1) {
+      if (isMath[idx]) continue;
+      const tok = tokens[idx];
+      const p = prevNonSpace(idx);
+      const nx = nextNonSpace(idx);
+      const pMath = p >= 0 && isMath[p];
+      const nMath = nx < m && isMath[nx];
+
+      if (tok.kind === "latex_sym" || tok.kind === "math_atom" || tok.kind === "math_var_power") {
+        if (pMath || nMath) {
+          isMath[idx] = true;
+          changed = true;
+        }
+      } else if (tok.kind === "op") {
+        if (pMath && nMath) {
+          isMath[idx] = true;
+          changed = true;
+        } else if (["=", "<", ">"].includes(tok.text) && (pMath || nMath)) {
+          const other = nMath ? p : nx;
+          if (
+            other >= 0 &&
+            other < m &&
+            ["number", "single_letter", "math_var_power", "latex"].includes(
+              tokens[other].kind
+            )
+          ) {
+            isMath[idx] = true;
+            isMath[other] = true;
+            changed = true;
+          }
+        }
+      } else if (tok.kind === "number" && (pMath || nMath)) {
+        if (!(p >= 0 && tokens[p].kind === "word" && tokens[p].text.toLowerCase() === "paso")) {
+          isMath[idx] = true;
+          changed = true;
+        }
+      } else if (tok.kind === "single_letter") {
+        const isConj = ["y", "o", "a", "e", "u"].includes(tok.text.toLowerCase());
+        if (!isConj && (pMath || nMath)) {
+          isMath[idx] = true;
+          changed = true;
+        }
+      }
+    }
+  }
+
+  for (let idx = 0; idx < m; idx += 1) {
+    if (tokens[idx].kind === "space") {
+      const p = prevNonSpace(idx);
+      const nx = nextNonSpace(idx);
+      if (p >= 0 && nx < m && isMath[p] && isMath[nx]) isMath[idx] = true;
+    }
+  }
+
+  const parts = [];
+  let cursor = 0;
+  while (cursor < m) {
+    if (!isMath[cursor]) {
+      parts.push(tokens[cursor].text);
+      cursor += 1;
+      continue;
+    }
+    let end = cursor;
+    while (end < m && isMath[end]) end += 1;
+    const rawSpan = tokens
+      .slice(cursor, end)
+      .map((t) => t.text)
+      .join("");
+    const leadLen = rawSpan.length - rawSpan.trimStart().length;
+    const trailLen = rawSpan.length - rawSpan.trimEnd().length;
+    const core = rawSpan.trim();
+    if (leadLen) parts.push(rawSpan.slice(0, leadLen));
+    if (core) parts.push(`$${core}$`);
+    if (trailLen) parts.push(rawSpan.slice(rawSpan.length - trailLen));
+    cursor = end;
+  }
+  return parts.join("");
+}
+
+export function sanitizeLatexText(raw) {
+  if (raw === null || raw === undefined) return "";
+  let clean = recoverControlCharsLatex(String(raw));
+  if (!clean.trim()) return clean;
+
+  // Balancear signo '$' impar suelto fuera de '$$...$$'
+  const masked = clean.replace(/\$\$[\s\S]*?\$\$|\\\$/g, (m) => " ".repeat(m.length));
+  const dollarPositions = [];
+  for (let i = 0; i < masked.length; i += 1) {
+    if (masked[i] === "$") dollarPositions.push(i);
+  }
+  if (dollarPositions.length % 2 === 1) {
+    const lastIdx = dollarPositions[dollarPositions.length - 1];
+    const tail = clean.slice(lastIdx + 1);
+    if (JS_LATEX_CMD_RE.test(tail) || /[\^_{}=]/.test(tail)) {
+      const punctMatch = tail.match(/([.;:!?]+)\s*$/);
+      if (punctMatch && punctMatch.index !== undefined) {
+        const cut = lastIdx + 1 + punctMatch.index;
+        clean = `${clean.slice(0, cut)}$${clean.slice(cut)}`;
+      } else {
+        clean = `${clean.trimEnd()}$`;
+      }
+    } else {
+      clean = `${clean.slice(0, lastIdx)}${clean.slice(lastIdx + 1)}`;
+    }
+  }
+
+  const segments = clean.split(JS_EXISTING_MATH_RE);
+  return segments
+    .map((seg, idx) => {
+      if (!seg) return "";
+      if (idx % 2 === 1) {
+        if (seg.startsWith("$$") && seg.endsWith("$$") && seg.length >= 4) {
+          return `$$${repairLeftRightDelimitersJs(seg.slice(2, -2))}$$`;
+        }
+        if (seg.startsWith("$") && seg.endsWith("$") && seg.length >= 2) {
+          return `$${repairLeftRightDelimitersJs(seg.slice(1, -1))}$`;
+        }
+        if (seg.startsWith("\\[") && seg.endsWith("\\]") && seg.length >= 4) {
+          return `$$${repairLeftRightDelimitersJs(seg.slice(2, -2))}$$`;
+        }
+        if (seg.startsWith("\\(") && seg.endsWith("\\)") && seg.length >= 4) {
+          return `$${repairLeftRightDelimitersJs(seg.slice(2, -2))}$`;
+        }
+        return seg;
+      }
+      return wrapBareLatexSegmentJs(seg);
+    })
+    .join("");
+}
+
+export function renderModalMath(containerEl) {
+  if (!containerEl) return;
+  const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      if (
+        parent.closest(".katex, script, style, textarea, input")
+      ) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+  const textNodes = [];
+  let current = walker.nextNode();
+  while (current) {
+    textNodes.push(current);
+    current = walker.nextNode();
+  }
+  textNodes.forEach((node) => {
+    const val = node.nodeValue || "";
+    if (/[\x08\x09\x0c\x0d\\$]/.test(val)) {
+      const sanitized = sanitizeLatexText(val);
+      if (sanitized !== val) {
+        node.nodeValue = sanitized;
+      }
+    }
+  });
+  renderMath(containerEl);
+}
+
 export function configureChallengeHandlers({
   onRefreshActiveSection,
   onRenderErrorVault,
@@ -88,6 +816,13 @@ export function configureChallengeHandlers({
   }
   if (typeof onRenderErrorVault === "function") {
     renderErrorVaultHandler = onRenderErrorVault;
+  }
+  const closeBtn =
+    dom["btn-close-lesson-modal"] ||
+    document.getElementById("btn-close-lesson-modal");
+  if (closeBtn && !closeBtn.dataset.closeBound) {
+    closeBtn.dataset.closeBound = "1";
+    closeBtn.addEventListener("click", closeNodeModal);
   }
 }
 
@@ -123,7 +858,7 @@ export function switchModalTab(tabName = "learn") {
     dom["lesson-stepper-wrap"]?.classList.add("d-none");
   }
 
-  renderMath(isLearn ? dom["modal-pane-learn"] : dom["modal-pane-practice"]);
+  renderModalMath(isLearn ? dom["modal-pane-learn"] : dom["modal-pane-practice"]);
 }
 
 export function selectPracticeDifficulty(diff = "base") {
@@ -143,16 +878,30 @@ function renderFormulasCardsInto(containerEl, formulas) {
     return;
   }
 
-  list.forEach((f) => {
+  const wideFlags = list.map((f) => String(f?.latex || "").length > 44);
+  for (let i = 0; i < wideFlags.length; i += 1) {
+    if (!wideFlags[i]) {
+      if (i + 1 < wideFlags.length && !wideFlags[i + 1]) {
+        i += 1; // Pareja de 2 tarjetas en la misma fila
+      } else {
+        wideFlags[i] = true; // Tarjeta impar en su fila ocupa ancho completo
+      }
+    }
+  }
+
+  list.forEach((f, idx) => {
+    const rawLatex = String(f.latex || "");
     const card = document.createElement("div");
-    card.className = "formula-card";
+    card.className = wideFlags[idx]
+      ? "formula-card formula-card-wide"
+      : "formula-card";
     card.innerHTML = `
       <div class="formula-card-name">${escapeHtml(f.nombre || "Regla clave")}</div>
-      <div class="formula-card-math">${escapeHtml(f.latex || "")}</div>
+      <div class="formula-card-math">${escapeHtml(rawLatex)}</div>
     `;
     containerEl.appendChild(card);
   });
-  renderMath(containerEl);
+  renderModalMath(containerEl);
 }
 
 function updateGuidedStepRevealButtons() {
@@ -178,7 +927,7 @@ function updateGuidedStepRevealButtons() {
     const showFinal = total > 0 && revealed >= total;
     dom["learn-guided-final"].classList.toggle("d-none", !showFinal);
     if (showFinal) {
-      renderMath(dom["learn-guided-final"]);
+      renderModalMath(dom["learn-guided-final"]);
     }
   }
 }
@@ -192,7 +941,7 @@ async function handleExplainGuidedStep(stepIdx, stepCard, whyBtn) {
   const existingClarification = stepCard.querySelector(".step-ai-clarification");
   if (existingClarification && !existingClarification.dataset.errorState) {
     existingClarification.classList.toggle("d-none");
-    renderMath(existingClarification);
+    renderModalMath(existingClarification);
     return;
   }
 
@@ -227,7 +976,7 @@ async function handleExplainGuidedStep(stepIdx, stepCard, whyBtn) {
       explicacion_actual: currentStep.explicacion || "",
     });
     box.textContent = data.aclaracion || "";
-    renderMath(box);
+    renderModalMath(box);
   } catch (error) {
     box.dataset.errorState = "1";
     box.textContent = `No se pudo cargar la aclaración en este instante (${error.message || "error de red"}). Intenta nuevamente.`;
@@ -261,7 +1010,7 @@ function renderGuidedExample(exampleObj) {
 
   if (enunEl) {
     enunEl.textContent = exampleObj.enunciado || "";
-    renderMath(enunEl);
+    renderModalMath(enunEl);
   }
 
   if (finalEl) {
@@ -304,7 +1053,7 @@ export function revealNextGuidedStep() {
   const targetCard = listEl.children[modalSession.revealedStepsCount];
   if (targetCard) {
     targetCard.classList.remove("d-none");
-    renderMath(targetCard);
+    renderModalMath(targetCard);
     targetCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   modalSession.revealedStepsCount += 1;
@@ -320,7 +1069,7 @@ export function revealAllGuidedSteps() {
     card.classList.remove("d-none");
   });
   modalSession.revealedStepsCount = steps.length;
-  renderMath(listEl);
+  renderModalMath(listEl);
   updateGuidedStepRevealButtons();
 }
 
@@ -369,6 +1118,13 @@ function populateLearnAndFormulas(skill) {
   renderFormulasCardsInto(dom["learn-formulas-grid"], guia.formulas);
   renderFormulasCardsInto(dom["step3-formulas-list"], guia.formulas);
 
+  if (dom["learn-receta-details"]) {
+    dom["learn-receta-details"].open = false;
+  }
+  if (dom["learn-traps-details"]) {
+    dom["learn-traps-details"].open = false;
+  }
+
   if (dom["learn-receta-list"]) {
     const receta = Array.isArray(guia.receta) ? guia.receta : [];
     dom["learn-receta-list"].innerHTML = "";
@@ -377,6 +1133,11 @@ function populateLearnAndFormulas(skill) {
       li.textContent = stepTxt;
       dom["learn-receta-list"].appendChild(li);
     });
+    if (dom["learn-receta-count"]) {
+      dom["learn-receta-count"].textContent =
+        receta.length === 1 ? "1 paso" : `${receta.length} pasos`;
+    }
+    dom["learn-receta-details"]?.classList.toggle("d-none", receta.length === 0);
   }
 
   if (dom["learn-traps-list"]) {
@@ -387,6 +1148,11 @@ function populateLearnAndFormulas(skill) {
       li.textContent = trapTxt;
       dom["learn-traps-list"].appendChild(li);
     });
+    if (dom["learn-traps-count"]) {
+      dom["learn-traps-count"].textContent =
+        trampas.length === 1 ? "1 alerta" : `${trampas.length} alertas`;
+    }
+    dom["learn-traps-details"]?.classList.toggle("d-none", trampas.length === 0);
   }
 
   dom["step3-formulas-drawer"]?.classList.add("d-none");
@@ -398,7 +1164,7 @@ function populateLearnAndFormulas(skill) {
     handleGenerateGuidedExample();
   }
 
-  renderMath(dom["modal-pane-learn"]);
+  renderModalMath(dom["modal-pane-learn"]);
 }
 
 export function toggleStep3FormulasDrawer() {
@@ -406,7 +1172,7 @@ export function toggleStep3FormulasDrawer() {
   if (!drawer) return;
   drawer.classList.toggle("d-none");
   if (!drawer.classList.contains("d-none")) {
-    renderMath(drawer);
+    renderModalMath(drawer);
   }
 }
 
@@ -474,6 +1240,8 @@ export function openNodeModal(skillId, options = {}) {
     previewObjectUrl: null,
     isAuditing: false,
     isGenerating: false,
+    isGeneratingFull: false,
+    isGeneratingStep3: false,
     isLoadingAnalogous: false,
     isLoadingGuided: false,
     attempts: [],
@@ -485,15 +1253,21 @@ export function openNodeModal(skillId, options = {}) {
   });
 
   if (dom["modal-node-meta"]) {
-    const unitBadge = skill.unidad ? `${skill.unidad} · ` : "";
-    const priority = obtenerPrioridadTema(skill);
+    const shortMateria = String(skill.materia || "")
+      .split(" - ")[0]
+      .trim();
+    const shortUnit = skill.unidad
+      ? String(skill.unidad).split(":")[0].trim()
+      : "";
     dom["modal-node-meta"].textContent =
-      `#${skill.ranking_criticidad} · ${unitBadge}${skill.materia} · ${priority.label}`;
+      [shortMateria, shortUnit].filter(Boolean).join(" · ") ||
+      `Tema #${skill.ranking_criticidad}`;
   }
   if (dom["modal-node-title"]) dom["modal-node-title"].textContent = skill.nombre;
   if (dom["modal-node-xp"]) dom["modal-node-xp"].textContent = `⚡ +${skill.xp} XP`;
 
   dom["modal-mode-tabs"]?.classList.remove("d-none");
+  dom["practice-ai-toolbar"]?.classList.remove("d-none");
   dom["btn-generate-ai-exercise"]?.classList.remove("d-none");
   dom["step3-tools-bar"]?.classList.remove("d-none");
   dom["btn-toggle-step3-formulas"]?.classList.remove("d-none");
@@ -524,7 +1298,7 @@ export function openNodeModal(skillId, options = {}) {
 
   dom["modal-ai-gen-badge"]?.classList.add("d-none");
   dom["modal-gen-feedback"]?.classList.add("d-none");
-  setGenerateLoading(false);
+  resetAllGenerateLoading();
   setGuidedExampleLoading(false);
   resetAnalogousScaffold();
 
@@ -574,6 +1348,8 @@ export async function abrirRetoSuperarError(errorObj) {
     previewObjectUrl: null,
     isAuditing: false,
     isGenerating: true,
+    isGeneratingFull: false,
+    isGeneratingStep3: false,
     isLoadingAnalogous: false,
     isLoadingGuided: false,
     attempts: [],
@@ -585,8 +1361,8 @@ export async function abrirRetoSuperarError(errorObj) {
   });
 
   if (dom["modal-node-meta"]) {
-    dom["modal-node-meta"].textContent =
-      `🎯 BAÚL DE ERRORES ACTIVO · ${materiaNombre.toUpperCase()}`;
+    const shortMateriaErr = materiaNombre.split(" - ")[0].trim() || materiaNombre;
+    dom["modal-node-meta"].textContent = `🎯 Baúl de Errores · ${shortMateriaErr}`;
   }
   if (dom["modal-node-title"]) {
     dom["modal-node-title"].textContent = `Superar error: ${temaNombre}`;
@@ -597,6 +1373,7 @@ export async function abrirRetoSuperarError(errorObj) {
 
   dom["modal-mode-tabs"]?.classList.add("d-none");
   dom["lesson-stepper-wrap"]?.classList.add("d-none");
+  dom["practice-ai-toolbar"]?.classList.add("d-none");
   dom["btn-generate-ai-exercise"]?.classList.add("d-none");
   dom["step3-tools-bar"]?.classList.add("d-none");
   dom["step3-formulas-drawer"]?.classList.add("d-none");
@@ -672,9 +1449,9 @@ export async function abrirRetoSuperarError(errorObj) {
     }
     if (dom["step3-enunciado-latex"]) {
       dom["step3-enunciado-latex"].textContent = drill.enunciado || "";
-      renderMath(dom["step3-enunciado-latex"]);
+      renderModalMath(dom["step3-enunciado-latex"]);
     }
-    renderMath(dom["step3-instructions"]);
+    renderModalMath(dom["step3-instructions"]);
   } catch (_err) {
     if (
       modalSession.mode !== "error_drill" ||
@@ -718,30 +1495,58 @@ function renderActiveExerciseInModal(targetStep = 1) {
   goToModalStep(targetStep);
 }
 
-function setGenerateLoading(isLoading) {
-  modalSession.isGenerating = isLoading;
+function syncGeneratingFlag() {
+  modalSession.isGenerating = Boolean(
+    modalSession.isGeneratingFull || modalSession.isGeneratingStep3
+  );
+}
+
+function setFullPracticeLoading(isLoading) {
+  modalSession.isGeneratingFull = isLoading;
+  syncGeneratingFlag();
   if (dom["btn-generate-ai-exercise"]) {
     dom["btn-generate-ai-exercise"].disabled = isLoading;
   }
+  dom["btn-gen-label"]?.classList.toggle("d-none", isLoading);
+  dom["btn-gen-spinner"]?.classList.toggle("d-none", !isLoading);
+}
+
+function setStep3ChallengeLoading(isLoading) {
+  modalSession.isGeneratingStep3 = isLoading;
+  syncGeneratingFlag();
   if (dom["btn-step3-generate-ai"]) {
     dom["btn-step3-generate-ai"].disabled = isLoading;
   }
-  dom["btn-gen-label"]?.classList.toggle("d-none", isLoading);
-  dom["btn-gen-spinner"]?.classList.toggle("d-none", !isLoading);
   dom["btn-step3-gen-label"]?.classList.toggle("d-none", isLoading);
   dom["btn-step3-gen-spinner"]?.classList.toggle("d-none", !isLoading);
 }
 
+function resetAllGenerateLoading() {
+  setFullPracticeLoading(false);
+  setStep3ChallengeLoading(false);
+}
+
 export async function handleGenerateDynamicExercise({ stayOnCurrentStep = false } = {}) {
-  if (modalSession.isGenerating || modalSession.isAuditing || !modalSession.skill) {
+  if (
+    modalSession.isGeneratingFull ||
+    modalSession.isGeneratingStep3 ||
+    modalSession.isAuditing ||
+    !modalSession.skill
+  ) {
     return;
   }
 
+  const onlyStep3 = Boolean(stayOnCurrentStep);
   const skill = modalSession.skill;
   const requestedDifficulty = modalSession.difficulty || "base";
   const feedbackEl = dom["modal-gen-feedback"];
   feedbackEl?.classList.add("d-none");
-  setGenerateLoading(true);
+
+  if (onlyStep3) {
+    setStep3ChallengeLoading(true);
+  } else {
+    setFullPracticeLoading(true);
+  }
 
   if (modalSession.activeTab !== "practice") {
     switchModalTab("practice");
@@ -755,7 +1560,6 @@ export async function handleGenerateDynamicExercise({ stayOnCurrentStep = false 
       dificultad: requestedDifficulty,
     });
 
-    modalSession.activeExercise = data;
     modalSession.activeDifficulty = data.dificultad || requestedDifficulty;
     modalSession.isGeneratedAI = true;
     modalSession.attempts = [];
@@ -769,26 +1573,46 @@ export async function handleGenerateDynamicExercise({ stayOnCurrentStep = false 
       modalSession.activeDifficulty !== "parcial_fni"
     );
 
-    if (feedbackEl) {
-      feedbackEl.className = "small text-success fw-semibold mb-2";
-      feedbackEl.textContent =
-        modalSession.activeDifficulty === "parcial_fni"
-          ? "🔥 Nuevo ejercicio Nivel Parcial generado (+35 XP extra al aprobar)."
-          : "✨ Nuevo ejercicio inédito generado por Gemini adaptado a tu historial.";
-      feedbackEl.classList.remove("d-none");
+    if (onlyStep3 && modalSession.activeExercise) {
+      modalSession.activeExercise = {
+        ...modalSession.activeExercise,
+        paso3_reto_foto: data.paso3_reto_foto,
+      };
+      populateStep3(data.paso3_reto_foto);
+      goToModalStep(3);
+    } else {
+      modalSession.activeExercise = data;
+      renderActiveExerciseInModal(1);
     }
 
-    const nextStep = stayOnCurrentStep ? Math.max(1, modalSession.currentStep) : 1;
-    renderActiveExerciseInModal(nextStep);
+    if (feedbackEl) {
+      feedbackEl.className = "small text-success fw-semibold mt-2";
+      if (onlyStep3) {
+        feedbackEl.textContent =
+          modalSession.activeDifficulty === "parcial_fni"
+            ? "🔥 Nuevo reto en papel Nivel Parcial generado (+35 XP extra al aprobar)."
+            : "✨ Se actualizó únicamente el reto foto del Paso 3 con IA.";
+      } else {
+        feedbackEl.textContent =
+          modalSession.activeDifficulty === "parcial_fni"
+            ? "🔥 Nueva práctica completa Nivel Parcial generada (+35 XP extra al aprobar)."
+            : "✨ Se regeneraron los 3 pasos de práctica con IA.";
+      }
+      feedbackEl.classList.remove("d-none");
+    }
   } catch (_error) {
     if (feedbackEl) {
-      feedbackEl.className = "small text-secondary mb-2";
+      feedbackEl.className = "small text-secondary mt-2";
       feedbackEl.textContent =
         "La IA está saturada en este instante; conservamos el ejercicio oficial de respaldo.";
       feedbackEl.classList.remove("d-none");
     }
   } finally {
-    setGenerateLoading(false);
+    if (onlyStep3) {
+      setStep3ChallengeLoading(false);
+    } else {
+      setFullPracticeLoading(false);
+    }
   }
 }
 
@@ -798,7 +1622,7 @@ function populateStep1(paso1) {
   if (dom["step1-question-latex"]) {
     dom["step1-question-latex"].textContent =
       paso1.enunciado_latex || paso1.pregunta_latex || "";
-    renderMath(dom["step1-question-latex"]);
+    renderModalMath(dom["step1-question-latex"]);
   }
 
   if (dom["step1-feedback"]) {
@@ -844,7 +1668,7 @@ function populateStep1(paso1) {
     container.appendChild(btn);
   });
 
-  renderMath(container);
+  renderModalMath(container);
 }
 
 export function checkStep1() {
@@ -874,7 +1698,7 @@ export function checkStep1() {
     feedback.innerHTML = isCorrect
       ? `<strong>✅ ¡Concepto dominado!</strong> ${escapeHtml(paso1.explicacion || "")}`
       : "<strong>❌ No exactamente.</strong> Revisa la propiedad fundamental e intenta con otra opción.";
-    renderMath(feedback);
+    renderModalMath(feedback);
   }
 
   if (isCorrect) {
@@ -895,7 +1719,7 @@ function populateStep2(paso2) {
   if (dom["step2-title"]) dom["step2-title"].textContent = paso2.titulo || "Práctica directa";
   if (dom["step2-enunciado-latex"]) {
     dom["step2-enunciado-latex"].textContent = paso2.enunciado_latex || "";
-    renderMath(dom["step2-enunciado-latex"]);
+    renderModalMath(dom["step2-enunciado-latex"]);
   }
   if (dom["step2-answer-input"]) {
     dom["step2-answer-input"].value = "";
@@ -969,15 +1793,15 @@ function populateStep3(paso3) {
   if (!paso3) return;
   if (dom["step3-title"]) {
     dom["step3-title"].textContent = paso3.titulo || "Reto de Foto";
-    renderMath(dom["step3-title"]);
+    renderModalMath(dom["step3-title"]);
   }
   if (dom["step3-instructions"]) {
     dom["step3-instructions"].textContent = paso3.instrucciones || "";
-    renderMath(dom["step3-instructions"]);
+    renderModalMath(dom["step3-instructions"]);
   }
   if (dom["step3-enunciado-latex"]) {
     dom["step3-enunciado-latex"].textContent = paso3.enunciado_latex || "";
-    renderMath(dom["step3-enunciado-latex"]);
+    renderModalMath(dom["step3-enunciado-latex"]);
   }
 
   clearSelectedPhoto();
@@ -1087,7 +1911,7 @@ export async function handleShowAnalogousExample() {
     }
 
     dom["analogous-example-body"]?.classList.remove("d-none");
-    renderMath(dom["analogous-example-body"]);
+    renderModalMath(dom["analogous-example-body"]);
   } catch (error) {
     if (dom["analogous-error"]) {
       dom["analogous-error"].textContent =
@@ -1784,7 +2608,7 @@ function processAuditResponse(data) {
     refreshActiveSectionHandler();
   }
 
-  renderMath(card);
+  renderModalMath(card);
   card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 

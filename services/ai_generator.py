@@ -8,6 +8,12 @@ from typing import Any, Optional, Union
 from google.genai import types
 
 from services.ai_client import _formatear_historial, _invocar_gemini_json
+from services.latex_sanitizer import sanitizar_texto_latex
+
+LATEX_JSON_STRICT_RULES = """REGLAS OBLIGATORIAS DE SINTAXIS LATEX EN JSON:
+- Encierra TODA expresión matemática en delimitadores balanceados `$ ... $` (inline) o `$$ ... $$` (bloque). Jamás dejes comandos LaTeX sueltos fuera de `$ ... $`.
+- Dentro de valores JSON escribe siempre DOBLE barra invertida válida (`\\\\frac`, `\\\\sqrt`, `\\\\left(`, `\\\\right)`, `\\\\times`, `\\\\theta`) para evitar caracteres de control JSON.
+- Todo `\\left` DEBE cerrarse obligatoriamente con su `\\right` correspondiente en la misma expresión (`\\left( ... \\right)`, `\\left[ ... \\right]`, `\\left\\{ ... \\right\\}`). Nunca cierres `\\left(` con `\\}` ni dejes un `\\left` sin su `\\right`."""
 
 DYNAMIC_EXERCISE_SCHEMA = {
     "type": "OBJECT",
@@ -71,19 +77,21 @@ DYNAMIC_EXERCISE_SCHEMA = {
     "required": ["paso1_concepto", "paso2_practica", "paso3_reto_foto"],
 }
 
-EXERCISE_GEN_SYSTEM_INSTRUCTION = """Eres un docente universitario de Ciencias Básicas de Ingeniería creando retos inéditos en español.
+EXERCISE_GEN_SYSTEM_INSTRUCTION = f"""Eres un docente experto creando retos inéditos paso a paso en español.
 
 REGLAS ESTRICTAS DE GENERACIÓN:
 1. Genera un ejercicio completamente nuevo y distinto a los ejemplos estándar, adaptado exactamente a la materia y tema solicitados, reforzando las fallas del historial de errores si existen.
 2. Usa formato LaTeX válido compatible con KaTeX encerrando TODA fórmula entre `$ ... $` (inline) o `$$ ... $$` (display). Nunca dejes comandos LaTeX sueltos sin signos `$`.
 3. `paso1_concepto`: pregunta conceptual rápida con exactamente 4 `opciones` distintas y verosímiles. La cadena `respuesta_correcta` debe ser EXACTAMENTE idéntica carácter por carácter a una de las 4 entradas de `opciones`.
 4. `paso2_practica`: ejercicio corto de respuesta única numérica o fracción simple (ej. "8", "-3", "1/2", "5"). Incluye en `respuestas_aceptadas` la respuesta exacta y variantes equivalentes (ej. ["1/2", "0.5", "0,5"]).
-5. `paso3_reto_foto`: problema tipo examen universitario desafiante y bien planteado (con solución algebraica/física limpia, sin datos contradictorios) para que el estudiante lo resuelva paso a paso en una hoja de papel y suba la foto.
-6. Devuelve estrictamente JSON válido según el esquema."""
+5. `paso3_reto_foto`: problema tipo examen desafiante y bien planteado (con solución limpia y sin datos contradictorios) para que el estudiante lo resuelva paso a paso en una hoja de papel y suba la foto.
+6. Devuelve estrictamente JSON válido según el esquema.
+
+{LATEX_JSON_STRICT_RULES}"""
 
 
 def _normalizar_ejercicio_dinamico(payload: dict[str, Any]) -> dict[str, Any]:
-    """Valida y normaliza los 3 pasos generados por IA antes de enviarlos al cliente."""
+    """Valida, sanitiza LaTeX y normaliza los 3 pasos generados por IA antes de enviarlos al cliente."""
     p1_raw = payload.get("paso1_concepto")
     p2_raw = payload.get("paso2_practica")
     p3_raw = payload.get("paso3_reto_foto")
@@ -95,27 +103,46 @@ def _normalizar_ejercicio_dinamico(payload: dict[str, Any]) -> dict[str, Any]:
     ):
         raise RuntimeError("El ejercicio generado no incluye los 3 pasos completos.")
 
-    opciones = [
-        str(opt).strip() for opt in (p1_raw.get("opciones") or []) if str(opt).strip()
+    opciones_raw_list = p1_raw.get("opciones") or []
+    opciones_pares = [
+        (str(opt), sanitizar_texto_latex(opt))
+        for opt in opciones_raw_list
+        if sanitizar_texto_latex(opt)
     ]
-    if len(opciones) < 2:
+    if len(opciones_pares) < 2:
         raise RuntimeError("El paso 1 generado no contiene suficientes opciones.")
-    opciones = opciones[:4]
+    opciones_pares = opciones_pares[:4]
+    opciones_crudas = [par[0] for par in opciones_pares]
+    opciones = [par[1] for par in opciones_pares]
 
-    resp1 = str(p1_raw.get("respuesta_correcta") or "").strip()
-    if resp1 not in opciones:
-        compact = lambda s: re.sub(r"\s+", "", s)
-        match = next((o for o in opciones if compact(o) == compact(resp1)), None)
-        if match is None:
-            raise RuntimeError(
-                "La respuesta correcta del paso 1 no coincide con ninguna opción."
+    resp1_cruda = str(p1_raw.get("respuesta_correcta") or "")
+    resp1_sanitizada = sanitizar_texto_latex(resp1_cruda)
+    compact = lambda s: re.sub(r"\s+", "", s)
+
+    if resp1_sanitizada in opciones:
+        resp1 = resp1_sanitizada
+    else:
+        idx_raw = next(
+            (i for i, o in enumerate(opciones_crudas) if compact(o) == compact(resp1_cruda)),
+            None,
+        )
+        if idx_raw is not None:
+            resp1 = opciones[idx_raw]
+        else:
+            match = next(
+                (o for o in opciones if compact(o) == compact(resp1_sanitizada)),
+                None,
             )
-        resp1 = match
+            if match is None:
+                raise RuntimeError(
+                    "La respuesta correcta del paso 1 no coincide con ninguna opción."
+                )
+            resp1 = match
 
-    enun1 = str(p1_raw.get("enunciado_latex") or "").strip()
-    enun2 = str(p2_raw.get("enunciado_latex") or "").strip()
+    enun1 = sanitizar_texto_latex(p1_raw.get("enunciado_latex") or "")
+    enun2 = sanitizar_texto_latex(p2_raw.get("enunciado_latex") or "")
     resp2 = str(p2_raw.get("respuesta_correcta") or "").strip()
-    enun3 = str(p3_raw.get("enunciado_latex") or "").strip()
+    enun3 = sanitizar_texto_latex(p3_raw.get("enunciado_latex") or "")
 
     if not enun1 or not enun2 or not resp2 or not enun3:
         raise RuntimeError(
@@ -132,38 +159,42 @@ def _normalizar_ejercicio_dinamico(payload: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "paso1_concepto": {
-            "titulo": str(p1_raw.get("titulo") or "Concepto clave (IA)").strip(),
+            "titulo": sanitizar_texto_latex(
+                p1_raw.get("titulo") or "Concepto clave (IA)"
+            ),
             "enunciado_latex": enun1,
             "opciones": opciones,
             "respuesta_correcta": resp1,
-            "explicacion": str(
+            "explicacion": sanitizar_texto_latex(
                 p1_raw.get("explicacion")
                 or "Aplica directamente la propiedad fundamental del tema."
-            ).strip(),
+            ),
         },
         "paso2_practica": {
-            "titulo": str(p2_raw.get("titulo") or "Práctica rápida (IA)").strip(),
+            "titulo": sanitizar_texto_latex(
+                p2_raw.get("titulo") or "Práctica rápida (IA)"
+            ),
             "enunciado_latex": enun2,
             "respuesta_correcta": resp2,
             "respuestas_aceptadas": aceptadas,
-            "pista": str(
+            "pista": sanitizar_texto_latex(
                 p2_raw.get("pista")
                 or "Descompón el problema paso a paso antes de operar."
-            ).strip(),
+            ),
         },
         "paso3_reto_foto": {
-            "titulo": str(
+            "titulo": sanitizar_texto_latex(
                 p3_raw.get("titulo") or "Reto de examen en papel (IA)"
-            ).strip(),
+            ),
             "enunciado_latex": enun3,
-            "prerrequisito_evaluado": str(
+            "prerrequisito_evaluado": sanitizar_texto_latex(
                 p3_raw.get("prerrequisito_evaluado")
                 or "Dominio operativo y conceptual del tema."
-            ).strip(),
-            "instrucciones": str(
+            ),
+            "instrucciones": sanitizar_texto_latex(
                 p3_raw.get("instrucciones")
                 or "Desarrolla todos los pasos en una hoja de papel con letra legible y sube la foto para auditoría socrática."
-            ).strip(),
+            ),
         },
     }
 
@@ -234,14 +265,16 @@ ANALOGOUS_EXAMPLE_SCHEMA = {
     "required": ["enunciado", "pasos", "conclusion"],
 }
 
-ANALOGOUS_EXAMPLE_SYSTEM_INSTRUCTION = """Eres un docente universitario de Ciencias Básicas de Ingeniería creando un ejemplo de andamiaje pedagógico en español.
+ANALOGOUS_EXAMPLE_SYSTEM_INSTRUCTION = f"""Eres un docente experto creando un ejemplo de andamiaje pedagógico en español.
 
 REGLAS ESTRICTAS:
 1. Genera un ejercicio ANÁLOGO y DIFERENTE del `ejercicio_actual`, del mismo tema y nivel de dificultad.
 2. ESTÁ TERMINANTEMENTE PROHIBIDO resolver `ejercicio_actual`, continuar el desarrollo del usuario o reutilizar sus números/coeficientes exactos. Cambia los valores numéricos o funciones conservando el mismo método de resolución.
 3. Muestra la resolución completa paso a paso en `pasos` (cada elemento debe iniciar con "Paso N: ...").
 4. Toda expresión matemática debe usar LaTeX válido compatible con KaTeX delimitado por `$ ... $` (inline) o `$$ ... $$` (display). Nunca dejes comandos LaTeX sueltos sin signos `$`.
-5. Devuelve estrictamente JSON válido según el esquema."""
+5. Devuelve estrictamente JSON válido según el esquema.
+
+{LATEX_JSON_STRICT_RULES}"""
 
 ERROR_DRILL_SCHEMA = {
     "type": "OBJECT",
@@ -253,14 +286,16 @@ ERROR_DRILL_SCHEMA = {
     "required": ["enunciado", "pista_inicial", "objetivo"],
 }
 
-ERROR_DRILL_SYSTEM_INSTRUCTION = """Eres un tutor socrático de Ciencias Básicas de Ingeniería diseñando micro-retos correctivos en español.
+ERROR_DRILL_SYSTEM_INSTRUCTION = f"""Eres un tutor socrático diseñando micro-retos correctivos en español.
 
 REGLAS ESTRICTAS:
-1. Crea un ejercicio universitario breve, claro y resoluble en una hoja de papel que ataque DIRECTAMENTE el error recurrente indicado en `tipo_error` y `detalle_error`.
+1. Crea un ejercicio breve, claro y resoluble en una hoja de papel que ataque DIRECTAMENTE el error recurrente indicado en `tipo_error` y `detalle_error`.
 2. Todo cálculo o fórmula debe usar LaTeX válido compatible con KaTeX entre `$ ... $` o `$$ ... $$`.
 3. `pista_inicial` debe prevenir al estudiante sobre la trampa típica sin revelar la respuesta ni los pasos completos.
 4. `objetivo` debe ser una oración clara describiendo qué habilidad demuestra al resolverlo correctamente.
-5. Devuelve estrictamente JSON válido según el esquema."""
+5. Devuelve estrictamente JSON válido según el esquema.
+
+{LATEX_JSON_STRICT_RULES}"""
 
 
 def _normalizar_ejemplo_analogo(payload: dict[str, Any]) -> dict[str, Any]:
@@ -268,10 +303,10 @@ def _normalizar_ejemplo_analogo(payload: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(payload, dict):
         raise RuntimeError("El ejemplo análogo devuelto por IA no tiene formato JSON válido.")
 
-    enunciado = str(payload.get("enunciado") or "").strip()
+    enunciado = sanitizar_texto_latex(payload.get("enunciado") or "")
     pasos_raw = payload.get("pasos") or []
-    pasos = [str(p).strip() for p in pasos_raw if str(p).strip()]
-    conclusion = str(payload.get("conclusion") or "").strip()
+    pasos = [s for s in (sanitizar_texto_latex(p) for p in pasos_raw) if s]
+    conclusion = sanitizar_texto_latex(payload.get("conclusion") or "")
 
     if not enunciado or not pasos or not conclusion:
         raise RuntimeError(
@@ -295,9 +330,9 @@ def _normalizar_ejercicio_error(payload: dict[str, Any]) -> dict[str, str]:
     if not isinstance(payload, dict):
         raise RuntimeError("El ejercicio correctivo devuelto por IA no es un objeto válido.")
 
-    enunciado = str(payload.get("enunciado") or "").strip()
-    pista_inicial = str(payload.get("pista_inicial") or "").strip()
-    objetivo = str(payload.get("objetivo") or "").strip()
+    enunciado = sanitizar_texto_latex(payload.get("enunciado") or "")
+    pista_inicial = sanitizar_texto_latex(payload.get("pista_inicial") or "")
+    objetivo = sanitizar_texto_latex(payload.get("objetivo") or "")
 
     if not enunciado or not pista_inicial or not objetivo:
         raise RuntimeError(
@@ -391,13 +426,15 @@ STEP_EXPLAIN_SCHEMA = {
     "required": ["aclaracion"],
 }
 
-STEP_EXPLAIN_SYSTEM_INSTRUCTION = """Eres un auxiliar de docencia universitario de Ciencias Básicas muy claro y directo.
+STEP_EXPLAIN_SYSTEM_INSTRUCTION = f"""Eres un auxiliar de docencia muy claro y directo.
 
 REGLAS ESTRICTAS:
-1. Explica en 2 a 3 líneas muy concretas exactamente qué transformación matemática o física ocurrió entre `paso_anterior` y `paso_actual`.
+1. Explica en 2 a 3 líneas muy concretas exactamente qué transformación ocurrió entre `paso_anterior` y `paso_actual`.
 2. Incluye las fórmulas o propiedades clave con LaTeX válido compatible con KaTeX delimitado por `$ ... $` (o `$$ ... $$`). Nunca dejes comandos LaTeX sueltos sin `$`.
 3. Evita saludos largos o relleno; responde directo al punto que generó duda.
-4. Devuelve estrictamente JSON válido según el esquema."""
+4. Devuelve estrictamente JSON válido según el esquema.
+
+{LATEX_JSON_STRICT_RULES}"""
 
 GUIDED_EXAMPLE_SCHEMA = {
     "type": "OBJECT",
@@ -420,41 +457,43 @@ GUIDED_EXAMPLE_SCHEMA = {
     "required": ["enunciado", "pasos", "resultado_final"],
 }
 
-GUIDED_EXAMPLE_SYSTEM_INSTRUCTION = """Eres un docente universitario de Ciencias Básicas de Ingeniería creando ejemplos guiados paso a paso en español.
+GUIDED_EXAMPLE_SYSTEM_INSTRUCTION = f"""Eres un docente experto creando ejemplos guiados paso a paso en español.
 
 REGLAS ESTRICTAS:
-1. Genera un ejemplo modelo universitario COMPLETAMENTE NUEVO para la materia y tema solicitados (distinto al `enunciado_previo` si se proporciona).
+1. Genera un ejemplo modelo COMPLETAMENTE NUEVO para la materia y tema solicitados (distinto al `enunciado_previo` si se proporciona).
 2. Descompón la resolución en 3 a 4 pasos didácticos claros. Cada paso incluye `titulo` ("Paso N: ..."), `expresion` (en bloque `$$...$$`) y `explicacion` (1-2 líneas del porqué del movimiento).
 3. Toda expresión matemática debe usar LaTeX válido compatible con KaTeX delimitado por `$ ... $` o `$$ ... $$`.
-4. Devuelve estrictamente JSON válido según el esquema."""
+4. Devuelve estrictamente JSON válido según el esquema.
+
+{LATEX_JSON_STRICT_RULES}"""
 
 
 def _normalizar_explicacion_paso(payload: dict[str, Any]) -> dict[str, str]:
-    """Valida la aclaración corta de un paso del ejemplo guiado."""
+    """Valida y sanitiza la aclaración corta de un paso del ejemplo guiado."""
     if not isinstance(payload, dict):
         raise RuntimeError("La aclaración del paso devuelta por IA no es válida.")
-    aclaracion = str(payload.get("aclaracion") or "").strip()
+    aclaracion = sanitizar_texto_latex(payload.get("aclaracion") or "")
     if not aclaracion:
         raise RuntimeError("La IA devolvió una aclaración vacía.")
     return {"aclaracion": aclaracion}
 
 
 def _normalizar_ejemplo_guiado(payload: dict[str, Any]) -> dict[str, Any]:
-    """Valida y normaliza un ejemplo guiado con pasos estructurados."""
+    """Valida, sanitiza LaTeX y normaliza un ejemplo guiado con pasos estructurados."""
     if not isinstance(payload, dict):
         raise RuntimeError("El ejemplo guiado devuelto por IA no tiene formato JSON válido.")
 
-    enunciado = str(payload.get("enunciado") or "").strip()
-    resultado_final = str(payload.get("resultado_final") or "").strip()
+    enunciado = sanitizar_texto_latex(payload.get("enunciado") or "")
+    resultado_final = sanitizar_texto_latex(payload.get("resultado_final") or "")
     pasos_raw = payload.get("pasos") or []
 
     pasos_norm: list[dict[str, str]] = []
     for idx, step in enumerate(pasos_raw):
         if not isinstance(step, dict):
             continue
-        titulo = str(step.get("titulo") or f"Paso {idx + 1}").strip()
-        expresion = str(step.get("expresion") or "").strip()
-        explicacion = str(step.get("explicacion") or "").strip()
+        titulo = sanitizar_texto_latex(step.get("titulo") or f"Paso {idx + 1}")
+        expresion = sanitizar_texto_latex(step.get("expresion") or "")
+        explicacion = sanitizar_texto_latex(step.get("explicacion") or "")
         if expresion and explicacion:
             if not titulo.lower().startswith("paso "):
                 titulo = f"Paso {idx + 1}: {titulo}"
