@@ -286,36 +286,66 @@
             </div>
 
             <div class="mb-3">
-              <label for="step3-photo-input" class="form-label fw-bold">
+              <div id="step3-photo-label" class="form-label fw-bold">
                 Foto de tu desarrollo manuscrito <span class="text-secondary fw-normal">(JPG, PNG o WEBP)</span>
-              </label>
+              </div>
 
-              <div id="photo-dropzone" class="photo-dropzone" tabindex="0" role="button" aria-label="Subir o arrastrar fotografía de tu hoja">
+              <div id="photo-dropzone" class="photo-dropzone" role="group" aria-labelledby="step3-photo-label">
                 <input
                   type="file"
-                  id="step3-photo-input"
-                  name="foto"
+                  id="step3-camera-input"
+                  name="foto_camara"
                   accept="image/*"
                   capture="environment"
                   class="d-none"
                 >
+                <input
+                  type="file"
+                  id="step3-gallery-input"
+                  name="foto_galeria"
+                  accept="image/*"
+                  class="d-none"
+                >
 
                 <div id="photo-dropzone-empty" class="photo-dropzone-empty">
-                  <div class="dropzone-icon mb-2">
+                  <div class="dropzone-icon mb-2" aria-hidden="true">
                     <i class="bi bi-cloud-arrow-up-fill"></i>
                   </div>
-                  <div class="fw-bold text-dark">Toca para tomar foto o arrastra la imagen aquí</div>
-                  <div class="small text-secondary mt-1">
+                  <div class="fw-bold text-dark mb-1">Elige cómo subir tu procedimiento</div>
+                  <div class="small text-secondary mb-3">
                     La IA leerá tus pasos línea por línea sin darte la respuesta final
+                  </div>
+
+                  <div class="photo-upload-actions">
+                    <button
+                      type="button"
+                      id="btn-photo-camera"
+                      class="btn btn-duo btn-duo-blue photo-source-btn"
+                    >
+                      <span aria-hidden="true">📷</span>
+                      <span>Tomar foto</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-photo-gallery"
+                      class="btn btn-duo btn-duo-outline-primary photo-source-btn"
+                    >
+                      <span aria-hidden="true">🖼️</span>
+                      <span>Elegir de galería</span>
+                    </button>
+                  </div>
+
+                  <div class="dropzone-drag-hint small text-secondary mt-2">
+                    En computadora también puedes arrastrar y soltar la imagen aquí
                   </div>
                 </div>
 
                 <div id="photo-preview-wrapper" class="photo-preview-wrapper d-none">
                   <img id="step3-photo-preview" src="" alt="Previsualización de la hoja resuelta" class="photo-preview-img">
                   <div class="photo-preview-meta">
-                    <span id="step3-photo-filename" class="small fw-semibold text-truncate">archivo.jpg</span>
-                    <button type="button" id="btn-remove-photo" class="btn btn-sm btn-outline-danger">
-                      <i class="bi bi-x-lg me-1"></i>Quitar foto
+                    <span id="step3-photo-filename" class="photo-preview-filename small fw-semibold text-truncate">archivo.jpg</span>
+                    <button type="button" id="btn-remove-photo" class="btn btn-duo btn-duo-outline-secondary btn-sm photo-change-btn">
+                      <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Cambiar / quitar foto
                     </button>
                   </div>
                 </div>
