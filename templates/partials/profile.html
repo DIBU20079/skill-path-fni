@@ -115,6 +115,44 @@
               </div>
             </div>
 
+            <!-- Apariencia: Tema Claro / Oscuro -->
+            <div class="col-12">
+              <div class="duo-card p-4">
+                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                  <div>
+                    <h3 class="h5 fw-black mb-1">
+                      <i class="bi bi-palette-fill text-primary me-2"></i>Apariencia
+                    </h3>
+                    <p id="profile-theme-status" class="small text-secondary mb-0">
+                      Elige entre tema claro o modo oscuro para estudiar con comodidad.
+                    </p>
+                  </div>
+                  <div class="theme-selector-group flex-shrink-0" role="group" aria-label="Seleccionar tema visual">
+                    <button
+                      type="button"
+                      id="btn-profile-theme-light"
+                      class="theme-option-btn active"
+                      data-theme-choice="light"
+                      aria-pressed="true"
+                    >
+                      <i class="bi bi-sun-fill" aria-hidden="true"></i>
+                      <span>Claro</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-profile-theme-dark"
+                      class="theme-option-btn"
+                      data-theme-choice="dark"
+                      aria-pressed="false"
+                    >
+                      <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+                      <span>Oscuro</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Editar nombre -->
             <div class="col-12 col-md-6">
               <div class="duo-card p-4 h-100">

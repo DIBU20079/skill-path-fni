@@ -81,9 +81,47 @@ function getShortNetworkTitle(mat) {
   return map[mat.id] || mat.nombre;
 }
 
+function isDarkThemeActive() {
+  return document.documentElement.getAttribute("data-theme") === "dark";
+}
+
+function getNetworkThemeColors() {
+  if (isDarkThemeActive()) {
+    return {
+      mathBg: "#163554",
+      mathText: "#e0f2fe",
+      physBg: "#4a2511",
+      physText: "#ffedd5",
+      edgeDefault: "#94a3b8",
+      edgeCoreq: "#818cf8",
+      selectedBorder: "#38bdf8",
+      doneColor: "#4ade80",
+      pendingColor: "#fbbf24",
+      alertColor: "#f87171",
+      unlockColor: "#38bdf8",
+      dimOpacity: 0.28,
+    };
+  }
+  return {
+    mathBg: "#e0f2fe",
+    mathText: "#0c4a6e",
+    physBg: "#ffedd5",
+    physText: "#7c2d12",
+    edgeDefault: "#64748b",
+    edgeCoreq: "#6366f1",
+    selectedBorder: "#0284c7",
+    doneColor: "#16a34a",
+    pendingColor: "#d97706",
+    alertColor: "#dc2626",
+    unlockColor: "#0284c7",
+    dimOpacity: 0.22,
+  };
+}
+
 function buildCytoscapeElements() {
   const materias = getAllMaterias();
   const network = getKnowledgeNetwork();
+  const palette = getNetworkThemeColors();
   const elements = [];
 
   materias.forEach((mat) => {
@@ -95,8 +133,8 @@ function buildCytoscapeElements() {
         label: getShortNetworkTitle(mat),
         area: mat.area || "matematicas",
         nivel: Number(mat.nivel || 0),
-        bgColor: isPhysics ? "#ffedd5" : "#e0f2fe",
-        textColor: isPhysics ? "#7c2d12" : "#0c4a6e",
+        bgColor: isPhysics ? palette.physBg : palette.mathBg,
+        textColor: isPhysics ? palette.physText : palette.mathText,
         borderColor: vis.borderColor,
         statusKey: vis.key,
       },
@@ -119,6 +157,7 @@ function buildCytoscapeElements() {
 }
 
 function getCytoscapeStylesheet() {
+  const palette = getNetworkThemeColors();
   return [
     {
       selector: "node",
@@ -146,8 +185,8 @@ function getCytoscapeStylesheet() {
       selector: "edge",
       style: {
         width: 3,
-        "line-color": "#64748b",
-        "target-arrow-color": "#64748b",
+        "line-color": palette.edgeDefault,
+        "target-arrow-color": palette.edgeDefault,
         "target-arrow-shape": "triangle",
         "arrow-scale": 1.15,
         "curve-style": "bezier",
@@ -160,84 +199,84 @@ function getCytoscapeStylesheet() {
       style: {
         "line-style": "dashed",
         "line-dash-pattern": [7, 5],
-        "line-color": "#6366f1",
-        "target-arrow-color": "#6366f1",
-        "source-arrow-color": "#6366f1",
+        "line-color": palette.edgeCoreq,
+        "target-arrow-color": palette.edgeCoreq,
+        "source-arrow-color": palette.edgeCoreq,
         "source-arrow-shape": "triangle",
       },
     },
     {
       selector: ".is-dimmed",
       style: {
-        opacity: 0.22,
+        opacity: palette.dimOpacity,
       },
     },
     {
       selector: "node.is-selected-main",
       style: {
         "border-width": "6px",
-        "border-color": "#0284c7",
+        "border-color": palette.selectedBorder,
       },
     },
     {
       selector: "node.is-req-done",
       style: {
         "border-width": "5px",
-        "border-color": "#16a34a",
+        "border-color": palette.doneColor,
       },
     },
     {
       selector: "node.is-req-pending",
       style: {
         "border-width": "5px",
-        "border-color": "#d97706",
+        "border-color": palette.pendingColor,
       },
     },
     {
       selector: "node.is-req-alert",
       style: {
         "border-width": "5px",
-        "border-color": "#dc2626",
+        "border-color": palette.alertColor,
       },
     },
     {
       selector: "node.is-supported",
       style: {
         "border-width": "5px",
-        "border-color": "#0284c7",
+        "border-color": palette.unlockColor,
       },
     },
     {
       selector: "edge.is-edge-done",
       style: {
         width: 4.5,
-        "line-color": "#16a34a",
-        "target-arrow-color": "#16a34a",
+        "line-color": palette.doneColor,
+        "target-arrow-color": palette.doneColor,
       },
     },
     {
       selector: "edge.is-edge-pending",
       style: {
         width: 4.5,
-        "line-color": "#d97706",
-        "target-arrow-color": "#d97706",
+        "line-color": palette.pendingColor,
+        "target-arrow-color": palette.pendingColor,
       },
     },
     {
       selector: "edge.is-edge-alert",
       style: {
         width: 4.5,
-        "line-color": "#dc2626",
-        "target-arrow-color": "#dc2626",
+        "line-color": palette.alertColor,
+        "target-arrow-color": palette.alertColor,
       },
     },
     {
       selector: "edge.is-edge-unlock",
       style: {
         width: 4.5,
-        "line-color": "#0284c7",
-        "target-arrow-color": "#0284c7",
-        "source-arrow-color": "#0284c7",
+        "line-color": palette.unlockColor,
+        "target-arrow-color": palette.unlockColor,
+        "source-arrow-color": palette.unlockColor,
       },
     },
   ];
@@ -651,13 +690,22 @@ export function destroyKnowledgeNetwork() {
 
 export function refreshNetworkStyles() {
   if (!cyInstance) return;
+  const palette = getNetworkThemeColors();
   getAllMaterias().forEach((mat) => {
     const node = cyInstance.getElementById(mat.id);
     if (!node || node.empty()) return;
     const vis = getMateriaVisualStatus(mat);
+    const isPhysics = mat.area === "fisica";
+    node.data("bgColor", isPhysics ? palette.physBg : palette.mathBg);
+    node.data("textColor", isPhysics ? palette.physText : palette.mathText);
     node.data("borderColor", vis.borderColor);
     node.data("statusKey", vis.key);
   });
+  cyInstance.style(getCytoscapeStylesheet()).update();
+}
+
+export function refreshNetworkTheme() {
+  refreshNetworkStyles();
 }
 
 export function zoomNetworkIn() {

@@ -39,6 +39,7 @@ import {
 import {
   handleDiagnosticNext,
   handleFullProgressReset,
+  refreshDiagnosticRadarForTheme,
   startPlacementExam,
   startSimulacroExam,
   startSkipExam,
@@ -49,6 +50,7 @@ import {
   configureNetworkHandlers,
   destroyKnowledgeNetwork,
   fitNetworkAll,
+  refreshNetworkTheme,
   zoomNetworkIn,
   zoomNetworkOut,
   centerNetworkSelection,
@@ -57,6 +59,7 @@ import {
   configureSkilltreeHandlers,
   handleUnitFreePractice,
   handleUnitValidateAndSkip,
+  refreshSkillsRadarForTheme,
   renderCaminoSection,
   renderErrorVault,
   renderGlobalSubjectsProgress,
@@ -97,6 +100,86 @@ import {
   updateGreetingUI,
   updateTopbar,
 } from "./state.js";
+
+const THEME_STORAGE_KEY = "skillpath_theme";
+
+function getPreferredTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  } catch (_error) {
+    // Ignora restricciones de localStorage
+  }
+  if (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    return "dark";
+  }
+  return "light";
+}
+
+function syncThemeControlsUI(theme) {
+  const isDark = theme === "dark";
+  const topbarBtn = dom["btn-topbar-theme-toggle"];
+  const topbarIcon = dom["topbar-theme-icon"];
+
+  if (topbarBtn) {
+    topbarBtn.setAttribute(
+      "aria-label",
+      isDark ? "Cambiar a tema claro" : "Cambiar a modo oscuro"
+    );
+    topbarBtn.setAttribute("aria-pressed", String(isDark));
+    topbarBtn.title = isDark ? "Cambiar a tema claro" : "Cambiar a modo oscuro";
+  }
+  if (topbarIcon) {
+    topbarIcon.classList.toggle("bi-sun", isDark);
+    topbarIcon.classList.toggle("bi-moon-stars", !isDark);
+  }
+
+  dom["btn-profile-theme-light"]?.classList.toggle("active", !isDark);
+  dom["btn-profile-theme-light"]?.setAttribute("aria-pressed", String(!isDark));
+  dom["btn-profile-theme-dark"]?.classList.toggle("active", isDark);
+  dom["btn-profile-theme-dark"]?.setAttribute("aria-pressed", String(isDark));
+
+  if (dom["profile-theme-status"]) {
+    dom["profile-theme-status"].textContent = isDark
+      ? "Modo oscuro activo. Puedes volver al tema claro cuando quieras."
+      : "Tema claro activo. Activa el modo oscuro para reducir el brillo en sesiones nocturnas.";
+  }
+}
+
+function applyTheme(theme, { persist = false, refreshCharts = true } = {}) {
+  const normalized = theme === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", normalized);
+
+  if (persist) {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch (_error) {
+      // Ignora fallos de almacenamiento local
+    }
+  }
+
+  syncThemeControlsUI(normalized);
+
+  if (refreshCharts) {
+    refreshSkillsRadarForTheme();
+    refreshDiagnosticRadarForTheme();
+    refreshNetworkTheme();
+  }
+}
+
+function toggleTheme() {
+  const current =
+    document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  applyTheme(current === "dark" ? "light" : "dark", {
+    persist: true,
+    refreshCharts: true,
+  });
+}
 
 function refreshActiveSection() {
   if (appContext.activeSection === "camino") renderCaminoSection();
@@ -807,7 +890,14 @@ function bindEvents() {
   dom["btn-unit-validate-skip"]?.addEventListener("click", handleUnitValidateAndSkip);
   dom["btn-unit-free-practice"]?.addEventListener("click", handleUnitFreePractice);
 
-  // Perfil y Panel Modo Tester
+  // Perfil, Tema Claro/Oscuro y Panel Modo Tester
+  dom["btn-topbar-theme-toggle"]?.addEventListener("click", toggleTheme);
+  dom["btn-profile-theme-light"]?.addEventListener("click", () =>
+    applyTheme("light", { persist: true, refreshCharts: true })
+  );
+  dom["btn-profile-theme-dark"]?.addEventListener("click", () =>
+    applyTheme("dark", { persist: true, refreshCharts: true })
+  );
   dom["profile-name-form"]?.addEventListener("submit", handleProfileNameSave);
   dom["btn-profile-stage-preu"]?.addEventListener("click", () => switchStageFromProfile("pre_u"));
   dom["btn-profile-stage-facultad"]?.addEventListener("click", () => switchStageFromProfile("facultad"));
@@ -958,6 +1048,7 @@ async function init() {
   });
 
   bindEvents();
+  applyTheme(getPreferredTheme(), { persist: false, refreshCharts: false });
   updateGreetingUI();
   updateTopbar();
 
@@ -990,6 +1081,9 @@ async function init() {
   updateTopbar();
   showView("stage-selector");
 }
+
+// Aplicar tema preferido de inmediato para evitar parpadeo inicial
+document.documentElement.setAttribute("data-theme", getPreferredTheme());
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", init);

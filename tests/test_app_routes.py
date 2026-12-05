@@ -103,6 +103,15 @@ def test_index_devuelve_200(client) -> None:
     ):
         assert f'id="{required_id}"' in modal_partial
 
+    # Validación de controles de tema claro/oscuro (Issue #8)
+    assert 'id="btn-topbar-theme-toggle"' in html
+    assert 'id="btn-profile-theme-light"' in html
+    assert 'id="btn-profile-theme-dark"' in html
+    base_css = (
+        Path(__file__).resolve().parent.parent / "static" / "css" / "base.css"
+    ).read_text(encoding="utf-8")
+    assert ':root[data-theme="dark"]' in base_css
+
 
 def test_api_skills_devuelve_catalogo_unificado(client) -> None:
     """GET /api/skills debe responder 200 con materias, red_conocimientos y etapas."""
