@@ -12,49 +12,35 @@
     <div class="modal-dialog modal-lg modal-fullscreen-sm-down modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content duo-modal">
 
-        <div class="modal-header border-0 pb-2 flex-column align-items-stretch">
-          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 w-100 mb-3">
-            <div>
-              <span id="modal-node-meta" class="modal-node-kicker">#1 · Álgebra Pre-U · 98% en examen</span>
-              <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
-                <h2 id="modal-node-title" class="modal-title h4 fw-black mb-0">Título del Tema</h2>
-                <span id="modal-ai-gen-badge" class="badge rounded-pill text-bg-info text-dark d-none">
-                  ✨ Generado con IA
-                </span>
-                <span id="modal-difficulty-badge" class="badge rounded-pill text-bg-danger d-none">
-                  🔥 Nivel Parcial
-                </span>
-              </div>
+        <div class="modal-header duo-modal-header border-0 pb-2 flex-column align-items-stretch">
+          <div class="modal-header-top d-flex justify-content-between align-items-start gap-2 w-100 mb-2">
+            <div class="modal-header-titles min-w-0 flex-grow-1">
+              <span id="modal-node-meta" class="modal-node-kicker">Materia · Unidad 1</span>
+              <h2 id="modal-node-title" class="modal-title h4 fw-black mt-1 mb-0">Título del Tema</h2>
             </div>
 
-            <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="modal-header-actions d-flex align-items-center gap-2 flex-shrink-0">
+              <span id="modal-node-xp" class="stat-pill stat-pill-xp">⚡ +100 XP</span>
               <button
                 type="button"
-                id="btn-generate-ai-exercise"
-                class="btn btn-duo btn-duo-outline-primary btn-sm"
-                title="Generar un ejercicio inédito de 3 pasos con Gemini"
+                id="btn-close-lesson-modal"
+                class="btn-modal-close"
+                data-bs-dismiss="modal"
+                aria-label="Cerrar ventana"
               >
-                <span id="btn-gen-label">🔄 Nuevo ejercicio (IA)</span>
-                <span id="btn-gen-spinner" class="d-none">
-                  <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-                  Generando...
-                </span>
+                <i class="bi bi-x-lg" aria-hidden="true"></i>
               </button>
-              <span id="modal-node-xp" class="stat-pill stat-pill-xp">⚡ +100 XP</span>
-              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar lección"></button>
             </div>
           </div>
 
-          <div id="modal-gen-feedback" class="small text-secondary mb-2 d-none"></div>
-
           <!-- Banner de refuerzo de prerrequisito con retorno guiado -->
-          <div id="modal-reinforcement-banner" class="reinforcement-banner d-none mb-3">
+          <div id="modal-reinforcement-banner" class="reinforcement-banner d-none mb-2">
             <i class="bi bi-arrow-repeat me-2"></i>
             <span id="modal-reinforcement-text">Reforzando base previa antes de volver a tu ejercicio principal.</span>
           </div>
 
           <!-- Selector de dos pestañas: Aprender vs Practicar -->
-          <div id="modal-mode-tabs" class="modal-mode-tabs mb-3" role="tablist" aria-label="Modo del módulo">
+          <div id="modal-mode-tabs" class="modal-mode-tabs mb-2" role="tablist" aria-label="Modo del módulo">
             <button type="button" id="tab-modal-learn" class="modal-mode-tab active" role="tab" aria-selected="true">
               📖 Aprender
             </button>
@@ -64,7 +50,7 @@
           </div>
 
           <!-- Barra de 3 pasos (visible en pestaña Practicar) -->
-          <div id="lesson-stepper-wrap" class="lesson-stepper-wrap d-none">
+          <div id="lesson-stepper-wrap" class="lesson-stepper-wrap d-none mt-1">
             <div class="lesson-stepper" role="tablist" aria-label="Sub-niveles de la lección">
               <button type="button" id="stepper-step-1" class="stepper-item active" data-step="1">
                 <span class="stepper-num">1</span>
@@ -80,7 +66,7 @@
               </button>
             </div>
             <div class="duo-progress-track mt-2">
-              <div id="modal-step-progress-bar" class="duo-progress-fill" style="width: 33%;"></div>
+              <div id="modal-step-progress-bar" class="duo-progress-fill modal-step-progress-initial"></div>
             </div>
           </div>
         </div>
@@ -93,7 +79,7 @@
           <div id="modal-pane-learn" class="modal-learn-pane d-flex flex-column gap-3">
             <div class="learn-section-card learn-idea-card">
               <div class="learn-card-title">💡 Idea Clave</div>
-              <div id="learn-idea-clave" class="small text-dark" style="line-height: 1.55;"></div>
+              <div id="learn-idea-clave" class="learn-idea-body small text-dark"></div>
             </div>
 
             <div class="learn-section-card">
@@ -101,10 +87,18 @@
               <div id="learn-formulas-grid" class="formulas-grid"></div>
             </div>
 
-            <div class="learn-section-card">
-              <div class="learn-card-title">🧭 Receta Rápida</div>
-              <ol id="learn-receta-list" class="learn-receta-list mb-0"></ol>
-            </div>
+            <details id="learn-receta-details" class="learn-collapsible learn-collapsible-recipe">
+              <summary class="learn-collapsible-summary">
+                <span class="learn-collapsible-heading">🧭 Receta Rápida</span>
+                <span class="learn-collapsible-meta">
+                  <span id="learn-receta-count" class="learn-collapsible-pill">Pasos</span>
+                  <i class="bi bi-chevron-down learn-collapsible-chevron" aria-hidden="true"></i>
+                </span>
+              </summary>
+              <div class="learn-collapsible-body">
+                <ol id="learn-receta-list" class="learn-receta-list mb-0"></ol>
+              </div>
+            </details>
 
             <div class="learn-section-card">
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
@@ -133,10 +127,18 @@
               </div>
             </div>
 
-            <div class="learn-traps-card">
-              <div class="learn-card-title text-warning-emphasis">⚠️ Trampas Típicas de Examen</div>
-              <ul id="learn-traps-list" class="small text-dark mb-0 ps-3 d-flex flex-column gap-1"></ul>
-            </div>
+            <details id="learn-traps-details" class="learn-collapsible learn-collapsible-traps">
+              <summary class="learn-collapsible-summary">
+                <span class="learn-collapsible-heading text-warning-emphasis">⚠️ Trampas Típicas de Examen</span>
+                <span class="learn-collapsible-meta">
+                  <span id="learn-traps-count" class="learn-collapsible-pill learn-collapsible-pill-warn">Alertas</span>
+                  <i class="bi bi-chevron-down learn-collapsible-chevron" aria-hidden="true"></i>
+                </span>
+              </summary>
+              <div class="learn-collapsible-body">
+                <ul id="learn-traps-list" class="small text-dark mb-0 ps-3 d-flex flex-column gap-1"></ul>
+              </div>
+            </details>
 
             <div class="d-grid d-sm-flex justify-content-sm-end pt-1">
               <button type="button" id="btn-learn-go-practice" class="btn btn-duo btn-duo-green px-4 py-2">
@@ -149,6 +151,36 @@
                PESTAÑA 2: PRACTICAR (3 PASOS + AUDITORÍA IA)
                ===================================================== -->
           <div id="modal-pane-practice" class="modal-practice-pane d-none">
+            <div id="practice-ai-toolbar" class="practice-ai-toolbar mb-3">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <span class="practice-ai-hint small text-secondary fw-semibold">
+                    Reinicia Concepto, Práctica y Reto Foto con ejercicios nuevos
+                  </span>
+                  <span id="modal-ai-gen-badge" class="badge rounded-pill text-bg-info text-dark d-none">
+                    ✨ Generado con IA
+                  </span>
+                  <span id="modal-difficulty-badge" class="badge rounded-pill text-bg-danger d-none">
+                    🔥 Nivel Parcial
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  id="btn-generate-ai-exercise"
+                  class="btn btn-duo btn-duo-outline-primary btn-sm practice-regen-btn"
+                  title="Reiniciar Concepto, Práctica y Reto Foto con ejercicios nuevos generados por IA"
+                >
+                  <span id="btn-gen-label">
+                    <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Regenerar toda la práctica (IA)
+                  </span>
+                  <span id="btn-gen-spinner" class="d-none">
+                    <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                    Generando práctica...
+                  </span>
+                </button>
+              </div>
+              <div id="modal-gen-feedback" class="small text-secondary mt-2 d-none"></div>
+            </div>
 
           <!-- PASO 1: Pregunta de concepto -->
           <div id="lesson-step-1" class="lesson-step-pane">
@@ -231,11 +263,18 @@
                 <button type="button" id="btn-diff-parcial" class="difficulty-pill" data-diff="parcial_fni">
                   🔥 Nivel Parcial
                 </button>
-                <button type="button" id="btn-step3-generate-ai" class="btn btn-duo btn-duo-outline-primary btn-sm">
-                  <span id="btn-step3-gen-label">🔄 Generar reto</span>
+                <button
+                  type="button"
+                  id="btn-step3-generate-ai"
+                  class="btn btn-duo btn-duo-outline-primary btn-sm step3-regen-btn"
+                  title="Generar otro problema en papel sin reiniciar los pasos 1 y 2"
+                >
+                  <span id="btn-step3-gen-label">
+                    <i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Cambiar solo este reto foto (IA)
+                  </span>
                   <span id="btn-step3-gen-spinner" class="d-none">
                     <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
-                    Generando...
+                    Generando reto...
                   </span>
                 </button>
               </div>
@@ -264,7 +303,7 @@
               <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div>
                   <div class="fw-bold text-dark small">¿Te trabaste en un paso intermedio?</div>
-                  <div class="text-secondary" style="font-size: 0.8rem;">
+                  <div class="analogous-scaffold-sub text-secondary">
                     Mira un ejercicio paralelo con otros valores resuelto paso a paso, gratis y sin perder XP.
                   </div>
                 </div>

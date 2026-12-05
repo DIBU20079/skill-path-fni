@@ -13,6 +13,7 @@ from services.ai_client import (
     _formatear_historial,
     _invocar_gemini_json,
 )
+from services.latex_sanitizer import sanitizar_texto_latex
 
 MAX_IMAGE_SIDE = 2048
 
@@ -215,8 +216,8 @@ def _normalizar_respuesta(
 ) -> dict[str, Any]:
     """Garantiza exactamente las 8 claves y reglas del contrato Skill-Path."""
     aprobado = _a_booleano(payload.get("aprobado", False))
-    pista_raw = str(payload.get("pista_socratica") or "").strip()
-    progreso_raw = str(payload.get("progreso_detectado") or "").strip()
+    pista_raw = sanitizar_texto_latex(payload.get("pista_socratica") or "")
+    progreso_raw = sanitizar_texto_latex(payload.get("progreso_detectado") or "")
     progreso_detectado = progreso_raw if tiene_intentos_previos else ""
 
     if aprobado:
@@ -249,10 +250,10 @@ def _normalizar_respuesta(
     )
 
     ubicacion = str(payload.get("ubicacion_error") or "Desarrollo enviado").strip()
-    explicacion = str(
+    explicacion = sanitizar_texto_latex(
         payload.get("explicacion_error")
         or "Se detectó una inconsistencia al aplicar una propiedad matemática."
-    ).strip()
+    )
     pista = (
         pista_raw
         or "Revisa el paso señalado y verifica qué regla algebraica o de cálculo estás aplicando."

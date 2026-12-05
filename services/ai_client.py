@@ -92,12 +92,17 @@ def _formatear_historial(historial_errores: Optional[Union[str, list]]) -> str:
 
 
 def _extraer_json(texto_respuesta: str) -> dict[str, Any]:
-    """Parsea el JSON devuelto por el modelo limpiando cercas Markdown si existieran."""
+    """Parsea el JSON devuelto por el modelo limpiando cercas Markdown y escapes LaTeX inválidos."""
     limpio = (texto_respuesta or "").strip()
     if limpio.startswith("```"):
         limpio = re.sub(r"^```(?:json)?\s*", "", limpio, flags=re.IGNORECASE)
         limpio = re.sub(r"\s*```$", "", limpio)
-    data = json.loads(limpio)
+    try:
+        data = json.loads(limpio)
+    except json.JSONDecodeError:
+        # Recupera barras simples de LaTeX no válidas en JSON (ej. \left, \sqrt, \sin)
+        reparado = re.sub(r'\\(?![\\"/bfnrtu])', r"\\\\", limpio)
+        data = json.loads(reparado)
     if not isinstance(data, dict):
         raise ValueError("La respuesta del modelo no es un objeto JSON.")
     return data

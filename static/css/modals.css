@@ -10,12 +10,84 @@
 }
 
 .modal-node-kicker {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   font-family: "Nunito", sans-serif;
   font-weight: 800;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--duo-blue-dark);
+}
+
+.modal-header-top {
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.modal-header-titles {
+  min-width: 0;
+}
+
+.modal-header-titles .modal-title {
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.modal-header-actions {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.modal-header-actions .stat-pill {
+  flex-shrink: 0;
+}
+
+.btn-modal-close {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 12px;
+  border: 2px solid var(--border-soft);
+  background-color: #f8fafc;
+  color: #334155;
+  font-size: 1.05rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-modal-close:hover {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.btn-modal-close:focus-visible {
+  outline: 3px solid rgba(28, 176, 246, 0.35);
+  outline-offset: 1px;
+}
+
+.practice-regen-btn,
+.step3-regen-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.modal-step-progress-initial {
+  width: 33%;
 }
 
 .lesson-stepper {
@@ -413,6 +485,10 @@
   max-width: 100%;
 }
 
+.analogous-scaffold-sub {
+  font-size: 0.8rem;
+}
+
 .analogous-example-body {
   background-color: #ffffff;
   border: 1.5px solid #cbd5e1;
@@ -512,6 +588,10 @@
   border-color: #bae6fd;
 }
 
+.learn-idea-body {
+  line-height: 1.55;
+}
+
 .learn-card-title {
   font-family: "Nunito", sans-serif;
   font-weight: 900;
@@ -522,8 +602,8 @@
 
 .formulas-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
   max-width: 100%;
 }
 
@@ -531,10 +611,22 @@
   background-color: #ffffff;
   border: 1.5px solid var(--border-soft);
   border-radius: 14px;
-  padding: 0.65rem 0.8rem;
+  padding: 0.75rem 0.95rem;
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.formula-card.formula-card-wide {
+  grid-column: 1 / -1;
+}
+
+.formula-card .katex-display {
+  margin: 0.25rem 0 0;
+  padding: 0.2rem 0.1rem;
 }
 
 .formula-card-name {
@@ -548,8 +640,100 @@
 }
 
 .formula-card-math {
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   color: #0f172a;
+}
+
+/* Bloques desplegables compactos (<details>) en pestaña Aprender */
+.learn-collapsible {
+  background-color: #f8fafc;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  max-width: 100%;
+  overflow: hidden;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.learn-collapsible-recipe {
+  border-left: 4px solid var(--duo-blue);
+}
+
+.learn-collapsible-traps {
+  background-color: #fffaf5;
+  border-color: #fed7aa;
+  border-left: 4px solid #f97316;
+}
+
+.learn-collapsible-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.72rem 1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.learn-collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+
+.learn-collapsible-summary:hover {
+  background-color: rgba(15, 23, 42, 0.025);
+}
+
+.learn-collapsible-heading {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 0.91rem;
+  color: #0f172a;
+}
+
+.learn-collapsible-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.learn-collapsible-pill {
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.74rem;
+  padding: 0.18rem 0.58rem;
+  border-radius: 999px;
+  background-color: var(--duo-blue-soft);
+  color: #0369a1;
+}
+
+.learn-collapsible-pill-warn {
+  background-color: #ffedd5;
+  color: #9a3412;
+}
+
+.learn-collapsible-chevron {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: transform 0.18s ease;
+}
+
+.learn-collapsible[open] .learn-collapsible-chevron {
+  transform: rotate(180deg);
+}
+
+.learn-collapsible-body {
+  padding: 0 1rem 0.85rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.22);
+  padding-top: 0.7rem;
+}
+
+.practice-ai-toolbar {
+  background-color: #f8fafc;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 14px;
+  padding: 0.55rem 0.8rem;
+  max-width: 100%;
 }
 
 .learn-receta-list {
@@ -722,14 +906,47 @@
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 767.98px) {
+  .formulas-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 575.98px) {
+  .duo-modal-header {
+    padding-left: 0.95rem;
+    padding-right: 0.95rem;
+    padding-top: 0.85rem;
+  }
+
+  .modal-header-titles .modal-title {
+    font-size: 1.08rem;
+  }
+
+  .modal-header-actions .stat-pill {
+    padding: 0.26rem 0.54rem;
+    font-size: 0.78rem;
+  }
+
   .modal-body {
     padding-left: 0.95rem !important;
     padding-right: 0.95rem !important;
   }
 
-  .formulas-grid {
-    grid-template-columns: 1fr;
+  .learn-section-card {
+    padding: 0.8rem 0.85rem;
+  }
+
+  .formula-card {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .formula-card-math {
+    font-size: 0.86rem;
+  }
+
+  .practice-ai-hint {
+    font-size: 0.8rem;
   }
 
   .photo-dropzone {

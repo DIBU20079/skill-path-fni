@@ -9,6 +9,7 @@ from services.db_cloud import (
     is_cloud_enabled,
     obtener_usuario,
 )
+from services.latex_sanitizer import sanitizar_texto_latex
 
 __all__ = [
     "actualizar_estado",
@@ -18,4 +19,5 @@ __all__ = [
     "get_storage_status",
     "is_cloud_enabled",
     "obtener_usuario",
+    "sanitizar_texto_latex",
 ]

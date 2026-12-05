@@ -71,6 +71,38 @@ def test_index_devuelve_200(client) -> None:
     assert "btn-toggle-login-password" in html
     assert "btn-toggle-reg-password" in html
 
+    # Validación estructural del modal de tema (Issue #4)
+    modal_partial = (
+        Path(__file__).resolve().parent.parent
+        / "templates"
+        / "partials"
+        / "challenge_modal.html"
+    ).read_text(encoding="utf-8")
+    assert "style=" not in modal_partial
+    assert "onclick=" not in modal_partial
+    assert '<details id="learn-receta-details"' in modal_partial
+    assert '<details id="learn-traps-details"' in modal_partial
+    assert 'id="btn-close-lesson-modal"' in modal_partial
+    assert 'aria-label="Cerrar ventana"' in modal_partial
+    assert "Regenerar toda la práctica (IA)" in modal_partial
+    assert "Generando práctica..." in modal_partial
+    assert "Cambiar solo este reto foto (IA)" in modal_partial
+    assert "Generando reto..." in modal_partial
+    assert modal_partial.index('id="modal-pane-practice"') < modal_partial.index(
+        'id="btn-generate-ai-exercise"'
+    )
+    for required_id in (
+        "modal-node-meta",
+        "modal-node-title",
+        "modal-node-xp",
+        "learn-idea-clave",
+        "learn-formulas-grid",
+        "learn-receta-list",
+        "learn-traps-list",
+        "btn-learn-go-practice",
+    ):
+        assert f'id="{required_id}"' in modal_partial
+
 
 def test_api_skills_devuelve_catalogo_unificado(client) -> None:
     """GET /api/skills debe responder 200 con materias, red_conocimientos y etapas."""
