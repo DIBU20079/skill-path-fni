@@ -68,22 +68,27 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 │   ├── index.html                # Shell HTML, CDNs (incluyendo Cytoscape/Dagre), CSS modulares e entry ES Module (main.js)
 │   └── partials/
 │       ├── navbar.html           # Navegación Duolingo y topbar minimalista (~54px + barra 4px sin textos)
+│       ├── mascot_widget.html    # Popover interactivo de Ony vinculado al botón de racha
 │       ├── auth_welcome.html     # Login, Registro (Nivel 0 / Nivel 1 inicial) y Acceso Rápido Demo (Jurados)
 │       ├── onboarding.html       # Bienvenida rápida en 2 pasos solo para usuarios nuevos
 │       ├── diagnostic.html       # Motor de examen reutilizable (Ubicación por materia + Salto de Unidad)
 │       ├── skilltree.html        # Inicio de materia, camino en columna móvil, Modal Check de Bases y Temas Críticos
 │       ├── materias.html         # Catálogo Unificado: Vista por Niveles (default) y Mapa de Conexiones (Cytoscape + Inspector)
 │       ├── skills_stats.html     # Mis Skills 100% por materia (5 materias): selector, 4 KPIs, radar de temas, desglose y Baúl Activo
-│       ├── profile.html          # Sección Perfil: identidad (@username), Modo Tester, Rango, Medallas, avance global y Demo
+│       ├── profile.html          # Sección Perfil: identidad (@username), evolución de Ony, Modo Tester, Rango, Medallas, avance global y Demo
 │       └── challenge_modal.html  # Modal de 3 pasos (Concepto, Práctica, Reto Foto)
 └── static/
     ├── css/
     │   ├── base.css              # Design tokens, botones 3D, navbar, bienvenida y motor de examen
     │   ├── skilltree.css         # Camino por unidades, Red de Conocimientos + Inspector, catálogo y medallas
-    │   └── modals.css            # Modal 3 pasos, dropzone, tarjeta IA, historial e intentos
+    │   ├── modals.css            # Modal 3 pasos, dropzone, tarjeta IA, historial e intentos
+    │   └── mascot.css            # Sprites, animaciones por estado, popover de racha y tarjeta de evolución de Ony
+    ├── img/
+    │   └── mascot/               # 18 sprites PNG transparentes de Ony: {brote,bulbo,sabio}/{neutral,active,mentor,warning,roast,celebrate}.png
     └── js/
         ├── api.js                # Llamadas fetch tipadas (/api/skills, /api/evaluar, auth y sync)
         ├── state.js              # Estado localStorage + Supabase, alias heredados, catálogo unificado, caché DOM y KaTeX
+        ├── mascot.js             # Motor modular de Ony: etapas por XP, estados, mensajes agnósticos y renderMascot()
         ├── network.js            # Red de Conocimientos con Cytoscape + Dagre, filtros de progreso y Panel Inspector
         ├── diagnostic.js         # Motor de examen reutilizable: Ubicación por materia y Salto de Nivel
         ├── skilltree.js          # Inicio de materia, Camino de nodos, Materias (Red/Niveles), Mis Skills y Baúl
@@ -91,7 +96,8 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
         └── main.js               # Orquestador inicialización, navegación, perfil, red interactiva y eventos
 └── tests/
     ├── test_catalog_json.py      # Validación de esquema e integridad referencial del catálogo JSON
-    └── test_app_routes.py        # Pruebas de rutas Flask aisladas de Supabase y Gemini
+    ├── test_app_routes.py        # Pruebas de rutas Flask aisladas de Supabase y Gemini
+    └── test_mascot.py            # Validación de los 18 sprites PNG, contenedores HTML, tema oscuro y copy agnóstico de Ony
 ```
 
 ---
@@ -206,6 +212,10 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 - **Motor de examen reutilizable (`static/js/diagnostic.js`)**: Ubicación por materia, Validar bases y saltar de Unidad (`>= 75%`, `+60 XP`) y Simulacro de Parcial (`>= 60%` de nodos verdes, reloj global `05:00`, aprueba con `>= 51/100`, `+100 XP`).
 - **XP Permanente, Rangos, Medallas y Baúl Activo**: `state.xp` nunca se resta; 5 Rangos; 6 Medallas; Baúl Activo con `id` y `superado` (**+30 XP**).
 - **Estado Rojo (`blocker`)**: Cuando `/api/evaluar` detecta `requiere_repetir_modulo: true`, el prerrequisito pasa a rojo para refuerzo guiado con retorno automático.
+- **Mascota Oficial "Ony" (`static/js/mascot.js`, `static/css/mascot.css`, `templates/partials/mascot_widget.html`)**:
+  - Evolución permanente por XP vía `getMascotStage(xp)`: `brote` (`0–499 XP`), `bulbo` (`500–2499 XP`) y `sabio` (`2500+ XP`), con `getMascotProgress(xp)` para barra de progreso y desbloqueos en Perfil.
+  - Punto único de renderizado `renderMascot(container, { stage, mood, size, animate, alt })` cargando `/static/img/mascot/${stage}/${mood}.png` (con fallback a `neutral.png`), animaciones CSS ligeras por estado (`neutral`, `active`, `mentor`, `warning`, `roast`, `celebrate`) respetando `prefers-reduced-motion` y adaptadas a `:root[data-theme="dark"]`.
+  - Botón táctil de racha en `navbar.html` (`#btn-topbar-streak`) que abre/cierra `#mascot-popover` (con frases de humor ácido blanco 100% agnósticas de disciplina, tono aliado en `mentor`, estado diario con `ultima_practica` y botón `"Tocar a Ony"`), además de la tarjeta **Evolución de Ony** en `profile.html`.
 - **KaTeX**: Ejecutar `renderMathInElement` tras cada cambio de pestaña, paso revelado, formulario desplegable o respuesta IA; `.katex-display` mantiene `overflow-x: auto; max-width: 100%;`.
 
 ---

@@ -67,9 +67,21 @@
         </div>
 
         <div class="topbar-actions-group flex-nowrap">
-          <div class="stat-pill stat-pill-streak" title="Racha actual">
-            <span class="stat-emoji" aria-hidden="true">🔥</span>
-            <span id="nav-streak-count" class="stat-value">0</span>
+          <div id="mascot-streak-anchor" class="mascot-streak-anchor">
+            <button
+              type="button"
+              id="btn-topbar-streak"
+              class="stat-pill stat-pill-streak stat-pill-streak-btn"
+              aria-expanded="false"
+              aria-controls="mascot-popover"
+              aria-haspopup="dialog"
+              aria-label="Ver racha y hablar con Ony"
+              title="Ver racha y hablar con Ony"
+            >
+              <span class="stat-emoji" aria-hidden="true">🔥</span>
+              <span id="nav-streak-count" class="stat-value">0</span>
+            </button>
+            {% include 'partials/mascot_widget.html' %}
           </div>
 
           <div class="stat-pill stat-pill-xp" title="Puntos de experiencia acumulados">

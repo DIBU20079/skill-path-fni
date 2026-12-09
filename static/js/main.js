@@ -47,6 +47,12 @@ import {
   stopDiagnosticTimer,
 } from "./diagnostic.js";
 import {
+  closeMascotPopover,
+  initMascotUI,
+  renderMascotProfileCard,
+  syncMascotUI,
+} from "./mascot.js";
+import {
   configureNetworkHandlers,
   destroyKnowledgeNetwork,
   fitNetworkAll,
@@ -287,6 +293,7 @@ function renderPerfilSection() {
   }
 
   renderRankCard("profile");
+  renderMascotProfileCard();
   renderMedalsGrid(
     dom["profile-medals-grid"],
     dom["profile-medals-unlocked-count"]
@@ -634,6 +641,7 @@ async function applyAuthenticatedUser(userData) {
   hydrateStateFromUser(userData);
   updateGreetingUI();
   updateTopbar();
+  syncMascotUI({ resetEvent: true });
 
   if (shouldShowOnboarding()) {
     startQuickOnboarding();
@@ -768,10 +776,12 @@ async function handleLogoutClick() {
   }
 
   clearSessionLocalState();
+  closeMascotPopover();
   dom["auth-login-error"]?.classList.add("d-none");
   dom["auth-reg-error"]?.classList.add("d-none");
   updateGreetingUI();
   updateTopbar();
+  syncMascotUI({ resetEvent: true });
   switchAuthTab("login");
   showView("stage-selector");
   window.scrollTo(0, 0);
@@ -1048,6 +1058,7 @@ async function init() {
   });
 
   bindEvents();
+  initMascotUI();
   applyTheme(getPreferredTheme(), { persist: false, refreshCharts: false });
   updateGreetingUI();
   updateTopbar();

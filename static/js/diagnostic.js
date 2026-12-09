@@ -6,6 +6,7 @@
  */
 
 import { fetchSkillsDB } from "./api.js";
+import { notifyMascotEvent } from "./mascot.js";
 import {
   OPTION_LETTERS,
   STORAGE_KEY,
@@ -21,6 +22,7 @@ import {
   getMateriaUnidades,
   incrementMedallaCounter,
   launchConfetti,
+  markPracticedToday,
   renderMath,
   renderSkillsLoadError,
   resetState,
@@ -871,6 +873,7 @@ function finishPlacementExam() {
   const bonusXp = unlockedCount * 25;
   state.xp += bonusXp;
   state.racha = Math.max(1, state.racha);
+  markPracticedToday();
 
   const { diagAreas, areaScores } = computeUpdatedStageAreaScores();
   state.diagnostico_resultados = {
@@ -882,6 +885,7 @@ function finishPlacementExam() {
 
   saveState();
   updateTopbar();
+  notifyMascotEvent("exam_passed");
 
   renderPlacementResults({
     materia,
@@ -1025,6 +1029,7 @@ function finishSkipExam() {
     state.xp += 60;
     state.racha += 1;
     state.diagnostico_completado = true;
+    markPracticedToday();
     incrementMedallaCounter("salto_nivel", 1);
   }
 
@@ -1038,6 +1043,7 @@ function finishSkipExam() {
 
   saveState();
   updateTopbar();
+  notifyMascotEvent(passed ? "exam_passed" : "mentor");
 
   renderSkipResults({
     passed,
@@ -1096,12 +1102,14 @@ function finishSimulacroExam(timedOutGlobal = false) {
     xpAdded = 100;
     state.xp += xpAdded;
     state.racha += 1;
+    markPracticedToday();
     incrementMedallaCounter("simulacros_aprobados", 1);
   }
 
   const { diagAreas, areaScores } = computeUpdatedStageAreaScores();
   saveState();
   updateTopbar();
+  notifyMascotEvent(passed ? "exam_passed" : "mentor");
 
   renderSimulacroResults({
     passed,
