@@ -1,0 +1,10 @@
+[tool.ruff]
+exclude = [
+    ".venv",
+    "__pycache__",
+    "static/",
+]
+
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501"]

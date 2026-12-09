@@ -1,0 +1,23 @@
+{
+  "skillpath-git-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|run_terminal_command|powershell|terminal",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py ../scripts/hooks/guard_git.py"
+          }
+        ]
+      }
+    ]
+  },
+  "skillpath-smart-pytest": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "py ../scripts/hooks/verify_pytest.py"
+      }
+    ]
+  }
+}
