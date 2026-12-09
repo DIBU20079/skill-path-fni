@@ -97,7 +97,9 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 └── tests/
     ├── test_catalog_json.py      # Validación de esquema e integridad referencial del catálogo JSON
     ├── test_app_routes.py        # Pruebas de rutas Flask aisladas de Supabase y Gemini
-    └── test_mascot.py            # Validación de los 18 sprites PNG, contenedores HTML, tema oscuro y copy agnóstico de Ony
+    ├── test_mascot.py            # Validación de los 18 sprites PNG, contenedores HTML, tema oscuro y copy agnóstico de Ony
+    ├── test_latex_sanitizer.py   # Validación de sanitización y normalización de expresiones LaTeX generadas por IA
+    └── test_hooks.py             # Pruebas unitarias de lifecycle hooks de Antigravity (guard_git y verify_pytest)
 ```
 
 ---
@@ -225,3 +227,9 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 - **Ramas obligatorias**: Trabajar siempre en ramas nuevas con prefijos descriptivos (`feat/`, `fix/`, `chore/`, `content/`) y **nunca** hacer push directo a `main`.
 - **Verificación con `pytest`**: Ejecutar `pytest` antes de cerrar cualquier tarea para garantizar integridad del catálogo JSON y de las rutas Flask (sin llamadas reales a Supabase ni a Gemini).
 - **Protección contra comandos Git destructivos o de publicación**: Nunca ejecutar `git push`, `git reset`, `git checkout -- .`, `git restore` ni `git clean` automáticamente sin aprobación explícita del usuario.
+
+### Automatizaciones locales de Antigravity
+
+- **`.agents/rules/`**: `01-arquitectura-skillpath.md` y `02-frontend-modular.md`.
+- **`.agents/skills/`**: `/auditar-pr` (revisión de solo lectura previa al PR) y `/centinela` (auditoría periódica de seguridad y cuotas).
+- **`scripts/hooks/`**: `guard_git.py` (bloqueo de Git destructivo) y `verify_pytest.py` (verificación condicional en cambios `.py`/`.json`).

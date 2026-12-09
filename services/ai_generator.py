@@ -117,7 +117,9 @@ def _normalizar_ejercicio_dinamico(payload: dict[str, Any]) -> dict[str, Any]:
 
     resp1_cruda = str(p1_raw.get("respuesta_correcta") or "")
     resp1_sanitizada = sanitizar_texto_latex(resp1_cruda)
-    compact = lambda s: re.sub(r"\s+", "", s)
+
+    def compact(s):
+        return re.sub(r"\s+", "", s)
 
     if resp1_sanitizada in opciones:
         resp1 = resp1_sanitizada
