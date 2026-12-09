@@ -10,6 +10,7 @@ import {
   evaluateResolution,
   generateDynamicExercise,
 } from "./api.js";
+import { notifyMascotEvent } from "./mascot.js";
 import {
   MAX_IMAGE_BYTES,
   OPTION_LETTERS,
@@ -25,6 +26,7 @@ import {
   incrementMedallaCounter,
   launchConfetti,
   marcarErrorSuperado,
+  markPracticedToday,
   obtenerPrioridadTema,
   registrarIntentoIA,
   registrarPasoNodo,
@@ -2529,9 +2531,11 @@ function processAuditResponse(data) {
     }
 
     registrarIntentoIA(resolveCurrentAuditMateriaId(), true);
+    markPracticedToday();
     renderXpBonusesBanner(bonusChips);
     saveState();
     updateTopbar();
+    notifyMascotEvent(isErrorDrill ? "error_overcome" : "exercise_completed");
     renderErrorVaultHandler();
     refreshActiveSectionHandler();
     updateModalStepperUI();
@@ -2604,6 +2608,7 @@ function processAuditResponse(data) {
     }
 
     saveState();
+    notifyMascotEvent("mentor");
     renderErrorVaultHandler();
     refreshActiveSectionHandler();
   }

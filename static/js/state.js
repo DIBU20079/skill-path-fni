@@ -81,6 +81,7 @@ export function createDefaultState() {
     materias_iniciadas: {},
     xp: 0,
     racha: 0,
+    ultima_practica: null,
     nodos_estado: {},
     nodos_pasos: {},
     metricas_ia_materia: {},
@@ -220,6 +221,11 @@ function normalizeStateObject(parsed) {
     materias_iniciadas: cleanInitiated,
     xp: Math.max(0, Number.isFinite(Number(parsed.xp)) ? Number(parsed.xp) : 0),
     racha: Math.max(0, Number.isFinite(Number(parsed.racha)) ? Number(parsed.racha) : 0),
+    ultima_practica:
+      typeof parsed.ultima_practica === "string" &&
+      /^\d{4}-\d{2}-\d{2}$/.test(parsed.ultima_practica.trim())
+        ? parsed.ultima_practica.trim()
+        : null,
     nodos_estado:
       parsed.nodos_estado && typeof parsed.nodos_estado === "object"
         ? { ...parsed.nodos_estado }
@@ -809,6 +815,18 @@ export function obtenerFallosRepetitivos(estado = state, materiaFilter = null) {
     }));
 }
 
+export function getTodayIsoDate() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function markPracticedToday() {
+  state.ultima_practica = getTodayIsoDate();
+}
+
 export function marcarErrorSuperado(errorId) {
   if (!errorId || !Array.isArray(state.historial_errores)) {
     return { ok: false, alreadySuperado: false, xpAdded: 0, entry: null };
@@ -825,6 +843,7 @@ export function marcarErrorSuperado(errorId) {
 
   entry.superado = true;
   state.xp += 30;
+  markPracticedToday();
   incrementMedallaCounter("errores_superados", 1);
   saveState();
   updateTopbar();
@@ -1152,7 +1171,17 @@ export function cacheDom() {
     "btn-topbar-subject",
     "nav-subject-name",
     "nav-progress-bar",
+    "mascot-streak-anchor",
+    "btn-topbar-streak",
     "nav-streak-count",
+    "mascot-popover",
+    "mascot-popover-stage-badge",
+    "mascot-popover-streak-badge",
+    "btn-mascot-close",
+    "mascot-popover-avatar",
+    "mascot-popover-message",
+    "mascot-popover-day-status",
+    "btn-mascot-poke",
     "nav-xp-count",
     "btn-topbar-theme-toggle",
     "topbar-theme-icon",
@@ -1311,6 +1340,15 @@ export function cacheDom() {
     "btn-tester-stage-preu",
     "btn-tester-stage-facultad",
     "profile-tester-feedback",
+    "profile-mascot-card",
+    "profile-mascot-avatar",
+    "profile-mascot-stage-badge",
+    "profile-mascot-xp-badge",
+    "profile-mascot-stage-name",
+    "profile-mascot-stage-subtitle",
+    "profile-mascot-next-label",
+    "profile-mascot-progress-bar",
+    "profile-mascot-stages",
     "profile-rank-level",
     "profile-rank-title",
     "profile-rank-xp",
@@ -1482,6 +1520,9 @@ export function showView(viewName) {
     "d-none",
     viewName === "stage-selector" || viewName === "onboarding"
   );
+  if (viewName === "stage-selector" || viewName === "onboarding") {
+    window.dispatchEvent(new CustomEvent("skillpath:hide-mascot-popover"));
+  }
   document.body.classList.toggle("has-app-nav", isAppShell);
 }
 
@@ -1547,6 +1588,7 @@ export function updateTopbar() {
   if (dom["nav-xp-count"]) {
     dom["nav-xp-count"].textContent = String(state.xp || 0);
   }
+  window.dispatchEvent(new CustomEvent("skillpath:state-updated"));
 }
 
 export function renderSkillsLoadError(message) {
