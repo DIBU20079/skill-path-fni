@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 from pathlib import Path
 from typing import Any, Optional
@@ -18,6 +19,13 @@ FALLBACK_DB_PATH = (
     Path(__file__).resolve().parent.parent / "data" / "usuarios_fallback.json"
 )
 _FALLBACK_LOCK = threading.Lock()
+USERNAME_SEGURO = re.compile(r"^[a-zA-Z0-9_.-]{3,32}$")
+
+
+def _validar_username(clean_username: str) -> None:
+    """Rechaza usernames con formato inseguro antes de consultar PostgREST o el respaldo local."""
+    if not USERNAME_SEGURO.match(clean_username):
+        raise ValueError("El formato del campo 'username' no es válido.")
 
 
 def _supabase_credentials() -> tuple[str, str]:
@@ -134,6 +142,7 @@ def obtener_usuario(username: str) -> Optional[dict[str, Any]]:
     clean_username = (username or "").strip().lower()
     if not clean_username:
         raise ValueError("El campo 'username' es obligatorio.")
+    _validar_username(clean_username)
 
     if not is_cloud_enabled():
         with _FALLBACK_LOCK:
@@ -182,6 +191,7 @@ def crear_usuario(
 
     if not clean_username or not password_hash or not clean_nombre:
         raise ValueError("Faltan datos obligatorios para crear el usuario.")
+    _validar_username(clean_username)
 
     nuevo_registro = {
         "username": clean_username,
@@ -242,6 +252,7 @@ def actualizar_estado(
     clean_username = (username or "").strip().lower()
     if not clean_username:
         raise ValueError("El campo 'username' es obligatorio para actualizar el progreso.")
+    _validar_username(clean_username)
     if not isinstance(estado_json, dict):
         raise ValueError("El campo 'estado_json' debe ser un objeto JSON válido.")
 
