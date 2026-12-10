@@ -1,33 +1,80 @@
       <!-- =========================================================
-           SECCIÓN D: PERFIL (IDENTIDAD, RANGO, MEDALLAS, AVANCE GLOBAL Y SALIR)
+           SECCIÓN D: PERFIL (HERO, MÉTRICAS, ONY, MEDALLAS Y PROGRESO)
            ========================================================= -->
       <section id="view-perfil" class="app-view d-none">
         <div class="profile-shell mx-auto">
-          <div class="duo-card p-4 mb-4">
-            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
-              <div class="d-flex flex-column flex-sm-row align-items-center gap-3">
-                <div id="profile-avatar" class="profile-avatar-lg">E</div>
-                <div class="text-center text-sm-start">
-                  <div class="d-flex flex-wrap justify-content-center justify-content-sm-start gap-2 mb-1">
-                    <span id="profile-stage-badge" class="badge rounded-pill text-bg-primary">Ruta Pre-U</span>
-                    <span id="profile-rank-badge" class="badge rounded-pill profile-rank-pill">🏅 Postulante</span>
-                    <span id="profile-tester-badge" class="badge rounded-pill profile-tester-pill d-none">🛠️ Modo Tester</span>
+          <!-- Tarjeta Hero de Identidad y Métricas 2x2 -->
+          <div class="duo-card profile-hero-card mb-4">
+            <button
+              type="button"
+              id="btn-open-settings"
+              class="btn-profile-settings"
+              aria-label="Abrir ajustes"
+              aria-haspopup="dialog"
+              aria-controls="settingsModal"
+              title="Ajustes"
+            >
+              <i class="bi bi-gear-fill" aria-hidden="true"></i>
+              <span class="d-none d-sm-inline">Ajustes</span>
+            </button>
+
+            <div class="profile-hero-top">
+              <div id="profile-hero-avatar-frame" class="profile-hero-avatar-frame stage-brote">
+                <div id="profile-hero-avatar" class="profile-hero-avatar"></div>
+              </div>
+
+              <div class="profile-hero-identity">
+                <div class="d-flex flex-wrap justify-content-center justify-content-sm-start gap-2 mb-1">
+                  <span id="profile-rank-badge" class="badge rounded-pill profile-rank-pill">🏅 Explorador</span>
+                  <span id="profile-tester-badge" class="badge rounded-pill profile-tester-pill d-none">🛠️ Modo Tester</span>
+                </div>
+                <h2 id="profile-display-name" class="profile-hero-name mb-0">Estudiante</h2>
+                <div id="profile-username-handle" class="profile-hero-handle">@estudiante</div>
+
+                <div class="profile-hero-rank-progress mt-2">
+                  <div class="profile-rank-progress-header mb-1">
+                    <span id="profile-rank-level" class="rank-level-pill">Nivel 1</span>
+                    <span id="profile-rank-next-label" class="profile-rank-next-label">
+                      Faltan 200 XP para el siguiente rango
+                    </span>
                   </div>
-                  <h2 id="profile-display-name" class="h3 fw-black mb-0">Estudiante</h2>
-                  <div id="profile-username-handle" class="small text-secondary fw-semibold mb-2">
-                    @estudiante
-                  </div>
-                  <div class="d-flex flex-wrap justify-content-center justify-content-sm-start gap-2">
-                    <span class="stat-pill stat-pill-xp">⚡ <span id="profile-xp">0</span> XP</span>
-                    <span class="stat-pill stat-pill-streak">🔥 <span id="profile-streak">0</span> racha</span>
-                    <span class="stat-pill stat-pill-done">✅ <span id="profile-completed">0</span> temas dominados</span>
+                  <div class="duo-progress-track duo-progress-track-slim">
+                    <div
+                      id="profile-rank-bar"
+                      class="duo-progress-fill profile-rank-bar-fill"
+                      role="progressbar"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="0"
+                      aria-label="Progreso hacia el siguiente rango"
+                    ></div>
                   </div>
                 </div>
               </div>
+            </div>
 
-              <button type="button" id="btn-profile-logout" class="btn btn-duo btn-duo-logout px-4 py-2">
-                <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión (Salir)
-              </button>
+            <!-- Cuadrícula uniforme 2x2 de métricas clave -->
+            <div class="profile-metrics-grid mt-4">
+              <div class="profile-metric-tile profile-metric-xp">
+                <span class="profile-metric-icon" aria-hidden="true">⚡</span>
+                <div class="profile-metric-value" id="profile-xp">0</div>
+                <div class="profile-metric-label">XP total</div>
+              </div>
+              <div class="profile-metric-tile profile-metric-streak">
+                <span class="profile-metric-icon" aria-hidden="true">🔥</span>
+                <div class="profile-metric-value" id="profile-streak">0</div>
+                <div class="profile-metric-label">Racha actual</div>
+              </div>
+              <div class="profile-metric-tile profile-metric-done">
+                <span class="profile-metric-icon" aria-hidden="true">✅</span>
+                <div class="profile-metric-value" id="profile-completed">0/0</div>
+                <div class="profile-metric-label">Temas dominados</div>
+              </div>
+              <div class="profile-metric-tile profile-metric-medals">
+                <span class="profile-metric-icon" aria-hidden="true">🏅</span>
+                <div class="profile-metric-value" id="profile-medals-kpi">0/6</div>
+                <div class="profile-metric-label">Medallas</div>
+              </div>
             </div>
           </div>
 
@@ -49,14 +96,14 @@
                   </button>
                 </div>
                 <p class="small text-secondary mb-3">
-                  Accede a cualquier nodo, unidad o simulacro sin bloqueos. Cambia de etapa al instante o resincroniza el sandbox cuando se agreguen nuevas materias.
+                  Accede a cualquier nodo, unidad o simulacro sin bloqueos. Cambia de nivel al instante o resincroniza el sandbox cuando se agreguen nuevas materias.
                 </p>
                 <div class="d-flex flex-wrap gap-2">
                   <button type="button" id="btn-tester-stage-preu" class="btn btn-duo btn-duo-outline-secondary btn-sm">
-                    🎓 Ir a Etapa Pre-U
+                    🎓 Ir a Nivel 0 · Fundamentos
                   </button>
                   <button type="button" id="btn-tester-stage-facultad" class="btn btn-duo btn-duo-green btn-sm">
-                    🚀 Ir a Etapa Facultad
+                    🚀 Ir a Nivel 1 · Ciencias Básicas
                   </button>
                 </div>
                 <div id="profile-tester-feedback" class="alert alert-success d-none mt-3 mb-0" role="status">
@@ -106,46 +153,36 @@
               </div>
             </div>
 
-            <!-- Rango y Medallas y Logros (única ubicación en Perfil) -->
+            <!-- Rango y Medallas y Logros (cuadrícula vertical limpia) -->
             <div class="col-12">
               <div class="duo-card p-4">
-                <div class="row g-4 align-items-start">
-                  <div class="col-12 col-lg-5">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                      <span id="profile-rank-level" class="rank-level-pill">Nivel 1</span>
-                      <span id="profile-rank-xp" class="stat-pill stat-pill-xp">⚡ 0 XP</span>
-                    </div>
-                    <h3 id="profile-rank-title" class="h4 fw-black mb-1">Postulante</h3>
-                    <div id="profile-rank-next-label" class="small text-secondary mb-2">
-                      Faltan 200 XP para Ingresante
-                    </div>
-                    <div class="duo-progress-track">
-                      <div id="profile-rank-bar" class="duo-progress-fill" style="width: 0%;"></div>
-                    </div>
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                  <div>
+                    <h3 class="h5 fw-black mb-0">
+                      <i class="bi bi-award-fill text-warning me-2" aria-hidden="true"></i>Medallas y Logros
+                    </h3>
+                    <p class="small text-secondary mb-0">
+                      Hitos desbloqueados con tu constancia y práctica diaria.
+                    </p>
                   </div>
-                  <div class="col-12 col-lg-7">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                      <h3 class="h6 fw-black text-uppercase text-secondary mb-0">
-                        <i class="bi bi-award-fill text-warning me-1"></i>Medallas y Logros
-                      </h3>
-                      <span id="profile-medals-unlocked-count" class="badge rounded-pill text-bg-light border">0/6</span>
-                    </div>
-                    <div id="profile-medals-grid" class="medals-grid"></div>
-                  </div>
+                  <span id="profile-medals-unlocked-count" class="badge rounded-pill text-bg-light border px-3 py-2">
+                    0/6
+                  </span>
                 </div>
+                <div id="profile-medals-grid" class="medals-grid"></div>
               </div>
             </div>
 
-            <!-- Resumen rápido de avance global entre materias -->
+            <!-- Progreso por Materia -->
             <div class="col-12">
               <div class="duo-card p-4">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                   <div>
                     <h3 class="h5 fw-black mb-0">
-                      <i class="bi bi-bar-chart-steps text-primary me-2"></i>Avance Global entre Materias
+                      <i class="bi bi-bar-chart-steps text-primary me-2" aria-hidden="true"></i>Progreso por Materia
                     </h3>
                     <p class="small text-secondary mb-0">
-                      Progreso real acumulado en todas tus asignaturas de Facultad y Pre-U.
+                      Avance acumulado en tus materias disponibles.
                     </p>
                   </div>
                   <span id="profile-global-summary-badge" class="badge rounded-pill text-bg-light border px-3 py-2">
@@ -153,128 +190,6 @@
                   </span>
                 </div>
                 <div id="profile-subjects-progress-list" class="d-flex flex-column gap-2"></div>
-              </div>
-            </div>
-
-            <!-- Apariencia: Tema Claro / Oscuro -->
-            <div class="col-12">
-              <div class="duo-card p-4">
-                <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
-                  <div>
-                    <h3 class="h5 fw-black mb-1">
-                      <i class="bi bi-palette-fill text-primary me-2"></i>Apariencia
-                    </h3>
-                    <p id="profile-theme-status" class="small text-secondary mb-0">
-                      Elige entre tema claro o modo oscuro para estudiar con comodidad.
-                    </p>
-                  </div>
-                  <div class="theme-selector-group flex-shrink-0" role="group" aria-label="Seleccionar tema visual">
-                    <button
-                      type="button"
-                      id="btn-profile-theme-light"
-                      class="theme-option-btn active"
-                      data-theme-choice="light"
-                      aria-pressed="true"
-                    >
-                      <i class="bi bi-sun-fill" aria-hidden="true"></i>
-                      <span>Claro</span>
-                    </button>
-                    <button
-                      type="button"
-                      id="btn-profile-theme-dark"
-                      class="theme-option-btn"
-                      data-theme-choice="dark"
-                      aria-pressed="false"
-                    >
-                      <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
-                      <span>Oscuro</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Editar nombre -->
-            <div class="col-12 col-md-6">
-              <div class="duo-card p-4 h-100">
-                <h3 class="h5 fw-black mb-3">
-                  <i class="bi bi-pencil-fill text-primary me-2"></i>Tu Nombre
-                </h3>
-                <form id="profile-name-form" novalidate>
-                  <label for="profile-name-input" class="form-label small fw-bold text-secondary">
-                    Nombre o apodo para saludos
-                  </label>
-                  <div class="input-group mb-3">
-                    <input
-                      type="text"
-                      id="profile-name-input"
-                      class="form-control duo-input"
-                      maxlength="40"
-                      required
-                    >
-                    <button type="submit" class="btn btn-duo btn-duo-blue">Guardar</button>
-                  </div>
-                  <div id="profile-name-saved-msg" class="small text-success fw-semibold d-none">
-                    ✅ Nombre actualizado y sincronizado.
-                  </div>
-                </form>
-              </div>
-            </div>
-
-            <!-- Cambiar etapa inicial sugerida -->
-            <div class="col-12 col-md-6">
-              <div class="duo-card p-4 h-100">
-                <h3 class="h5 fw-black mb-3">
-                  <i class="bi bi-signpost-2-fill text-success me-2"></i>Punto de Partida Sugerido
-                </h3>
-                <p class="small text-secondary mb-3">
-                  Las 5 materias están abiertas para ti. Elige tu nivel principal sugerido (Nivel 0 Fundamentos o Nivel 1 Ciencias Básicas).
-                </p>
-                <div class="d-grid gap-2">
-                  <button type="button" id="btn-profile-stage-preu" class="btn btn-duo btn-duo-outline-primary">
-                    🎓 Nivel 0 · Fundamentos (Álgebra, Trig., Geom.)
-                  </button>
-                  <button type="button" id="btn-profile-stage-facultad" class="btn btn-duo btn-duo-outline-secondary">
-                    🚀 Nivel 1 · Ciencias Básicas (Cálculo I y Física I)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Examen de Ubicación, Perfil Demo y Opciones avanzadas cerradas -->
-            <div class="col-12">
-              <div class="duo-card p-4">
-                <h3 class="h5 fw-black mb-2">Herramientas y Modo Demostración</h3>
-                <p class="small text-secondary mb-3">
-                  Recalibra tu materia activa con el Examen de Ubicación, o carga un perfil de demostración para explorar todas las funciones.
-                </p>
-
-                <div class="d-flex flex-wrap gap-3">
-                  <button type="button" id="btn-profile-repeat-diag" class="btn btn-duo btn-duo-blue">
-                    <i class="bi bi-bullseye me-2"></i>Repetir Examen de Ubicación (Materia Activa)
-                  </button>
-
-                  <button type="button" id="btn-load-demo-profile" class="btn btn-duo btn-duo-amber">
-                    <i class="bi bi-stars me-2"></i>Cargar Perfil Demo
-                  </button>
-                </div>
-
-                <div id="profile-demo-feedback" class="alert alert-success d-none mt-3 mb-0" role="status">
-                  ✅ Perfil Demo cargado con XP, racha, 2 nodos verdes, 33% en progreso y 2 errores en el Baúl de Errores.
-                </div>
-
-                <!-- Acordeón cerrado discreto para reinicio de progreso -->
-                <details class="advanced-options-accordion mt-4">
-                  <summary class="advanced-options-summary">⚙️ Opciones avanzadas</summary>
-                  <div class="advanced-options-body mt-3 pt-3 border-top">
-                    <p class="small text-secondary mb-2">
-                      Si deseas empezar todas tus materias desde cero, puedes reiniciar el progreso acumulado de tu cuenta. Se solicitará confirmación antes de aplicar.
-                    </p>
-                    <button type="button" id="btn-profile-reset-all" class="btn btn-sm btn-outline-danger fw-bold">
-                      <i class="bi bi-trash3 me-1"></i>Reiniciar progreso de la cuenta
-                    </button>
-                  </div>
-                </details>
               </div>
             </div>
           </div>

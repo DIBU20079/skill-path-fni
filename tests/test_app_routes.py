@@ -113,6 +113,114 @@ def test_index_devuelve_200(client) -> None:
     assert ':root[data-theme="dark"]' in base_css
 
 
+def test_perfil_y_modal_ajustes_limpios_y_modulares(client) -> None:
+    """Valida limpieza de tarjetas obsoletas (#20), rediseño de Perfil y modal de Ajustes (#21)."""
+    root_dir = Path(__file__).resolve().parent.parent
+    profile_html = (root_dir / "templates" / "partials" / "profile.html").read_text(
+        encoding="utf-8"
+    )
+    settings_html = (
+        root_dir / "templates" / "partials" / "settings_modal.html"
+    ).read_text(encoding="utf-8")
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(
+        encoding="utf-8"
+    )
+
+    # Arquitectura modular estricta y diseño agnóstico
+    for partial in (profile_html, settings_html):
+        lowered = partial.lower()
+        assert "onclick=" not in lowered
+        assert "style=" not in lowered
+        assert "fni" not in lowered
+        assert "ingenier" not in lowered
+        assert "las 5 materias" not in lowered
+
+    # Issue #20: tarjetas heredadas y controles obsoletos eliminados de Perfil
+    for removed_fragment in (
+        "Punto de Partida Sugerido",
+        "Herramientas y Modo Demostración",
+        "Repetir Examen de Ubicación",
+        "Cargar Perfil Demo",
+        "Opciones avanzadas",
+        'id="btn-profile-stage-preu"',
+        'id="btn-profile-stage-facultad"',
+        'id="btn-profile-repeat-diag"',
+        'id="btn-load-demo-profile"',
+        'id="btn-profile-reset-all"',
+        'id="btn-profile-logout"',
+        'id="profile-avatar"',
+    ):
+        assert removed_fragment not in profile_html
+
+    # Issue #21: Hero limpio con Ony, métricas 2x2 y botón de Ajustes en Perfil
+    for required_profile_id in (
+        "btn-open-settings",
+        "profile-hero-avatar-frame",
+        "profile-hero-avatar",
+        "profile-display-name",
+        "profile-username-handle",
+        "profile-rank-badge",
+        "profile-xp",
+        "profile-streak",
+        "profile-completed",
+        "profile-medals-kpi",
+        "profile-mascot-card",
+        "profile-medals-grid",
+        "profile-subjects-progress-list",
+    ):
+        assert f'id="{required_profile_id}"' in profile_html
+
+    # Issue #21: Medallas con badge compacto en esquina sin píldora ancha desbordante
+    assert "medal-tile-status-badge" in skilltree_js
+    assert "🔒 Por desbloquear" not in skilltree_js
+
+    # Escala universal de rangos y medallas agnósticas
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+    for rango in ("Explorador", "Aprendiz", "Analista", "Estratega", "Maestro"):
+        assert f'titulo: "{rango}"' in state_js
+    for rango_antiguo in (
+        "Postulante",
+        "Ingresante",
+        "Estudiante Nivelado",
+        "Aspirante a Auxiliar",
+        "Auxiliar de Ciencias Básicas",
+    ):
+        assert rango_antiguo not in state_js
+        assert rango_antiguo not in profile_html
+    assert "Simulacro de Parcial" not in state_js
+    assert "51/100" not in state_js
+
+    # Centrado geométrico de Ony en Perfil y píldora de nivel en una sola línea
+    mascot_css = (root_dir / "static" / "css" / "mascot.css").read_text(encoding="utf-8")
+    skilltree_css = (root_dir / "static" / "css" / "skilltree.css").read_text(
+        encoding="utf-8"
+    )
+    assert "object-position: center;" in mascot_css
+    assert "white-space: nowrap;" in skilltree_css
+
+    # Issue #21: Modal de Ajustes incluido en GET / con sus 3 bloques funcionales
+    resp = client.get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+
+    for required_settings_fragment in (
+        'id="settingsModal"',
+        'id="btn-close-settings-modal"',
+        'id="profile-name-form"',
+        'id="profile-name-input"',
+        'id="profile-name-saved-msg"',
+        'id="btn-profile-theme-light"',
+        'id="btn-profile-theme-dark"',
+        'id="profile-theme-status"',
+        'id="btn-profile-logout"',
+        "Cuenta",
+        "Preferencias",
+        "Sesión",
+    ):
+        assert required_settings_fragment in settings_html
+        assert required_settings_fragment in html
+
+
 def test_api_skills_devuelve_catalogo_unificado(client) -> None:
     """GET /api/skills debe responder 200 con materias, red_conocimientos y etapas."""
     resp = client.get("/api/skills")

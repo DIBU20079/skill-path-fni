@@ -39,9 +39,10 @@
    ========================================================================== */
 
 .ony-sprite {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
+  margin: 0 auto;
   position: relative;
   flex-shrink: 0;
   user-select: none;
@@ -51,7 +52,9 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center;
   display: block;
+  margin: 0 auto;
   filter: var(--ony-shadow-neutral);
   transition: transform 0.2s ease, filter 0.2s ease;
 }

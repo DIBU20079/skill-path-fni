@@ -344,7 +344,7 @@
       "xp": 115,
       "tip_auxiliar": "SOLO se cancelan factores que multiplican a TODO el numerador y a TODO el denominador. Nunca taches términos que estén sumando.",
       "guia_aprendizaje": {
-        "idea_clave": "Saber operar fracciones complejas y multiplicar por conjugados $(\\sqrt{a} \\pm \\sqrt{b})$ es el corazón técnico de los límites algebraicos y las derivadas por definición en MAT-1101.",
+        "idea_clave": "Saber operar fracciones complejas y multiplicar por conjugados $(\\sqrt{a} \\pm \\sqrt{b})$ es el corazón técnico de los límites algebraicos y las derivadas por definición en Cálculo I.",
         "formulas": [
           {
             "nombre": "Cancelación válida",

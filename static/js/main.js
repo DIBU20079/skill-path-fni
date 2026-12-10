@@ -38,7 +38,6 @@ import {
 } from "./challenge.js";
 import {
   handleDiagnosticNext,
-  handleFullProgressReset,
   refreshDiagnosticRadarForTheme,
   startPlacementExam,
   startSimulacroExam,
@@ -100,6 +99,7 @@ import {
   renderSkillsLoadError,
   saveState,
   shouldShowOnboarding,
+  showBootstrapModal,
   showView,
   startMateriaFromScratch,
   state,
@@ -234,8 +234,23 @@ export function enterAppSection(sectionName) {
 }
 
 /* ========================================================================
-   Sección D: Perfil (Identidad, Rango, Medallas, Avance Global y Demo)
+   Sección D: Perfil y Modal Dedicado de Ajustes
    ======================================================================== */
+
+function openSettingsModal() {
+  if (dom["profile-name-input"]) {
+    dom["profile-name-input"].value = state.nombre || "";
+  }
+  dom["profile-name-saved-msg"]?.classList.add("d-none");
+  syncThemeControlsUI(
+    document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"
+  );
+  showBootstrapModal(dom["settingsModal"]);
+}
+
+function closeSettingsModal() {
+  hideBootstrapModal(dom["settingsModal"]);
+}
 
 function renderPerfilSection() {
   updateGreetingUI();
@@ -261,7 +276,6 @@ function renderPerfilSection() {
   }
 
   dom["profile-name-saved-msg"]?.classList.add("d-none");
-  dom["profile-demo-feedback"]?.classList.add("d-none");
 
   const isFacultad = state.etapa === "facultad";
   const isTester = Boolean(state.is_tester);
@@ -281,22 +295,12 @@ function renderPerfilSection() {
     }`;
   }
 
-  if (dom["btn-profile-stage-preu"]) {
-    dom["btn-profile-stage-preu"].className = `btn btn-duo ${
-      !isFacultad ? "btn-duo-blue" : "btn-duo-outline-secondary"
-    }`;
-  }
-  if (dom["btn-profile-stage-facultad"]) {
-    dom["btn-profile-stage-facultad"].className = `btn btn-duo ${
-      isFacultad ? "btn-duo-green" : "btn-duo-outline-secondary"
-    }`;
-  }
-
   renderRankCard("profile");
   renderMascotProfileCard();
   renderMedalsGrid(
     dom["profile-medals-grid"],
-    dom["profile-medals-unlocked-count"]
+    dom["profile-medals-unlocked-count"],
+    dom["profile-medals-kpi"]
   );
   renderGlobalSubjectsProgress(
     dom["profile-subjects-progress-list"],
@@ -368,144 +372,6 @@ async function handleTesterSyncAll() {
   } finally {
     setTesterSyncLoading(false);
   }
-}
-
-function loadDemoProfile() {
-  const targetStage = state.etapa || "facultad";
-  const materias = getStageMaterias(targetStage);
-  const primaryMat = materias[0];
-  const primarySkills = getMateriaSkills(primaryMat);
-
-  state.nombre = state.nombre || "Estudiante Demo";
-  state.etapa = targetStage;
-  state.materia_activa = primaryMat?.id || null;
-  appContext.skillsSelectedMateriaId = primaryMat?.id || null;
-  if (!state.materias_iniciadas || typeof state.materias_iniciadas !== "object") {
-    state.materias_iniciadas = {};
-  }
-  if (primaryMat) {
-    state.materias_iniciadas[primaryMat.id] = true;
-  }
-  state.xp = 460;
-  state.racha = 6;
-  state.diagnostico_completado = true;
-  state.nodo_retorno = null;
-
-  const areas = getDiagnosticAreasForStage(targetStage);
-  const areaScores = {};
-  areas.forEach((area, index) => {
-    areaScores[area] = index === 0 ? 85 : index === 1 ? 65 : 45;
-  });
-
-  state.diagnostico_resultados = {
-    overallPercent: 65,
-    areaScores,
-    correctCount: 4,
-    totalCount: 6,
-  };
-
-  if (!state.nodos_pasos || typeof state.nodos_pasos !== "object") {
-    state.nodos_pasos = {};
-  }
-
-  getAllCurriculumSkills().forEach((s) => {
-    state.nodos_estado[s.id] = "locked";
-    delete state.nodos_pasos[s.id];
-    delete state.xp_otorgado_nodos[s.id];
-  });
-
-  materias.forEach((mat, matIdx) => {
-    const mSkills = getMateriaSkills(mat);
-    mSkills.forEach((s, idx) => {
-      if (matIdx === 0 && idx < 2) {
-        state.nodos_estado[s.id] = "unlocked";
-        state.nodos_pasos[s.id] = 3;
-        state.xp_otorgado_nodos[s.id] = true;
-      } else if (matIdx === 0 && idx === 2) {
-        state.nodos_estado[s.id] = "active";
-        state.nodos_pasos[s.id] = 1;
-      } else {
-        state.nodos_estado[s.id] = "locked";
-      }
-    });
-  });
-
-  state.metricas_ia_materia = primaryMat
-    ? {
-        [primaryMat.id]: {
-          intentos_ia: 4,
-          aprobados_ia: 3,
-        },
-      }
-    : {};
-
-  const hoy = new Date().toLocaleDateString("es-ES", {
-    day: "2-digit",
-    month: "short",
-  });
-
-  state.contadores_medallas = {
-    resiliencia: 1,
-    rescate_critico: 0,
-    salto_nivel: 0,
-    errores_superados: 0,
-    simulacros_aprobados: 0,
-  };
-  state.simulacros_mejor_nota = {};
-
-  state.historial_errores =
-    targetStage === "facultad"
-      ? [
-          {
-            id: "err_demo_fac_1",
-            resumen: "Olvidó restringir argumento positivo en logaritmo",
-            tema: primarySkills[0]?.nombre || "Inecuaciones y Dominios",
-            materia: primaryMat?.nombre || "Cálculo I - MAT 1101",
-            materia_id: primaryMat?.id || "calculo_1",
-            tipo_error: "fallo_prerrequisito",
-            fecha: hoy,
-            superado: false,
-          },
-          {
-            id: "err_demo_fac_2",
-            resumen: "Error de signo al multiplicar por conjugado",
-            tema: primarySkills[1]?.nombre || "Límites Algebraicos",
-            materia: primaryMat?.nombre || "Cálculo I - MAT 1101",
-            materia_id: primaryMat?.id || "calculo_1",
-            tipo_error: "error_operativo",
-            fecha: hoy,
-            superado: false,
-          },
-        ]
-      : [
-          {
-            id: "err_demo_preu_1",
-            resumen: "Error de signo al factorizar trinomio cuadrático",
-            tema: primarySkills[0]?.nombre || "Leyes de Exponentes, Potencias Negativas y Radicales",
-            materia: primaryMat?.nombre || "Álgebra de Supervivencia",
-            materia_id: primaryMat?.id || "algebra_base",
-            tipo_error: "error_operativo",
-            fecha: hoy,
-            superado: false,
-          },
-          {
-            id: "err_demo_preu_2",
-            resumen: "No excluyó raíces del denominador al simplificar",
-            tema: primarySkills[1]?.nombre || "Fracciones Complejas, Cancelación Válida y Racionalización",
-            materia: primaryMat?.nombre || "Álgebra de Supervivencia",
-            materia_id: primaryMat?.id || "algebra_base",
-            tipo_error: "fallo_prerrequisito",
-            fecha: hoy,
-            superado: false,
-          },
-        ];
-
-  saveState();
-  updateGreetingUI();
-  updateTopbar();
-  renderPerfilSection();
-  renderErrorVault();
-  dom["profile-demo-feedback"]?.classList.remove("d-none");
 }
 
 /* ========================================================================
@@ -776,6 +642,7 @@ async function handleLogoutClick() {
   }
 
   clearSessionLocalState();
+  closeSettingsModal();
   closeMascotPopover();
   dom["auth-login-error"]?.classList.add("d-none");
   dom["auth-reg-error"]?.classList.add("d-none");
@@ -900,7 +767,9 @@ function bindEvents() {
   dom["btn-unit-validate-skip"]?.addEventListener("click", handleUnitValidateAndSkip);
   dom["btn-unit-free-practice"]?.addEventListener("click", handleUnitFreePractice);
 
-  // Perfil, Tema Claro/Oscuro y Panel Modo Tester
+  // Perfil, Modal de Ajustes, Tema Claro/Oscuro y Panel Modo Tester
+  dom["btn-open-settings"]?.addEventListener("click", openSettingsModal);
+  dom["btn-close-settings-modal"]?.addEventListener("click", closeSettingsModal);
   dom["btn-topbar-theme-toggle"]?.addEventListener("click", toggleTheme);
   dom["btn-profile-theme-light"]?.addEventListener("click", () =>
     applyTheme("light", { persist: true, refreshCharts: true })
@@ -909,18 +778,9 @@ function bindEvents() {
     applyTheme("dark", { persist: true, refreshCharts: true })
   );
   dom["profile-name-form"]?.addEventListener("submit", handleProfileNameSave);
-  dom["btn-profile-stage-preu"]?.addEventListener("click", () => switchStageFromProfile("pre_u"));
-  dom["btn-profile-stage-facultad"]?.addEventListener("click", () => switchStageFromProfile("facultad"));
   dom["btn-tester-stage-preu"]?.addEventListener("click", () => switchStageFromProfile("pre_u"));
   dom["btn-tester-stage-facultad"]?.addEventListener("click", () => switchStageFromProfile("facultad"));
   dom["btn-tester-sync-all"]?.addEventListener("click", handleTesterSyncAll);
-  dom["btn-profile-repeat-diag"]?.addEventListener("click", launchActiveMateriaPlacement);
-  dom["btn-load-demo-profile"]?.addEventListener("click", loadDemoProfile);
-  dom["btn-profile-reset-all"]?.addEventListener("click", () => {
-    if (handleFullProgressReset()) {
-      enterAppSection("materias");
-    }
-  });
 
   // Modal de 2 pestañas (Aprender / Practicar) + Generación IA + Baúl Activo
   dom["btn-close-lesson-modal"]?.addEventListener("click", closeNodeModal);

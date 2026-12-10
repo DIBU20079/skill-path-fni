@@ -1345,22 +1345,284 @@ body.has-app-nav .app-main {
 /* Perfil */
 .profile-shell {
   max-width: 860px;
+  padding-top: 0.75rem;
 }
 
-.profile-avatar-lg {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--duo-green) 0%, #37a300 100%);
-  color: #ffffff;
+.profile-hero-card {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.35rem;
+  overflow: hidden;
+}
+
+.btn-profile-settings {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0.45rem 0.78rem;
+  border-radius: 12px;
+  border: 2px solid var(--border-soft);
+  border-bottom-width: 3px;
+  background-color: var(--bg-surface-alt);
+  color: var(--text-body);
   font-family: "Nunito", sans-serif;
-  font-weight: 900;
-  font-size: 1.9rem;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-profile-settings:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--duo-blue);
+  color: var(--duo-blue-text);
+}
+
+.btn-profile-settings:active {
+  transform: translateY(1px);
+}
+
+.btn-profile-settings:focus-visible {
+  outline: 3px solid rgba(28, 176, 246, 0.35);
+  outline-offset: 2px;
+}
+
+.profile-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding-right: 6.2rem;
+  min-width: 0;
+}
+
+.profile-hero-avatar-frame {
+  width: 118px;
+  height: 118px;
+  padding: 0.45rem;
+  border-radius: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 0 var(--duo-green-dark);
+  overflow: hidden;
+  border: 2.5px solid var(--duo-green-border);
+  background: linear-gradient(145deg, #ecfccb 0%, #dcfce7 55%, #f0fdf4 100%);
+  box-shadow: 0 0 0 3px rgba(88, 204, 2, 0.14), 0 10px 24px rgba(88, 204, 2, 0.18);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-hero-avatar-frame.stage-bulbo {
+  border-color: var(--duo-amber-border);
+  background: linear-gradient(145deg, #fef9c3 0%, #ffedd5 55%, #fffbeb 100%);
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.18), 0 10px 24px rgba(217, 155, 0, 0.2);
+}
+
+.profile-hero-avatar-frame.stage-sabio {
+  border-color: var(--duo-purple-border);
+  background: linear-gradient(145deg, #ede9fe 0%, #fef3c7 55%, #faf5ff 100%);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.18), 0 10px 24px rgba(124, 58, 237, 0.22);
+}
+
+:root[data-theme="dark"] .profile-hero-avatar-frame {
+  border-color: var(--duo-green-border);
+  background: linear-gradient(145deg, rgba(88, 204, 2, 0.22) 0%, rgba(22, 163, 74, 0.12) 100%);
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.14), 0 10px 26px rgba(2, 6, 23, 0.5);
+}
+
+:root[data-theme="dark"] .profile-hero-avatar-frame.stage-bulbo {
+  border-color: var(--duo-amber-border);
+  background: linear-gradient(145deg, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.12) 100%);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16), 0 10px 26px rgba(2, 6, 23, 0.5);
+}
+
+:root[data-theme="dark"] .profile-hero-avatar-frame.stage-sabio {
+  border-color: var(--duo-purple-border);
+  background: linear-gradient(145deg, rgba(167, 139, 250, 0.26) 0%, rgba(251, 191, 36, 0.14) 100%);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.18), 0 10px 26px rgba(2, 6, 23, 0.52);
+}
+
+.profile-hero-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.profile-hero-avatar .ony-sprite {
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.profile-hero-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.profile-hero-name {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--text-strong);
+}
+
+.profile-hero-handle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.profile-hero-rank-progress {
+  max-width: 440px;
+}
+
+.profile-rank-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.profile-rank-next-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-align: right;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.profile-rank-bar-fill {
+  width: 0%;
+}
+
+.profile-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.profile-metric-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.95rem 0.75rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--bg-surface-alt);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.profile-metric-xp {
+  border-color: var(--duo-amber-border);
+  background-color: var(--duo-amber-tint);
+}
+
+.profile-metric-streak {
+  border-color: var(--duo-orange-border);
+  background-color: var(--duo-orange-tint);
+}
+
+.profile-metric-done {
+  border-color: var(--duo-green-border);
+  background-color: var(--duo-green-tint);
+}
+
+.profile-metric-medals {
+  border-color: var(--duo-blue-border);
+  background-color: var(--duo-blue-tint);
+}
+
+.profile-metric-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.profile-metric-value {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: var(--text-strong);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.profile-metric-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+@media (max-width: 575.98px) {
+  .profile-shell {
+    padding-top: 0.5rem;
+  }
+
+  .profile-hero-card {
+    padding: 1.35rem 1.05rem 1.15rem;
+  }
+
+  .btn-profile-settings {
+    top: 0.85rem;
+    right: 0.85rem;
+    padding: 0.45rem;
+  }
+
+  .profile-hero-top {
+    flex-direction: column;
+    text-align: center;
+    padding-right: 0;
+    padding-top: 0.4rem;
+    gap: 0.95rem;
+  }
+
+  .profile-hero-avatar-frame {
+    width: 110px;
+    height: 110px;
+  }
+
+  .profile-hero-identity {
+    width: 100%;
+  }
+
+  .profile-hero-name {
+    font-size: 1.42rem;
+  }
+
+  .profile-hero-rank-progress {
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .profile-metrics-grid {
+    gap: 0.6rem;
+  }
+
+  .profile-metric-tile {
+    padding: 0.82rem 0.6rem;
+  }
+
+  .profile-metric-value {
+    font-size: 1.22rem;
+  }
 }
 
 .stat-pill-done {
@@ -1432,26 +1694,6 @@ body.has-app-nav .app-main {
   color: var(--duo-blue-text);
   border-color: var(--duo-blue);
   box-shadow: 0 2px 0 var(--duo-blue-dark);
-}
-
-.advanced-options-accordion {
-  background-color: var(--bg-surface-alt);
-  border: 1.5px solid var(--border-soft);
-  border-radius: 14px;
-  padding: 0.75rem 1rem;
-}
-
-.advanced-options-summary {
-  font-family: "Nunito", sans-serif;
-  font-weight: 800;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  cursor: pointer;
-  user-select: none;
-}
-
-.advanced-options-summary:hover {
-  color: var(--text-main);
 }
 
 /* ==========================================================================

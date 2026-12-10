@@ -320,7 +320,7 @@
       "area": "Identidades Trigonométricas",
       "prerrequisito_id": "trig_03_identidades_pitagoricas",
       "xp": 120,
-      "tip_auxiliar": "La identidad de reducción de potencia $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$ y $\\cos^2 x = \\frac{1 + \\cos 2x}{2}$ es obligatoria para resolver integrales de $\\sin^2$ y $\\cos^2$ en MAT-1101.",
+      "tip_auxiliar": "La identidad de reducción de potencia $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$ y $\\cos^2 x = \\frac{1 + \\cos 2x}{2}$ es obligatoria para resolver integrales de $\\sin^2$ y $\\cos^2$ en Cálculo I.",
       "guia_aprendizaje": {
         "idea_clave": "Permiten descomponer $\\sin(x+h)$ en derivadas por definición, integrar potencias pares mediante $\\cos 2x$ y factorizar límites trigonométricos.",
         "formulas": [
