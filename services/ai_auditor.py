@@ -16,6 +16,13 @@ from services.ai_client import (
 from services.latex_sanitizer import sanitizar_texto_latex
 
 MAX_IMAGE_SIDE = 2048
+MAX_IMAGE_PIXELS = 20_000_000
+
+Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
+
+
+class ImagenInvalidaError(ValueError):
+    """Imagen inválida o excesiva; su mensaje es seguro para mostrarse al usuario."""
 
 ALLOWED_IMAGE_MIMES = {
     "JPEG": "image/jpeg",
@@ -130,6 +137,15 @@ def _preparar_imagen(imagen_bytes: bytes, mime_type: Optional[str]) -> tuple[byt
 
     try:
         with Image.open(io.BytesIO(imagen_bytes)) as img:
+            ancho_origen, alto_origen = img.size
+            if (
+                ancho_origen <= 0
+                or alto_origen <= 0
+                or ancho_origen * alto_origen > MAX_IMAGE_PIXELS
+            ):
+                raise ImagenInvalidaError(
+                    "La imagen tiene una resolución demasiado grande. Reduce su tamaño e inténtalo de nuevo."
+                )
             formato_origen = (img.format or "").upper()
             img_corregida = ImageOps.exif_transpose(img)
             img_corregida.load()
@@ -173,12 +189,16 @@ def _preparar_imagen(imagen_bytes: bytes, mime_type: Optional[str]) -> tuple[byt
                 img_corregida.save(buffer, format="JPEG", quality=88, optimize=True)
 
             return buffer.getvalue(), target_mime
+    except Image.DecompressionBombError as exc:
+        raise ImagenInvalidaError(
+            "La imagen tiene una resolución demasiado grande. Reduce su tamaño e inténtalo de nuevo."
+        ) from exc
     except UnidentifiedImageError as exc:
-        raise ValueError(
+        raise ImagenInvalidaError(
             "El archivo adjunto no es una imagen válida (usa JPG, PNG o WEBP)."
         ) from exc
     except OSError as exc:
-        raise ValueError(
+        raise ImagenInvalidaError(
             "La imagen está dañada o no pudo procesarse correctamente."
         ) from exc
 

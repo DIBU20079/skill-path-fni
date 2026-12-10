@@ -55,6 +55,7 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 │   ├── ai_client.py              # Cliente Gemini compartido, timeout y fallback de modelos
 │   ├── ai_auditor.py             # Auditoría socrática por foto/texto (8 claves)
 │   ├── ai_generator.py           # Ejercicios 3 pasos (base/parcial_fni), ejemplo análogo, reto de error y guía paso a paso
+│   ├── limiter.py                # Flask-Limiter compartido (`limiter`) sin importar `app`; clave por `user:<username>` o IP
 │   └── db_cloud.py               # Cliente HTTPS Supabase REST (`usuarios`) + respaldo data/usuarios_fallback.json
 ├── data/
 │   ├── red_conocimientos.json    # Grafo de conexiones prerrequisito/correquisito y temas_clave entre las 5 materias
@@ -99,6 +100,7 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
     ├── test_app_routes.py        # Pruebas de rutas Flask aisladas de Supabase y Gemini
     ├── test_mascot.py            # Validación de los 18 sprites PNG, contenedores HTML, tema oscuro y copy agnóstico de Ony
     ├── test_latex_sanitizer.py   # Validación de sanitización y normalización de expresiones LaTeX generadas por IA
+    ├── test_security_observability.py # Rate limit 429, Sentry condicional, /api/progreso, topes de entrada IA y bombas de descompresión
     └── test_hooks.py             # Pruebas unitarias de lifecycle hooks de Antigravity (guard_git y verify_pytest)
 ```
 
@@ -227,6 +229,15 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 - **Ramas obligatorias**: Trabajar siempre en ramas nuevas con prefijos descriptivos (`feat/`, `fix/`, `chore/`, `content/`) y **nunca** hacer push directo a `main`.
 - **Verificación con `pytest`**: Ejecutar `pytest` antes de cerrar cualquier tarea para garantizar integridad del catálogo JSON y de las rutas Flask (sin llamadas reales a Supabase ni a Gemini).
 - **Protección contra comandos Git destructivos o de publicación**: Nunca ejecutar `git push`, `git reset`, `git checkout -- .`, `git restore` ni `git clean` automáticamente sin aprobación explícita del usuario.
+
+### Seguridad y observabilidad backend
+
+- **Límite de tasa (`services/limiter.py`)**: `limiter` (Flask-Limiter) se inicializa en `app.py` con `limiter.init_app(app)`; la clave es `user:<username>` con sesión o la IP si es anónimo, con `RATELIMIT_STORAGE_URI` (por defecto `memory://`) y cabeceras habilitadas. Se desactiva con `TESTING` salvo que `RATELIMIT_ENABLED` / `app.config["RATELIMIT_ENABLED"]` lo habiliten. Límites: `/api/evaluar` `10 per minute; 60 per day`, resto de endpoints IA `20 per minute; 150 per day`, `/api/login` `15 per minute` y `/api/register` `10 per hour`.
+- **Handler `429`**: responde `{"error": "Demasiadas solicitudes en poco tiempo. Espera un momento antes de volver a intentarlo.", "code": "rate_limit_exceeded"}`.
+- **Sentry condicional**: `init_sentry()` solo inicializa `sentry_sdk` con `FlaskIntegration`, `send_default_pii=False`, `SENTRY_TRACES_SAMPLE_RATE` y `SENTRY_ENVIRONMENT` cuando `SENTRY_DSN` no está vacío.
+- **Sesión y cabeceras**: `SECRET_KEY` es obligatoria en producción (`RENDER` o `FLASK_ENV=production`; si falta, la app lanza `RuntimeError`); en desarrollo se usa una clave efímera. `SESSION_COOKIE_SECURE` se activa con `RENDER` o `SESSION_COOKIE_SECURE=1`. CORS solo se habilita si `CORS_ORIGINS` define orígenes (lista separada por comas, con credenciales). `after_request` añade `X-Content-Type-Options: nosniff` y `X-Frame-Options: SAMEORIGIN`.
+- **Endpoints de IA**: `REQUIRE_AUTH_FOR_AI=1` exige sesión (`401` JSON sin ella). `enunciado` y `texto_usuario` aceptan máx. 4000 caracteres e `intentos_previos_ejercicio` máx. 10 elementos de 1000 caracteres (`400` si se exceden). Los errores `5xx` se registran con `current_app.logger.exception(...)` y nunca devuelven `str(exc)` al cliente. `services/ai_auditor.py` limita `Image.MAX_IMAGE_PIXELS` a `20_000_000`, valida `img.size` antes de `load()` y responde `400` ante imágenes excesivas (`ImagenInvalidaError`).
+- **Auth y progreso**: `tester` se desactiva por defecto en Render salvo `ENABLE_TESTER=1`; `ENABLE_DEMO_ACCOUNT` (por defecto `1`) permite desactivar el acceso demo con `0`. `POST /api/progreso` limita el payload a 256 KB, aplica lista blanca de claves del estado, ignora `is_tester` del cliente (se conserva el almacenado) y protege la Regla de Oro de XP (entero no negativo, nunca decrece y el salto por sincronización está acotado). El `username` se valida con `^[a-zA-Z0-9_.-]{3,32}$` antes de consultar PostgREST.
 
 ### Automatizaciones locales de Antigravity
 

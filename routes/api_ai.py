@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
 from typing import Any
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, current_app, jsonify, request, session
 
-from services.ai_auditor import auditar_resolucion
+from services.ai_auditor import ImagenInvalidaError, auditar_resolucion
 from services.ai_generator import (
     explicar_paso_algebraico,
     generar_ejemplo_analogo,
@@ -15,8 +16,26 @@ from services.ai_generator import (
     generar_ejercicio_dinamico,
     generar_ejercicio_error,
 )
+from services.limiter import limiter
 
 api_ai_bp = Blueprint("api_ai", __name__)
+
+LIMITE_EVALUAR = "10 per minute; 60 per day"
+LIMITE_GENERACION = "20 per minute; 150 per day"
+
+MAX_CHARS_TEXTO = 4000
+MAX_CHARS_ETIQUETA = 200
+MAX_INTENTOS_PREVIOS = 10
+MAX_CHARS_INTENTO = 1000
+MAX_ITEMS_HISTORIAL = 50
+
+MENSAJE_SOLICITUD_INVALIDA = "Revisa los datos enviados e inténtalo de nuevo."
+MENSAJE_ERROR_PROVEEDOR = "El servicio de IA no está disponible por ahora. Inténtalo de nuevo en unos minutos."
+MENSAJE_ERROR_INTERNO = "Ocurrió un problema inesperado. Inténtalo de nuevo en unos minutos."
+
+
+class EntradaInvalidaError(ValueError):
+    """Entrada fuera de los límites permitidos; su mensaje es seguro para el cliente."""
 
 
 def _decodificar_lista_json(valor: Any) -> Any:
@@ -39,21 +58,131 @@ def _obtener_datos_solicitud(detalle_error: str) -> dict[str, Any]:
     return request.form
 
 
+def _requiere_sesion_para_ia() -> bool:
+    """Indica si el entorno exige sesión activa para usar los endpoints de IA."""
+    return os.getenv("REQUIRE_AUTH_FOR_AI", "0").strip().lower() in ("1", "true", "yes")
+
+
+def _bloquear_si_requiere_sesion():
+    """Devuelve una respuesta 401 JSON cuando se exige sesión y no existe una activa."""
+    if _requiere_sesion_para_ia() and not session.get("username"):
+        return (
+            jsonify(
+                {
+                    "error": "No autenticado",
+                    "detalle": "Inicia sesión para usar las herramientas de IA.",
+                }
+            ),
+            401,
+        )
+    return None
+
+
+def _texto_acotado(
+    datos: Any, campo: str, maximo: int = MAX_CHARS_TEXTO
+) -> str:
+    """Lee un campo de texto y rechaza valores que superen el máximo de caracteres."""
+    valor = str(datos.get(campo) or "").strip()
+    if len(valor) > maximo:
+        raise EntradaInvalidaError(
+            f"El campo '{campo}' supera el máximo de {maximo} caracteres."
+        )
+    return valor
+
+
+def _validar_intentos_previos(valor: Any) -> Any:
+    """Limita cantidad y longitud de los intentos previos enviados por el cliente."""
+    if valor is None or valor == "":
+        return valor
+    if isinstance(valor, list):
+        if len(valor) > MAX_INTENTOS_PREVIOS:
+            raise EntradaInvalidaError(
+                f"El campo 'intentos_previos_ejercicio' admite como máximo {MAX_INTENTOS_PREVIOS} elementos."
+            )
+        for item in valor:
+            largo = len(item) if isinstance(item, str) else len(json.dumps(item, default=str))
+            if largo > MAX_CHARS_INTENTO:
+                raise EntradaInvalidaError(
+                    f"Cada elemento de 'intentos_previos_ejercicio' admite como máximo {MAX_CHARS_INTENTO} caracteres."
+                )
+        return valor
+    if len(str(valor)) > MAX_CHARS_TEXTO:
+        raise EntradaInvalidaError(
+            f"El campo 'intentos_previos_ejercicio' supera el máximo de {MAX_CHARS_TEXTO} caracteres."
+        )
+    return valor
+
+
+def _validar_historial(valor: Any) -> Any:
+    """Acota el historial de errores para evitar prompts desproporcionados."""
+    if isinstance(valor, list):
+        if len(valor) > MAX_ITEMS_HISTORIAL:
+            raise EntradaInvalidaError(
+                f"El campo 'historial_errores' admite como máximo {MAX_ITEMS_HISTORIAL} elementos."
+            )
+        if len(json.dumps(valor, default=str)) > MAX_CHARS_TEXTO * 4:
+            raise EntradaInvalidaError(
+                "El campo 'historial_errores' es demasiado extenso."
+            )
+        return valor
+    if valor is not None and len(str(valor)) > MAX_CHARS_TEXTO * 4:
+        raise EntradaInvalidaError("El campo 'historial_errores' es demasiado extenso.")
+    return valor
+
+
+def _responder_error(exc: Exception, contexto: str, mensaje_502: str):
+    """Registra la excepción en el servidor y devuelve únicamente mensajes genéricos al cliente."""
+    if isinstance(exc, (EntradaInvalidaError, ImagenInvalidaError)):
+        return jsonify({"error": "Solicitud inválida", "detalle": str(exc)}), 400
+    current_app.logger.exception("Fallo en %s", contexto)
+    if isinstance(exc, ValueError):
+        return (
+            jsonify(
+                {"error": "Solicitud inválida", "detalle": MENSAJE_SOLICITUD_INVALIDA}
+            ),
+            400,
+        )
+    if isinstance(exc, RuntimeError):
+        return (
+            jsonify({"error": mensaje_502, "detalle": MENSAJE_ERROR_PROVEEDOR}),
+            502,
+        )
+    return (
+        jsonify(
+            {
+                "error": f"Error interno inesperado en {contexto}",
+                "detalle": MENSAJE_ERROR_INTERNO,
+            }
+        ),
+        500,
+    )
+
+
+def _datos_incompletos(detalle: str):
+    return jsonify({"error": "Datos incompletos", "detalle": detalle}), 400
+
+
 @api_ai_bp.post("/api/evaluar")
+@limiter.limit(LIMITE_EVALUAR)
 def evaluar_resolucion():
     """Recibe desarrollo escrito y/o foto de hoja para auditoría socrática con IA."""
+    bloqueo = _bloquear_si_requiere_sesion()
+    if bloqueo is not None:
+        return bloqueo
     try:
         datos = _obtener_datos_solicitud(
             "Envía un objeto JSON válido o multipart/form-data."
         )
 
-        enunciado = str(datos.get("enunciado") or "").strip()
-        prerrequisito = str(datos.get("prerrequisito") or "").strip()
-        prerrequisito_id = str(datos.get("prerrequisito_id") or "").strip()
-        texto_usuario = str(datos.get("texto_usuario") or "").strip()
-        historial_errores = _decodificar_lista_json(datos.get("historial_errores"))
-        intentos_previos_ejercicio = _decodificar_lista_json(
-            datos.get("intentos_previos_ejercicio")
+        enunciado = _texto_acotado(datos, "enunciado")
+        prerrequisito = _texto_acotado(datos, "prerrequisito", MAX_CHARS_ETIQUETA)
+        prerrequisito_id = _texto_acotado(datos, "prerrequisito_id", MAX_CHARS_ETIQUETA)
+        texto_usuario = _texto_acotado(datos, "texto_usuario")
+        historial_errores = _validar_historial(
+            _decodificar_lista_json(datos.get("historial_errores"))
+        )
+        intentos_previos_ejercicio = _validar_intentos_previos(
+            _decodificar_lista_json(datos.get("intentos_previos_ejercicio"))
         )
 
         imagen_bytes: bytes | None = None
@@ -90,15 +219,7 @@ def evaluar_resolucion():
             mime_type = mime_subido or None
 
         if not enunciado:
-            return (
-                jsonify(
-                    {
-                        "error": "Datos incompletos",
-                        "detalle": "El campo 'enunciado' es obligatorio.",
-                    }
-                ),
-                400,
-            )
+            return _datos_incompletos("El campo 'enunciado' es obligatorio.")
 
         if not texto_usuario and imagen_bytes is None:
             return (
@@ -123,61 +244,33 @@ def evaluar_resolucion():
         )
         return jsonify(resultado), 200
 
-    except ValueError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Solicitud inválida",
-                    "detalle": str(exc),
-                }
-            ),
-            400,
-        )
-    except RuntimeError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error en el servicio de tutoría IA",
-                    "detalle": str(exc),
-                }
-            ),
-            502,
-        )
     except Exception as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error interno inesperado al evaluar la resolución",
-                    "detalle": str(exc),
-                }
-            ),
-            500,
+        return _responder_error(
+            exc, "la evaluación de la resolución", "Error en el servicio de tutoría IA"
         )
 
 
 @api_ai_bp.post("/api/generar-ejercicio")
+@limiter.limit(LIMITE_GENERACION)
 def api_generar_ejercicio():
     """Genera un ejercicio dinámico de 3 pasos con Gemini para el tema solicitado."""
+    bloqueo = _bloquear_si_requiere_sesion()
+    if bloqueo is not None:
+        return bloqueo
     try:
         datos = _obtener_datos_solicitud(
             "Envía un objeto JSON válido con 'materia' y 'tema'."
         )
 
-        materia = str(datos.get("materia") or "").strip()
-        tema = str(datos.get("tema") or "").strip()
-        dificultad = str(datos.get("dificultad") or "base").strip()
-        historial_errores = _decodificar_lista_json(datos.get("historial_errores"))
+        materia = _texto_acotado(datos, "materia", MAX_CHARS_ETIQUETA)
+        tema = _texto_acotado(datos, "tema", MAX_CHARS_ETIQUETA)
+        dificultad = _texto_acotado(datos, "dificultad", 50) or "base"
+        historial_errores = _validar_historial(
+            _decodificar_lista_json(datos.get("historial_errores"))
+        )
 
         if not materia or not tema:
-            return (
-                jsonify(
-                    {
-                        "error": "Datos incompletos",
-                        "detalle": "Los campos 'materia' y 'tema' son obligatorios.",
-                    }
-                ),
-                400,
-            )
+            return _datos_incompletos("Los campos 'materia' y 'tema' son obligatorios.")
 
         ejercicio = generar_ejercicio_dinamico(
             materia=materia,
@@ -187,59 +280,31 @@ def api_generar_ejercicio():
         )
         return jsonify(ejercicio), 200
 
-    except ValueError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Solicitud inválida",
-                    "detalle": str(exc),
-                }
-            ),
-            400,
-        )
-    except RuntimeError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error al generar ejercicio dinámico con IA",
-                    "detalle": str(exc),
-                }
-            ),
-            502,
-        )
     except Exception as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error interno inesperado al generar el ejercicio",
-                    "detalle": str(exc),
-                }
-            ),
-            500,
+        return _responder_error(
+            exc, "la generación del ejercicio", "Error al generar ejercicio dinámico con IA"
         )
 
 
 @api_ai_bp.post("/api/ejemplo-analogo")
+@limiter.limit(LIMITE_GENERACION)
 def api_ejemplo_analogo():
     """Genera un ejemplo parecido resuelto paso a paso (andamiaje gratuito)."""
+    bloqueo = _bloquear_si_requiere_sesion()
+    if bloqueo is not None:
+        return bloqueo
     try:
         datos = _obtener_datos_solicitud(
             "Envía un objeto JSON válido con 'materia', 'tema' y 'ejercicio_actual'."
         )
 
-        materia = str(datos.get("materia") or "").strip()
-        tema = str(datos.get("tema") or "").strip()
-        ejercicio_actual = str(datos.get("ejercicio_actual") or "").strip()
+        materia = _texto_acotado(datos, "materia", MAX_CHARS_ETIQUETA)
+        tema = _texto_acotado(datos, "tema", MAX_CHARS_ETIQUETA)
+        ejercicio_actual = _texto_acotado(datos, "ejercicio_actual")
 
         if not materia or not tema or not ejercicio_actual:
-            return (
-                jsonify(
-                    {
-                        "error": "Datos incompletos",
-                        "detalle": "Los campos 'materia', 'tema' y 'ejercicio_actual' son obligatorios.",
-                    }
-                ),
-                400,
+            return _datos_incompletos(
+                "Los campos 'materia', 'tema' y 'ejercicio_actual' son obligatorios."
             )
 
         ejemplo = generar_ejemplo_analogo(
@@ -249,60 +314,32 @@ def api_ejemplo_analogo():
         )
         return jsonify(ejemplo), 200
 
-    except ValueError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Solicitud inválida",
-                    "detalle": str(exc),
-                }
-            ),
-            400,
-        )
-    except RuntimeError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error al generar ejemplo análogo con IA",
-                    "detalle": str(exc),
-                }
-            ),
-            502,
-        )
     except Exception as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error interno inesperado al generar ejemplo análogo",
-                    "detalle": str(exc),
-                }
-            ),
-            500,
+        return _responder_error(
+            exc, "la generación del ejemplo análogo", "Error al generar ejemplo análogo con IA"
         )
 
 
 @api_ai_bp.post("/api/generar-ejercicio-error")
+@limiter.limit(LIMITE_GENERACION)
 def api_generar_ejercicio_error():
     """Genera un ejercicio focalizado para superar un error concreto del Baúl."""
+    bloqueo = _bloquear_si_requiere_sesion()
+    if bloqueo is not None:
+        return bloqueo
     try:
         datos = _obtener_datos_solicitud(
             "Envía un objeto JSON válido con 'materia', 'tema', 'tipo_error' y 'detalle_error'."
         )
 
-        materia = str(datos.get("materia") or "").strip()
-        tema = str(datos.get("tema") or "").strip()
-        tipo_error = str(datos.get("tipo_error") or "").strip()
-        detalle_error = str(datos.get("detalle_error") or "").strip()
+        materia = _texto_acotado(datos, "materia", MAX_CHARS_ETIQUETA)
+        tema = _texto_acotado(datos, "tema", MAX_CHARS_ETIQUETA)
+        tipo_error = _texto_acotado(datos, "tipo_error", MAX_CHARS_ETIQUETA)
+        detalle_error = _texto_acotado(datos, "detalle_error")
 
         if not tema or not detalle_error:
-            return (
-                jsonify(
-                    {
-                        "error": "Datos incompletos",
-                        "detalle": "Los campos 'tema' y 'detalle_error' son obligatorios.",
-                    }
-                ),
-                400,
+            return _datos_incompletos(
+                "Los campos 'tema' y 'detalle_error' son obligatorios."
             )
 
         ejercicio = generar_ejercicio_error(
@@ -313,62 +350,34 @@ def api_generar_ejercicio_error():
         )
         return jsonify(ejercicio), 200
 
-    except ValueError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Solicitud inválida",
-                    "detalle": str(exc),
-                }
-            ),
-            400,
-        )
-    except RuntimeError as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error al generar ejercicio correctivo con IA",
-                    "detalle": str(exc),
-                }
-            ),
-            502,
-        )
     except Exception as exc:
-        return (
-            jsonify(
-                {
-                    "error": "Error interno inesperado al generar ejercicio correctivo",
-                    "detalle": str(exc),
-                }
-            ),
-            500,
+        return _responder_error(
+            exc,
+            "la generación del ejercicio correctivo",
+            "Error al generar ejercicio correctivo con IA",
         )
 
 
 @api_ai_bp.post("/api/explicar-paso")
+@limiter.limit(LIMITE_GENERACION)
 def api_explicar_paso():
     """Explica brevemente qué transformación ocurrió entre dos pasos de un ejemplo guiado."""
+    bloqueo = _bloquear_si_requiere_sesion()
+    if bloqueo is not None:
+        return bloqueo
     try:
         datos = _obtener_datos_solicitud(
             "Envía un objeto JSON válido con 'materia', 'tema', 'paso_anterior' y 'paso_actual'."
         )
 
-        materia = str(datos.get("materia") or "").strip()
-        tema = str(datos.get("tema") or "").strip()
-        paso_anterior = str(datos.get("paso_anterior") or "").strip()
-        paso_actual = str(datos.get("paso_actual") or "").strip()
-        explicacion_actual = str(datos.get("explicacion_actual") or "").strip()
+        materia = _texto_acotado(datos, "materia", MAX_CHARS_ETIQUETA)
+        tema = _texto_acotado(datos, "tema", MAX_CHARS_ETIQUETA)
+        paso_anterior = _texto_acotado(datos, "paso_anterior")
+        paso_actual = _texto_acotado(datos, "paso_actual")
+        explicacion_actual = _texto_acotado(datos, "explicacion_actual")
 
         if not paso_actual:
-            return (
-                jsonify(
-                    {
-                        "error": "Datos incompletos",
-                        "detalle": "El campo 'paso_actual' es obligatorio.",
-                    }
-                ),
-                400,
-            )
+            return _datos_incompletos("El campo 'paso_actual' es obligatorio.")
 
         aclaracion = explicar_paso_algebraico(
             materia=materia,
@@ -379,36 +388,30 @@ def api_explicar_paso():
         )
         return jsonify(aclaracion), 200
 
-    except ValueError as exc:
-        return jsonify({"error": "Solicitud inválida", "detalle": str(exc)}), 400
-    except RuntimeError as exc:
-        return jsonify({"error": "Error al explicar paso con IA", "detalle": str(exc)}), 502
     except Exception as exc:
-        return jsonify({"error": "Error interno inesperado al explicar paso", "detalle": str(exc)}), 500
+        return _responder_error(
+            exc, "la explicación del paso", "Error al explicar paso con IA"
+        )
 
 
 @api_ai_bp.post("/api/generar-ejemplo-guiado")
+@limiter.limit(LIMITE_GENERACION)
 def api_generar_ejemplo_guiado():
     """Genera un nuevo ejemplo guiado paso a paso para estudiar un tema."""
+    bloqueo = _bloquear_si_requiere_sesion()
+    if bloqueo is not None:
+        return bloqueo
     try:
         datos = _obtener_datos_solicitud(
             "Envía un objeto JSON válido con 'materia' y 'tema'."
         )
 
-        materia = str(datos.get("materia") or "").strip()
-        tema = str(datos.get("tema") or "").strip()
-        enunciado_previo = str(datos.get("enunciado_previo") or "").strip()
+        materia = _texto_acotado(datos, "materia", MAX_CHARS_ETIQUETA)
+        tema = _texto_acotado(datos, "tema", MAX_CHARS_ETIQUETA)
+        enunciado_previo = _texto_acotado(datos, "enunciado_previo")
 
         if not materia or not tema:
-            return (
-                jsonify(
-                    {
-                        "error": "Datos incompletos",
-                        "detalle": "Los campos 'materia' y 'tema' son obligatorios.",
-                    }
-                ),
-                400,
-            )
+            return _datos_incompletos("Los campos 'materia' y 'tema' son obligatorios.")
 
         ejemplo = generar_ejemplo_guiado(
             materia=materia,
@@ -417,9 +420,7 @@ def api_generar_ejemplo_guiado():
         )
         return jsonify(ejemplo), 200
 
-    except ValueError as exc:
-        return jsonify({"error": "Solicitud inválida", "detalle": str(exc)}), 400
-    except RuntimeError as exc:
-        return jsonify({"error": "Error al generar ejemplo guiado con IA", "detalle": str(exc)}), 502
     except Exception as exc:
-        return jsonify({"error": "Error interno inesperado al generar ejemplo guiado", "detalle": str(exc)}), 500
+        return _responder_error(
+            exc, "la generación del ejemplo guiado", "Error al generar ejemplo guiado con IA"
+        )
