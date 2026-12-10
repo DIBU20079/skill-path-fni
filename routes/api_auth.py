@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import os
 import re
 from datetime import date
 from typing import Any
 
-from flask import Blueprint, jsonify, request, session
+from flask import Blueprint, current_app, jsonify, request, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from routes.api_skills import cargar_skills_combinados
@@ -16,6 +17,7 @@ from services.db_cloud import (
     get_storage_status,
     obtener_usuario,
 )
+from services.limiter import limiter
 
 api_auth_bp = Blueprint("api_auth", __name__)
 
@@ -24,6 +26,50 @@ VALID_STAGES = {"pre_u", "facultad"}
 DEMO_USERNAME = "jurado_demo"
 TESTER_USERNAME = "tester"
 TESTER_PASSWORD = "1234"
+VALORES_VERDADEROS = ("1", "true", "yes")
+MAX_PROGRESO_BYTES = 256 * 1024
+MAX_SALTO_XP = 2000
+MENSAJE_ERROR_DATOS = "El servicio de datos no está disponible por ahora. Inténtalo de nuevo en unos minutos."
+MENSAJE_ERROR_INTERNO = "Ocurrió un problema inesperado. Inténtalo de nuevo en unos minutos."
+
+
+def _tester_habilitado() -> bool:
+    """La cuenta `tester` se desactiva por defecto en Render salvo `ENABLE_TESTER=1`."""
+    valor = os.getenv("ENABLE_TESTER")
+    if valor is not None and valor.strip():
+        return valor.strip().lower() in VALORES_VERDADEROS
+    return not os.getenv("RENDER")
+
+
+def _demo_habilitada() -> bool:
+    """La cuenta demo está activa por defecto y se desactiva con `ENABLE_DEMO_ACCOUNT=0`."""
+    valor = os.getenv("ENABLE_DEMO_ACCOUNT", "1").strip().lower()
+    return valor in VALORES_VERDADEROS
+
+
+def _respuesta_error_servidor(exc: Exception, contexto: str, error_502: str):
+    """Registra la excepción en el servidor y devuelve solo mensajes genéricos al cliente."""
+    current_app.logger.exception("Fallo en %s", contexto)
+    if isinstance(exc, RuntimeError):
+        return jsonify({"error": error_502, "detalle": MENSAJE_ERROR_DATOS}), 502
+    return (
+        jsonify(
+            {"error": f"Error inesperado en {contexto}", "detalle": MENSAJE_ERROR_INTERNO}
+        ),
+        500,
+    )
+
+
+def _credenciales_incorrectas():
+    return (
+        jsonify(
+            {
+                "error": "Credenciales incorrectas",
+                "detalle": "El usuario o la contraseña no coinciden.",
+            }
+        ),
+        401,
+    )
 
 
 LEGACY_BRAND_NAMES = {
@@ -366,6 +412,7 @@ def auth_storage_status():
 
 
 @api_auth_bp.post("/api/register")
+@limiter.limit("10 per hour")
 def register():
     """Registra una nueva cuenta de estudiante e inicia sesión en nube."""
     try:
@@ -444,16 +491,32 @@ def register():
         return jsonify(_serializar_usuario_publico(creado)), 201
 
     except ValueError as exc:
-        msg = str(exc)
-        status = 409 if "registrado" in msg.lower() else 400
-        return jsonify({"error": "Error de registro", "detalle": msg}), status
-    except RuntimeError as exc:
-        return jsonify({"error": "Error en base de datos Supabase", "detalle": str(exc)}), 502
+        current_app.logger.warning("Registro rechazado: %s", exc)
+        if "registrado" in str(exc).lower():
+            return (
+                jsonify(
+                    {
+                        "error": "Usuario ya existente",
+                        "detalle": "Ese usuario ya está registrado. Elige otro o inicia sesión.",
+                    }
+                ),
+                409,
+            )
+        return (
+            jsonify(
+                {
+                    "error": "Error de registro",
+                    "detalle": "Revisa los datos ingresados e inténtalo de nuevo.",
+                }
+            ),
+            400,
+        )
     except Exception as exc:
-        return jsonify({"error": "Error inesperado en registro", "detalle": str(exc)}), 500
+        return _respuesta_error_servidor(exc, "registro", "Error en base de datos Supabase")
 
 
 @api_auth_bp.post("/api/login")
+@limiter.limit("15 per minute")
 def login():
     """Autentica un usuario existente (o auto-provisiona `tester`) e inicia su sesión."""
     try:
@@ -472,19 +535,16 @@ def login():
                 400,
             )
 
+        if not USERNAME_PATTERN.match(username):
+            return _credenciales_incorrectas()
+        if username == TESTER_USERNAME and not _tester_habilitado():
+            return _credenciales_incorrectas()
+
         usuario = obtener_usuario(username)
 
         if usuario is None and username == TESTER_USERNAME:
             if password != TESTER_PASSWORD:
-                return (
-                    jsonify(
-                        {
-                            "error": "Credenciales incorrectas",
-                            "detalle": "El usuario o la contraseña no coinciden.",
-                        }
-                    ),
-                    401,
-                )
+                return _credenciales_incorrectas()
             usuario = crear_usuario(
                 username=TESTER_USERNAME,
                 password_hash=generate_password_hash(TESTER_PASSWORD),
@@ -496,15 +556,7 @@ def login():
             return jsonify(_serializar_usuario_publico(usuario)), 200
 
         if not usuario or not check_password_hash(usuario.get("password_hash", ""), password):
-            return (
-                jsonify(
-                    {
-                        "error": "Credenciales incorrectas",
-                        "detalle": "El usuario o la contraseña no coinciden.",
-                    }
-                ),
-                401,
-            )
+            return _credenciales_incorrectas()
 
         if username == TESTER_USERNAME:
             estado_actual = dict(usuario.get("estado_json") or {})
@@ -522,12 +574,19 @@ def login():
         _iniciar_sesion(usuario["username"])
         return jsonify(_serializar_usuario_publico(usuario)), 200
 
-    except ValueError as exc:
-        return jsonify({"error": "Solicitud inválida", "detalle": str(exc)}), 400
-    except RuntimeError as exc:
-        return jsonify({"error": "Error en base de datos Supabase", "detalle": str(exc)}), 502
+    except ValueError:
+        current_app.logger.exception("Solicitud de login inválida")
+        return (
+            jsonify(
+                {
+                    "error": "Solicitud inválida",
+                    "detalle": "Revisa los datos ingresados e inténtalo de nuevo.",
+                }
+            ),
+            400,
+        )
     except Exception as exc:
-        return jsonify({"error": "Error inesperado en login", "detalle": str(exc)}), 500
+        return _respuesta_error_servidor(exc, "login", "Error en base de datos Supabase")
 
 
 @api_auth_bp.post("/api/tester/sync")
@@ -545,7 +604,7 @@ def tester_sync():
 
         estado_actual = usuario.get("estado_json") or {}
         is_tester = str(username).lower() == TESTER_USERNAME or bool(estado_actual.get("is_tester"))
-        if not is_tester:
+        if not is_tester or not _tester_habilitado():
             return jsonify({"error": "Acceso denegado", "detalle": "Solo disponible en Modo Tester."}), 403
 
         datos = request.get_json(silent=True) or {}
@@ -570,15 +629,25 @@ def tester_sync():
         }
         return jsonify(_serializar_usuario_publico(usuario_actualizado)), 200
 
-    except RuntimeError as exc:
-        return jsonify({"error": "Error al sincronizar con Supabase", "detalle": str(exc)}), 502
     except Exception as exc:
-        return jsonify({"error": "Error inesperado en sincronización tester", "detalle": str(exc)}), 500
+        return _respuesta_error_servidor(
+            exc, "sincronización tester", "Error al sincronizar con Supabase"
+        )
 
 
 @api_auth_bp.post("/api/demo-login")
 def demo_login():
     """Inicia sesión inmediata en la cuenta `jurado_demo` creándola si no existe."""
+    if not _demo_habilitada():
+        return (
+            jsonify(
+                {
+                    "error": "Acceso demo deshabilitado",
+                    "detalle": "El acceso rápido demo no está disponible en este entorno.",
+                }
+            ),
+            403,
+        )
     try:
         usuario = obtener_usuario(DEMO_USERNAME)
         if usuario is None:
@@ -601,10 +670,8 @@ def demo_login():
                 usuario = {**usuario, "estado_json": estado_actual}
         _iniciar_sesion(DEMO_USERNAME)
         return jsonify(_serializar_usuario_publico(usuario)), 200
-    except RuntimeError as exc:
-        return jsonify({"error": "Error en base de datos Supabase", "detalle": str(exc)}), 502
     except Exception as exc:
-        return jsonify({"error": "Error inesperado en acceso demo", "detalle": str(exc)}), 500
+        return _respuesta_error_servidor(exc, "acceso demo", "Error en base de datos Supabase")
 
 
 @api_auth_bp.post("/api/logout")
@@ -627,10 +694,135 @@ def get_me():
             session.clear()
             return jsonify({"error": "Sesión inválida", "detalle": "Cuenta no encontrada."}), 401
         return jsonify(_serializar_usuario_publico(usuario)), 200
-    except RuntimeError as exc:
-        return jsonify({"error": "Error al sincronizar con Supabase", "detalle": str(exc)}), 502
     except Exception as exc:
-        return jsonify({"error": "Error inesperado al consultar sesión", "detalle": str(exc)}), 500
+        return _respuesta_error_servidor(
+            exc, "consulta de sesión", "Error al sincronizar con Supabase"
+        )
+
+
+class EstadoInvalidoError(ValueError):
+    """Estado de progreso con tipos inválidos; su mensaje es seguro para el cliente."""
+
+
+def _es_entero(valor: Any) -> bool:
+    return isinstance(valor, int) and not isinstance(valor, bool)
+
+
+def _texto_o_none(campo: str, maximo: int):
+    def validar(valor: Any) -> Any:
+        if valor is None:
+            return None
+        if not isinstance(valor, str) or len(valor) > maximo:
+            raise EstadoInvalidoError(f"El campo '{campo}' tiene un formato inválido.")
+        return valor
+
+    return validar
+
+
+def _booleano(campo: str):
+    def validar(valor: Any) -> bool:
+        if not isinstance(valor, bool):
+            raise EstadoInvalidoError(f"El campo '{campo}' debe ser verdadero o falso.")
+        return valor
+
+    return validar
+
+
+def _diccionario(campo: str, permitir_none: bool = False, maximo: int = 1000):
+    def validar(valor: Any) -> Any:
+        if valor is None and permitir_none:
+            return None
+        if not isinstance(valor, dict) or len(valor) > maximo:
+            raise EstadoInvalidoError(f"El campo '{campo}' debe ser un objeto válido.")
+        return valor
+
+    return validar
+
+
+def _lista(campo: str, maximo: int):
+    def validar(valor: Any) -> Any:
+        if not isinstance(valor, list) or len(valor) > maximo:
+            raise EstadoInvalidoError(f"El campo '{campo}' debe ser una lista válida.")
+        return valor
+
+    return validar
+
+
+def _entero_acotado(campo: str, maximo: int):
+    def validar(valor: Any) -> int:
+        if isinstance(valor, float) and valor.is_integer():
+            valor = int(valor)
+        if not _es_entero(valor) or valor < 0 or valor > maximo:
+            raise EstadoInvalidoError(
+                f"El campo '{campo}' debe ser un entero no negativo válido."
+            )
+        return valor
+
+    return validar
+
+
+def _etapa_estado(valor: Any) -> Any:
+    if valor is None or (isinstance(valor, str) and valor in VALID_STAGES):
+        return valor
+    raise EstadoInvalidoError("El campo 'etapa' tiene un valor no permitido.")
+
+
+def _ultima_practica(valor: Any) -> Any:
+    if valor is None or (isinstance(valor, str) and len(valor) <= 64):
+        return valor
+    if isinstance(valor, (int, float)) and not isinstance(valor, bool):
+        return valor
+    raise EstadoInvalidoError("El campo 'ultima_practica' tiene un formato inválido.")
+
+
+# Lista blanca de claves que persiste el cliente (`createDefaultState` en state.js).
+# `xp` se valida aparte (Regla de Oro) y `is_tester` jamás se acepta del cliente.
+VALIDADORES_ESTADO = {
+    "nombre": _texto_o_none("nombre", 80),
+    "etapa": _etapa_estado,
+    "onboarding_completado": _booleano("onboarding_completado"),
+    "materia_activa": _texto_o_none("materia_activa", 120),
+    "materias_iniciadas": _diccionario("materias_iniciadas"),
+    "racha": _entero_acotado("racha", 36500),
+    "ultima_practica": _ultima_practica,
+    "nodos_estado": _diccionario("nodos_estado"),
+    "nodos_pasos": _diccionario("nodos_pasos"),
+    "metricas_ia_materia": _diccionario("metricas_ia_materia"),
+    "historial_errores": _lista("historial_errores", 300),
+    "diagnostico_completado": _booleano("diagnostico_completado"),
+    "diagnostico_resultados": _diccionario("diagnostico_resultados", permitir_none=True),
+    "xp_otorgado_nodos": _diccionario("xp_otorgado_nodos"),
+    "nodo_retorno": _texto_o_none("nodo_retorno", 120),
+    "contadores_medallas": _diccionario("contadores_medallas", maximo=50),
+    "simulacros_mejor_nota": _diccionario("simulacros_mejor_nota"),
+}
+
+
+def _xp_almacenado(estado_previo: dict[str, Any]) -> int:
+    xp = estado_previo.get("xp")
+    return xp if _es_entero(xp) and xp >= 0 else 0
+
+
+def sanear_estado_cliente(
+    estado_cliente: dict[str, Any], estado_previo: dict[str, Any]
+) -> dict[str, Any]:
+    """Aplica lista blanca, valida tipos y protege `is_tester` y la Regla de Oro de XP."""
+    estado = dict(estado_previo)
+    for clave, validador in VALIDADORES_ESTADO.items():
+        if clave in estado_cliente:
+            estado[clave] = validador(estado_cliente[clave])
+
+    previo_tester = bool(estado_previo.get("is_tester"))
+    xp_previo = _xp_almacenado(estado_previo)
+    xp_nuevo = xp_previo
+    if "xp" in estado_cliente:
+        xp_nuevo = _entero_acotado("xp", 10**9)(estado_cliente["xp"])
+        xp_nuevo = max(xp_nuevo, xp_previo)
+        if not previo_tester:
+            xp_nuevo = min(xp_nuevo, xp_previo + MAX_SALTO_XP)
+    estado["xp"] = xp_nuevo
+    estado["is_tester"] = previo_tester
+    return estado
 
 
 @api_auth_bp.post("/api/progreso")
@@ -639,6 +831,19 @@ def guardar_progreso():
     username = session.get("username")
     if not username:
         return jsonify({"error": "No autenticado", "detalle": "Sesión requerida para guardar."}), 401
+
+    if (request.content_length or 0) > MAX_PROGRESO_BYTES or len(
+        request.get_data(cache=True)
+    ) > MAX_PROGRESO_BYTES:
+        return (
+            jsonify(
+                {
+                    "error": "Datos demasiado grandes",
+                    "detalle": "El progreso enviado supera el tamaño máximo permitido.",
+                }
+            ),
+            413,
+        )
 
     try:
         datos = _leer_json_dict()
@@ -660,16 +865,35 @@ def guardar_progreso():
         if etapa_limpia is not None and etapa_limpia not in VALID_STAGES:
             etapa_limpia = None
 
+        usuario = obtener_usuario(str(username))
+        if not usuario:
+            session.clear()
+            return jsonify({"error": "Sesión inválida", "detalle": "Cuenta no encontrada."}), 401
+
+        estado_previo = dict(usuario.get("estado_json") or {})
+        estado_final = sanear_estado_cliente(estado_json, estado_previo)
+
         actualizar_estado(
             username=str(username),
-            estado_json=estado_json,
+            estado_json=estado_final,
             etapa=etapa_limpia,
         )
         return jsonify({"ok": True}), 200
 
-    except ValueError as exc:
-        return jsonify({"error": "Solicitud inválida", "detalle": str(exc)}), 400
-    except RuntimeError as exc:
-        return jsonify({"error": "Error al guardar en Supabase", "detalle": str(exc)}), 502
+    except EstadoInvalidoError as exc:
+        return jsonify({"error": "Datos inválidos", "detalle": str(exc)}), 400
+    except ValueError:
+        current_app.logger.exception("Solicitud de progreso inválida")
+        return (
+            jsonify(
+                {
+                    "error": "Solicitud inválida",
+                    "detalle": "Revisa los datos enviados e inténtalo de nuevo.",
+                }
+            ),
+            400,
+        )
     except Exception as exc:
-        return jsonify({"error": "Error inesperado al guardar progreso", "detalle": str(exc)}), 500
+        return _respuesta_error_servidor(
+            exc, "guardado de progreso", "Error al guardar en Supabase"
+        )
