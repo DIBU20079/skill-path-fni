@@ -75,8 +75,8 @@ function getShortNetworkTitle(mat) {
     algebra_base: "Álgebra de\nSupervivencia",
     trigonometria: "Trigonometría\nAplicada",
     geometria_analitica: "Geometría\nAnalítica",
-    calculo_1: "Cálculo I\nMAT 1101",
-    fisica_1: "Física I\nFIS 1100",
+    calculo_1: "Cálculo I",
+    fisica_1: "Física I",
   };
   return map[mat.id] || mat.nombre;
 }

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -270,3 +271,32 @@ def test_red_conocimientos_conexiones_y_temas_clave() -> None:
                 f"Conexión {conn_id} tema_clave referencia nodo_id '{n_id}' inexistente en '{m_id}'."
             )
             assert str(tema["nombre"]).strip()
+
+
+def test_nombres_materias_sin_codigos_universitarios_ni_fni() -> None:
+    """Verifica que los nombres y códigos visibles de materias sean agnósticos (sin 1100/1101 ni FNI)."""
+    patron_codigo_curso = re.compile(r"\b(?:MAT|FIS)[\s-]*\d{3,4}\b|\b11\d{2}\b", re.IGNORECASE)
+
+    for ruta in sorted(MATERIAS_DIR.glob("*.json")):
+        mat = _cargar_json(ruta)
+        for campo in ("nombre", "codigo", "descripcion"):
+            valor = str(mat.get(campo) or "")
+            assert not patron_codigo_curso.search(valor), (
+                f"{ruta.name} contiene código académico en '{campo}': {valor}"
+            )
+            assert "fni" not in valor.lower(), (
+                f"{ruta.name} contiene referencia 'FNI' en '{campo}': {valor}"
+            )
+        for skill in mat.get("skills", []):
+            materia_skill = str(skill.get("materia") or "")
+            assert not patron_codigo_curso.search(materia_skill), (
+                f"{ruta.name} ({skill.get('id')}) contiene código académico en 'materia': {materia_skill}"
+            )
+
+    red = _cargar_json(RED_PATH)
+    for entry in red.get("materias", []):
+        for campo in ("nombre", "codigo", "descripcion"):
+            valor = str(entry.get(campo) or "")
+            assert not patron_codigo_curso.search(valor), (
+                f"red_conocimientos.json ({entry.get('id')}) contiene código académico en '{campo}': {valor}"
+            )

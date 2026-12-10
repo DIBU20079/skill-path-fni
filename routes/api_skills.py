@@ -214,7 +214,7 @@ def cargar_skills_combinados() -> dict[str, Any]:
         "facultad": {
             "id": "facultad",
             "nombre": "Nivel 1 · Ciencias Básicas I",
-            "descripcion": "Cálculo I (MAT 1101) y Física I (FIS 1100) conectadas con Nivel 0.",
+            "descripcion": "Cálculo I y Física I conectadas con Nivel 0.",
             "tiempo_diagnostico_seg": 360,
             "diagnostico": _construir_banco_etapa(facultad_materias),
             "materias": facultad_materias,

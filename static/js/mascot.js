@@ -327,6 +327,8 @@ function getEl(id) {
 export function renderMascotProfileCard() {
   const { progress, mood } = getLiveMascotContext();
 
+  const heroAvatarFrame = getEl("profile-hero-avatar-frame");
+  const heroAvatarSlot = getEl("profile-hero-avatar");
   const stageBadge = getEl("profile-mascot-stage-badge");
   const xpBadge = getEl("profile-mascot-xp-badge");
   const avatarSlot = getEl("profile-mascot-avatar");
@@ -335,6 +337,20 @@ export function renderMascotProfileCard() {
   const nextLabelEl = getEl("profile-mascot-next-label");
   const progressBarEl = getEl("profile-mascot-progress-bar");
   const stagesGridEl = getEl("profile-mascot-stages");
+
+  if (heroAvatarFrame) {
+    heroAvatarFrame.classList.remove("stage-brote", "stage-bulbo", "stage-sabio");
+    heroAvatarFrame.classList.add(`stage-${progress.stage}`);
+  }
+  if (heroAvatarSlot) {
+    renderMascot(heroAvatarSlot, {
+      stage: progress.stage,
+      mood,
+      size: "lg",
+      animate: true,
+      alt: `Ony en etapa ${progress.label}`,
+    });
+  }
 
   if (stageBadge) {
     stageBadge.textContent = `🌱 Etapa ${progress.label}`;

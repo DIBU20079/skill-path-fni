@@ -654,11 +654,11 @@ export function getShortSkillLabel(skill) {
 export function obtenerRangoFNI(xp = state.xp) {
   const xpActual = Math.max(0, Math.round(Number(xp) || 0));
   const tiers = [
-    { min: 0, max: 199, nivel: 1, titulo: "Postulante", next: 200 },
-    { min: 200, max: 499, nivel: 2, titulo: "Ingresante", next: 500 },
-    { min: 500, max: 999, nivel: 3, titulo: "Estudiante Nivelado", next: 1000 },
-    { min: 1000, max: 1999, nivel: 4, titulo: "Aspirante a Auxiliar", next: 2000 },
-    { min: 2000, max: Infinity, nivel: 5, titulo: "Auxiliar de Ciencias Básicas", next: null },
+    { min: 0, max: 199, nivel: 1, titulo: "Explorador", next: 200 },
+    { min: 200, max: 499, nivel: 2, titulo: "Aprendiz", next: 500 },
+    { min: 500, max: 999, nivel: 3, titulo: "Analista", next: 1000 },
+    { min: 1000, max: 1999, nivel: 4, titulo: "Estratega", next: 2000 },
+    { min: 2000, max: Infinity, nivel: 5, titulo: "Maestro", next: null },
   ];
 
   const tier = tiers.find((t) => xpActual >= t.min && xpActual <= t.max) || tiers[0];
@@ -707,14 +707,14 @@ export function obtenerMedallas(estado = state) {
       id: "rescate_critico",
       icono: "🛟",
       nombre: "Rescate Crítico",
-      descripcion: "Recupera un módulo marcado en alerta roja (blocker).",
+      descripcion: "Recupera un tema marcado en alerta de refuerzo.",
       desbloqueada: Number(c.rescate_critico || 0) >= 1,
     },
     {
       id: "salto_nivel",
       icono: "⚡",
       nombre: "Salto de Nivel",
-      descripcion: "Aprueba un examen de '⚡ Saltar aquí' con ≥ 75%.",
+      descripcion: "Aprueba una evaluación de adelanto de unidad con ≥ 75%.",
       desbloqueada: Number(c.salto_nivel || 0) >= 1,
     },
     {
@@ -727,8 +727,8 @@ export function obtenerMedallas(estado = state) {
     {
       id: "simulacro_aprobado",
       icono: "🏆",
-      nombre: "Simulacro Aprobado",
-      descripcion: "Aprueba un Simulacro de Parcial con nota ≥ 51/100.",
+      nombre: "Evaluación Aprobada",
+      descripcion: "Aprueba una evaluación integradora con puntaje aprobatorio.",
       desbloqueada: hasSimPassed,
     },
     {
@@ -1323,8 +1323,9 @@ export function cacheDom() {
     "error-vault-list",
     "btn-clear-vault",
     "view-perfil",
-    "profile-avatar",
-    "profile-stage-badge",
+    "btn-open-settings",
+    "profile-hero-avatar-frame",
+    "profile-hero-avatar",
     "profile-rank-badge",
     "profile-tester-badge",
     "profile-display-name",
@@ -1332,7 +1333,7 @@ export function cacheDom() {
     "profile-xp",
     "profile-streak",
     "profile-completed",
-    "btn-profile-logout",
+    "profile-medals-kpi",
     "profile-tester-card",
     "btn-tester-sync-all",
     "btn-tester-sync-label",
@@ -1358,18 +1359,15 @@ export function cacheDom() {
     "profile-medals-grid",
     "profile-global-summary-badge",
     "profile-subjects-progress-list",
+    "settingsModal",
+    "btn-close-settings-modal",
     "profile-theme-status",
     "btn-profile-theme-light",
     "btn-profile-theme-dark",
     "profile-name-form",
     "profile-name-input",
     "profile-name-saved-msg",
-    "btn-profile-stage-preu",
-    "btn-profile-stage-facultad",
-    "btn-profile-repeat-diag",
-    "btn-load-demo-profile",
-    "btn-profile-reset-all",
-    "profile-demo-feedback",
+    "btn-profile-logout",
     "nodeLessonModal",
     "modal-node-meta",
     "modal-node-title",
@@ -1543,7 +1541,7 @@ export function updateGreetingUI() {
     dom["sidebar-user-avatar"].textContent = inicial;
   }
   if (dom["sidebar-user-stage"]) {
-    dom["sidebar-user-stage"].textContent = state.etapa ? etapaLabel : "5 Materias";
+    dom["sidebar-user-stage"].textContent = state.etapa ? etapaLabel : "Explorar";
   }
   if (dom["path-user-greeting"]) {
     dom["path-user-greeting"].textContent = `CAMINO DE ${nombre.toUpperCase()}`;
@@ -1553,13 +1551,6 @@ export function updateGreetingUI() {
   }
   if (dom["profile-username-handle"]) {
     dom["profile-username-handle"].textContent = `@${username}`;
-  }
-  if (dom["profile-avatar"]) {
-    dom["profile-avatar"].textContent = inicial;
-  }
-  if (dom["profile-stage-badge"]) {
-    dom["profile-stage-badge"].textContent =
-      state.etapa === "facultad" ? "🚀 Nivel 1 · Ciencias Básicas" : "🎓 Nivel 0 · Fundamentos";
   }
 }
 

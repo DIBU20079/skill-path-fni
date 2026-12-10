@@ -717,21 +717,26 @@ export function renderRankCard(prefix) {
       const remaining = Math.max(0, rank.xpSiguiente - rank.xpActual);
       nextEl.textContent = `Faltan ${remaining} XP para el siguiente rango (${rank.xpSiguiente} XP)`;
     } else {
-      nextEl.textContent = "¡Rango máximo de Auxiliar alcanzado!";
+      nextEl.textContent = "¡Rango máximo de Maestro alcanzado!";
     }
   }
   if (barEl) {
     barEl.style.width = `${rank.progresoPct}%`;
+    barEl.setAttribute("aria-valuenow", String(rank.progresoPct));
   }
 }
 
-export function renderMedalsGrid(containerEl, countEl) {
+export function renderMedalsGrid(containerEl, countEl, kpiEl = null) {
   if (!containerEl) return;
   const medals = obtenerMedallas(state);
   const unlockedTotal = medals.filter((m) => m.desbloqueada).length;
+  const summaryText = `${unlockedTotal}/${medals.length}`;
 
   if (countEl) {
-    countEl.textContent = `${unlockedTotal}/${medals.length}`;
+    countEl.textContent = summaryText;
+  }
+  if (kpiEl) {
+    kpiEl.textContent = summaryText;
   }
 
   containerEl.innerHTML = "";
@@ -739,16 +744,20 @@ export function renderMedalsGrid(containerEl, countEl) {
     const tile = document.createElement("div");
     tile.className = `medal-tile ${medal.desbloqueada ? "is-unlocked" : "is-locked"}`;
     tile.title = medal.descripcion;
-    const stateTag = medal.desbloqueada
-      ? '<span class="badge rounded-pill text-bg-success mt-1" style="font-size: 0.65rem;">✅ Desbloqueada</span>'
-      : '<span class="badge rounded-pill text-bg-light border text-secondary mt-1" style="font-size: 0.65rem;">🔒 Por desbloquear</span>';
+    const statusLabel = medal.desbloqueada ? "Desbloqueada" : "Por desbloquear";
+    const statusIcon = medal.desbloqueada ? "bi-check-lg" : "bi-lock-fill";
+    const statusClass = medal.desbloqueada ? "is-unlocked" : "is-locked";
     tile.innerHTML = `
+      <span
+        class="medal-tile-status-badge ${statusClass}"
+        aria-label="${statusLabel}"
+        title="${statusLabel}"
+      >
+        <i class="bi ${statusIcon}" aria-hidden="true"></i>
+      </span>
       <span class="medal-tile-icon" aria-hidden="true">${escapeHtml(medal.icono)}</span>
-      <div class="medal-tile-info">
-        <div class="medal-tile-name">${escapeHtml(medal.nombre)}</div>
-        <div class="medal-tile-desc">${escapeHtml(medal.descripcion)}</div>
-        ${stateTag}
-      </div>
+      <div class="medal-tile-name">${escapeHtml(medal.nombre)}</div>
+      <div class="medal-tile-desc">${escapeHtml(medal.descripcion)}</div>
     `;
     containerEl.appendChild(tile);
   });

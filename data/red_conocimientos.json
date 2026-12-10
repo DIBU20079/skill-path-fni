@@ -32,23 +32,23 @@
     },
     {
       "id": "calculo_1",
-      "nombre": "Cálculo I - MAT 1101",
-      "codigo": "MAT 1101",
+      "nombre": "Cálculo I",
+      "codigo": "NIV-1 · CAL",
       "nivel": 1,
       "etapa": "facultad",
       "area": "matematicas",
       "archivo": "calculo_1.json",
-      "descripcion": "Domina MAT-1101 por Unidades: inecuaciones, dominios, límites, derivación, optimización e integrales."
+      "descripcion": "Domina Cálculo I por Unidades: inecuaciones, dominios, límites, derivación, optimización e integrales."
     },
     {
       "id": "fisica_1",
-      "nombre": "Física I - FIS 1100",
-      "codigo": "FIS 1100",
+      "nombre": "Física I",
+      "codigo": "NIV-1 · FIS",
       "nivel": 1,
       "etapa": "facultad",
       "area": "fisica",
       "archivo": "fisica_1.json",
-      "descripcion": "Domina FIS-1100 por Unidades: vectores, cinemática 1D/2D, dinámica con fricción y poleas, y energía mecánica."
+      "descripcion": "Domina Física I por Unidades: vectores, cinemática 1D/2D, dinámica con fricción y poleas, y energía mecánica."
     }
   ],
   "conexiones": [
@@ -78,7 +78,7 @@
       "destino": "calculo_1",
       "tipo": "prerrequisito",
       "etiqueta": "Base algebraica para dominios, límites y derivadas",
-      "descripcion": "Los límites 0/0, dominios e inecuaciones de MAT 1101 se resuelven con exponentes, factorización, conjugados y tablas de signos.",
+      "descripcion": "Los límites 0/0, dominios e inecuaciones de Cálculo I se resuelven con exponentes, factorización, conjugados y tablas de signos.",
       "temas_clave": [
         {
           "materia_id": "algebra_base",
