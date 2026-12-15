@@ -78,6 +78,7 @@ import {
 import {
   appContext,
   cacheDom,
+  calcularDominioMateria,
   clearSessionLocalState,
   dom,
   ensureConsistentNodeStatesForStage,
@@ -85,6 +86,7 @@ import {
   escapeHtml,
   findMateriaById,
   findSkillGlobal,
+  getActiveCurriculumGroups,
   getActiveMateria,
   getAllCurriculumSkills,
   getAllMaterias,
@@ -186,6 +188,108 @@ function toggleTheme() {
     persist: true,
     refreshCharts: true,
   });
+}
+
+function closeTopbarSubjectMenu() {
+  const menu = dom["topbar-subject-menu"];
+  const btn = dom["btn-topbar-subject"];
+  if (menu) menu.classList.add("d-none");
+  if (btn) btn.setAttribute("aria-expanded", "false");
+}
+
+function renderTopbarSubjectMenu() {
+  const menu = dom["topbar-subject-menu"];
+  if (!menu) return;
+
+  const activeGroups = getActiveCurriculumGroups();
+  menu.innerHTML = "";
+
+  if (activeGroups.length === 0) {
+    menu.innerHTML =
+      '<div class="small text-secondary px-3 py-2">No hay materias disponibles.</div>';
+    return;
+  }
+
+  activeGroups.forEach((group) => {
+    const groupSection = document.createElement("div");
+    groupSection.className = "topbar-subject-group";
+
+    const groupHeader = document.createElement("div");
+    groupHeader.className = "topbar-subject-group-header";
+    groupHeader.innerHTML = `
+      <i class="bi ${escapeHtml(group.icono || "bi-journals")}" aria-hidden="true"></i>
+      <span>${escapeHtml(group.nombre)}</span>
+    `;
+    groupSection.appendChild(groupHeader);
+
+    group.materias.forEach((mat) => {
+      const isCurrent = state.materia_activa === mat.id;
+      const pct = calcularDominioMateria(mat, state);
+      const itemBtn = document.createElement("button");
+      itemBtn.type = "button";
+      itemBtn.className = `topbar-subject-item${isCurrent ? " is-current" : ""}`;
+      itemBtn.setAttribute("role", "menuitem");
+      itemBtn.dataset.materiaId = mat.id;
+      itemBtn.innerHTML = `
+        <span class="topbar-subject-item-name text-truncate">${escapeHtml(mat.nombre)}</span>
+        <span class="topbar-subject-item-meta">
+          <span>${pct}%</span>
+          ${isCurrent ? '<i class="bi bi-check-lg" aria-hidden="true"></i>' : ""}
+        </span>
+      `;
+      itemBtn.addEventListener("click", () => {
+        const matStageKey =
+          mat.etapa || (Number(mat.nivel ?? 0) === 0 ? "pre_u" : "facultad");
+        state.etapa = matStageKey;
+        state.materia_activa = mat.id;
+        appContext.skillsSelectedMateriaId = mat.id;
+        ensureMateriaFirstNodeActive(mat, {
+          markInitiated: Boolean(state.is_tester),
+          persist: false,
+        });
+        if (state.is_tester || isMateriaIniciada(mat.id)) {
+          ensureConsistentNodeStatesForStage(matStageKey, { persist: false });
+        }
+        saveState();
+        closeTopbarSubjectMenu();
+        enterAppSection("camino");
+      });
+      groupSection.appendChild(itemBtn);
+    });
+
+    menu.appendChild(groupSection);
+  });
+
+  const footer = document.createElement("div");
+  footer.className = "topbar-subject-menu-footer";
+  const allBtn = document.createElement("button");
+  allBtn.type = "button";
+  allBtn.className = "topbar-subject-all-btn";
+  allBtn.innerHTML =
+    '<i class="bi bi-grid-fill me-2" aria-hidden="true"></i>Ver todas las materias';
+  allBtn.addEventListener("click", () => {
+    closeTopbarSubjectMenu();
+    appContext.materiasViewMode = "levels";
+    appContext.selectedMateriaGroupId = null;
+    enterAppSection("materias");
+  });
+  footer.appendChild(allBtn);
+  menu.appendChild(footer);
+}
+
+function toggleTopbarSubjectMenu() {
+  const menu = dom["topbar-subject-menu"];
+  const btn = dom["btn-topbar-subject"];
+  if (!menu || !btn) return;
+  const willOpen = menu.classList.contains("d-none");
+  if (willOpen) {
+    closeMascotPopover();
+    renderTopbarSubjectMenu();
+    menu.classList.remove("d-none");
+    btn.setAttribute("aria-expanded", "true");
+  } else {
+    closeTopbarSubjectMenu();
+  }
 }
 
 function refreshActiveSection() {
@@ -637,6 +741,8 @@ async function handleLogoutClick() {
 
   stopDiagnosticTimer();
   destroyKnowledgeNetwork();
+  closeTopbarSubjectMenu();
+  appContext.selectedMateriaGroupId = null;
   appContext.networkSelectedType = null;
   appContext.networkSelectedId = null;
   if (appContext.diagRadarChartInstance) {
@@ -699,13 +805,28 @@ function bindEvents() {
   });
 
   dom["btn-profile-logout"]?.addEventListener("click", handleLogoutClick);
-  dom["btn-topbar-subject"]?.addEventListener("click", () =>
-    enterAppSection("materias")
-  );
+  dom["btn-topbar-subject"]?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleTopbarSubjectMenu();
+  });
+  document.addEventListener("click", (event) => {
+    const anchor = dom["topbar-subject-anchor"];
+    if (!anchor || dom["topbar-subject-menu"]?.classList.contains("d-none")) return;
+    if (!anchor.contains(event.target)) {
+      closeTopbarSubjectMenu();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeTopbarSubjectMenu();
+    }
+  });
 
   const goHome = (event) => {
     event.preventDefault();
+    closeTopbarSubjectMenu();
     if (appContext.currentUser) {
+      appContext.selectedMateriaGroupId = null;
       enterAppSection("materias");
     } else {
       stopDiagnosticTimer();
@@ -718,15 +839,23 @@ function bindEvents() {
   // Barra de navegación de 4 secciones
   document.querySelectorAll(".nav-section-btn[data-section]").forEach((btn) => {
     btn.addEventListener("click", () => {
+      closeTopbarSubjectMenu();
       const section = btn.dataset.section;
+      if (section === "materias") {
+        appContext.selectedMateriaGroupId = null;
+      }
       if (section) enterAppSection(section);
     });
   });
 
-  dom["btn-go-subjects"]?.addEventListener("click", () => enterAppSection("materias"));
-  dom["btn-onboarding-back-subjects"]?.addEventListener("click", () =>
-    enterAppSection("materias")
-  );
+  dom["btn-go-subjects"]?.addEventListener("click", () => {
+    appContext.selectedMateriaGroupId = null;
+    enterAppSection("materias");
+  });
+  dom["btn-onboarding-back-subjects"]?.addEventListener("click", () => {
+    appContext.selectedMateriaGroupId = null;
+    enterAppSection("materias");
+  });
 
   // Inicio de materia nueva: Empezar desde cero vs Hacer Examen de Ubicación
   dom["btn-start-from-scratch"]?.addEventListener("click", () => {

@@ -283,6 +283,7 @@ export const appContext = {
   skillsDB: null,
   activeSection: "materias",
   materiasViewMode: "levels", // "levels" | "network"
+  selectedMateriaGroupId: null, // null = Nivel 1 (Materias Grandes), string = Nivel 2 (Submaterias)
   networkSelectedType: null, // "node" | "edge" | null
   networkSelectedId: null,
   skillsSelectedMateriaId: null,
@@ -915,9 +916,62 @@ export function launchConfetti() {
 
 export function getKnowledgeNetwork() {
   if (!appContext.skillsDB || !appContext.skillsDB.red_conocimientos) {
-    return { nodos: [], conexiones: [] };
+    return { grupos: [], materias: [], conexiones: [] };
   }
   return appContext.skillsDB.red_conocimientos;
+}
+
+export function getCurriculumGroups() {
+  const raw =
+    appContext.skillsDB?.grupos ||
+    appContext.skillsDB?.red_conocimientos?.grupos ||
+    [];
+  if (!Array.isArray(raw)) return [];
+  return [...raw].sort(
+    (a, b) => Number(a.orden ?? 999) - Number(b.orden ?? 999)
+  );
+}
+
+export function getActiveCurriculumGroups() {
+  const allMaterias = getAllMaterias();
+  const grupos = getCurriculumGroups();
+  const grouped = [];
+  const assignedIds = new Set();
+
+  grupos.forEach((grp) => {
+    const subs = allMaterias
+      .filter((m) => m.grupo_id === grp.id)
+      .sort((a, b) => {
+        const oa = Number(a.orden_en_grupo ?? 999);
+        const ob = Number(b.orden_en_grupo ?? 999);
+        if (oa !== ob) return oa - ob;
+        return Number(a.nivel ?? 0) - Number(b.nivel ?? 0);
+      });
+    if (subs.length > 0) {
+      subs.forEach((m) => assignedIds.add(m.id));
+      grouped.push({ ...grp, materias: subs });
+    }
+  });
+
+  const orphanMaterias = allMaterias.filter((m) => !assignedIds.has(m.id));
+  if (orphanMaterias.length > 0) {
+    grouped.push({
+      id: "otras_materias",
+      nombre: "Otras Materias",
+      descripcion: "Rutas adicionales disponibles en el catálogo.",
+      icono: "bi-journals",
+      color: "blue",
+      orden: 999,
+      materias: orphanMaterias,
+    });
+  }
+
+  return grouped;
+}
+
+export function findGroupForMateria(materia) {
+  if (!materia || !materia.grupo_id) return null;
+  return getCurriculumGroups().find((g) => g.id === materia.grupo_id) || null;
 }
 
 export function getAllMaterias() {
@@ -1250,7 +1304,9 @@ export function cacheDom() {
     "sidebar-user-stage",
     "top-navbar",
     "brand-home-link",
+    "topbar-subject-anchor",
     "btn-topbar-subject",
+    "topbar-subject-menu",
     "nav-subject-name",
     "nav-progress-bar",
     "mascot-streak-anchor",
@@ -1358,6 +1414,7 @@ export function cacheDom() {
     "btn-unit-validate-skip",
     "btn-unit-free-practice",
     "view-materias",
+    "materias-kicker",
     "materias-stage-pill",
     "btn-materias-view-network",
     "btn-materias-view-levels",

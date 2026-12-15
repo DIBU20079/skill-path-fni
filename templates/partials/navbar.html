@@ -54,16 +54,27 @@
               <i class="bi bi-compass-fill"></i>
             </span>
           </a>
-          <button
-            type="button"
-            id="btn-topbar-subject"
-            class="subject-pill subject-pill-btn text-truncate"
-            title="Cambiar materia activa"
-          >
-            <span aria-hidden="true">📘</span>
-            <span id="nav-subject-name" class="text-truncate">Álgebra de Supervivencia</span>
-            <span class="subject-caret" aria-hidden="true">▾</span>
-          </button>
+          <div id="topbar-subject-anchor" class="topbar-subject-anchor min-w-0">
+            <button
+              type="button"
+              id="btn-topbar-subject"
+              class="subject-pill subject-pill-btn text-truncate"
+              aria-expanded="false"
+              aria-haspopup="menu"
+              aria-controls="topbar-subject-menu"
+              title="Cambiar materia activa"
+            >
+              <span aria-hidden="true">📘</span>
+              <span id="nav-subject-name" class="text-truncate">Álgebra de Supervivencia</span>
+              <span class="subject-caret" aria-hidden="true">▾</span>
+            </button>
+            <div
+              id="topbar-subject-menu"
+              class="topbar-subject-menu d-none"
+              role="menu"
+              aria-label="Selector rápido de materias"
+            ></div>
+          </div>
         </div>
 
         <div class="topbar-actions-group flex-nowrap">

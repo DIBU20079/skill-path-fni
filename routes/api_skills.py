@@ -1,4 +1,4 @@
-"""Endpoints de lectura dinámica del currículo unificado (5 materias) y Red de Conocimientos."""
+"""Endpoints de lectura dinámica del currículo unificado y Red de Conocimientos."""
 
 from __future__ import annotations
 
@@ -132,6 +132,35 @@ def _normalizar_materia(mat: dict[str, Any]) -> dict[str, Any]:
     return mat_copy
 
 
+def _normalizar_grupos(red_raw: dict[str, Any]) -> list[dict[str, Any]]:
+    """Normaliza y ordena el arreglo raíz `grupos` de la red de conocimientos."""
+    grupos_norm: list[dict[str, Any]] = []
+    vistos: set[str] = set()
+    for idx, grp in enumerate(red_raw.get("grupos") or [], start=1):
+        if not isinstance(grp, dict):
+            continue
+        grp_id = str(grp.get("id") or "").strip()
+        if not grp_id or grp_id in vistos:
+            continue
+        vistos.add(grp_id)
+        try:
+            orden = int(grp.get("orden", idx))
+        except (TypeError, ValueError):
+            orden = idx
+        grupos_norm.append(
+            {
+                "id": grp_id,
+                "nombre": str(grp.get("nombre") or grp_id).strip(),
+                "descripcion": str(grp.get("descripcion") or "").strip(),
+                "icono": str(grp.get("icono") or "bi-journals").strip(),
+                "color": str(grp.get("color") or "blue").strip(),
+                "orden": orden,
+            }
+        )
+    grupos_norm.sort(key=lambda g: (g["orden"], g["id"]))
+    return grupos_norm
+
+
 def _cargar_catalogo_materias(red_data: dict[str, Any]) -> list[dict[str, Any]]:
     """Carga dinámicamente todos los archivos JSON en `data/materias/` siguiendo el orden de la red."""
     if not MATERIAS_DIR.exists():
@@ -150,6 +179,15 @@ def _cargar_catalogo_materias(red_data: dict[str, Any]) -> list[dict[str, Any]]:
             mat_id = str(mat_norm.get("id") or entry.get("id") or "").strip()
             if mat_id:
                 mat_norm["id"] = mat_id
+                grupo_id = str(entry.get("grupo_id") or mat_norm.get("grupo_id") or "").strip()
+                if grupo_id:
+                    mat_norm["grupo_id"] = grupo_id
+                orden_en_grupo = entry.get("orden_en_grupo", mat_norm.get("orden_en_grupo"))
+                if orden_en_grupo is not None:
+                    try:
+                        mat_norm["orden_en_grupo"] = int(orden_en_grupo)
+                    except (TypeError, ValueError):
+                        pass
                 por_id[mat_id] = mat_norm
                 orden_preferido.append(mat_id)
 
@@ -169,6 +207,7 @@ def _cargar_catalogo_materias(red_data: dict[str, Any]) -> list[dict[str, Any]]:
 def cargar_skills_combinados() -> dict[str, Any]:
     """Lee `data/red_conocimientos.json` y `data/materias/*.json` devolviendo el catálogo unificado."""
     red_raw = _leer_json(RED_PATH)
+    grupos = _normalizar_grupos(red_raw)
     materias = _cargar_catalogo_materias(red_raw)
     mat_ids_activos = {m["id"] for m in materias}
 
@@ -180,6 +219,8 @@ def cargar_skills_combinados() -> dict[str, Any]:
             "nivel": m["nivel"],
             "etapa": m["etapa"],
             "area": m.get("area", "matematicas"),
+            "grupo_id": m.get("grupo_id", ""),
+            "orden_en_grupo": m.get("orden_en_grupo"),
             "descripcion": m.get("descripcion", ""),
         }
         for m in materias
@@ -198,8 +239,10 @@ def cargar_skills_combinados() -> dict[str, Any]:
     facultad_materias = [m for m in materias if int(m.get("nivel", 0)) >= 1]
 
     return {
+        "grupos": grupos,
         "materias": materias,
         "red_conocimientos": {
+            "grupos": grupos,
             "materias": red_materias,
             "conexiones": conexiones_norm,
         },

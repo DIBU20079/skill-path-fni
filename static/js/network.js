@@ -8,6 +8,7 @@ import {
   dom,
   errorMatchesMateria,
   escapeHtml,
+  findGroupForMateria,
   findMateriaById,
   findSkillGlobal,
   getAllMaterias,
@@ -72,6 +73,8 @@ function getMateriaVisualStatus(mat) {
 
 function getShortNetworkTitle(mat) {
   const map = {
+    aritmetica_inicial: "Aritmética\nInicial",
+    aritmetica: "Aritmética",
     algebra_base: "Álgebra de\nSupervivencia",
     trigonometria: "Trigonometría\nAplicada",
     geometria_analitica: "Geometría\nAnalítica",
@@ -457,9 +460,14 @@ export function renderNodeInspector(matId) {
     dom["inspector-title"].textContent = mat.nombre;
   }
   if (dom["inspector-badges"]) {
+    const group = findGroupForMateria(mat);
     const areaLabel = mat.area === "fisica" ? "⚛️ Física" : "📐 Matemáticas";
     const nivelLabel = mat.nivel === 0 ? "Nivel 0 · Fundamentos" : "Nivel 1 · Ciencias Básicas";
+    const groupBadge = group
+      ? `<span class="badge rounded-pill text-bg-light border text-primary"><i class="bi ${escapeHtml(group.icono || "bi-journals")} me-1" aria-hidden="true"></i>${escapeHtml(group.nombre)}</span>`
+      : "";
     dom["inspector-badges"].innerHTML = `
+      ${groupBadge}
       <span class="badge rounded-pill text-bg-light border text-dark">${escapeHtml(nivelLabel)}</span>
       <span class="badge rounded-pill text-bg-light border text-secondary">${escapeHtml(areaLabel)}</span>
       <span class="badge rounded-pill ${vis.badgeClass}">${escapeHtml(vis.label)}</span>
