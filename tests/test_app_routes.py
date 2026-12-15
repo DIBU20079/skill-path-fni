@@ -630,6 +630,8 @@ def test_vista_materias_dos_niveles_y_selector_agrupado(client) -> None:
     network_js = (root_dir / "static" / "js" / "network.js").read_text(encoding="utf-8")
     mapa_md = root_dir / "docs" / "MAPA_CURRICULAR.md"
 
+    skilltree_css = (root_dir / "static" / "css" / "skilltree.css").read_text(encoding="utf-8")
+
     assert "onclick=" not in materias_html.lower()
     assert "onclick=" not in navbar_html.lower()
     assert 'id="topbar-subject-menu"' in navbar_html
@@ -637,6 +639,12 @@ def test_vista_materias_dos_niveles_y_selector_agrupado(client) -> None:
     assert "renderMateriasGroupsOverview" in skilltree_js
     assert "renderMateriaGroupDetail" in skilltree_js
     assert "Volver a materias" in skilltree_js
+    assert "subject-group-detail-topbar" in skilltree_js
+    assert "subject-group-context-panel" in skilltree_js
+    assert "subject-group-routes-divider" in skilltree_js
+    assert "onboarding-topic-chip" in skilltree_js
+    assert ".subject-group-context-panel {" in skilltree_css
+    assert ".onboarding-topic-chip," in skilltree_css
     assert "renderTopbarSubjectMenu" in main_js
     assert "findGroupForMateria" in network_js
     assert mapa_md.exists()
