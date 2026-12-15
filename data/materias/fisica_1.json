@@ -39,8 +39,8 @@
       "descripcion": "Diagramas de cuerpo libre en planos inclinados, rozamiento, poleas y fuerza centrípeta.",
       "bases_requeridas": [
         {
-          "id": "alg_05_despejes_formulas",
-          "nombre": "Despeje de Fórmulas Físicas y Variables Restringidas"
+          "id": "alg1_lenguaje_evaluacion",
+          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
         },
         {
           "id": "trig_02_ley_senos_cosenos",
@@ -74,12 +74,12 @@
       "descripcion": "Teorema trabajo-energía, conservación mecánica y pérdidas por fricción.",
       "bases_requeridas": [
         {
-          "id": "alg_05_despejes_formulas",
-          "nombre": "Despeje de Fórmulas Físicas y Variables Restringidas"
+          "id": "alg1_lenguaje_evaluacion",
+          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
         },
         {
-          "id": "alg_02_signos_jerarquia",
-          "nombre": "Jerarquía de Operaciones, Signos y Radicales Anidados"
+          "id": "alg1_terminos_semejantes",
+          "nombre": "Términos Semejantes y Signos de Agrupación"
         },
         {
           "id": "fac_fis_01_vectores",

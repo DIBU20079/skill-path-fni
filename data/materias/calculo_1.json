@@ -15,12 +15,12 @@
       "descripcion": "Inecuaciones, valor absoluto, composición de funciones y dominio máximo real.",
       "bases_requeridas": [
         {
-          "id": "alg_06_inecuaciones_validez",
-          "nombre": "Valor Absoluto, Inecuaciones y Conjuntos de Validez"
+          "id": "alg1_frac_simplificacion",
+          "nombre": "Dominio y Simplificación de Fracciones"
         },
         {
-          "id": "alg_01_potencias_raices",
-          "nombre": "Leyes de Exponentes, Potencias Negativas y Radicales"
+          "id": "alg1_leyes_exponentes",
+          "nombre": "Leyes de Exponentes Enteros"
         }
       ],
       "nodos_ids": [
@@ -34,8 +34,8 @@
       "descripcion": "Indeterminaciones 0/0 e infinito, límites trigonométricos, continuidad y asíntotas.",
       "bases_requeridas": [
         {
-          "id": "alg_04_fracciones_racionalizacion",
-          "nombre": "Fracciones Complejas, Cancelación Válida y Racionalización"
+          "id": "alg1_radicales_algebraicos",
+          "nombre": "Radicales Algebraicos y Racionalización"
         },
         {
           "id": "trig_03_identidades_pitagoricas",
@@ -102,8 +102,8 @@
           "nombre": "Ángulo Compuesto, Doble y Mitad"
         },
         {
-          "id": "alg_03_factorizacion_notables",
-          "nombre": "Factorización y Productos Notables (Fórmulas Inversas)"
+          "id": "alg1_factor_trinomios",
+          "nombre": "Factorización de Trinomios"
         },
         {
           "id": "fac_cal_02_limites_alg",

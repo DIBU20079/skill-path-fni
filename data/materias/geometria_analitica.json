@@ -15,8 +15,8 @@
       "descripcion": "Coordenadas, distancia punto-recta, paralelismo/perpendicularidad y forma punto-pendiente para rectas tangentes y normales.",
       "bases_requeridas": [
         {
-          "id": "alg_05_despejes_formulas",
-          "nombre": "Despeje de Fórmulas Físicas y Variables Restringidas"
+          "id": "alg1_lenguaje_evaluacion",
+          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
         },
         {
           "id": "trig_01_razones_circulo",
@@ -34,8 +34,8 @@
       "descripcion": "Circunferencia, parábola, elipse e hipérbola mediante completación de cuadrados e interpretación geométrica.",
       "bases_requeridas": [
         {
-          "id": "alg_03_factorizacion_notables",
-          "nombre": "Factorización y Productos Notables (Fórmulas Inversas)"
+          "id": "alg1_factor_trinomios",
+          "nombre": "Factorización de Trinomios"
         },
         {
           "id": "geo_01_plano_distancias",
