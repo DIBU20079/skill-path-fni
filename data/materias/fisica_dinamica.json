@@ -1,0 +1,1690 @@
+{
+  "id": "fisica_dinamica",
+  "nombre": "Física II: Dinámica, Energía y Rotación",
+  "codigo": "NIV-2 · FIS2",
+  "nivel": 2,
+  "etapa": "facultad",
+  "area": "fisica",
+  "icono": "bi-gear-wide-connected",
+  "color": "amber",
+  "descripcion": "Domina la mecánica clásica completa: leyes de Newton, fricción, poleas y dinámica circular, trabajo, energía y potencia, impulso, colisiones 1D/2D, equilibrio estático con torque, momento de inercia, rodadura y momento angular.",
+  "unidades": [
+    {
+      "id": "fis2_u1",
+      "titulo": "Unidad 1: Leyes de Newton y Dinámica",
+      "descripcion": "Leyes de Newton y diagramas de cuerpo libre, fricción estática y cinética en planos inclinados, sistemas de poleas y dinámica circular.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_vectores_componentes",
+          "nombre": "Vectores y Componentes Rectangulares"
+        },
+        {
+          "id": "fis1_mruv_ecuaciones",
+          "nombre": "Ecuaciones del MRUV y Encuentro"
+        },
+        {
+          "id": "fis1_mcu_angular",
+          "nombre": "Movimiento Circular Uniforme (MCU)"
+        }
+      ],
+      "nodos_ids": [
+        "fis2_leyes_newton_dcl",
+        "fis2_friccion_planos_inclinados",
+        "fis2_sistemas_poleas_dinamica_circular"
+      ]
+    },
+    {
+      "id": "fis2_u2",
+      "titulo": "Unidad 2: Trabajo, Energía y Potencia",
+      "descripcion": "Trabajo de fuerzas constantes y resortes, potencia mecánica, teorema trabajo-energía cinética, energías potenciales y conservación con fricción.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_productos_vectoriales",
+          "nombre": "Producto Escalar y Producto Vectorial"
+        },
+        {
+          "id": "fis2_leyes_newton_dcl",
+          "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre"
+        },
+        {
+          "id": "fis2_friccion_planos_inclinados",
+          "nombre": "Fricción y Planos Inclinados"
+        }
+      ],
+      "nodos_ids": [
+        "fis2_trabajo_potencia",
+        "fis2_energia_cinetica_potencial",
+        "fis2_conservacion_energia"
+      ]
+    },
+    {
+      "id": "fis2_u3",
+      "titulo": "Unidad 3: Impulso, Momento Lineal y Choques",
+      "descripcion": "Impulso y momento lineal, gráficas F-t, colisiones elásticas e inelásticas en 1D, péndulo balístico, centro de masa y choques en 2D.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_suma_analitica_unitarios",
+          "nombre": "Suma Analítica y Vectores Unitarios 2D/3D"
+        },
+        {
+          "id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        },
+        {
+          "id": "alg2_sistemas_2x2_metodos",
+          "nombre": "Sistemas Lineales 2x2 y Clasificación"
+        }
+      ],
+      "nodos_ids": [
+        "fis2_impulso_momento_lineal",
+        "fis2_choques_1d",
+        "fis2_choques_2d_centro_masa"
+      ]
+    },
+    {
+      "id": "fis2_u4",
+      "titulo": "Unidad 4: Equilibrio Estático y Torque",
+      "descripcion": "Momento de torsión y brazo de palanca, primera y segunda condición de equilibrio estático, vigas con apoyos y escaleras con fricción.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_productos_vectoriales",
+          "nombre": "Producto Escalar y Producto Vectorial"
+        },
+        {
+          "id": "trig_razones_rectangulo",
+          "nombre": "Razones en Triángulo Rectángulo"
+        },
+        {
+          "id": "fis2_leyes_newton_dcl",
+          "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre"
+        }
+      ],
+      "nodos_ids": [
+        "fis2_torque_brazo_palanca",
+        "fis2_equilibrio_cuerpo_rigido",
+        "fis2_vigas_escaleras_estatica"
+      ]
+    },
+    {
+      "id": "fis2_u5",
+      "titulo": "Unidad 5: Dinámica Rotacional y Momento Angular",
+      "descripcion": "Momento de inercia y teorema de ejes paralelos, segunda ley rotacional, rodadura sin deslizamiento y conservación del momento angular.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_mcuv_aceleracion_total",
+          "nombre": "MCUV y Aceleración Total"
+        },
+        {
+          "id": "fis2_torque_brazo_palanca",
+          "nombre": "Torque y Brazo de Palanca"
+        },
+        {
+          "id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        }
+      ],
+      "nodos_ids": [
+        "fis2_momento_inercia",
+        "fis2_segunda_ley_rotacional_rodadura",
+        "fis2_momento_angular"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "fis2_leyes_newton_dcl",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 1: Leyes de Newton y Dinámica",
+      "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre",
+      "area": "Dinámica",
+      "prerrequisito_id": null,
+      "xp": 95,
+      "tip_auxiliar": "La fuerza normal $N$ NO siempre es igual a $mg$: despeja $N$ siempre de $\\sum F_y = 0$ después de incluir todas las fuerzas verticales (como componentes de tensiones o empujes inclinados).",
+      "guia_aprendizaje": {
+        "idea_clave": "La primera ley define el equilibrio ($\\sum \\vec{F} = 0$); la segunda relaciona fuerza neta con aceleración ($\\sum \\vec{F} = m\\vec{a}$); la tercera indica que las fuerzas de acción y reacción actúan sobre cuerpos DISTINTOS. Un Diagrama de Cuerpo Libre (DCL) aísla un solo cuerpo mostrando únicamente las fuerzas externas que actúan sobre él.",
+        "formulas": [
+          {
+            "nombre": "Segunda Ley de Newton por componentes",
+            "latex": "$$\\sum F_x = m a_x, \\qquad \\sum F_y = m a_y$$"
+          },
+          {
+            "nombre": "Peso",
+            "latex": "$$W = mg \\quad (g \\approx 9.8\\text{ m/s}^2)$$"
+          }
+        ],
+        "receta": [
+          "1. Aísla el cuerpo de interés y dibuja en su DCL el peso ($mg$ vertical abajo), normal ($\\perp$ a la superficie) y tensiones/empujes.",
+          "2. Elige el eje $+x$ en la dirección de la aceleración y descompón las fuerzas oblicuas.",
+          "3. Aplica $\\sum F_x = ma$ y $\\sum F_y = 0$ (si no despega ni se hunde) para hallar $N$ y $a$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un bloque de $10\\text{ kg}$ sobre una mesa horizontal lisa es jalado por una fuerza de $50\\text{ N}$ dirigida a $37^\\circ$ sobre la horizontal ($\\cos 37^\\circ = 0.8, \\sin 37^\\circ = 0.6, g = 10\\text{ m/s}^2$). Halla la normal $N$ y la aceleración $a$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Descomponer la fuerza aplicada",
+              "expresion": "$$F_x = 50\\cos 37^\\circ = 40\\text{ N}, \\qquad F_y = 50\\sin 37^\\circ = 30\\text{ N}$$",
+              "explicacion": "La componente $F_y$ tira hacia arriba ayudando a sostener el bloque."
+            },
+            {
+              "titulo": "Paso 2: Equilibrio vertical ($\\sum F_y = 0$)",
+              "expresion": "$$N + F_y - mg = 0 \\implies N = 10(10) - 30 = 70\\text{ N}$$",
+              "explicacion": "La normal resulta menor que el peso ($100\\text{ N}$)."
+            },
+            {
+              "titulo": "Paso 3: Segunda ley en el eje horizontal",
+              "expresion": "$$\\sum F_x = m a \\implies 40 = 10 a \\implies a = 4\\text{ m/s}^2$$",
+              "explicacion": "Solo $F_x$ produce aceleración horizontal."
+            }
+          ],
+          "resultado_final": "$$N = 70\\text{ N}; \\qquad a = 4\\text{ m/s}^2$$"
+        },
+        "trampas_examen": [
+          "Asumir automáticamente $N = mg = 100\\text{ N}$ olvidando que $F_y$ reduce la normal.",
+          "Dibujar $m\\vec{a}$ en el DCL como si fuera una fuerza física adicional."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fuerza normal con empuje hacia abajo",
+        "enunciado_latex": "Un bloque de $5\\text{ kg}$ reposa sobre una mesa horizontal ($g = 10\\text{ m/s}^2$) mientras se le presiona verticalmente hacia abajo con una fuerza de $20\\text{ N}$. ¿Cuál es la magnitud de la fuerza normal $N$?",
+        "opciones": [
+          "$70\\text{ N}$",
+          "$50\\text{ N}$",
+          "$30\\text{ N}$",
+          "$20\\text{ N}$"
+        ],
+        "respuesta_correcta": "$70\\text{ N}$",
+        "explicacion": "De $\\sum F_y = N - mg - 20 = 0$, se obtiene $N = 50 + 20 = 70\\text{ N}$."
+      },
+      "paso2_practica": {
+        "titulo": "Tensión en elevador acelerado",
+        "enunciado_latex": "Un elevador de $400\\text{ kg}$ sube acelerando a $2\\text{ m/s}^2$ ($g = 10\\text{ m/s}^2$). ¿Cuál es la tensión del cable en $\\text{N}$?",
+        "respuesta_correcta": "4800",
+        "respuestas_aceptadas": [
+          "4800",
+          "4800 N"
+        ],
+        "pista": "$T - mg = ma \\implies T = m(g + a) = 400(10 + 2)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: DCL y tensión oblicua",
+        "enunciado_latex": "Un semáforo de $12\\text{ kg}$ cuelga en equilibrio de dos cables simétricos que forman $30^\\circ$ por debajo del techo horizontal ($g = 10\\text{ m/s}^2$). Dibuja el DCL del nudo y calcula la tensión $T$ en cada cable.",
+        "prerrequisito_evaluado": "Descomposición vectorial y equilibrio",
+        "instrucciones": "Plantea $\\sum F_x = 0$ (simetría $T_1 = T_2 = T$) y $\\sum F_y = 2T\\sin 30^\\circ - mg = 0$."
+      }
+    },
+    {
+      "id": "fis2_friccion_planos_inclinados",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 1: Leyes de Newton y Dinámica",
+      "nombre": "Fricción y Planos Inclinados",
+      "area": "Dinámica",
+      "prerrequisito_id": "fis2_leyes_newton_dcl",
+      "xp": 110,
+      "tip_auxiliar": "En un plano inclinado de ángulo $\\theta$, descompón el peso: $mg\\sin\\theta$ es paralelo al plano (hacia abajo) y $mg\\cos\\theta$ es perpendicular al plano. Además, $f_s \\le \\mu_s N$ es un tope máximo, no siempre el valor real en reposo.",
+      "guia_aprendizaje": {
+        "idea_clave": "La fricción estática $f_s$ se ajusta para impedir el deslizamiento hasta un límite máximo $f_{s,\\max} = \\mu_s N$. Si la fuerza impulsora supera ese límite, el cuerpo desliza y actúa la fricción cinética $f_k = \\mu_k N$. En planos inclinados rotamos los ejes: $+x$ paralelo al plano y $+y$ perpendicular.",
+        "formulas": [
+          {
+            "nombre": "Fricción estática máxima y cinética",
+            "latex": "$$f_s \\le \\mu_s N, \\qquad f_k = \\mu_k N$$"
+          },
+          {
+            "nombre": "Componentes del peso en plano inclinado ($\\theta$)",
+            "latex": "$$W_{\\parallel} = mg\\sin\\theta, \\qquad W_{\\perp} = mg\\cos\\theta$$"
+          }
+        ],
+        "receta": [
+          "1. Rota el sistema de ejes para que el movimiento ocurra sobre el eje $x$ (así $a_y = 0$).",
+          "2. Halla $N$ desde $\\sum F_y = 0$ (en un plano inclinado sin otras fuerzas normales, $N = mg\\cos\\theta$).",
+          "3. Compara la fuerza impulsora con $f_{s,\\max} = \\mu_s N$ antes de usar $f_k = \\mu_k N$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un bloque de $5\\text{ kg}$ desliza hacia abajo por un plano inclinado a $37^\\circ$ ($\\sin 37^\\circ = 0.6, \\cos 37^\\circ = 0.8, g = 10\\text{ m/s}^2$) con $\\mu_k = 0.25$. Calcula su aceleración.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la normal $N$",
+              "expresion": "$$N = mg\\cos 37^\\circ = 5(10)(0.8) = 40\\text{ N}$$",
+              "explicacion": "No hay aceleración perpendicular al plano."
+            },
+            {
+              "titulo": "Paso 2: Calcular fricción cinética $f_k$",
+              "expresion": "$$f_k = \\mu_k N = 0.25(40) = 10\\text{ N}$$",
+              "explicacion": "La fricción apunta plano arriba, opuesta al deslizamiento."
+            },
+            {
+              "titulo": "Paso 3: Segunda ley paralelo al plano",
+              "expresion": "$$mg\\sin 37^\\circ - f_k = ma \\implies 5(10)(0.6) - 10 = 5a \\implies 20 = 5a \\implies a = 4\\text{ m/s}^2$$",
+              "explicacion": "La componente del peso $30\\text{ N}$ supera a $f_k = 10\\text{ N}$."
+            }
+          ],
+          "resultado_final": "$$a = 4\\text{ m/s}^2$$"
+        },
+        "trampas_examen": [
+          "Usar $N = mg$ en un plano inclinado olvidando el factor $\\cos\\theta$.",
+          "Calcular $f_s = \\mu_s N$ cuando un bloque está en reposo bajo una fuerza menor que $f_{s,\\max}$ (en reposo, $f_s$ iguala exactamente a la fuerza aplicada)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fricción estática real vs. máxima",
+        "enunciado_latex": "Un cajón de $10\\text{ kg}$ reposa sobre un piso horizontal ($\\mu_s = 0.5, \\mu_k = 0.3, g = 10\\text{ m/s}^2$). Se le aplica una fuerza horizontal de $35\\text{ N}$. ¿Cuánto vale la fuerza de fricción?",
+        "opciones": [
+          "$35\\text{ N}$ (permanece en reposo)",
+          "$50\\text{ N}$ (es $\\mu_s N$)",
+          "$30\\text{ N}$ (es $\\mu_k N$)",
+          "$15\\text{ N}$"
+        ],
+        "respuesta_correcta": "$35\\text{ N}$ (permanece en reposo)",
+        "explicacion": "Como $f_{s,\\max} = 0.5(100) = 50\\text{ N} > 35\\text{ N}$, el cajón no se mueve y la fricción estática equilibra exactamente los $35\\text{ N}$."
+      },
+      "paso2_practica": {
+        "titulo": "Aceleración en plano inclinado liso",
+        "enunciado_latex": "Un bloque desliza sin fricción por una rampa inclinada $30^\\circ$ ($g = 10\\text{ m/s}^2$). ¿Cuál es su aceleración en $\\text{m/s}^2$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5",
+          "5 m/s^2"
+        ],
+        "pista": "$a = g\\sin 30^\\circ$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Subida por plano inclinado con fricción",
+        "enunciado_latex": "Un bloque de $4\\text{ kg}$ es empujado hacia arriba de un plano inclinado $37^\\circ$ mediante una fuerza paralela al plano de $50\\text{ N}$ ($\\mu_k = 0.5, g = 10\\text{ m/s}^2$). Dibuja el DCL indicando el sentido de $f_k$ y calcula la aceleración del bloque.",
+        "prerrequisito_evaluado": "DCL y descomposición de fuerzas",
+        "instrucciones": "Al subir, tanto $mg\\sin 37^\\circ$ como $f_k$ apuntan hacia abajo del plano; halla $N$, $f_k$ y despeja $a$."
+      }
+    },
+    {
+      "id": "fis2_sistemas_poleas_dinamica_circular",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 1: Leyes de Newton y Dinámica",
+      "nombre": "Poleas, Cuerpos Conectados y Dinámica Circular",
+      "area": "Dinámica",
+      "prerrequisito_id": "fis2_friccion_planos_inclinados",
+      "xp": 115,
+      "tip_auxiliar": "La fuerza centrípeta NO es una fuerza nueva en el DCL: es la RESULTANTE de las fuerzas reales (tensión, normal, fricción o peso) apuntando hacia el centro del círculo.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando dos bloques están unidos por una cuerda inextensible sobre una polea ideal, comparten la misma magnitud de aceleración $a$ y la misma tensión $T$. En el movimiento circular, la segunda ley de Newton en la dirección radial exige $\\sum F_{\\text{centro}} = m a_c = \\frac{mv^2}{r}$.",
+        "formulas": [
+          {
+            "nombre": "Máquina de Atwood ($m_2 > m_1$)",
+            "latex": "$$a = \\frac{(m_2 - m_1)g}{m_1 + m_2}, \\qquad T = \\frac{2m_1 m_2 g}{m_1 + m_2}$$"
+          },
+          {
+            "nombre": "Segunda ley radial (dinámica circular)",
+            "latex": "$$\\sum F_{\\text{hacia el centro}} = m\\frac{v^2}{r} = m\\omega^2 r$$"
+          }
+        ],
+        "receta": [
+          "1. En sistemas conectados, haz un DCL separado por cada masa con un sentido de movimiento positivo coherente y suma las ecuaciones para cancelar $T$.",
+          "2. En dinámica circular, dibuja solo fuerzas físicas reales (peso, normal, tensión, fricción).",
+          "3. Plantea $\\sum F_y = 0$ (si el círculo es horizontal) y $\\sum F_{\\text{radial}} = m v^2 / r$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un bloque de $3\\text{ kg}$ sobre una mesa horizontal lisa está unido por una cuerda sobre una polea ideal a otro bloque colgante de $2\\text{ kg}$ ($g = 10\\text{ m/s}^2$). Halla la aceleración $a$ y la tensión $T$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Ecuación para el bloque sobre la mesa ($3\\text{ kg}$)",
+              "expresion": "$$T = 3a$$",
+              "explicacion": "Sin fricción, la única fuerza horizontal es la tensión $T$."
+            },
+            {
+              "titulo": "Paso 2: Ecuación para el bloque colgante ($2\\text{ kg}$)",
+              "expresion": "$$m_2 g - T = m_2 a \\implies 20 - T = 2a$$",
+              "explicacion": "El peso $20\\text{ N}$ tira hacia abajo y $T$ hacia arriba."
+            },
+            {
+              "titulo": "Paso 3: Sumar ecuaciones para hallar $a$ y $T$",
+              "expresion": "$$20 = 5a \\implies a = 4\\text{ m/s}^2; \\qquad T = 3(4) = 12\\text{ N}$$",
+              "explicacion": "La tensión ($12\\text{ N}$) es menor que el peso colgante ($20\\text{ N}$)."
+            }
+          ],
+          "resultado_final": "$$a = 4\\text{ m/s}^2; \\qquad T = 12\\text{ N}$$"
+        },
+        "trampas_examen": [
+          "Igualar la tensión $T$ al peso colgante $m_2 g$ cuando el sistema está acelerando ($T = m_2 g$ solo vale en equilibrio).",
+          "Incluir '$F_c$' como fuerza extra en el DCL además de la tensión o fricción que la produce."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Curva plana con fricción estática",
+        "enunciado_latex": "Un automóvil toma una curva horizontal plana de radio $r = 40\\text{ m}$ sin derrapar. Si $\\mu_s = 0.4$ y $g = 10\\text{ m/s}^2$, ¿cuál es la rapidez máxima posible?",
+        "opciones": [
+          "$\\sqrt{160}\\text{ m/s}$ ($4\\sqrt{10}\\text{ m/s}$)",
+          "$16\\text{ m/s}$",
+          "$40\\text{ m/s}$",
+          "$4\\text{ m/s}$"
+        ],
+        "respuesta_correcta": "$\\sqrt{160}\\text{ m/s}$ ($4\\sqrt{10}\\text{ m/s}$)",
+        "explicacion": "La fricción estática provee la fuerza centrípeta: $\\mu_s m g = m\\frac{v^2}{r} \\implies v = \\sqrt{\\mu_s g r} = \\sqrt{0.4(10)(40)} = \\sqrt{160}\\text{ m/s}$."
+      },
+      "paso2_practica": {
+        "titulo": "Máquina de Atwood",
+        "enunciado_latex": "En una máquina de Atwood cuelgan masas de $6\\text{ kg}$ y $4\\text{ kg}$ ($g = 10\\text{ m/s}^2$). ¿Cuál es la magnitud de la aceleración del sistema en $\\text{m/s}^2$?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2 m/s^2"
+        ],
+        "pista": "$a = \\frac{(6 - 4)(10)}{6 + 4}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Péndulo cónico o rizo vertical",
+        "enunciado_latex": "Una esfera de $2\\text{ kg}$ atada a una cuerda de $1\\text{ m}$ gira en un plano vertical ($g = 10\\text{ m/s}^2$). Calcula: (a) la tensión en el punto más bajo si $v = 5\\text{ m/s}$, y (b) la rapidez mínima en el punto más alto para que la cuerda no pierda tensión ($T = 0$).",
+        "prerrequisito_evaluado": "MCU y segunda ley de Newton",
+        "instrucciones": "En el fondo $T - mg = mv^2/r$; en la cima $T + mg = mv^2/r$ con $T = 0$."
+      }
+    },
+    {
+      "id": "fis2_trabajo_potencia",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "89%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 2: Trabajo, Energía y Potencia",
+      "nombre": "Trabajo Mecánico, Resortes y Potencia",
+      "area": "Trabajo y Energía",
+      "prerrequisito_id": "fis2_sistemas_poleas_dinamica_circular",
+      "xp": 100,
+      "tip_auxiliar": "Una fuerza perpendicular al desplazamiento ($\\theta = 90^\\circ$, como la normal en superficie plana o la fuerza centrípeta) realiza TRABAJO CERO.",
+      "guia_aprendizaje": {
+        "idea_clave": "El trabajo mecánico $W = Fd\\cos\\theta$ (en Joules, $\\text{J}$) mide la transferencia de energía mediante una fuerza constante a lo largo de un desplazamiento. Para fuerzas variables como un resorte ($F = kx$), el trabajo equivale al área bajo la gráfica $F$-$x$. La potencia $P$ mide qué tan rápido se realiza ese trabajo (en Watts, $\\text{W}$).",
+        "formulas": [
+          {
+            "nombre": "Trabajo de fuerza constante y resorte",
+            "latex": "$$W = F d \\cos\\theta = \\vec{F}\\cdot\\vec{d}, \\qquad W_{\\text{resorte}} = \\pm\\frac{1}{2}k x^2$$"
+          },
+          {
+            "nombre": "Potencia media e instantánea",
+            "latex": "$$P = \\frac{W}{\\Delta t} = \\vec{F}\\cdot\\vec{v} = F v \\cos\\theta$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica el ángulo $\\theta$ entre $\\vec{F}$ y el vector desplazamiento $\\vec{d}$ (si se opone, $\\theta = 180^\\circ$ y $W < 0$).",
+          "2. Si la fuerza varía linealmente en una gráfica $F$-$x$, calcula el área del triángulo o trapecio.",
+          "3. Para potencia con velocidad constante, usa $P = Fv\\cos\\theta$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una fuerza de $30\\text{ N}$ arrastra un bloque $5\\text{ m}$ en línea recta formando $60^\\circ$ con el desplazamiento durante $3\\text{ s}$. Calcula el trabajo realizado y la potencia media.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el trabajo $W$",
+              "expresion": "$$W = F d \\cos\\theta = (30)(5)\\cos 60^\\circ = 150(0.5) = 75\\text{ J}$$",
+              "explicacion": "Solo la componente paralela al desplazamiento realiza trabajo."
+            },
+            {
+              "titulo": "Paso 2: Calcular la potencia media $P$",
+              "expresion": "$$P = \\frac{W}{\\Delta t} = \\frac{75\\text{ J}}{3\\text{ s}} = 25\\text{ W}$$",
+              "explicacion": "Dividimos el trabajo en Joules entre el tiempo en segundos."
+            }
+          ],
+          "resultado_final": "$$W = 75\\text{ J}; \\qquad P = 25\\text{ W}$$"
+        },
+        "trampas_examen": [
+          "Olvidar el signo negativo cuando la fricción realiza trabajo ($\\cos 180^\\circ = -1$).",
+          "Multiplicar $F\\cdot x$ para un resorte en lugar de $\\frac{1}{2}kx^2$ (la fuerza del resorte no es constante)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Trabajo nulo de fuerzas perpendiculares",
+        "enunciado_latex": "Un bloque de $4\\text{ kg}$ desliza $10\\text{ m}$ sobre una mesa horizontal rugosa. ¿Cuánto trabajo realiza la fuerza normal $N$ sobre el bloque?",
+        "opciones": [
+          "$0\\text{ J}$",
+          "$400\\text{ J}$",
+          "$-400\\text{ J}$",
+          "$40\\text{ J}$"
+        ],
+        "respuesta_correcta": "$0\\text{ J}$",
+        "explicacion": "La normal forma $90^\\circ$ con el desplazamiento horizontal y $\\cos 90^\\circ = 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Potencia de un montacargas",
+        "enunciado_latex": "Un motor eleva una carga de $200\\text{ N}$ a rapidez constante de $3\\text{ m/s}$. ¿Qué potencia desarrolla en Watts?",
+        "respuesta_correcta": "600",
+        "respuestas_aceptadas": [
+          "600",
+          "600 W"
+        ],
+        "pista": "$P = F v = 200 \\times 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Trabajo neto y gráfica $F$-$x$",
+        "enunciado_latex": "Un cuerpo es empujado $8\\text{ m}$ horizontalmente por una fuerza variable que crece linealmente de $0$ a $20\\text{ N}$ en los primeros $4\\text{ m}$ y luego permanece constante en $20\\text{ N}$ hasta los $8\\text{ m}$, mientras actúa una fricción constante de $5\\text{ N}$. Dibuja $F$-$x$ y calcula el trabajo neto.",
+        "prerrequisito_evaluado": "Áreas de triángulo y rectángulo",
+        "instrucciones": "Halla $W_F$ como el área bajo la gráfica $F$-$x$, resta $W_f = -f_k d$ y suma ambos."
+      }
+    },
+    {
+      "id": "fis2_energia_cinetica_potencial",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 2: Trabajo, Energía y Potencia",
+      "nombre": "Trabajo-Energía Cinética y Energías Potenciales",
+      "area": "Trabajo y Energía",
+      "prerrequisito_id": "fis2_trabajo_potencia",
+      "xp": 105,
+      "tip_auxiliar": "El Teorema Trabajo-Energía Cinética ($W_{\\text{neto}} = \\Delta K$) se cumple SIEMPRE, haya o no fricción, porque usa el trabajo de TODAS las fuerzas.",
+      "guia_aprendizaje": {
+        "idea_clave": "La energía cinética $K = \\frac{1}{2}mv^2$ depende de la rapidez, y el trabajo neto total iguala su variación ($W_{\\text{neto}} = K_f - K_i$). La energía potencial gravitatoria $U_g = mgh$ y la elástica $U_e = \\frac{1}{2}kx^2$ almacenan energía asociada a fuerzas conservativas (peso y resorte).",
+        "formulas": [
+          {
+            "nombre": "Teorema Trabajo-Energía Cinética",
+            "latex": "$$W_{\\text{neto}} = \\Delta K = \\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_i^2$$"
+          },
+          {
+            "nombre": "Energías potenciales",
+            "latex": "$$U_g = mgh, \\qquad U_e = \\frac{1}{2}k x^2$$"
+          }
+        ],
+        "receta": [
+          "1. Si el problema relaciona fuerza, distancia y cambio de rapidez sin pedir el tiempo, aplica $W_{\\text{neto}} = \\Delta K$.",
+          "2. Fija un nivel de referencia $h = 0$ claro para $U_g = mgh$ (puede ser negativo si baja de $h=0$).",
+          "3. En $U_e = \\frac{1}{2}kx^2$, verifica que $x$ esté en metros (si te dan $\\text{cm}$, convierte primero)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un bloque de $2\\text{ kg}$ parte con rapidez $6\\text{ m/s}$ sobre una superficie horizontal rugosa y se detiene tras recorrer $9\\text{ m}$. Halla la fuerza de fricción cinética usando trabajo-energía.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\Delta K$",
+              "expresion": "$$\\Delta K = 0 - \\frac{1}{2}(2)(6)^2 = -36\\text{ J}$$",
+              "explicacion": "La energía cinética inicial de $36\\text{ J}$ se pierde por completo."
+            },
+            {
+              "titulo": "Paso 2: Igualar $W_{\\text{neto}} = \\Delta K$",
+              "expresion": "$$W_f = -f_k d = -36\\text{ J} \\implies -f_k(9) = -36 \\implies f_k = 4\\text{ N}$$",
+              "explicacion": "Solo la fricción realiza trabajo en el trayecto horizontal."
+            }
+          ],
+          "resultado_final": "$$f_k = 4\\text{ N}$$"
+        },
+        "trampas_examen": [
+          "Duplicar la velocidad y creer que $K$ solo se duplica (en realidad $K \\propto v^2$ se cuadruplica).",
+          "Olvidar convertir la deformación del resorte de $\\text{cm}$ a $\\text{m}$ antes de elevar al cuadrado en $\\frac{1}{2}kx^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Escalado cuadrático de energía cinética",
+        "enunciado_latex": "Si un automóvil duplica su rapidez, ¿qué ocurre con su distancia mínima de frenado bajo la misma fuerza de fricción constante?",
+        "opciones": [
+          "Se cuadruplica ($4$ veces mayor)",
+          "Se duplica ($2$ veces mayor)",
+          "Se triplica ($3$ veces mayor)",
+          "Permanece igual"
+        ],
+        "respuesta_correcta": "Se cuadruplica ($4$ veces mayor)",
+        "explicacion": "Por $f_k d = \\frac{1}{2}mv^2$, si $v$ se duplica, $v^2$ (y por tanto $d$) aumenta $4$ veces."
+      },
+      "paso2_practica": {
+        "titulo": "Energía potencial elástica",
+        "enunciado_latex": "Un resorte de constante $k = 800\\text{ N/m}$ se comprime $0.1\\text{ m}$ ($10\\text{ cm}$). ¿Cuántos Joules de energía elástica almacena?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "4 J"
+        ],
+        "pista": "$U_e = \\frac{1}{2}(800)(0.1)^2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Trabajo neto en plano inclinado",
+        "enunciado_latex": "Un bloque de $3\\text{ kg}$ parte del reposo desde la cima de una rampa de $5\\text{ m}$ de largo inclinada $30^\\circ$ ($g = 10\\text{ m/s}^2$) con fricción cinética constante de $5\\text{ N}$. Usa $W_{\\text{neto}} = \\Delta K$ para hallar su rapidez al llegar a la base.",
+        "prerrequisito_evaluado": "Trabajo de fuerzas constantes",
+        "instrucciones": "Calcula $W_{\\text{peso}} = mg(L\\sin 30^\\circ)$ y $W_f = -f_k L$, súmalos e iguala a $\\frac{1}{2}mv^2$."
+      }
+    },
+    {
+      "id": "fis2_conservacion_energia",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 2: Trabajo, Energía y Potencia",
+      "nombre": "Conservación de Energía y Balance con Fricción",
+      "area": "Trabajo y Energía",
+      "prerrequisito_id": "fis2_energia_cinetica_potencial",
+      "xp": 115,
+      "tip_auxiliar": "Cuando hay fricción, la energía mecánica NO se conserva: usa $E_{m,i} + W_{\\text{nc}} = E_{m,f}$ (donde $W_f = -f_k d$ es negativo).",
+      "guia_aprendizaje": {
+        "idea_clave": "La energía mecánica total es $E_m = K + U_g + U_e$. Si solo actúan fuerzas conservativas (gravedad y resortes), $E_{m,i} = E_{m,f}$ independientemente de la forma de la trayectoria. Si actúan fuerzas no conservativas como la fricción, el trabajo de estas explica exactamente el cambio de energía mecánica: $E_{m,f} - E_{m,i} = W_{\\text{nc}}$.",
+        "formulas": [
+          {
+            "nombre": "Conservación pura (sin fricción)",
+            "latex": "$$K_i + U_{g,i} + U_{e,i} = K_f + U_{g,f} + U_{e,f}$$"
+          },
+          {
+            "nombre": "Balance energético general",
+            "latex": "$$E_{m,i} + W_{\\text{nc}} = E_{m,f} \\qquad (W_f = -f_k d)$$"
+          }
+        ],
+        "receta": [
+          "1. Elige los instantes inicial (i) y final (f), y fija el nivel $h = 0$.",
+          "2. Evalúa $K$, $U_g$ y $U_e$ en cada instante (tacha los que valgan cero).",
+          "3. Si hay fricción en algún tramo de longitud $d$, suma $W_f = -f_k d$ en el lado inicial."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un bloque de $2\\text{ kg}$ se suelta desde $h = 5\\text{ m}$ por una rampa curva sin fricción y al pie choca contra un resorte horizontal de $k = 200\\text{ N/m}$ ($g = 10\\text{ m/s}^2$). Calcula la compresión máxima $x$ del resorte.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar energías inicial y final",
+              "expresion": "$$E_{m,i} = U_{g,i} = mgh = 2(10)(5) = 100\\text{ J}; \\qquad E_{m,f} = U_{e,f} = \\frac{1}{2}k x^2$$",
+              "explicacion": "Parte del reposo ($K_i=0$) y al comprimirse al máximo se detiene ($K_f=0, h_f=0$)."
+            },
+            {
+              "titulo": "Paso 2: Igualar $E_{m,i} = E_{m,f}$ y despejar $x$",
+              "expresion": "$$100 = \\frac{1}{2}(200)x^2 \\implies 100x^2 = 100 \\implies x = 1\\text{ m}$$",
+              "explicacion": "Toda la energía gravitatoria se transformó en elástica."
+            }
+          ],
+          "resultado_final": "$$x = 1\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Igualar $E_{m,i} = E_{m,f}$ cuando el enunciado indica un tramo rugoso con $\\mu_k$.",
+          "Olvidar la altura $h$ que aún tiene el objeto en el punto final (por ejemplo en la cima de un rizo)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Independencia de la trayectoria sin fricción",
+        "enunciado_latex": "Desde el reposo a $5\\text{ m}$ de altura, una esfera baja por una rampa recta lisa y otra idéntica baja por una rampa curva lisa hasta el suelo ($g = 10\\text{ m/s}^2$). ¿Cómo son sus rapideces al llegar abajo?",
+        "opciones": [
+          "Iguales ($10\\text{ m/s}$ ambas)",
+          "Mayor la de la rampa recta porque el camino es más corto",
+          "Mayor la de la rampa curva",
+          "Depende de la masa de cada esfera"
+        ],
+        "respuesta_correcta": "Iguales ($10\\text{ m/s}$ ambas)",
+        "explicacion": "Sin fricción, $mgh = \\frac{1}{2}mv^2 \\implies v = \\sqrt{2gh} = \\sqrt{100} = 10\\text{ m/s}$ sin importar la forma de la rampa ni la masa."
+      },
+      "paso2_practica": {
+        "titulo": "Balance con tramo rugoso",
+        "enunciado_latex": "Un bloque de $2\\text{ kg}$ baja sin fricción desde $h = 3.2\\text{ m}$ ($g = 10\\text{ m/s}^2$) y luego frena sobre un piso horizontal con fricción $f_k = 8\\text{ N}$. ¿Cuántos metros recorre en el piso hasta detenerse?",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8",
+          "8 m"
+        ],
+        "pista": "$mgh - f_k d = 0 \\implies 2(10)(3.2) = 8d \\implies 64 = 8d$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Resorte comprimido y subida por plano",
+        "enunciado_latex": "Un resorte ($k = 400\\text{ N/m}$) se comprime $0.5\\text{ m}$ y lanza un bloque de $1\\text{ kg}$ por una rampa lisa inclinada $30^\\circ$ ($g = 10\\text{ m/s}^2$). Calcula qué distancia $L$ sube a lo largo de la rampa hasta detenerse.",
+        "prerrequisito_evaluado": "Trigonometría básica y energías potenciales",
+        "instrucciones": "Iguala $\\frac{1}{2}kx^2 = mgh$, despeja $h$ y luego usa $h = L\\sin 30^\\circ$."
+      }
+    },
+    {
+      "id": "fis2_impulso_momento_lineal",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 3: Impulso, Momento Lineal y Choques",
+      "nombre": "Impulso, Momento Lineal y Gráficas F-t",
+      "area": "Impulso y Momento Lineal",
+      "prerrequisito_id": "fis2_conservacion_energia",
+      "xp": 105,
+      "tip_auxiliar": "El momento lineal $\\vec{p} = m\\vec{v}$ es un VECTOR: si una pelota rebota invirtiendo su sentido, el cambio de velocidad es $\\Delta v = v_f - v_i = (-v_2) - (+v_1) = -(v_1 + v_2)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El momento lineal $\\vec{p} = m\\vec{v}$ mide la cantidad de movimiento. El impulso $\\vec{J} = \\vec{F}_{\\text{prom}}\\Delta t$ (igual al área bajo la gráfica $F$-$t$) produce un cambio idéntico en el momento lineal: $\\vec{J} = \\Delta\\vec{p} = m\\vec{v}_f - m\\vec{v}_i$.",
+        "formulas": [
+          {
+            "nombre": "Momento lineal e impulso",
+            "latex": "$$\\vec{p} = m\\vec{v}, \\qquad \\vec{J} = \\vec{F}_{\\text{prom}}\\Delta t = \\Delta\\vec{p} = m(\\vec{v}_f - \\vec{v}_i)$$"
+          },
+          {
+            "nombre": "Impulso en gráfica $F$-$t$",
+            "latex": "$$J_x = \\text{Área bajo la curva } F_x\\text{-}t$$"
+          }
+        ],
+        "receta": [
+          "1. Fija un sentido positivo claro antes de escribir $v_i$ y $v_f$ (si rebota, uno lleva signo $+$ y el otro $-$).",
+          "2. Calcula $\\Delta p = m(v_f - v_i)$ respetando ambos signos.",
+          "3. Iguala $J = \\Delta p$ con $F_{\\text{prom}}\\Delta t$ (o con el área bajo $F$-$t$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una pelota de $0.5\\text{ kg}$ golpea una pared a $12\\text{ m/s}$ y rebota perpendicularmente a $8\\text{ m/s}$ en sentido opuesto. Si el contacto dura $0.02\\text{ s}$, calcula el impulso y la fuerza promedio ejercida por la pared.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Definir signos ($+$ hacia la pared)",
+              "expresion": "$$v_i = +12\\text{ m/s}, \\qquad v_f = -8\\text{ m/s}$$",
+              "explicacion": "Al rebotar, la velocidad final apunta en sentido contrario."
+            },
+            {
+              "titulo": "Paso 2: Calcular el impulso $J = \\Delta p$",
+              "expresion": "$$J = m(v_f - v_i) = 0.5(-8 - 12) = -10\\text{ kg}\\cdot\\text{m/s}$$",
+              "explicacion": "La magnitud del impulso es $10\\text{ N}\\cdot\\text{s}$ alejándose de la pared."
+            },
+            {
+              "titulo": "Paso 3: Calcular la fuerza promedio",
+              "expresion": "$$F_{\\text{prom}} = \\frac{J}{\\Delta t} = \\frac{-10}{0.02} = -500\\text{ N}$$",
+              "explicacion": "La pared ejerce $500\\text{ N}$ en sentido opuesto al impacto inicial."
+            }
+          ],
+          "resultado_final": "$$|J| = 10\\text{ N}\\cdot\\text{s}; \\qquad |F_{\\text{prom}}| = 500\\text{ N}$$"
+        },
+        "trampas_examen": [
+          "Restar las rapideces $12 - 8 = 4$ en un rebote en lugar de cuidar los signos opuestos $-8 - 12 = -20$.",
+          "Confundir el impulso (área bajo $F$-$t$) con el trabajo (área bajo $F$-$x$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cambio de momento en rebote",
+        "enunciado_latex": "Una bola de $2\\text{ kg}$ choca contra un muro a $+5\\text{ m/s}$ y rebota a $-5\\text{ m/s}$. ¿Cuál es la magnitud del impulso recibido?",
+        "opciones": [
+          "$20\\text{ N}\\cdot\\text{s}$",
+          "$0\\text{ N}\\cdot\\text{s}$",
+          "$10\\text{ N}\\cdot\\text{s}$",
+          "$50\\text{ N}\\cdot\\text{s}$"
+        ],
+        "respuesta_correcta": "$20\\text{ N}\\cdot\\text{s}$",
+        "explicacion": "$\\Delta p = 2(-5 - 5) = -20\\text{ kg}\\cdot\\text{m/s}$, cuya magnitud es $20\\text{ N}\\cdot\\text{s}$."
+      },
+      "paso2_practica": {
+        "titulo": "Impulso como área en gráfica $F$-$t$",
+        "enunciado_latex": "Una fuerza sobre un carrito de $3\\text{ kg}$ inicialmente en reposo forma un triángulo en la gráfica $F$-$t$ desde $(0,0)$ hasta $(0.2\\text{ s}, 60\\text{ N})$ y vuelve a $(0.4\\text{ s}, 0)$. ¿Qué rapidez final alcanza el carrito en $\\text{m/s}$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "4 m/s"
+        ],
+        "pista": "$J = \\frac{0.4 \\times 60}{2} = 12\\text{ N}\\cdot\\text{s}$; luego $v_f = J/m$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Impulso con tiempo de contacto",
+        "enunciado_latex": "Una pelota de béisbol de $0.15\\text{ kg}$ llega horizontalmente a $30\\text{ m/s}$ y es bateada en sentido contrario a $40\\text{ m/s}$. Si el contacto dura $0.003\\text{ s}$, calcula la magnitud del impulso y la fuerza promedio del bate.",
+        "prerrequisito_evaluado": "Vectores 1D con signos opuestos",
+        "instrucciones": "Define $v_i = -30\\text{ m/s}$ y $v_f = +40\\text{ m/s}$, calcula $\\Delta p$ y divide entre $\\Delta t$."
+      }
+    },
+    {
+      "id": "fis2_choques_1d",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 3: Impulso, Momento Lineal y Choques",
+      "nombre": "Colisiones 1D y Péndulo Balístico",
+      "area": "Impulso y Momento Lineal",
+      "prerrequisito_id": "fis2_impulso_momento_lineal",
+      "xp": 115,
+      "tip_auxiliar": "El momento lineal total $\\vec{p}$ se conserva en TODOS los choques (sin fuerzas externas netas); la energía cinética $K$ solo se conserva en choques ELÁSTICOS.",
+      "guia_aprendizaje": {
+        "idea_clave": "Durante una colisión breve entre dos cuerpos aislados, el momento lineal total antes y después es el mismo: $m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$. En un choque perfectamente inelástico quedan pegados con velocidad común $v_f$; en uno elástico además se cumple la relación de velocidades relativas $v_{1i} - v_{2i} = -(v_{1f} - v_{2f})$.",
+        "formulas": [
+          {
+            "nombre": "Conservación del momento lineal",
+            "latex": "$$m_1 v_{1i} + m_2 v_{2i} = m_1 v_{1f} + m_2 v_{2f}$$"
+          },
+          {
+            "nombre": "Choque elástico 1D (ecuación lineal auxiliar)",
+            "latex": "$$v_{1i} + v_{1f} = v_{2i} + v_{2f}$$"
+          }
+        ],
+        "receta": [
+          "1. Asigna signos $+$ y $-$ a los sentidos de movimiento y plantea la conservación de $p$.",
+          "2. Si quedan unidos (inelástico perfecto) o es un retroceso desde el reposo, despeja la única incógnita $v_f$.",
+          "3. Si es elástico, combina la conservación de $p$ con $v_{1i} + v_{1f} = v_{2i} + v_{2f}$ (en lugar de resolver cuadráticas con $\\frac{1}{2}mv^2$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un péndulo balístico, una bala de $0.02\\text{ kg}$ se incrusta en un bloque colgante en reposo de $1.98\\text{ kg}$, y el conjunto sube $0.2\\text{ m}$ ($g = 10\\text{ m/s}^2$). Halla la rapidez de la bala antes del impacto.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Fase 2 (post-choque) por conservación de energía",
+              "expresion": "$$\\frac{1}{2}(M + m)V^2 = (M + m)gh \\implies V = \\sqrt{2gh} = \\sqrt{2(10)(0.2)} = 2\\text{ m/s}$$",
+              "explicacion": "Después del impacto ya no hay choque, solo sube el conjunto."
+            },
+            {
+              "titulo": "Paso 2: Fase 1 (impacto) por conservación de momento lineal",
+              "expresion": "$$m v_0 = (m + M)V \\implies 0.02 v_0 = (2.00)(2) \\implies v_0 = \\frac{4}{0.02} = 200\\text{ m/s}$$",
+              "explicacion": "Durante el impacto inelástico se conserva $p$, pero no $K$."
+            }
+          ],
+          "resultado_final": "$$v_0 = 200\\text{ m/s}$$"
+        },
+        "trampas_examen": [
+          "Igualar $\\frac{1}{2}mv_0^2 = (m+M)gh$ directamente en un péndulo balístico (falso, porque se pierde energía cinética en el choque inelástico).",
+          "Olvidar los signos negativos cuando dos objetos chocan de frente."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Conservación en choque perfectamente inelástico",
+        "enunciado_latex": "Un vagón de $4\\text{ kg}$ viaja a $+6\\text{ m/s}$ y choca quedando acoplado con otro de $2\\text{ kg}$ inicialmente en reposo. ¿Cuál es la rapidez final del conjunto?",
+        "opciones": [
+          "$4\\text{ m/s}$",
+          "$3\\text{ m/s}$",
+          "$6\\text{ m/s}$",
+          "$2\\text{ m/s}$"
+        ],
+        "respuesta_correcta": "$4\\text{ m/s}$",
+        "explicacion": "$4(6) + 2(0) = (4 + 2)v_f \\implies v_f = \\frac{24}{6} = 4\\text{ m/s}$."
+      },
+      "paso2_practica": {
+        "titulo": "Retroceso desde el reposo",
+        "enunciado_latex": "Un cañón de $500\\text{ kg}$ en reposo dispara horizontalmente un proyectil de $5\\text{ kg}$ a $200\\text{ m/s}$. ¿Cuál es la rapidez de retroceso del cañón en $\\text{m/s}$?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2 m/s"
+        ],
+        "pista": "$0 = 5(200) + 500 v_c \\implies |v_c| = \\frac{1000}{500}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Choque elástico 1D",
+        "enunciado_latex": "Una esfera de $2\\text{ kg}$ a $+6\\text{ m/s}$ choca elásticamente de frente con otra de $4\\text{ kg}$ inicialmente en reposo. Calcula las velocidades finales $v_{1f}$ y $v_{2f}$ de ambas esferas.",
+        "prerrequisito_evaluado": "Sistemas lineales 2x2",
+        "instrucciones": "Plantea $2(6) = 2v_{1f} + 4v_{2f}$ y $6 + v_{1f} = v_{2f}$, y resuelve el sistema."
+      }
+    },
+    {
+      "id": "fis2_choques_2d_centro_masa",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 3: Impulso, Momento Lineal y Choques",
+      "nombre": "Centro de Masa y Colisiones en 2D",
+      "area": "Impulso y Momento Lineal",
+      "prerrequisito_id": "fis2_choques_1d",
+      "xp": 115,
+      "tip_auxiliar": "En un choque o explosión en 2D, el momento lineal se conserva INDEPENDIENTEMENTE en cada eje: $\\sum p_{x,i} = \\sum p_{x,f}$ y $\\sum p_{y,i} = \\sum p_{y,f}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El centro de masa (CM) es el punto promedio ponderado por masa de un sistema de partículas; si no hay fuerzas externas netas, la velocidad del centro de masa permanece constante incluso durante choques o explosiones. En 2D descomponemos cada velocidad en $(x, y)$ para conservar el momento lineal por separado.",
+        "formulas": [
+          {
+            "nombre": "Centro de masa discreto",
+            "latex": "$$x_{\\text{cm}} = \\frac{\\sum m_i x_i}{\\sum m_i}, \\qquad y_{\\text{cm}} = \\frac{\\sum m_i y_i}{\\sum m_i}$$"
+          },
+          {
+            "nombre": "Conservación de momento en 2D",
+            "latex": "$$\\sum m_i v_{ix,\\text{antes}} = \\sum m_i v_{ix,\\text{después}}, \\qquad \\sum m_i v_{iy,\\text{antes}} = \\sum m_i v_{iy,\\text{después}}$$"
+          }
+        ],
+        "receta": [
+          "1. Para centro de masa, arma una tabla con $(m_i, x_i, y_i)$ y divide la suma ponderada entre la masa total.",
+          "2. Para choques en 2D, descompón todas las velocidades iniciales y finales en ejes $x$ e $y$.",
+          "3. Plantea las dos ecuaciones escalares ($p_x$ y $p_y$) y usa Pitágoras al final si te piden rapidez y ángulo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un auto de $1000\\text{ kg}$ que viaja al Este a $12\\text{ m/s}$ choca y queda unido a una camioneta de $2000\\text{ kg}$ que viaja al Norte a $8\\text{ m/s}$. Halla la velocidad (magnitud y dirección) de los vehículos unidos tras el choque.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Conservación en eje $x$ (Este)",
+              "expresion": "$$1000(12) + 0 = 3000 v_{fx} \\implies v_{fx} = 4\\text{ m/s}$$",
+              "explicacion": "Solo el auto aportaba momento inicial en $x$."
+            },
+            {
+              "titulo": "Paso 2: Conservación en eje $y$ (Norte)",
+              "expresion": "$$0 + 2000(8) = 3000 v_{fy} \\implies v_{fy} = \\frac{16}{3}\\text{ m/s}$$",
+              "explicacion": "Solo la camioneta aportaba momento inicial en $y$."
+            },
+            {
+              "titulo": "Paso 3: Magnitud resultante",
+              "expresion": "$$v_f = \\sqrt{4^2 + \\left(\\frac{16}{3}\\right)^2} = \\frac{20}{3}\\text{ m/s} \\approx 6.67\\text{ m/s}$$",
+              "explicacion": "Dirección $\\theta = \\arctan\\!\\left(\\frac{16/3}{4}\\right) = \\arctan(4/3) \\approx 53.1^\\circ$ al Norte del Este."
+            }
+          ],
+          "resultado_final": "$$v_f = \\frac{20}{3}\\text{ m/s} \\; (53.1^\\circ \\text{ N del E})$$"
+        },
+        "trampas_examen": [
+          "Sumar directamente las rapideces escalares de dos vehículos perpendiculares sin descomponer por ejes.",
+          "Dividir $\\sum m_i x_i$ entre el número de partículas $n$ en lugar de la masa total $\\sum m_i$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Coordenada del centro de masa",
+        "enunciado_latex": "Una masa de $2\\text{ kg}$ está en $x = 0\\text{ m}$ y otra de $6\\text{ kg}$ en $x = 8\\text{ m}$. ¿En qué coordenada $x_{\\text{cm}}$ está el centro de masa?",
+        "opciones": [
+          "$6\\text{ m}$",
+          "$4\\text{ m}$",
+          "$2\\text{ m}$",
+          "$5\\text{ m}$"
+        ],
+        "respuesta_correcta": "$6\\text{ m}$",
+        "explicacion": "$x_{\\text{cm}} = \\frac{2(0) + 6(8)}{2 + 6} = \\frac{48}{8} = 6\\text{ m}$ (más cerca de la masa mayor)."
+      },
+      "paso2_practica": {
+        "titulo": "Explosión en 2D en tres fragmentos",
+        "enunciado_latex": "Un objeto en reposo explota en tres fragmentos iguales: uno sale al Este ($+\\hat{i}$) a $6\\text{ m/s}$ y otro al Norte ($+\\hat{j}$) a $8\\text{ m/s}$. ¿Cuál es la rapidez del tercer fragmento en $\\text{m/s}$?",
+        "respuesta_correcta": "10",
+        "respuestas_aceptadas": [
+          "10",
+          "10 m/s"
+        ],
+        "pista": "$\\vec{v}_3 = -(\\vec{v}_1 + \\vec{v}_2) = -6\\hat{i} - 8\\hat{j}$; calcula su módulo."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Centro de masa en 2D",
+        "enunciado_latex": "Tres partículas se ubican en el plano: $m_1 = 2\\text{ kg}$ en $(0, 0)$, $m_2 = 3\\text{ kg}$ en $(4, 0)$ y $m_3 = 5\\text{ kg}$ en $(2, 4)$ (coordenadas en metros). Calcula $(x_{\\text{cm}}, y_{\\text{cm}})$ del sistema.",
+        "prerrequisito_evaluado": "Vectores en el plano cartesiano",
+        "instrucciones": "Calcula por separado $x_{\\text{cm}} = \\frac{\\sum m_i x_i}{M}$ e $y_{\\text{cm}} = \\frac{\\sum m_i y_i}{M}$."
+      }
+    },
+    {
+      "id": "fis2_torque_brazo_palanca",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 4: Equilibrio Estático y Torque",
+      "nombre": "Torque y Brazo de Palanca",
+      "area": "Equilibrio Estático",
+      "prerrequisito_id": "fis2_choques_2d_centro_masa",
+      "xp": 105,
+      "tip_auxiliar": "Si la línea de acción de una fuerza pasa directamente por el pivote ($\\theta = 0^\\circ$ o $r = 0$), su torque respecto a ese pivote es CERO.",
+      "guia_aprendizaje": {
+        "idea_clave": "El torque o momento de fuerza $\\tau = r F \\sin\\theta$ (en $\\text{N}\\cdot\\text{m}$) mide la capacidad de una fuerza para producir rotación alrededor de un eje o pivote. Por convención estándar, los torques que tienden a girar en sentido antihorario son positivos ($+$) y los horarios son negativos ($-$).",
+        "formulas": [
+          {
+            "nombre": "Magnitud y producto cruz del torque",
+            "latex": "$$\\vec{\\tau} = \\vec{r} \\times \\vec{F}, \\qquad \\tau = \\pm\\, r F \\sin\\theta = \\pm\\, r_{\\perp} F$$"
+          }
+        ],
+        "receta": [
+          "1. Marca el punto pivote y traza el vector $\\vec{r}$ desde el pivote hasta el punto de aplicación de $\\vec{F}$.",
+          "2. Identifica el ángulo $\\theta$ entre $\\vec{r}$ y $\\vec{F}$ (o usa la distancia perpendicular $r_\\perp$ a la línea de acción).",
+          "3. Asigna signo ($+$ antihorario, $-$ horario) e imagina hacia dónde haría girar la barra esa fuerza sola."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una barra de $2\\text{ m}$ gira libremente alrededor de un pivote en su extremo izquierdo. En el extremo derecho ($r = 2\\text{ m}$) actúa una fuerza de $30\\text{ N}$ hacia arriba formando $30^\\circ$ con la barra, y en el centro ($r = 1\\text{ m}$) actúa un peso de $20\\text{ N}$ vertical hacia abajo. Calcula el torque neto.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Torque de la fuerza de $30\\text{ N}$ (sentido antihorario $+$)",
+              "expresion": "$$\\tau_1 = +(2)(30)\\sin 30^\\circ = +30\\text{ N}\\cdot\\text{m}$$",
+              "explicacion": "Empuja el extremo derecho hacia arriba, produciendo giro antihorario."
+            },
+            {
+              "titulo": "Paso 2: Torque del peso de $20\\text{ N}$ (sentido horario $-$)",
+              "expresion": "$$\\tau_2 = -(1)(20)\\sin 90^\\circ = -20\\text{ N}\\cdot\\text{m}$$",
+              "explicacion": "Tira del centro hacia abajo, produciendo giro horario."
+            },
+            {
+              "titulo": "Paso 3: Sumar torques",
+              "expresion": "$$\\tau_{\\text{neto}} = 30 - 20 = +10\\text{ N}\\cdot\\text{m}$$",
+              "explicacion": "Gana el giro antihorario."
+            }
+          ],
+          "resultado_final": "$$\\tau_{\\text{neto}} = +10\\text{ N}\\cdot\\text{m} \\; (\\text{antihorario})$$"
+        },
+        "trampas_examen": [
+          "Usar $\\cos\\theta$ en lugar de $\\sin\\theta$ cuando $\\theta$ es el ángulo entre $\\vec{r}$ y $\\vec{F}$.",
+          "Olvidar los signos ($+$ antihorario / $-$ horario) al sumar varios torques."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cálculo de torque con ángulo",
+        "enunciado_latex": "Una llave inglesa de $0.4\\text{ m}$ se aplica a una tuerca con una fuerza de $50\\text{ N}$ formando $30^\\circ$ con el mango. ¿Cuál es la magnitud del torque producido?",
+        "opciones": [
+          "$10\\text{ N}\\cdot\\text{m}$",
+          "$10\\sqrt{3}\\text{ N}\\cdot\\text{m}$",
+          "$20\\text{ N}\\cdot\\text{m}$",
+          "$125\\text{ N}\\cdot\\text{m}$"
+        ],
+        "respuesta_correcta": "$10\\text{ N}\\cdot\\text{m}$",
+        "explicacion": "$\\tau = r F \\sin\\theta = (0.4)(50)\\sin 30^\\circ = 20(0.5) = 10\\text{ N}\\cdot\\text{m}$."
+      },
+      "paso2_practica": {
+        "titulo": "Torque neto en balancín",
+        "enunciado_latex": "En una barra horizontal con pivote central, una fuerza de $40\\text{ N}$ hacia abajo actúa a $1.5\\text{ m}$ a la izquierda del pivote y otra de $20\\text{ N}$ hacia abajo actúa a $2\\text{ m}$ a la derecha. ¿Cuál es la magnitud del torque neto en $\\text{N}\\cdot\\text{m}$?",
+        "respuesta_correcta": "20",
+        "respuestas_aceptadas": [
+          "20",
+          "20 N*m",
+          "20 N·m"
+        ],
+        "pista": "$\\tau_1 = +(1.5)(40) = +60$ (antihorario) y $\\tau_2 = -(2)(20) = -40$ (horario)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Torque por producto vectorial",
+        "enunciado_latex": "Respecto al origen, una fuerza $\\vec{F} = (4\\hat{i} + 6\\hat{j})\\text{ N}$ se aplica en el punto $\\vec{r} = (2\\hat{i} + 1\\hat{j})\\text{ m}$. Calcula el vector torque $\\vec{\\tau} = \\vec{r}\\times\\vec{F}$ indicando si el giro es horario o antihorario.",
+        "prerrequisito_evaluado": "Producto vectorial en 2D/3D",
+        "instrucciones": "Calcula $(x F_y - y F_x)\\hat{k}$ e interpreta el signo de la componente $\\hat{k}$."
+      }
+    },
+    {
+      "id": "fis2_equilibrio_cuerpo_rigido",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 4: Equilibrio Estático y Torque",
+      "nombre": "Equilibrio del Cuerpo Rígido",
+      "area": "Equilibrio Estático",
+      "prerrequisito_id": "fis2_torque_brazo_palanca",
+      "xp": 110,
+      "tip_auxiliar": "Como $\\sum \\tau = 0$ vale respecto a CUALQUIER punto, coloca el pivote justo donde actúa una fuerza desconocida (como una bisagra o apoyo) para eliminarla de la ecuación.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un cuerpo rígido está en equilibrio estático completo cuando no tiene aceleración lineal ni angular: la suma de fuerzas es cero ($\\sum F_x = 0, \\sum F_y = 0$) y la suma de torques respecto a cualquier pivote es cero ($\\sum \\tau = 0$). En barras uniformes, el peso $mg$ actúa siempre en su centro geométrico.",
+        "formulas": [
+          {
+            "nombre": "Condiciones de equilibrio estático",
+            "latex": "$$\\sum F_x = 0, \\qquad \\sum F_y = 0, \\qquad \\sum \\tau_O = 0$$"
+          }
+        ],
+        "receta": [
+          "1. Dibuja el DCL de toda la barra/viga ubicando el peso propio en su punto medio (centro de gravedad).",
+          "2. Elige el pivote $O$ en el punto donde concurran más fuerzas desconocidas (ej. un apoyo o pasador).",
+          "3. Plantea $\\sum \\tau_O = 0$ para hallar una fuerza incógnita y luego $\\sum F_x = 0, \\sum F_y = 0$ para las reacciones restantes."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una viga uniforme de $4\\text{ m}$ y peso $200\\text{ N}$ se apoya horizontalmente en dos soportes: A en el extremo izquierdo ($x = 0$) y B a $3\\text{ m}$ del extremo izquierdo ($x = 3\\text{ m}$). Halla las reacciones $R_A$ y $R_B$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Ubicación del peso propio",
+              "expresion": "$$W = 200\\text{ N} \\text{ en } x = 2\\text{ m}$$",
+              "explicacion": "Por ser uniforme, el centro de gravedad está a la mitad de $4\\text{ m}$."
+            },
+            {
+              "titulo": "Paso 2: Tomar torques respecto al apoyo A ($x = 0$)",
+              "expresion": "$$\\sum \\tau_A = -(2)(200) + (3)R_B = 0 \\implies 3R_B = 400 \\implies R_B = \\frac{400}{3}\\text{ N}$$",
+              "explicacion": "Al elegir pivote en A, $R_A$ no genera torque y despejamos $R_B$ directo."
+            },
+            {
+              "titulo": "Paso 3: Equilibrio vertical $\\sum F_y = 0$",
+              "expresion": "$$R_A + R_B - 200 = 0 \\implies R_A = 200 - \\frac{400}{3} = \\frac{200}{3}\\text{ N}$$",
+              "explicacion": "Comprobamos que $R_A + R_B = 200\\text{ N}$."
+            }
+          ],
+          "resultado_final": "$$R_A = \\frac{200}{3}\\text{ N}, \\quad R_B = \\frac{400}{3}\\text{ N}$$"
+        },
+        "trampas_examen": [
+          "Olvidar incluir el peso propio de la barra/viga en el centro geométrico cuando el enunciado dice 'viga uniforme de masa M'.",
+          "Asumir que dos apoyos asimétricos cargan exactamente la mitad del peso cada uno."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elección estratégica de pivote",
+        "enunciado_latex": "Una tabla uniforme de $6\\text{ m}$ y $300\\text{ N}$ descansa en dos caballetes: A en $x = 0$ y B en $x = 6\\text{ m}$, con una caja de $600\\text{ N}$ colocada en $x = 2\\text{ m}$. ¿Cuánto vale la reacción $R_B$ en el extremo derecho?",
+        "opciones": [
+          "$350\\text{ N}$",
+          "$450\\text{ N}$",
+          "$550\\text{ N}$",
+          "$300\\text{ N}$"
+        ],
+        "respuesta_correcta": "$350\\text{ N}$",
+        "explicacion": "Tomando $\\sum \\tau_A = 0$: $-(2)(600) - (3)(300) + (6)R_B = 0 \\implies 6R_B = 2100 \\implies R_B = 350\\text{ N}$."
+      },
+      "paso2_practica": {
+        "titulo": "Equilibrio en barra uniforme",
+        "enunciado_latex": "Una regla uniforme de $1\\text{ m}$ tiene su pivote en la marca de $0.4\\text{ m}$ y se mantiene horizontal colgando una pesa de $6\\text{ N}$ en $x = 0$. ¿Cuál es el peso propio de la regla en $\\text{N}$?",
+        "respuesta_correcta": "24",
+        "respuestas_aceptadas": [
+          "24",
+          "24 N"
+        ],
+        "pista": "El peso propio $W$ actúa en $x = 0.5\\text{ m}$ (a $0.1\\text{ m}$ del pivote): $(0.4)(6) = (0.1)W$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Tabla en voladizo",
+        "enunciado_latex": "Una viga uniforme de $5\\text{ m}$ y $400\\text{ N}$ se apoya en A ($x = 0$) y B ($x = 4\\text{ m}$), sobresaliendo $1\\text{ m}$ a la derecha de B. ¿Qué peso máximo puede colgarse en el extremo derecho ($x = 5\\text{ m}$) justo antes de que la viga pierda contacto con el apoyo A ($R_A = 0$)?",
+        "prerrequisito_evaluado": "Condiciones de equilibrio estático",
+        "instrucciones": "Dibuja el DCL con $R_A = 0$ y toma momentos respecto a B ($x = 4\\text{ m}$)."
+      }
+    },
+    {
+      "id": "fis2_vigas_escaleras_estatica",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 4: Equilibrio Estático y Torque",
+      "nombre": "Vigas con Cables y Escaleras en Equilibrio",
+      "area": "Equilibrio Estático",
+      "prerrequisito_id": "fis2_equilibrio_cuerpo_rigido",
+      "xp": 120,
+      "tip_auxiliar": "En una escalera apoyada contra una pared LISA, la pared solo ejerce una normal horizontal $N_p$, mientras el suelo rugoso ejerce normal vertical $N_s$ y fricción estática horizontal $f_s$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las vigas articuladas a una pared con cable tensor y las escaleras inclinadas combinan las tres ecuaciones de equilibrio ($\\sum F_x = 0, \\sum F_y = 0, \\sum \\tau = 0$) con trigonometría. En la base de una escalera o en la bisagra de una viga existen dos incógnitas ($R_x, R_y$), por lo que conviene fijar allí el pivote.",
+        "formulas": [
+          {
+            "nombre": "Torque de fuerza en escalera de longitud $L$ e inclinación $\\theta$",
+            "latex": "$$\\tau_{\\text{peso}} = -\\left(\\frac{L}{2}\\cos\\theta\\right)mg, \\qquad \\tau_{\\text{pared}} = +(L\\sin\\theta)N_p$$"
+          }
+        ],
+        "receta": [
+          "1. Dibuja todas las fuerzas con sus direcciones exactas (bisagra tiene $R_x, R_y$; pared lisa solo $N_p$).",
+          "2. Fija el pivote en la bisagra o en la base de la escalera para anular dos incógnitas de golpe.",
+          "3. Resuelve $\\sum \\tau = 0$ para hallar la tensión o $N_p$, y luego usa $\\sum F_x = 0$ y $\\sum F_y = 0$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una viga horizontal uniforme de longitud $L$ y peso $300\\text{ N}$ está articulada a una pared en su extremo izquierdo y sostenida en su extremo derecho por un cable que forma $30^\\circ$ sobre la viga. Calcula la tensión $T$ del cable.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Fijar pivote en la bisagra izquierda",
+              "expresion": "$$\\sum \\tau_{\\text{bisagra}} = -\\left(\\frac{L}{2}\\right)(300) + (L\\sin 30^\\circ)T = 0$$",
+              "explicacion": "Las reacciones de la bisagra $(R_x, R_y)$ pasan por el pivote y dan torque cero."
+            },
+            {
+              "titulo": "Paso 2: Simplificar $L$ y despejar $T$",
+              "expresion": "$$-150 + 0.5\\,T = 0 \\implies T = 300\\text{ N}$$",
+              "explicacion": "La longitud $L$ se cancela automáticamente."
+            }
+          ],
+          "resultado_final": "$$T = 300\\text{ N}$$"
+        },
+        "trampas_examen": [
+          "Asumir que la fuerza de la bisagra apunta siempre a lo largo de la viga (en general tiene componentes $R_x$ y $R_y$ independientes).",
+          "Confundir $\\sin\\theta$ con $\\cos\\theta$ al calcular el brazo de palanca del peso y de la normal de la pared en una escalera."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fricción necesaria en escalera apoyada",
+        "enunciado_latex": "Una escalera uniforme de $200\\text{ N}$ se apoya contra una pared vertical LISA. Si la normal de la pared es $N_p = 80\\text{ N}$, ¿cuánto valen la normal del suelo $N_s$ y la fricción en el suelo $f_s$?",
+        "opciones": [
+          "$N_s = 200\\text{ N}$ y $f_s = 80\\text{ N}$",
+          "$N_s = 80\\text{ N}$ y $f_s = 200\\text{ N}$",
+          "$N_s = 200\\text{ N}$ y $f_s = 200\\text{ N}$",
+          "$N_s = 120\\text{ N}$ y $f_s = 80\\text{ N}$"
+        ],
+        "respuesta_correcta": "$N_s = 200\\text{ N}$ y $f_s = 80\\text{ N}$",
+        "explicacion": "Como la pared es lisa (sin fricción vertical), $\\sum F_y = 0 \\implies N_s = W = 200\\text{ N}$ y $\\sum F_x = 0 \\implies f_s = N_p = 80\\text{ N}$."
+      },
+      "paso2_practica": {
+        "titulo": "Tensión en viga con carga en el extremo",
+        "enunciado_latex": "Una viga horizontal sin peso de longitud $L$ articulada a la pared sostiene un cartel de $120\\text{ N}$ en su extremo derecho y se sujeta desde ese mismo extremo con un cable a $30^\\circ$ sobre la horizontal. ¿Cuál es la tensión $T$ en $\\text{N}$?",
+        "respuesta_correcta": "240",
+        "respuestas_aceptadas": [
+          "240",
+          "240 N"
+        ],
+        "pista": "$\\sum \\tau_{\\text{bisagra}} = -(L)(120) + (L\\sin 30^\\circ)T = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Escalera en equilibrio límite",
+        "enunciado_latex": "Una escalera uniforme de longitud $L$ y peso $W$ se apoya contra una pared vertical lisa formando $45^\\circ$ con el suelo horizontal. Calcula la normal de la pared $N_p$ en términos de $W$ y el coeficiente de fricción estática mínimo $\\mu_s$ necesario en el suelo para que no resbale.",
+        "prerrequisito_evaluado": "Equilibrio estático y fricción máxima",
+        "instrucciones": "Toma torques en la base ($\\tau_{\\text{peso}} + \\tau_{N_p} = 0$), halla $N_p$, iguala $f_s = N_p$ y usa $f_s \\le \\mu_s W$."
+      }
+    },
+    {
+      "id": "fis2_momento_inercia",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 5: Dinámica Rotacional y Momento Angular",
+      "nombre": "Momento de Inercia y Ejes Paralelos",
+      "area": "Dinámica Rotacional",
+      "prerrequisito_id": "fis2_vigas_escaleras_estatica",
+      "xp": 110,
+      "tip_auxiliar": "El Teorema de Steiner ($I = I_{\\text{cm}} + Md^2$) SIEMPRE parte desde un eje que pasa por el centro de masa; nunca traslades directamente entre dos ejes que no pasan por el CM.",
+      "guia_aprendizaje": {
+        "idea_clave": "El momento de inercia $I$ (en $\\text{kg}\\cdot\\text{m}^2$) es el análogo rotacional de la masa: mide qué tan difícil es cambiar la rotación y depende de cómo está distribuida la masa respecto al eje ($I = \\sum m_i r_i^2$). Cuanto más alejada del eje está la masa, mayor es $I$.",
+        "formulas": [
+          {
+            "nombre": "Sistemas discretos y cuerpos estándar (eje por CM)",
+            "latex": "$$I = \\sum m_i r_i^2; \\quad I_{\\text{aro}} = MR^2, \\quad I_{\\text{disco}} = \\frac{1}{2}MR^2, \\quad I_{\\text{esfera}} = \\frac{2}{5}MR^2, \\quad I_{\\text{varilla}} = \\frac{1}{12}ML^2$$"
+          },
+          {
+            "nombre": "Teorema de ejes paralelos (Steiner)",
+            "latex": "$$I = I_{\\text{cm}} + M d^2$$"
+          }
+        ],
+        "receta": [
+          "1. Para partículas puntuales, mide la distancia perpendicular $r_i$ de cada masa al eje de giro y suma $m_i r_i^2$.",
+          "2. Para cuerpos rígidos girando alrededor de un eje desplazado una distancia $d$ respecto al centro de masa, aplica $I = I_{\\text{cm}} + Md^2$.",
+          "3. Para cuerpos compuestos, suma los momentos de inercia individuales respecto al mismo eje."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el momento de inercia de una varilla delgada uniforme de masa $M = 6\\text{ kg}$ y longitud $L = 2\\text{ m}$ cuando gira respecto a un eje perpendicular que pasa por uno de sus extremos.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar $I_{\\text{cm}}$ y distancia $d$",
+              "expresion": "$$I_{\\text{cm}} = \\frac{1}{12}ML^2, \\qquad d = \\frac{L}{2} = 1\\text{ m}$$",
+              "explicacion": "El extremo está a distancia $L/2$ del centro de masa."
+            },
+            {
+              "titulo": "Paso 2: Aplicar Teorema de Steiner",
+              "expresion": "$$I = \\frac{1}{12}ML^2 + M\\left(\\frac{L}{2}\\right)^2 = \\frac{1}{3}ML^2 = \\frac{1}{3}(6)(2)^2 = 8\\text{ kg}\\cdot\\text{m}^2$$",
+              "explicacion": "Comprobamos que $\\frac{1}{12} + \\frac{1}{4} = \\frac{1}{3}$."
+            }
+          ],
+          "resultado_final": "$$I = 8\\text{ kg}\\cdot\\text{m}^2$$"
+        },
+        "trampas_examen": [
+          "Aplicar $I_2 = I_1 + Md^2$ cuando $I_1$ no corresponde al eje del centro de masa.",
+          "Confundir el momento de inercia del disco ($\\frac{1}{2}MR^2$) con el del aro ($MR^2$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comparación de inercia rotacional",
+        "enunciado_latex": "Un aro, un disco sólido y una esfera sólida tienen la misma masa $M$ y el mismo radio $R$. ¿Cuál tiene el MENOR momento de inercia respecto a su eje central?",
+        "opciones": [
+          "La esfera sólida ($\\frac{2}{5}MR^2$)",
+          "El disco sólido ($\\frac{1}{2}MR^2$)",
+          "El aro ($MR^2$)",
+          "Todos tienen el mismo momento de inercia"
+        ],
+        "respuesta_correcta": "La esfera sólida ($\\frac{2}{5}MR^2$)",
+        "explicacion": "Como $\\frac{2}{5} = 0.4 < 0.5 < 1$, la esfera concentra mayor proporción de masa cerca del eje."
+      },
+      "paso2_practica": {
+        "titulo": "Inercia de sistema discreto",
+        "enunciado_latex": "Dos masas puntuales de $2\\text{ kg}$ cada una están unidas por una barra sin masa en $x = -3\\text{ m}$ y $x = +3\\text{ m}$. ¿Cuál es el momento de inercia del sistema respecto al eje $y$ ($x = 0$) en $\\text{kg}\\cdot\\text{m}^2$?",
+        "respuesta_correcta": "36",
+        "respuestas_aceptadas": [
+          "36"
+        ],
+        "pista": "$I = 2(-3)^2 + 2(3)^2 = 18 + 18$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Ejes paralelos en disco",
+        "enunciado_latex": "Un disco sólido uniforme de masa $M = 4\\text{ kg}$ y radio $R = 0.5\\text{ m}$ gira alrededor de un eje perpendicular al disco que pasa por su borde exterior ($d = R$). Calcula $I_{\\text{cm}}$ y luego $I_{\\text{borde}}$ usando el Teorema de Ejes Paralelos.",
+        "prerrequisito_evaluado": "Fracciones y potencias",
+        "instrucciones": "Usa $I_{\\text{cm}} = \\frac{1}{2}MR^2$ y suma $MR^2$ para obtener $\\frac{3}{2}MR^2$."
+      }
+    },
+    {
+      "id": "fis2_segunda_ley_rotacional_rodadura",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 5: Dinámica Rotacional y Momento Angular",
+      "nombre": "Segunda Ley Rotacional y Rodadura",
+      "area": "Dinámica Rotacional",
+      "prerrequisito_id": "fis2_momento_inercia",
+      "xp": 125,
+      "tip_auxiliar": "Cuando un cuerpo rueda SIN deslizar ($v_{\\text{cm}} = \\omega R$), su energía cinética total es la suma de traslación Y rotación: $K_{\\text{total}} = \\frac{1}{2}mv_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La segunda ley rotacional $\\sum \\tau = I\\alpha$ gobierna poleas con masa y volantes acelerados. En rodadura sin deslizamiento por un plano inclinado, la energía gravitatoria inicial $mgh$ se reparte entre energía cinética de traslación y de rotación; por eso los objetos con menor coeficiente $I/(MR^2)$ llegan primero a la base.",
+        "formulas": [
+          {
+            "nombre": "Segunda ley rotacional y enlace lineal",
+            "latex": "$$\\sum \\tau = I\\alpha, \\qquad a_t = \\alpha R$$"
+          },
+          {
+            "nombre": "Rodadura sin deslizamiento",
+            "latex": "$$v_{\\text{cm}} = \\omega R, \\qquad K_{\\text{total}} = \\frac{1}{2}m v_{\\text{cm}}^2 + \\frac{1}{2}I_{\\text{cm}}\\omega^2$$"
+          }
+        ],
+        "receta": [
+          "1. Si hay una polea real con masa $M$ e inercia $I$, las tensiones a ambos lados son DISTINTAS ($T_2 \\neq T_1$) y $\\sum \\tau = (T_2 - T_1)R = I\\alpha$.",
+          "2. En rodadura sin deslizamiento desde altura $h$, plantea $mgh = \\frac{1}{2}mv^2 + \\frac{1}{2}I_{\\text{cm}}\\left(\\frac{v}{R}\\right)^2$.",
+          "3. Factoriza $v^2$ para despejar la rapidez traslacional final."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un cilindro sólido ($I = \\frac{1}{2}MR^2$) parte del reposo y rueda sin deslizar bajando una altura $h = 3\\text{ m}$ ($g = 10\\text{ m/s}^2$). Calcula su rapidez $v$ al pie de la rampa.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Conservación de energía con traslación y rotación",
+              "expresion": "$$Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}\\left(\\frac{1}{2}MR^2\\right)\\left(\\frac{v}{R}\\right)^2$$",
+              "explicacion": "Sustituimos $I = \\frac{1}{2}MR^2$ y $\\omega = v/R$."
+            },
+            {
+              "titulo": "Paso 2: Simplificar $M$ y $R^2$",
+              "expresion": "$$gh = \\frac{1}{2}v^2 + \\frac{1}{4}v^2 = \\frac{3}{4}v^2$$",
+              "explicacion": "Tanto la masa como el radio se cancelan."
+            },
+            {
+              "titulo": "Paso 3: Despejar $v$",
+              "expresion": "$$v = \\sqrt{\\frac{4}{3}gh} = \\sqrt{\\frac{4}{3}(10)(3)} = \\sqrt{40} = 2\\sqrt{10}\\text{ m/s}$$",
+              "explicacion": "Es menor que $\\sqrt{2gh} = \\sqrt{60}$ porque parte de la energía fue a rotación."
+            }
+          ],
+          "resultado_final": "$$v = 2\\sqrt{10}\\text{ m/s}$$"
+        },
+        "trampas_examen": [
+          "Olvidar el término $\\frac{1}{2}I\\omega^2$ al usar conservación de energía en un cuerpo que rueda.",
+          "Igualar las tensiones de una cuerda sobre una polea CON masa ($T_1 = T_2$ solo aplica si la polea es ideal sin masa)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Carrera de rodadura en rampa",
+        "enunciado_latex": "Un aro ($I = MR^2$), un cilindro sólido ($I = \\frac{1}{2}MR^2$) y una esfera sólida ($I = \\frac{2}{5}MR^2$) se sueltan juntos desde lo alto de una rampa y ruedan sin deslizar. ¿Cuál llega primero a la base?",
+        "opciones": [
+          "La esfera sólida",
+          "El aro",
+          "El cilindro sólido",
+          "Llegan los tres al mismo tiempo"
+        ],
+        "respuesta_correcta": "La esfera sólida",
+        "explicacion": "La esfera tiene el menor factor $I/(MR^2) = 2/5$, por lo que destina menor fracción de energía a rotar y alcanza mayor rapidez traslacional."
+      },
+      "paso2_practica": {
+        "titulo": "Aceleración angular desde torque",
+        "enunciado_latex": "Una rueda de momento de inercia $I = 4\\text{ kg}\\cdot\\text{m}^2$ recibe un torque neto constante de $24\\text{ N}\\cdot\\text{m}$. ¿Cuál es su aceleración angular $\\alpha$ en $\\text{rad/s}^2$?",
+        "respuesta_correcta": "6",
+        "respuestas_aceptadas": [
+          "6",
+          "6 rad/s^2"
+        ],
+        "pista": "$\\alpha = \\frac{\\tau}{I} = \\frac{24}{4}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Bloque y polea real con masa",
+        "enunciado_latex": "Un bloque de $m = 4\\text{ kg}$ cuelga de una cuerda enrollada en una polea cilíndrica sólida de masa $M = 4\\text{ kg}$ y radio $R = 0.5\\text{ m}$ ($I = \\frac{1}{2}MR^2$, $g = 10\\text{ m/s}^2$). Plantea $mg - T = ma$ y $TR = I\\alpha$ ($a = \\alpha R$) para hallar la aceleración $a$ y la tensión $T$.",
+        "prerrequisito_evaluado": "Segunda ley de Newton y MCUV",
+        "instrucciones": "Sustituye $I\\alpha = \\frac{1}{2}MR^2(a/R) = \\frac{1}{2}MR a$ para obtener $T = \\frac{1}{2}Ma$ y resuelve con $mg - T = ma$."
+      }
+    },
+    {
+      "id": "fis2_momento_angular",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física II: Dinámica, Energía y Rotación",
+      "unidad": "Unidad 5: Dinámica Rotacional y Momento Angular",
+      "nombre": "Momento Angular y su Conservación",
+      "area": "Dinámica Rotacional",
+      "prerrequisito_id": "fis2_segunda_ley_rotacional_rodadura",
+      "xp": 120,
+      "tip_auxiliar": "Si no hay torques externos netos ($\\sum \\tau_{\\text{ext}} = 0$), se cumple $I_i \\omega_i = I_f \\omega_f$: al encoger los brazos ($I$ baja), la rapidez angular $\\omega$ sube.",
+      "guia_aprendizaje": {
+        "idea_clave": "El momento angular $L = I\\omega$ (para un cuerpo rígido) o $\\vec{L} = \\vec{r} \\times \\vec{p}$ (para una partícula) es el análogo rotacional del momento lineal. Si el torque externo neto es cero, $L$ se conserva constante aunque cambie la distribución de masa del sistema (como un patinador o un disco al que se le deja caer otro encima).",
+        "formulas": [
+          {
+            "nombre": "Momento angular y segunda ley",
+            "latex": "$$L = I\\omega, \\qquad \\vec{L} = \\vec{r}\\times\\vec{p}, \\qquad \\tau_{\\text{neto}} = \\frac{\\Delta L}{\\Delta t}$$"
+          },
+          {
+            "nombre": "Conservación del momento angular",
+            "latex": "$$\\sum \\tau_{\\text{ext}} = 0 \\implies I_i \\omega_i = I_f \\omega_f$$"
+          }
+        ],
+        "receta": [
+          "1. Verifica que no existan torques externos respecto al eje de rotación (las fuerzas internas entre discos/brazos se cancelan).",
+          "2. Calcula el momento de inercia inicial $I_i$ y final $I_f$ del sistema completo.",
+          "3. Iguala $I_i \\omega_i = I_f \\omega_f$ para despejar $\\omega_f$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un disco giratorio de $I_1 = 6\\text{ kg}\\cdot\\text{m}^2$ rota sin fricción a $\\omega_i = 10\\text{ rad/s}$. Se deja caer verticalmente sobre él otro disco en reposo de $I_2 = 4\\text{ kg}\\cdot\\text{m}^2$ alineado al mismo eje. Halla la rapidez angular final $\\omega_f$ del conjunto.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Momento angular inicial",
+              "expresion": "$$L_i = I_1 \\omega_i + 0 = 6(10) = 60\\text{ kg}\\cdot\\text{m}^2/\\text{s}$$",
+              "explicacion": "El segundo disco estaba inicialmente en reposo."
+            },
+            {
+              "titulo": "Paso 2: Inercia final conjunta e igualación",
+              "expresion": "$$I_f = I_1 + I_2 = 10\\text{ kg}\\cdot\\text{m}^2; \\qquad 60 = 10\\omega_f \\implies \\omega_f = 6\\text{ rad/s}$$",
+              "explicacion": "La fricción entre discos es interna al sistema y conserva $L$."
+            }
+          ],
+          "resultado_final": "$$\\omega_f = 6\\text{ rad/s}$$"
+        },
+        "trampas_examen": [
+          "Asumir que la energía cinética rotacional $\\frac{1}{2}I\\omega^2$ también se conserva en un choque rotacional inelástico (en realidad disminuye; solo se conserva $L$).",
+          "Olvidar convertir rpm a rad/s si se combinan con torques o energías."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Patinador y energía rotacional",
+        "enunciado_latex": "Un patinador sobre hielo gira sin fricción y recoge los brazos reduciendo su momento de inercia a la mitad ($I_f = I_i/2$). ¿Qué ocurre con su rapidez angular $\\omega$ y su energía cinética rotacional $K$?",
+        "opciones": [
+          "$\\omega$ se duplica y $K$ se duplica",
+          "$\\omega$ se duplica y $K$ permanece igual",
+          "$\\omega$ se reduce a la mitad y $K$ se reduce a la mitad",
+          "$\\omega$ se cuadruplica y $K$ se duplica"
+        ],
+        "respuesta_correcta": "$\\omega$ se duplica y $K$ se duplica",
+        "explicacion": "Por $I_i\\omega_i = (I_i/2)\\omega_f$, $\\omega_f = 2\\omega_i$; luego $K_f = \\frac{1}{2}(I_i/2)(2\\omega_i)^2 = 2K_i$ (el trabajo muscular interno aporta esa energía)."
+      },
+      "paso2_practica": {
+        "titulo": "Acoplamiento de plataforma giratoria",
+        "enunciado_latex": "Una plataforma de inercia $I_1 = 8\\text{ kg}\\cdot\\text{m}^2$ gira a $5\\text{ rad/s}$. Si un niño (inercia $I_2 = 2\\text{ kg}\\cdot\\text{m}^2$ respecto al eje) salta verticalmente sobre ella, ¿cuál es la nueva rapidez angular en $\\text{rad/s}$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "4 rad/s"
+        ],
+        "pista": "$8(5) = (8 + 2)\\omega_f \\implies 40 = 10\\omega_f$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Momento angular de una partícula",
+        "enunciado_latex": "Una partícula de $2\\text{ kg}$ se mueve con velocidad constante $\\vec{v} = 5\\hat{i}\\text{ m/s}$ a lo largo de la recta $y = 3\\text{ m}$ (eje $x$-$y$). Calcula su momento angular $\\vec{L} = \\vec{r}\\times(m\\vec{v})$ respecto al origen en el instante en que pasa por $(4, 3)\\text{ m}$ y verifica que no depende de $x$.",
+        "prerrequisito_evaluado": "Producto vectorial 2D",
+        "instrucciones": "Plantea $(4\\hat{i} + 3\\hat{j}) \\times (10\\hat{i})$ y muestra que el término $4\\hat{i} \\times 10\\hat{i}$ se anula."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_fis2_01",
+      "skill_id": "fis2_leyes_newton_dcl",
+      "nivel_nodo": 1,
+      "area": "Dinámica",
+      "tema": "Segunda Ley de Newton",
+      "enunciado_latex": "Un bloque de $4\\text{ kg}$ sobre una superficie horizontal sin fricción recibe una fuerza horizontal neta de $20\\text{ N}$. ¿Cuál es la magnitud de su aceleración?",
+      "opciones": [
+        "$5\\text{ m/s}^2$",
+        "$80\\text{ m/s}^2$",
+        "$0.2\\text{ m/s}^2$",
+        "$16\\text{ m/s}^2$"
+      ],
+      "respuesta_correcta": "$5\\text{ m/s}^2$",
+      "explicacion_breve": "$a = \\frac{F_{\\text{neta}}}{m} = \\frac{20}{4} = 5\\text{ m/s}^2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis2_02",
+      "skill_id": "fis2_leyes_newton_dcl",
+      "nivel_nodo": 2,
+      "area": "Dinámica",
+      "tema": "Fuerza Normal con Fuerza Inclinada",
+      "enunciado_latex": "Un estudiante calculó la normal sobre un bloque de $10\\text{ kg}$ ($g = 10\\text{ m/s}^2$) jalado por una cuerda de $40\\text{ N}$ a $30^\\circ$ sobre la horizontal así:\nPaso 1: Calculó el peso $W = 100\\text{ N}$\nPaso 2: Igualó $N = W = 100\\text{ N}$\nPaso 3: Calculó $F_x = 40\\cos 30^\\circ$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque la componente vertical de la tensión ($40\\sin 30^\\circ = 20\\text{ N}$) apunta hacia arriba y reduce la normal a $N = 80\\text{ N}$",
+        "En el Paso 1, porque el peso es $10\\text{ N}$",
+        "En el Paso 3, porque $F_x = 40\\sin 30^\\circ$",
+        "No hay error, $N$ siempre es igual al peso"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque la componente vertical de la tensión ($40\\sin 30^\\circ = 20\\text{ N}$) apunta hacia arriba y reduce la normal a $N = 80\\text{ N}$",
+      "explicacion_breve": "De $\\sum F_y = N + 40\\sin 30^\\circ - 100 = 0$ resulta $N = 100 - 20 = 80\\text{ N}$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_fis2_03",
+      "skill_id": "fis2_friccion_planos_inclinados",
+      "nivel_nodo": 2,
+      "area": "Dinámica",
+      "tema": "Fricción Estática vs. Cinética",
+      "enunciado_latex": "Un bloque de $6\\text{ kg}$ reposa en una mesa horizontal ($\\mu_s = 0.5, \\mu_k = 0.2, g = 10\\text{ m/s}^2$) mientras se le empuja horizontalmente con $24\\text{ N}$. ¿Cuánto vale la fuerza de fricción?",
+      "opciones": [
+        "$24\\text{ N}$",
+        "$30\\text{ N}$",
+        "$12\\text{ N}$",
+        "$60\\text{ N}$"
+      ],
+      "respuesta_correcta": "$24\\text{ N}$",
+      "explicacion_breve": "$f_{s,\\max} = 0.5(60) = 30\\text{ N} > 24\\text{ N}$, luego el bloque no se mueve y $f_s = 24\\text{ N}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_04",
+      "skill_id": "fis2_sistemas_poleas_dinamica_circular",
+      "nivel_nodo": 3,
+      "area": "Dinámica",
+      "tema": "Dinámica Circular",
+      "enunciado_latex": "Una piedra de $2\\text{ kg}$ atada a una cuerda de $1\\text{ m}$ gira en círculo horizontal a $4\\text{ m/s}$. ¿Cuál es la magnitud de la componente horizontal (radial) de la tensión?",
+      "opciones": [
+        "$32\\text{ N}$",
+        "$8\\text{ N}$",
+        "$16\\text{ N}$",
+        "$20\\text{ N}$"
+      ],
+      "respuesta_correcta": "$32\\text{ N}$",
+      "explicacion_breve": "$T_r = m\\frac{v^2}{r} = 2\\frac{4^2}{1} = 32\\text{ N}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis2_05",
+      "skill_id": "fis2_trabajo_potencia",
+      "nivel_nodo": 1,
+      "area": "Trabajo y Energía",
+      "tema": "Trabajo Mecánico",
+      "enunciado_latex": "Una fuerza constante de $25\\text{ N}$ desplaza un carrito $4\\text{ m}$ formando un ángulo de $60^\\circ$ con el desplazamiento. ¿Qué trabajo realiza la fuerza?",
+      "opciones": [
+        "$50\\text{ J}$",
+        "$100\\text{ J}$",
+        "$50\\sqrt{3}\\text{ J}$",
+        "$25\\text{ J}$"
+      ],
+      "respuesta_correcta": "$50\\text{ J}$",
+      "explicacion_breve": "$W = Fd\\cos 60^\\circ = 25(4)(0.5) = 50\\text{ J}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis2_06",
+      "skill_id": "fis2_energia_cinetica_potencial",
+      "nivel_nodo": 2,
+      "area": "Trabajo y Energía",
+      "tema": "Teorema Trabajo-Energía",
+      "enunciado_latex": "Un cuerpo de $2\\text{ kg}$ aumenta su rapidez de $3\\text{ m/s}$ a $5\\text{ m/s}$. ¿Cuál fue el trabajo neto realizado sobre el cuerpo?",
+      "opciones": [
+        "$16\\text{ J}$",
+        "$4\\text{ J}$",
+        "$32\\text{ J}$",
+        "$8\\text{ J}$"
+      ],
+      "respuesta_correcta": "$16\\text{ J}$",
+      "explicacion_breve": "$W_{\\text{neto}} = \\frac{1}{2}(2)(5^2 - 3^2) = 25 - 9 = 16\\text{ J}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_07",
+      "skill_id": "fis2_conservacion_energia",
+      "nivel_nodo": 2,
+      "area": "Trabajo y Energía",
+      "tema": "Conservación de la Energía",
+      "enunciado_latex": "Se suelta una pelota desde el reposo a $20\\text{ m}$ de altura sin resistencia del aire ($g = 10\\text{ m/s}^2$). ¿Con qué rapidez llega al suelo?",
+      "opciones": [
+        "$20\\text{ m/s}$",
+        "$10\\text{ m/s}$",
+        "$400\\text{ m/s}$",
+        "$10\\sqrt{2}\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$20\\text{ m/s}$",
+      "explicacion_breve": "$v = \\sqrt{2gh} = \\sqrt{2(10)(20)} = \\sqrt{400} = 20\\text{ m/s}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis2_08",
+      "skill_id": "fis2_conservacion_energia",
+      "nivel_nodo": 3,
+      "area": "Trabajo y Energía",
+      "tema": "Energía Mecánica con Fricción",
+      "enunciado_latex": "Un bloque de $2\\text{ kg}$ parte del reposo a $5\\text{ m}$ de altura ($g = 10\\text{ m/s}^2$) por una rampa con fricción y llega abajo con $v = 8\\text{ m/s}$. ¿Cuánto trabajo realizó la fricción?",
+      "opciones": [
+        "$-36\\text{ J}$",
+        "$+36\\text{ J}$",
+        "$-64\\text{ J}$",
+        "$-100\\text{ J}$"
+      ],
+      "respuesta_correcta": "$-36\\text{ J}$",
+      "explicacion_breve": "$E_{m,i} = 2(10)(5) = 100\\text{ J}$ y $E_{m,f} = \\frac{1}{2}(2)(8^2) = 64\\text{ J}$; luego $W_f = E_{m,f} - E_{m,i} = -36\\text{ J}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_09",
+      "skill_id": "fis2_impulso_momento_lineal",
+      "nivel_nodo": 2,
+      "area": "Impulso y Momento Lineal",
+      "tema": "Impulso en Rebote",
+      "enunciado_latex": "Un estudiante calculó el impulso sobre una pelota de $1\\text{ kg}$ que llega a $+10\\text{ m/s}$ y rebota a $-6\\text{ m/s}$ así:\nPaso 1: Tomó $v_i = 10\\text{ m/s}$ y $v_f = 6\\text{ m/s}$\nPaso 2: Calculó $J = m(v_f - v_i) = 1(6 - 10) = -4\\text{ N}\\cdot\\text{s}$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque al rebotar en sentido opuesto $v_f = -6\\text{ m/s}$, dando $|J| = 16\\text{ N}\\cdot\\text{s}$",
+        "En el Paso 2, porque $J = m(v_f + v_i)$ siempre",
+        "En el Paso 2, porque $J$ tiene unidades de Joules",
+        "No hay error, el impulso mide $4\\text{ N}\\cdot\\text{s}$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque al rebotar en sentido opuesto $v_f = -6\\text{ m/s}$, dando $|J| = 16\\text{ N}\\cdot\\text{s}$",
+      "explicacion_breve": "Respetando el cambio de sentido: $J = 1(-6 - 10) = -16\\text{ N}\\cdot\\text{s}$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_fis2_10",
+      "skill_id": "fis2_choques_1d",
+      "nivel_nodo": 2,
+      "area": "Impulso y Momento Lineal",
+      "tema": "Choque Inelástico",
+      "enunciado_latex": "Un carrito de $3\\text{ kg}$ a $+4\\text{ m/s}$ choca y queda unido con otro de $1\\text{ kg}$ que venía en sentido opuesto a $-4\\text{ m/s}$. ¿Cuál es la velocidad final del conjunto?",
+      "opciones": [
+        "$+2\\text{ m/s}$",
+        "$+4\\text{ m/s}$",
+        "$0\\text{ m/s}$",
+        "$+3\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$+2\\text{ m/s}$",
+      "explicacion_breve": "$3(4) + 1(-4) = (3 + 1)v_f \\implies 8 = 4v_f \\implies v_f = +2\\text{ m/s}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_11",
+      "skill_id": "fis2_choques_1d",
+      "nivel_nodo": 3,
+      "area": "Impulso y Momento Lineal",
+      "tema": "Conservación en Choques",
+      "enunciado_latex": "¿Qué magnitudes se conservan SIEMPRE en un choque perfectamente inelástico de un sistema aislado?",
+      "opciones": [
+        "El momento lineal total, pero NO la energía cinética",
+        "Tanto el momento lineal como la energía cinética",
+        "La energía cinética total, pero NO el momento lineal",
+        "Ninguna de las dos se conserva"
+      ],
+      "respuesta_correcta": "El momento lineal total, pero NO la energía cinética",
+      "explicacion_breve": "En choques inelásticos se disipa parte de la energía cinética en calor o deformación, pero $\\vec{p}_{\\text{total}}$ siempre se conserva.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis2_12",
+      "skill_id": "fis2_choques_2d_centro_masa",
+      "nivel_nodo": 2,
+      "area": "Impulso y Momento Lineal",
+      "tema": "Centro de Masa",
+      "enunciado_latex": "Tres partículas iguales de $1\\text{ kg}$ están ubicadas en $(0,0)$, $(6,0)$ y $(0,3)$ metros. ¿Cuál es la posición $(x_{\\text{cm}}, y_{\\text{cm}})$ de su centro de masa?",
+      "opciones": [
+        "$(2, 1)\\text{ m}$",
+        "$(3, 1.5)\\text{ m}$",
+        "$(6, 3)\\text{ m}$",
+        "$(1, 2)\\text{ m}$"
+      ],
+      "respuesta_correcta": "$(2, 1)\\text{ m}$",
+      "explicacion_breve": "$x_{\\text{cm}} = \\frac{0+6+0}{3} = 2\\text{ m}$ e $y_{\\text{cm}} = \\frac{0+0+3}{3} = 1\\text{ m}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_13",
+      "skill_id": "fis2_torque_brazo_palanca",
+      "nivel_nodo": 2,
+      "area": "Equilibrio Estático",
+      "tema": "Cálculo de Torque",
+      "enunciado_latex": "Un estudiante calculó la magnitud del torque de una fuerza de $20\\text{ N}$ aplicada a $2\\text{ m}$ del pivote formando $30^\\circ$ con la barra así:\nPaso 1: Identificó $r = 2\\text{ m}$, $F = 20\\text{ N}$, $\\theta = 30^\\circ$\nPaso 2: Escribió $\\tau = r F \\cos 30^\\circ$\nPaso 3: Obtuvo $20\\sqrt{3}\\text{ N}\\cdot\\text{m}$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque el torque usa $\\sin\\theta$ ($r F \\sin 30^\\circ = 20\\text{ N}\\cdot\\text{m}$), no $\\cos\\theta$",
+        "En el Paso 1, porque $r$ debe dividirse entre $2$",
+        "En el Paso 3, porque $\\cos 30^\\circ = 0.5$",
+        "No hay error, $\\tau = 20\\sqrt{3}\\text{ N}\\cdot\\text{m}$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque el torque usa $\\sin\\theta$ ($r F \\sin 30^\\circ = 20\\text{ N}\\cdot\\text{m}$), no $\\cos\\theta$",
+      "explicacion_breve": "La componente perpendicular a $\\vec{r}$ es $F\\sin\\theta$, por lo que $\\tau = (2)(20)\\sin 30^\\circ = 20\\text{ N}\\cdot\\text{m}$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_fis2_14",
+      "skill_id": "fis2_equilibrio_cuerpo_rigido",
+      "nivel_nodo": 2,
+      "area": "Equilibrio Estático",
+      "tema": "Equilibrio de Vigas",
+      "enunciado_latex": "Una tabla uniforme de $4\\text{ m}$ y $100\\text{ N}$ se apoya en A ($x = 0$) y B ($x = 4\\text{ m}$). Si se coloca una caja de $200\\text{ N}$ en $x = 1\\text{ m}$, ¿cuánto vale la reacción $R_B$?",
+      "opciones": [
+        "$100\\text{ N}$",
+        "$150\\text{ N}$",
+        "$200\\text{ N}$",
+        "$50\\text{ N}$"
+      ],
+      "respuesta_correcta": "$100\\text{ N}$",
+      "explicacion_breve": "$\\sum \\tau_A = -(1)(200) - (2)(100) + (4)R_B = 0 \\implies 4R_B = 400 \\implies R_B = 100\\text{ N}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_15",
+      "skill_id": "fis2_vigas_escaleras_estatica",
+      "nivel_nodo": 3,
+      "area": "Equilibrio Estático",
+      "tema": "Escaleras y Reacciones",
+      "enunciado_latex": "Una escalera uniforme de peso $W$ se apoya en un suelo rugoso y contra una pared vertical lisa. Si la fricción en el suelo es $f_s = 0.25 W$, ¿cuánto vale la fuerza normal ejercida por la pared?",
+      "opciones": [
+        "$0.25 W$",
+        "$0.75 W$",
+        "$W$",
+        "$0$"
+      ],
+      "respuesta_correcta": "$0.25 W$",
+      "explicacion_breve": "En el eje horizontal solo actúan $f_s$ y la normal de la pared $N_p$, por lo que $\\sum F_x = 0 \\implies N_p = f_s = 0.25 W$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_16",
+      "skill_id": "fis2_vigas_escaleras_estatica",
+      "nivel_nodo": 2,
+      "area": "Equilibrio Estático",
+      "tema": "Viga con Cable",
+      "enunciado_latex": "Una viga horizontal uniforme de peso $400\\text{ N}$ está articulada a una pared en su extremo izquierdo y sostenida en el extremo derecho por un cable vertical hacia arriba. ¿Cuál es la tensión del cable?",
+      "opciones": [
+        "$200\\text{ N}$",
+        "$400\\text{ N}$",
+        "$100\\text{ N}$",
+        "$800\\text{ N}$"
+      ],
+      "respuesta_correcta": "$200\\text{ N}$",
+      "explicacion_breve": "$\\sum \\tau_{\\text{bisagra}} = -(L/2)(400) + L\\cdot T = 0 \\implies T = 200\\text{ N}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis2_17",
+      "skill_id": "fis2_momento_inercia",
+      "nivel_nodo": 2,
+      "area": "Dinámica Rotacional",
+      "tema": "Teorema de Ejes Paralelos",
+      "enunciado_latex": "Un aro delgado de masa $M = 2\\text{ kg}$ y radio $R = 1\\text{ m}$ ($I_{\\text{cm}} = MR^2$) gira alrededor de un eje paralelo que pasa por un punto de su borde ($d = R$). ¿Cuál es su momento de inercia?",
+      "opciones": [
+        "$4\\text{ kg}\\cdot\\text{m}^2$",
+        "$2\\text{ kg}\\cdot\\text{m}^2$",
+        "$1\\text{ kg}\\cdot\\text{m}^2$",
+        "$3\\text{ kg}\\cdot\\text{m}^2$"
+      ],
+      "respuesta_correcta": "$4\\text{ kg}\\cdot\\text{m}^2$",
+      "explicacion_breve": "Por Steiner: $I = I_{\\text{cm}} + Md^2 = MR^2 + MR^2 = 2(2)(1)^2 = 4\\text{ kg}\\cdot\\text{m}^2$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_18",
+      "skill_id": "fis2_segunda_ley_rotacional_rodadura",
+      "nivel_nodo": 3,
+      "area": "Dinámica Rotacional",
+      "tema": "Energía en Rodadura",
+      "enunciado_latex": "Un estudiante calculó la rapidez final de un aro ($I = MR^2$) que rueda sin deslizar bajando $h = 5\\text{ m}$ ($g = 10\\text{ m/s}^2$) así:\nPaso 1: Planteó $Mgh = \\frac{1}{2}Mv^2$\nPaso 2: Despejó $v = \\sqrt{2gh} = 10\\text{ m/s}$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque al rodar sin deslizar falta sumar la energía rotacional $\\frac{1}{2}I\\omega^2 = \\frac{1}{2}Mv^2$, dando $v = \\sqrt{gh} = \\sqrt{50}\\text{ m/s}$",
+        "En el Paso 2, porque $\\sqrt{2(10)(5)} = 50$",
+        "En el Paso 1, porque la energía potencial es $\\frac{1}{2}Mgh$",
+        "No hay error, la rapidez final es $10\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque al rodar sin deslizar falta sumar la energía rotacional $\\frac{1}{2}I\\omega^2 = \\frac{1}{2}Mv^2$, dando $v = \\sqrt{gh} = \\sqrt{50}\\text{ m/s}$",
+      "explicacion_breve": "$Mgh = \\frac{1}{2}Mv^2 + \\frac{1}{2}(MR^2)(v/R)^2 = Mv^2 \\implies v = \\sqrt{gh} = \\sqrt{50}\\text{ m/s}$.",
+      "tiempo_segundos": 90
+    },
+    {
+      "id": "exam_fis2_19",
+      "skill_id": "fis2_segunda_ley_rotacional_rodadura",
+      "nivel_nodo": 2,
+      "area": "Dinámica Rotacional",
+      "tema": "Segunda Ley Rotacional",
+      "enunciado_latex": "Una polea cilíndrica ($I = 0.5\\text{ kg}\\cdot\\text{m}^2$, $R = 0.2\\text{ m}$) recibe una fuerza tangencial constante de $15\\text{ N}$ en su borde. ¿Cuál es su aceleración angular $\\alpha$?",
+      "opciones": [
+        "$6\\text{ rad/s}^2$",
+        "$30\\text{ rad/s}^2$",
+        "$1.5\\text{ rad/s}^2$",
+        "$15\\text{ rad/s}^2$"
+      ],
+      "respuesta_correcta": "$6\\text{ rad/s}^2$",
+      "explicacion_breve": "$\\tau = FR = 15(0.2) = 3\\text{ N}\\cdot\\text{m}$; luego $\\alpha = \\frac{\\tau}{I} = \\frac{3}{0.5} = 6\\text{ rad/s}^2$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis2_20",
+      "skill_id": "fis2_momento_angular",
+      "nivel_nodo": 2,
+      "area": "Dinámica Rotacional",
+      "tema": "Conservación de Momento Angular",
+      "enunciado_latex": "Un carrusel de inercia $I = 120\\text{ kg}\\cdot\\text{m}^2$ gira a $2\\text{ rad/s}$. Dos personas se acercan al centro reduciendo la inercia total a $80\\text{ kg}\\cdot\\text{m}^2$. ¿Cuál es la nueva rapidez angular?",
+      "opciones": [
+        "$3\\text{ rad/s}$",
+        "$1.33\\text{ rad/s}$",
+        "$4\\text{ rad/s}$",
+        "$2\\text{ rad/s}$"
+      ],
+      "respuesta_correcta": "$3\\text{ rad/s}$",
+      "explicacion_breve": "Por $I_i\\omega_i = I_f\\omega_f$: $120(2) = 80\\omega_f \\implies \\omega_f = 3\\text{ rad/s}$.",
+      "tiempo_segundos": 60
+    }
+  ]
+}
