@@ -1,0 +1,1778 @@
+{
+  "id": "precalculo_funciones",
+  "nombre": "Funciones y Precálculo",
+  "codigo": "NIV-1 · PREC",
+  "nivel": 1,
+  "etapa": "pre_u",
+  "area": "matematicas",
+  "icono": "bi-graph-up-arrow",
+  "color": "purple",
+  "descripcion": "Domina funciones, dominios con restricciones reales, transformaciones gráficas, composición e inversa, modelado, exponenciales, logaritmos, modelos periódicos, progresiones y binomio de Newton.",
+  "unidades": [
+    {
+      "id": "prec_u1",
+      "titulo": "Unidad 1: Funciones, Dominio y Lectura Gráfica",
+      "descripcion": "Concepto de función, evaluación simbólica y cociente incremental, dominio analítico con inecuaciones reales e interpretación de gráficas.",
+      "bases_requeridas": [
+        {
+          "id": "alg2_despeje_formulas",
+          "nombre": "Ecuaciones Literales y Despeje de Fórmulas"
+        },
+        {
+          "id": "alg2_inecuaciones_cuadraticas",
+          "nombre": "Inecuaciones Cuadráticas y Tabla de Signos"
+        },
+        {
+          "id": "alg2_inecuaciones_racionales_abs",
+          "nombre": "Inecuaciones Racionales y Valor Absoluto"
+        }
+      ],
+      "nodos_ids": [
+        "prec_funcion_evaluacion",
+        "prec_dominio_rango_aplicado",
+        "prec_lectura_propiedades_graficas"
+      ]
+    },
+    {
+      "id": "prec_u2",
+      "titulo": "Unidad 2: Transformaciones, Tramos y Racionales",
+      "descripcion": "Familias de funciones base, transformaciones gráficas, funciones por tramos y valor absoluto, polinomios y asíntotas en funciones racionales.",
+      "bases_requeridas": [
+        {
+          "id": "prec_funcion_evaluacion",
+          "nombre": "Concepto de Función y Evaluación Simbólica"
+        },
+        {
+          "id": "prec_dominio_rango_aplicado",
+          "nombre": "Dominio y Rango Analítico Aplicado"
+        },
+        {
+          "id": "prec_lectura_propiedades_graficas",
+          "nombre": "Lectura de Gráficas, Extremos y Simetría"
+        }
+      ],
+      "nodos_ids": [
+        "prec_transformaciones_graficas",
+        "prec_tramos_valor_absoluto",
+        "prec_polinomiales_racionales_asintotas"
+      ]
+    },
+    {
+      "id": "prec_u3",
+      "titulo": "Unidad 3: Composición, Inversa y Modelado",
+      "descripcion": "Álgebra y composición de funciones con su dominio, inyectividad y función inversa, y construcción de modelos funcionales en una variable.",
+      "bases_requeridas": [
+        {
+          "id": "prec_dominio_rango_aplicado",
+          "nombre": "Dominio y Rango Analítico Aplicado"
+        },
+        {
+          "id": "prec_transformaciones_graficas",
+          "nombre": "Familias Base y Transformaciones Gráficas"
+        },
+        {
+          "id": "geop_perimetro_areas_poligonos",
+          "nombre": "Perímetros y Áreas de Polígonos"
+        }
+      ],
+      "nodos_ids": [
+        "prec_operaciones_composicion",
+        "prec_inyectividad_inversa",
+        "prec_modelado_funcional"
+      ]
+    },
+    {
+      "id": "prec_u4",
+      "titulo": "Unidad 4: Exponenciales y Logaritmos",
+      "descripcion": "Funciones exponenciales y crecimiento continuo, función logarítmica con sus leyes y cambio de base, y resolución de ecuaciones con verificación de dominio.",
+      "bases_requeridas": [
+        {
+          "id": "prec_transformaciones_graficas",
+          "nombre": "Familias Base y Transformaciones Gráficas"
+        },
+        {
+          "id": "prec_inyectividad_inversa",
+          "nombre": "Inyectividad y Función Inversa"
+        },
+        {
+          "id": "alg2_cuadraticas_factor",
+          "nombre": "Ecuaciones Cuadráticas por Factorización"
+        }
+      ],
+      "nodos_ids": [
+        "prec_funcion_exponencial",
+        "prec_funcion_logaritmica_propiedades",
+        "prec_ecuaciones_exp_log"
+      ]
+    },
+    {
+      "id": "prec_u5",
+      "titulo": "Unidad 5: Modelos Periódicos, Progresiones y Binomio",
+      "descripcion": "Modelado senoidal de fenómenos periódicos, sucesiones y progresiones aritméticas y geométricas, notación sumatoria y Teorema del Binomio.",
+      "bases_requeridas": [
+        {
+          "id": "trig_graficas_sen_cos",
+          "nombre": "Gráficas de Seno y Coseno"
+        },
+        {
+          "id": "prec_transformaciones_graficas",
+          "nombre": "Familias Base y Transformaciones Gráficas"
+        },
+        {
+          "id": "prec_ecuaciones_exp_log",
+          "nombre": "Ecuaciones Exponenciales y Logarítmicas"
+        }
+      ],
+      "nodos_ids": [
+        "prec_modelos_periodicos",
+        "prec_progresiones_arit_geom",
+        "prec_notacion_sigma_binomio"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "prec_funcion_evaluacion",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 1: Funciones, Dominio y Lectura Gráfica",
+      "nombre": "Concepto de Función y Evaluación Simbólica",
+      "area": "Fundamentos de Funciones",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "Al evaluar $f(x+h)$, reemplaza cada $x$ completa por el bloque $(x+h)$ entre paréntesis antes de desarrollar potencias o signos.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una función $f$ asigna a cada elemento $x$ de su dominio un único valor $y = f(x)$; gráficamente, ninguna recta vertical puede cortarla en más de un punto. Evaluar simbólicamente expresiones como el cociente incremental $\\frac{f(x+h)-f(x)}{h}$ prepara directamente el terreno para derivadas.",
+        "formulas": [
+          {
+            "nombre": "Prueba de la recta vertical",
+            "latex": "$$\\text{Es función} \\iff \\text{toda recta } x = c \\text{ corta la gráfica a lo sumo 1 vez}$$"
+          },
+          {
+            "nombre": "Cociente incremental",
+            "latex": "$$\\frac{f(x+h) - f(x)}{h}, \\quad h \\neq 0$$"
+          }
+        ],
+        "receta": [
+          "1. Verifica unicidad: para cada $x$ de entrada solo puede existir una única salida $y$.",
+          "2. Para evaluar $f(\\text{bloque})$, sustituye toda aparición de $x$ por $(\\text{bloque})$ con paréntesis.",
+          "3. En $\\frac{f(x+h)-f(x)}{h}$, desarrolla $f(x+h)$, resta $f(x)$ completo entre paréntesis, factoriza $h$ en el numerador y simplifica."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dada $f(x) = x^2 - 3x + 2$, simplifica el cociente incremental $\\frac{f(x+h) - f(x)}{h}$ para $h \\neq 0$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $f(x+h)$ con paréntesis",
+              "expresion": "$$f(x+h) = (x+h)^2 - 3(x+h) + 2 = x^2 + 2xh + h^2 - 3x - 3h + 2$$",
+              "explicacion": "Sustituimos $x$ por $(x+h)$ y expandimos el binomio y el producto distributivo."
+            },
+            {
+              "titulo": "Paso 2: Restar $f(x)$ completo",
+              "expresion": "$$f(x+h) - f(x) = (x^2 + 2xh + h^2 - 3x - 3h + 2) - (x^2 - 3x + 2) = 2xh + h^2 - 3h$$",
+              "explicacion": "Todos los términos sin $h$ ($x^2$, $-3x$ y $+2$) se cancelan."
+            },
+            {
+              "titulo": "Paso 3: Factorizar $h$ y dividir",
+              "expresion": "$$\\frac{h(2x + h - 3)}{h} = 2x + h - 3$$",
+              "explicacion": "Como $h \\neq 0$, podemos cancelar $h$ del numerador y denominador."
+            }
+          ],
+          "resultado_final": "$$2x + h - 3$$"
+        },
+        "trampas_examen": [
+          "Escribir $f(x+h) = x^2 + h - 3x + 2$ en lugar de $(x+h)^2 - 3(x+h) + 2$.",
+          "Olvidar distribuir el signo negativo en $-f(x)$ y dejar términos independientes sin cancelar.",
+          "Cancelar $h$ solo en un término del numerador sin haberla factorizado primero."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Evaluación simbólica de $f(x+h)$",
+        "enunciado_latex": "Si $f(x) = x^2 - 2x$, ¿cuál es la expresión simplificada de $\\frac{f(x+h) - f(x)}{h}$ para $h \\neq 0$?",
+        "opciones": [
+          "$2x + h - 2$",
+          "$2x + h$",
+          "$x^2 + h - 2$",
+          "$2x - 2$"
+        ],
+        "respuesta_correcta": "$2x + h - 2$",
+        "explicacion": "$f(x+h) - f(x) = (x^2 + 2xh + h^2 - 2x - 2h) - (x^2 - 2x) = h(2x + h - 2)$; al dividir entre $h$ resulta $2x + h - 2$."
+      },
+      "paso2_practica": {
+        "titulo": "Simplifica el cociente incremental",
+        "enunciado_latex": "Sea $f(x) = x^2 + 4x - 1$. Calcula la forma simplificada de $\\frac{f(x+h) - f(x)}{h}$ ($h \\neq 0$).",
+        "respuesta_correcta": "2x + h + 4",
+        "respuestas_aceptadas": [
+          "2x + h + 4",
+          "2x+h+4",
+          "h + 2x + 4",
+          "h+2x+4"
+        ],
+        "pista": "Desarrolla $(x+h)^2 + 4(x+h) - 1$, resta $x^2 + 4x - 1$ y factoriza $h$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Cociente incremental y unicidad",
+        "enunciado_latex": "Para $f(x) = 2x^2 - 5x + 3$, desarrolla paso a paso $\\frac{f(x+h) - f(x)}{h}$ ($h \\neq 0$) hasta su forma simplificada, e indica si la relación $x = y^2$ representa una función de $x$ justificando con la prueba de la recta vertical.",
+        "prerrequisito_evaluado": "Productos notables y evaluación algebraica",
+        "instrucciones": "Escribe la sustitución completa entre paréntesis, la cancelación de términos y la justificación gráfica breve."
+      }
+    },
+    {
+      "id": "prec_dominio_rango_aplicado",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 1: Funciones, Dominio y Lectura Gráfica",
+      "nombre": "Dominio y Rango Analítico Aplicado",
+      "area": "Fundamentos de Funciones",
+      "prerrequisito_id": "prec_funcion_evaluacion",
+      "xp": 100,
+      "tip_auxiliar": "Cuando una raíz par está en el denominador, su radicando debe ser estrictamente positivo ($> 0$), nunca $\\ge 0$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El dominio real de una función exige intersectar todas las restricciones simultáneas: ningún denominador puede ser cero y ningún radicando de índice par puede ser negativo. Para hallar el rango analíticamente, suele despejarse $x$ en términos de $y$ o analizar el recorrido de la expresión.",
+        "formulas": [
+          {
+            "nombre": "Cociente",
+            "latex": "$$\\frac{A(x)}{B(x)} \\implies B(x) \\neq 0$$"
+          },
+          {
+            "nombre": "Radical de índice par",
+            "latex": "$$\\sqrt[2n]{P(x)} \\implies P(x) \\ge 0$$"
+          },
+          {
+            "nombre": "Radical par en denominador",
+            "latex": "$$\\frac{A(x)}{\\sqrt[2n]{P(x)}} \\implies P(x) > 0$$"
+          }
+        ],
+        "receta": [
+          "1. Lista cada restricción por separado (denominadores $\\neq 0$, radicandos pares $\\ge 0$).",
+          "2. Resuelve las inecuaciones resultantes (usando tabla de signos si son cuadráticas o racionales).",
+          "3. Intersecta todas las condiciones sobre la recta real para expresar el dominio en intervalos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina el dominio real de $f(x) = \\frac{\\sqrt{x + 3}}{x^2 - 4}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Restricción del radical en el numerador",
+              "expresion": "$$x + 3 \\ge 0 \\implies x \\ge -3$$",
+              "explicacion": "El radicando de una raíz cuadrada en el numerador puede ser cero o positivo."
+            },
+            {
+              "titulo": "Paso 2: Restricción del denominador",
+              "expresion": "$$x^2 - 4 \\neq 0 \\implies (x - 2)(x + 2) \\neq 0 \\implies x \\neq 2, \\; x \\neq -2$$",
+              "explicacion": "Excluimos los valores que anulan el denominador."
+            },
+            {
+              "titulo": "Paso 3: Intersectar condiciones",
+              "expresion": "$$\\text{Dom}(f) = [-3, -2) \\cup (-2, 2) \\cup (2, \\infty)$$",
+              "explicacion": "Ambos valores $-2$ y $2$ caen dentro de $[-3, \\infty)$, por lo que deben abrirse en el intervalo."
+            }
+          ],
+          "resultado_final": "$$[-3, -2) \\cup (-2, 2) \\cup (2, \\infty)$$"
+        },
+        "trampas_examen": [
+          "Incluir el extremo que anula el denominador dentro de un intervalo cerrado por error.",
+          "Olvidar que $\\sqrt{x^2 - 9} \\ge 0$ exige tabla de signos: $( -\\infty, -3 ] \\cup [3, \\infty)$, no solo $x \\ge 3$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Intersección de restricciones de dominio",
+        "enunciado_latex": "¿Cuál es el dominio real de $f(x) = \\frac{1}{\\sqrt{9 - x^2}}$?",
+        "opciones": [
+          "$(-3, 3)$",
+          "$[-3, 3]$",
+          "$(-\\infty, -3) \\cup (3, \\infty)$",
+          "$\\mathbb{R} \\setminus \\{-3, 3\\}$"
+        ],
+        "respuesta_correcta": "$(-3, 3)$",
+        "explicacion": "Al estar $\\sqrt{9 - x^2}$ en el denominador se exige $9 - x^2 > 0 \\implies x^2 < 9 \\implies -3 < x < 3$."
+      },
+      "paso2_practica": {
+        "titulo": "Dominio con radical y cociente",
+        "enunciado_latex": "Determina el dominio real de $g(x) = \\frac{\\sqrt{x - 1}}{x - 5}$ en notación de intervalos.",
+        "respuesta_correcta": "[1, 5) U (5, inf)",
+        "respuestas_aceptadas": [
+          "[1, 5) U (5, inf)",
+          "[1,5)U(5,inf)",
+          "[1, 5) u (5, +inf)",
+          "[1, 5) U (5, ∞)",
+          "[1,5) U (5,∞)"
+        ],
+        "pista": "Combina $x - 1 \\ge 0$ con $x - 5 \\neq 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Dominio combinado y rango",
+        "enunciado_latex": "Halla el dominio real de $f(x) = \\frac{\\sqrt{x^2 - 4}}{x - 3}$ y el rango de $h(x) = \\frac{2x + 1}{x - 1}$ despejando $x$ en términos de $y$.",
+        "prerrequisito_evaluado": "Inecuaciones cuadráticas y despeje literal",
+        "instrucciones": "Muestra las dos restricciones de $f(x)$ con su intersección y el despeje completo de $x$ para $h(x)$."
+      }
+    },
+    {
+      "id": "prec_lectura_propiedades_graficas",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 1: Funciones, Dominio y Lectura Gráfica",
+      "nombre": "Lectura de Gráficas, Extremos y Simetría",
+      "area": "Fundamentos de Funciones",
+      "prerrequisito_id": "prec_dominio_rango_aplicado",
+      "xp": 95,
+      "tip_auxiliar": "Los intervalos de crecimiento y decrecimiento siempre se leen sobre el eje $x$ (de izquierda a derecha), nunca sobre el eje $y$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Leer una gráfica significa extraer sus interceptos con los ejes, identificar dónde sube o baja al avanzar en $x$, localizar máximos y mínimos locales y detectar simetrías algebraicas: par ($f(-x) = f(x)$, simétrica respecto al eje $y$) o impar ($f(-x) = -f(x)$, simétrica respecto al origen).",
+        "formulas": [
+          {
+            "nombre": "Función par",
+            "latex": "$$f(-x) = f(x) \\quad (\\text{simetría respecto al eje } y)$$"
+          },
+          {
+            "nombre": "Función impar",
+            "latex": "$$f(-x) = -f(x) \\quad (\\text{simetría respecto al origen})$$"
+          },
+          {
+            "nombre": "Interceptos",
+            "latex": "$$\\text{Eje } y: (0, f(0)); \\quad \\text{Eje } x: f(x) = 0$$"
+          }
+        ],
+        "receta": [
+          "1. Para interceptos: evalúa $f(0)$ (eje $y$) y resuelve $f(x) = 0$ (eje $x$).",
+          "2. Para monotonía: recorre $x$ de izquierda a derecha y anota los intervalos abiertos de $x$ donde $f$ sube o baja.",
+          "3. Para paridad: sustituye $x$ por $-x$ en $f(x)$ y compara el resultado con $f(x)$ y con $-f(x)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Clasifica la paridad de $f(x) = x^3 - 5x$ y halla sus interceptos con los ejes.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $f(-x)$",
+              "expresion": "$$f(-x) = (-x)^3 - 5(-x) = -x^3 + 5x = -(x^3 - 5x) = -f(x)$$",
+              "explicacion": "Como $f(-x) = -f(x)$ para todo $x$, la función es impar (simétrica respecto al origen)."
+            },
+            {
+              "titulo": "Paso 2: Intercepto con el eje $y$",
+              "expresion": "$$f(0) = 0^3 - 5(0) = 0 \\implies (0, 0)$$",
+              "explicacion": "Toda función impar definida en $0$ pasa por el origen."
+            },
+            {
+              "titulo": "Paso 3: Interceptos con el eje $x$",
+              "expresion": "$$x^3 - 5x = 0 \\implies x(x^2 - 5) = 0 \\implies x = 0, \\; x = \\pm\\sqrt{5}$$",
+              "explicacion": "Corta al eje $x$ en $(-\\sqrt{5}, 0)$, $(0, 0)$ y $(\\sqrt{5}, 0)$."
+            }
+          ],
+          "resultado_final": "$$\\text{Impar}; \\; \\text{interceptos: } (-\\sqrt{5}, 0), (0, 0), (\\sqrt{5}, 0)$$"
+        },
+        "trampas_examen": [
+          "Dar los valores de $y$ en lugar de los intervalos de $x$ al responder dónde crece la función.",
+          "Asumir que toda función que no es par debe ser impar; la mayoría (como $x^2 + x$) no son ni par ni impar."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Prueba algebraica de paridad",
+        "enunciado_latex": "¿Cuál de las siguientes funciones es par?",
+        "opciones": [
+          "$f(x) = x^4 - 3x^2 + 1$",
+          "$f(x) = x^3 - 3x$",
+          "$f(x) = x^2 + x$",
+          "$f(x) = |x - 2|$"
+        ],
+        "respuesta_correcta": "$f(x) = x^4 - 3x^2 + 1$",
+        "explicacion": "Al evaluar $f(-x) = (-x)^4 - 3(-x)^2 + 1 = x^4 - 3x^2 + 1 = f(x)$, coincide exactamente con $f(x)$."
+      },
+      "paso2_practica": {
+        "titulo": "Clasifica la paridad",
+        "enunciado_latex": "Evalúa $f(-x)$ para $f(x) = \\frac{x}{x^2 + 1}$ e indica si la función es: par, impar o ninguna.",
+        "respuesta_correcta": "impar",
+        "respuestas_aceptadas": [
+          "impar",
+          "Impar",
+          "es impar"
+        ],
+        "pista": "$f(-x) = \\frac{-x}{(-x)^2 + 1} = -\\frac{x}{x^2 + 1}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Paridad, interceptos y monotonía",
+        "enunciado_latex": "Dada $f(x) = x^2 - 4x + 3$: (a) determina sus interceptos con ambos ejes, (b) verifica algebraicamente si es par, impar o ninguna, y (c) usando su vértice indica en qué intervalos de $x$ decrece y crece.",
+        "prerrequisito_evaluado": "Evaluación simbólica y vértice cuadrático",
+        "instrucciones": "Muestra el cálculo de $f(0)$, $f(x)=0$, $f(-x)$ y el eje de simetría de la parábola."
+      }
+    },
+    {
+      "id": "prec_transformaciones_graficas",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 2: Transformaciones, Tramos y Racionales",
+      "nombre": "Familias Base y Transformaciones Gráficas",
+      "area": "Gráficas y Transformaciones",
+      "prerrequisito_id": "prec_lectura_propiedades_graficas",
+      "xp": 100,
+      "tip_auxiliar": "Todo cambio dentro del argumento $f(x \\pm h)$ o $f(bx)$ actúa en horizontal y en sentido contrario al intuitivo: $x - 2$ mueve 2 unidades a la derecha.",
+      "guia_aprendizaje": {
+        "idea_clave": "A partir de unas pocas funciones base ($x^2$, $x^3$, $\\sqrt{x}$, $|x|$, $\\frac{1}{x}$), cualquier transformación $a\\,f(b(x - h)) + k$ se construye combinando traslaciones, reflexiones y escalamientos. Los cambios externos ($a, k$) afectan a $y$ de forma directa; los internos ($b, h$) afectan a $x$ de forma inversa.",
+        "formulas": [
+          {
+            "nombre": "Traslación horizontal y vertical",
+            "latex": "$$y = f(x - h) + k \\implies \\text{mueve } h \\text{ a la derecha y } k \\text{ arriba}$$"
+          },
+          {
+            "nombre": "Reflexiones",
+            "latex": "$$-f(x): \\text{eje } x; \\qquad f(-x): \\text{eje } y$$"
+          },
+          {
+            "nombre": "Escalamientos",
+            "latex": "$$a\\,f(x) \\text{ (vertical } \\times a\\text{)}; \\qquad f(bx) \\text{ (horizontal } \\times \\tfrac{1}{b}\\text{)}$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica la función base $f(x)$ y un par de puntos clave (como el vértice $(0,0)$ o $(1,1)$).",
+          "2. Aplica primero transformaciones horizontales (factoriza $b$ si hay $bx + c = b(x + c/b)$).",
+          "3. Aplica después reflexiones/escalamientos verticales ($a$) y al final el desplazamiento vertical ($+k$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Describe cómo obtener la gráfica de $g(x) = -2\\sqrt{x - 3} + 1$ desde $f(x) = \\sqrt{x}$ e indica la nueva posición del punto inicial $(0, 0)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Traslación horizontal",
+              "expresion": "$$\\sqrt{x - 3} \\implies \\text{3 unidades a la derecha}$$" ,
+              "explicacion": "El punto $(0,0)$ pasa a $(3,0)$ y el dominio inicia en $x = 3$."
+            },
+            {
+              "titulo": "Paso 2: Estiramiento y reflexión vertical",
+              "expresion": "$$-2\\sqrt{x - 3} \\implies \\text{estiramiento vertical } \\times 2 \\text{ y reflexión en eje } x$$",
+              "explicacion": "Las alturas se duplican y apuntan hacia abajo; $(3,0)$ sigue en $(3,0)$."
+            },
+            {
+              "titulo": "Paso 3: Traslación vertical",
+              "expresion": "$$-2\\sqrt{x - 3} + 1 \\implies \\text{1 unidad hacia arriba}$$" ,
+              "explicacion": "El punto inicial pasa finalmente a $(3, 1)$ y el rango pasa a $(-\\infty, 1]$."
+            }
+          ],
+          "resultado_final": "$$\\text{Derecha 3, estiramiento } \\times 2, \\text{ reflexión eje } x, \\text{ arriba 1; inicio en } (3, 1)$$"
+        },
+        "trampas_examen": [
+          "Mover $f(x - 3)$ hacia la izquierda por culpa del signo menos.",
+          "En $f(2x - 6)$, desplazar 6 unidades en lugar de factorizar $f(2(x - 3))$ y desplazar 3."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dirección de traslaciones y reflexiones",
+        "enunciado_latex": "Si la gráfica de $y = f(x)$ pasa por el punto $(4, 5)$, ¿por qué punto pasa obligatoriamente $y = -f(x - 2) + 3$?",
+        "opciones": [
+          "$(6, -2)$",
+          "$(2, -2)$",
+          "$(6, 8)$",
+          "$(2, 8)$"
+        ],
+        "respuesta_correcta": "$(6, -2)$",
+        "explicacion": "Para igualar el argumento $x - 2 = 4$ se requiere $x = 6$; luego $y = -f(4) + 3 = -5 + 3 = -2$."
+      },
+      "paso2_practica": {
+        "titulo": "Vértice tras transformaciones",
+        "enunciado_latex": "La parábola base $f(x) = x^2$ tiene vértice en $(0,0)$. ¿Cuál es el vértice de $g(x) = 3(x + 4)^2 - 7$? Escríbelo como $(h, k)$.",
+        "respuesta_correcta": "(-4, -7)",
+        "respuestas_aceptadas": [
+          "(-4, -7)",
+          "(-4,-7)"
+        ],
+        "pista": "$x + 4 = x - (-4)$ desplaza 4 unidades a la izquierda; el $-7$ baja 7 unidades."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Trazado por transformaciones",
+        "enunciado_latex": "Parte de $f(x) = |x|$ y traza paso a paso $g(x) = -\\frac{1}{2}|x + 2| + 4$, indicando orden de transformaciones, vértice, dominio, rango e interceptos con los ejes.",
+        "prerrequisito_evaluado": "Lectura de gráficas y propiedades",
+        "instrucciones": "Enumera las transformaciones en orden, dibuja el boceto con al menos 3 puntos y calcula los interceptos."
+      }
+    },
+    {
+      "id": "prec_tramos_valor_absoluto",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "82%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 2: Transformaciones, Tramos y Racionales",
+      "nombre": "Funciones por Tramos, Valor Absoluto y Escalón",
+      "area": "Gráficas y Transformaciones",
+      "prerrequisito_id": "prec_transformaciones_graficas",
+      "xp": 100,
+      "tip_auxiliar": "Al evaluar una función por tramos en $x = a$, verifica primero qué condición incluye el signo $\\le$ o $\\ge$ antes de sustituir.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una función definida por tramos aplica fórmulas distintas según el intervalo de $x$. Dos ejemplos clave son el valor absoluto $|u|$ (que cambia de signo en $u = 0$) y la función parte entera o piso $\\lfloor x \\rfloor$ (el mayor entero menor o igual que $x$), base de tarifas escalonadas.",
+        "formulas": [
+          {
+            "nombre": "Valor absoluto por tramos",
+            "latex": "$$|u| = \\begin{cases} u, & u \\ge 0 \\\\ -u, & u < 0 \\end{cases}$$"
+          },
+          {
+            "nombre": "Función piso (parte entera)",
+            "latex": "$$\\lfloor x \\rfloor = n \\iff n \\le x < n + 1, \\; n \\in \\mathbb{Z}$$"
+          }
+        ],
+        "receta": [
+          "1. Para evaluar $f(c)$, identifica el único subdominio que contiene a $c$ y sustituye solo en esa rama.",
+          "2. Para reescribir $|ax + b|$ por tramos, iguala $ax + b = 0$ para hallar el punto de quiebre.",
+          "3. Al graficar, usa punto lleno ($\\bullet$) en extremos incluidos ($\\le, \\ge$) y punto vacío ($\\circ$) en extremos estrictos ($<, >$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dada $f(x) = \\begin{cases} x^2 + 1, & x < 1 \\\\ 3x - 1, & x \\ge 1 \\end{cases}$, evalúa $f(-2)$ y $f(1)$, e indica si los tramos se conectan en $x = 1$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $f(-2)$",
+              "expresion": "$$-2 < 1 \\implies f(-2) = (-2)^2 + 1 = 5$$",
+              "explicacion": "Como $-2$ cumple $x < 1$, usamos exclusivamente la primera rama."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $f(1)$",
+              "expresion": "$$1 \\ge 1 \\implies f(1) = 3(1) - 1 = 2$$",
+              "explicacion": "El signo $\\ge$ pertenece a la segunda rama."
+            },
+            {
+              "titulo": "Paso 3: Comparar extremos en $x = 1$",
+              "expresion": "$$\\text{Rama 1 en } 1: 1^2 + 1 = 2; \\quad \\text{Rama 2 en } 1: 2$$",
+              "explicacion": "Ambas ramas coinciden en $(1, 2)$, por lo que la gráfica conecta sin salto."
+            }
+          ],
+          "resultado_final": "$$f(-2) = 5, \\; f(1) = 2; \\; \\text{conectan en } (1, 2)$$"
+        },
+        "trampas_examen": [
+          "Sustituir $x$ en todas las ramas al mismo tiempo y sumar los resultados.",
+          "Pensar que $\\lfloor -2.3 \\rfloor = -2$; el mayor entero menor o igual a $-2.3$ es $-3$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Evaluación en función por tramos y piso",
+        "enunciado_latex": "Sea $f(x) = \\begin{cases} \\lfloor x \\rfloor, & x < 0 \\\\ |x - 3|, & x \\ge 0 \\end{cases}$. ¿Cuánto vale $f(-1.4) + f(1)$?",
+        "opciones": [
+          "$0$",
+          "$1$",
+          "$2$",
+          "$-2$"
+        ],
+        "respuesta_correcta": "$0$",
+        "explicacion": "Para $x = -1.4 < 0$, $\\lfloor -1.4 \\rfloor = -2$. Para $x = 1 \\ge 0$, $|1 - 3| = 2$. Suma: $-2 + 2 = 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Evalúa una función por tramos",
+        "enunciado_latex": "Si $g(x) = \\begin{cases} 2x + 5, & x \\le -1 \\\\ x^2 - 1, & -1 < x < 2 \\\\ 4, & x \\ge 2 \\end{cases}$, calcula $g(-1) + g(0) + g(2)$.",
+        "respuesta_correcta": "6",
+        "respuestas_aceptadas": [
+          "6"
+        ],
+        "pista": "$g(-1)$ usa la primera rama ($\\le -1$), $g(0)$ la segunda y $g(2)$ la tercera ($\\ge 2$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Reescritura y gráfica por tramos",
+        "enunciado_latex": "Reescribe $f(x) = |2x - 4| + 1$ como una función definida por dos tramos sin barras de valor absoluto y dibuja su gráfica en el intervalo $[-1, 5]$, marcando el vértice y los extremos.",
+        "prerrequisito_evaluado": "Transformaciones gráficas y valor absoluto",
+        "instrucciones": "Iguala $2x - 4 = 0$ para separar los intervalos, simplifica cada expresión lineal y grafica ambos segmentos."
+      }
+    },
+    {
+      "id": "prec_polinomiales_racionales_asintotas",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "88%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 2: Transformaciones, Tramos y Racionales",
+      "nombre": "Polinomios, Huecos y Asíntotas Racionales",
+      "area": "Gráficas y Transformaciones",
+      "prerrequisito_id": "prec_tramos_valor_absoluto",
+      "xp": 110,
+      "tip_auxiliar": "Factoriza numerador y denominador ANTES de buscar asíntotas verticales: si un factor se cancela, produce un hueco, no una asíntota.",
+      "guia_aprendizaje": {
+        "idea_clave": "En un polinomio, el término líder $a_n x^n$ dicta el comportamiento extremo y la multiplicidad de cada cero indica si la gráfica cruza (impar) o rebota (par) en el eje $x$. En una función racional $\\frac{P(x)}{Q(x)}$, los ceros de $Q$ que se cancelan crean huecos y los que permanecen crean asíntotas verticales; la comparación de grados define la asíntota horizontal.",
+        "formulas": [
+          {
+            "nombre": "Asíntota horizontal (grados $n, m$)",
+            "latex": "$$y = \\begin{cases} 0, & n < m \\\\ \\frac{a_n}{b_m}, & n = m \\\\ \\text{no hay horizontal}, & n > m \\end{cases}$$"
+          },
+          {
+            "nombre": "Hueco vs. Asíntota vertical",
+            "latex": "$$(x - c) \\text{ se cancela} \\implies \\text{hueco en } x = c; \\quad \\text{permanece en } Q(x) \\implies \\text{AV } x = c$$"
+          }
+        ],
+        "receta": [
+          "1. Factoriza completamente $P(x)$ y $Q(x)$.",
+          "2. Encuentra las restricciones $Q(x) = 0$: las que se simplifican son huecos; las que quedan en el denominador son asíntotas verticales.",
+          "3. Compara los grados de $P(x)$ y $Q(x)$ para obtener la asíntota horizontal (o división larga si $n = m + 1$ para oblicua)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla huecos, asíntotas verticales y asíntota horizontal de $f(x) = \\frac{2x^2 - 2}{x^2 - 3x + 2}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Factorizar numerador y denominador",
+              "expresion": "$$f(x) = \\frac{2(x - 1)(x + 1)}{(x - 1)(x - 2)}$$",
+              "explicacion": "El factor $(x - 1)$ aparece arriba y abajo; el dominio excluye $x = 1$ y $x = 2$."
+            },
+            {
+              "titulo": "Paso 2: Clasificar hueco y asíntota vertical",
+              "expresion": "$$f(x) = \\frac{2(x + 1)}{x - 2}, \\; x \\neq 1 \\implies \\text{Hueco en } x = 1 \\; (y = -4), \\quad \\text{AV: } x = 2$$",
+              "explicacion": "Al evaluar la forma reducida en $x = 1$ obtenemos $\\frac{2(2)}{-1} = -4$."
+            },
+            {
+              "titulo": "Paso 3: Asíntota horizontal",
+              "expresion": "$$\\text{Grado } P = \\text{Grado } Q = 2 \\implies y = \\frac{2}{1} = 2$$",
+              "explicacion": "Dividimos los coeficientes principales de $2x^2$ y $x^2$."
+            }
+          ],
+          "resultado_final": "$$\\text{Hueco } (1, -4), \\; \\text{AV } x = 2, \\; \\text{AH } y = 2$$"
+        },
+        "trampas_examen": [
+          "Declarar una asíntota vertical en $x = 1$ sin haber factorizado y notado que $(x - 1)$ se cancela.",
+          "Confundir la asíntota vertical ($x = c$) con la horizontal ($y = L$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Hueco vs. asíntota vertical",
+        "enunciado_latex": "Para $f(x) = \\frac{x^2 - 9}{x^2 - x - 6}$, ¿qué ocurre en $x = 3$ y en $x = -2$?",
+        "opciones": [
+          "Hueco en $x = 3$ y asíntota vertical en $x = -2$",
+          "Asíntotas verticales en $x = 3$ y $x = -2$",
+          "Hueco en $x = -2$ y asíntota vertical en $x = 3$",
+          "Huecos en $x = 3$ y $x = -2$"
+        ],
+        "respuesta_correcta": "Hueco en $x = 3$ y asíntota vertical en $x = -2$",
+        "explicacion": "$f(x) = \\frac{(x-3)(x+3)}{(x-3)(x+2)}$: $(x-3)$ se cancela (hueco en $x=3$) y $(x+2)$ permanece en el denominador (AV en $x=-2$)."
+      },
+      "paso2_practica": {
+        "titulo": "Asíntota horizontal por grados",
+        "enunciado_latex": "Determina la ecuación de la asíntota horizontal de $r(x) = \\frac{6x^2 - 5x + 1}{2x^2 + 7}$. Escríbela en la forma $y = k$.",
+        "respuesta_correcta": "y = 3",
+        "respuestas_aceptadas": [
+          "y = 3",
+          "y=3",
+          "3"
+        ],
+        "pista": "Numerador y denominador tienen grado 2; divide sus coeficientes principales."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Análisis completo de función racional",
+        "enunciado_latex": "Analiza $f(x) = \\frac{3x^2 - 12}{x^2 - 4x + 4}$: factoriza, halla dominio, huecos (si existen), asíntotas verticales, asíntota horizontal e interceptos con los ejes.",
+        "prerrequisito_evaluado": "Factorización y simplificación de fracciones algebraicas",
+        "instrucciones": "Muestra la factorización de numerador y denominador, las coordenadas del hueco si aplica y las ecuaciones de las asíntotas."
+      }
+    },
+    {
+      "id": "prec_operaciones_composicion",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 3: Composición, Inversa y Modelado",
+      "nombre": "Álgebra y Composición de Funciones",
+      "area": "Composición e Inversa",
+      "prerrequisito_id": "prec_polinomiales_racionales_asintotas",
+      "xp": 105,
+      "tip_auxiliar": "En $(f \\circ g)(x) = f(g(x))$, la función interna $g$ actúa primero; su dominio es el filtro inicial antes de aplicar las restricciones de $f$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Sumar, restar o multiplicar funciones intersecta sus dominios (y dividir excluye donde el denominador es cero). En la composición $(f \\circ g)(x) = f(g(x))$, el orden importa porque casi nunca $f \\circ g = g \\circ f$, y el dominio exige tanto que $x \\in \\text{Dom}(g)$ como que $g(x) \\in \\text{Dom}(f)$.",
+        "formulas": [
+          {
+            "nombre": "Composición",
+            "latex": "$$(f \\circ g)(x) = f(g(x))$$"
+          },
+          {
+            "nombre": "Dominio de la compuesta",
+            "latex": "$$\\text{Dom}(f \\circ g) = \\{ x \\in \\text{Dom}(g) \\mid g(x) \\in \\text{Dom}(f) \\}$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica $\\text{Dom}(g)$ (función interna) antes de simplificar la expresión compuesta.",
+          "2. Sustituye cada $x$ de $f(x)$ por la expresión completa de $g(x)$.",
+          "3. Impón las restricciones de $f$ sobre $g(x)$ e intersecta con $\\text{Dom}(g)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dadas $f(x) = \\frac{1}{x - 2}$ y $g(x) = \\sqrt{x}$, halla $(f \\circ g)(x)$ y su dominio real.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Dominio de la función interna $g$",
+              "expresion": "$$\\text{Dom}(g) = [0, \\infty)$$",
+              "explicacion": "Para que $g(x) = \\sqrt{x}$ exista en los reales, $x \\ge 0$."
+            },
+            {
+              "titulo": "Paso 2: Construir $f(g(x))$",
+              "expresion": "$$(f \\circ g)(x) = f(\\sqrt{x}) = \\frac{1}{\\sqrt{x} - 2}$$",
+              "explicacion": "Reemplazamos $x$ en $f$ por $\\sqrt{x}$."
+            },
+            {
+              "titulo": "Paso 3: Excluir donde $g(x) \\notin \\text{Dom}(f)$",
+              "expresion": "$$\\sqrt{x} - 2 \\neq 0 \\implies \\sqrt{x} \\neq 2 \\implies x \\neq 4$$",
+              "explicacion": "Intersectando $x \\ge 0$ con $x \\neq 4$, obtenemos $[0, 4) \\cup (4, \\infty)$."
+            }
+          ],
+          "resultado_final": "$$(f \\circ g)(x) = \\frac{1}{\\sqrt{x} - 2}, \\quad \\text{Dom} = [0, 4) \\cup (4, \\infty)$$"
+        },
+        "trampas_examen": [
+          "Invertir el orden y calcular $g(f(x))$ cuando se pide $(f \\circ g)(x)$.",
+          "Simplificar $(\\sqrt{x})^2 = x$ y olvidar que el dominio de la función interna aún exige $x \\ge 0$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Orden y dominio en composición",
+        "enunciado_latex": "Si $f(x) = x^2 + 1$ y $g(x) = \\sqrt{x - 3}$, ¿cuál es $(f \\circ g)(x)$ y su dominio?",
+        "opciones": [
+          "$x - 2$ con dominio $[3, \\infty)$",
+          "$x - 2$ con dominio $\\mathbb{R}$",
+          "$\\sqrt{x^2 - 2}$ con dominio $\\mathbb{R}$",
+          "$\\sqrt{x^2 + 1} - 3$ con dominio $[3, \\infty)$"
+        ],
+        "respuesta_correcta": "$x - 2$ con dominio $[3, \\infty)$",
+        "explicacion": "$f(g(x)) = (\\sqrt{x-3})^2 + 1 = x - 2$, pero $g(x)$ exige $x - 3 \\ge 0$, es decir, $x \\in [3, \\infty)$."
+      },
+      "paso2_practica": {
+        "titulo": "Evalúa la composición",
+        "enunciado_latex": "Si $f(x) = 2x^2 - 3$ y $g(x) = x + 4$, calcula el valor numérico de $(f \\circ g)(-1)$.",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15"
+        ],
+        "pista": "Calcula primero $g(-1)$ y luego evalúa $f$ en ese resultado."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Composición bidireccional y dominio",
+        "enunciado_latex": "Para $f(x) = \\frac{x}{x + 1}$ y $g(x) = \\frac{1}{x}$, obtén la expresión simplificada de $(f \\circ g)(x)$ y determina su dominio real cuidando la restricción de la función interna.",
+        "prerrequisito_evaluado": "Fracciones complejas y dominio analítico",
+        "instrucciones": "Anota $\\text{Dom}(g)$, sustituye $g(x)$ en $f(x)$, simplifica la fracción compuesta y excluye todas las restricciones."
+      }
+    },
+    {
+      "id": "prec_inyectividad_inversa",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "89%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 3: Composición, Inversa y Modelado",
+      "nombre": "Inyectividad y Función Inversa",
+      "area": "Composición e Inversa",
+      "prerrequisito_id": "prec_operaciones_composicion",
+      "xp": 110,
+      "tip_auxiliar": "Nunca confundas $f^{-1}(x)$ (función inversa) con $[f(x)]^{-1} = \\frac{1}{f(x)}$ (recíproco multiplicativo).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una función tiene inversa si es uno a uno (inyectiva): ninguna recta horizontal corta su gráfica más de una vez. La inversa $f^{-1}$ deshace lo que hace $f$ ($f(f^{-1}(x)) = x$), intercambia dominio con rango y su gráfica es el reflejo de $f$ respecto a la recta $y = x$.",
+        "formulas": [
+          {
+            "nombre": "Condición de inyectividad",
+            "latex": "$$f(a) = f(b) \\implies a = b$$"
+          },
+          {
+            "nombre": "Propiedad de cancelación",
+            "latex": "$$f(f^{-1}(x)) = x \\quad \\text{y} \\quad f^{-1}(f(x)) = x$$"
+          },
+          {
+            "nombre": "Intercambio dominio-rango",
+            "latex": "$$\\text{Dom}(f^{-1}) = \\text{Ran}(f), \\qquad \\text{Ran}(f^{-1}) = \\text{Dom}(f)$$"
+          }
+        ],
+        "receta": [
+          "1. Verifica que $f$ sea inyectiva en su dominio (restringiendo si es necesario, por ejemplo $x \\ge 0$ en $x^2$).",
+          "2. Escribe $y = f(x)$ y despeja $x$ en términos de $y$.",
+          "3. Intercambia $x \\leftrightarrow y$ para escribir $y = f^{-1}(x)$ y especifica su dominio (= rango de $f$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la función inversa de $f(x) = \\frac{3x - 1}{x + 2}$ ($x \\neq -2$) y su dominio.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear $y = f(x)$ y quitar denominador",
+              "expresion": "$$y = \\frac{3x - 1}{x + 2} \\implies y(x + 2) = 3x - 1 \\implies xy + 2y = 3x - 1$$",
+              "explicacion": "Multiplicamos por $(x+2)$ para reunir los términos con $x$."
+            },
+            {
+              "titulo": "Paso 2: Agrupar y factorizar $x$",
+              "expresion": "$$xy - 3x = -2y - 1 \\implies x(y - 3) = -2y - 1 \\implies x = \\frac{-2y - 1}{y - 3}$$",
+              "explicacion": "Factorizamos $x$ y dividimos entre $(y - 3)$, lo que muestra $\\text{Ran}(f): y \\neq 3$."
+            },
+            {
+              "titulo": "Paso 3: Intercambiar $x$ e $y$",
+              "expresion": "$$f^{-1}(x) = \\frac{-2x - 1}{x - 3} = \\frac{2x + 1}{3 - x}, \\quad \\text{Dom}(f^{-1}) = \\mathbb{R} \\setminus \\{3\\}$$",
+              "explicacion": "El dominio de $f^{-1}$ coincide con el rango de $f$."
+            }
+          ],
+          "resultado_final": "$$f^{-1}(x) = \\frac{2x + 1}{3 - x}, \\quad x \\neq 3$$"
+        },
+        "trampas_examen": [
+          "Escribir $\\frac{1}{f(x)}$ en lugar de despejar $x$ para hallar $f^{-1}(x)$.",
+          "Al invertir $f(x) = \\sqrt{x - 1}$, escribir $f^{-1}(x) = x^2 + 1$ sin restringir su dominio a $x \\ge 0$ (que era el rango de $f$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dominio de la inversa y despeje",
+        "enunciado_latex": "Si $f(x) = \\sqrt{x - 4}$ con dominio $[4, \\infty)$, ¿cuál es su función inversa $f^{-1}(x)$?",
+        "opciones": [
+          "$f^{-1}(x) = x^2 + 4$ con dominio $[0, \\infty)$",
+          "$f^{-1}(x) = x^2 + 4$ con dominio $\\mathbb{R}$",
+          "$f^{-1}(x) = \\frac{1}{\\sqrt{x - 4}}$ con dominio $(4, \\infty)$",
+          "$f^{-1}(x) = x^2 - 4$ con dominio $[0, \\infty)$"
+        ],
+        "respuesta_correcta": "$f^{-1}(x) = x^2 + 4$ con dominio $[0, \\infty)$",
+        "explicacion": "Despejando $x$ de $y = \\sqrt{x - 4}$ da $x = y^2 + 4$; como $\\text{Ran}(f) = [0, \\infty)$, ese es el dominio de $f^{-1}$."
+      },
+      "paso2_practica": {
+        "titulo": "Calcula la inversa lineal",
+        "enunciado_latex": "Dada $f(x) = 5x - 10$, halla el valor de $f^{-1}(15)$.",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "$f^{-1}(15) = a$ equivale a resolver $f(a) = 15$, o bien despejar $f^{-1}(x) = \\frac{x + 10}{5}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Inversa racional y verificación",
+        "enunciado_latex": "Para $f(x) = \\frac{2x + 3}{x - 1}$ ($x \\neq 1$), encuentra $f^{-1}(x)$, indica su dominio y comprueba algebraicamente que $f(f^{-1}(x)) = x$.",
+        "prerrequisito_evaluado": "Despeje de fórmulas y composición de funciones",
+        "instrucciones": "Muestra el despeje paso a paso, el intercambio de variables y la sustitución de verificación."
+      }
+    },
+    {
+      "id": "prec_modelado_funcional",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "84%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 3: Composición, Inversa y Modelado",
+      "nombre": "Modelado Funcional en Una Variable",
+      "area": "Modelado Matemático",
+      "prerrequisito_id": "prec_inyectividad_inversa",
+      "xp": 110,
+      "tip_auxiliar": "Cuando un problema tiene dos variables ($x, y$), busca la ecuación de restricción (perímetro, volumen o presupuesto) para eliminar una de ellas antes de escribir la función objetivo.",
+      "guia_aprendizaje": {
+        "idea_clave": "Modelar consiste en traducir una situación geométrica o cotidiana a una función $M(x)$ de una sola variable independiente y especificar su dominio físico realista (longitudes y cantidades positivas). Esta habilidad es el primer paso indispensable de todo problema de optimización.",
+        "formulas": [
+          {
+            "nombre": "Esquema de modelado",
+            "latex": "$$\\text{Objetivo}(x, y) + \\text{Restricción}(x, y) = C \\implies \\text{Función } M(x)$$"
+          },
+          {
+            "nombre": "Distancia a un punto",
+            "latex": "$$d(x) = \\sqrt{(x - x_0)^2 + (f(x) - y_0)^2}$$"
+          }
+        ],
+        "receta": [
+          "1. Dibuja un esquema y asigna variables claras a las dimensiones desconocidas.",
+          "2. Escribe la fórmula de la magnitud objetivo (área, volumen, costo o distancia).",
+          "3. Usa el dato fijo del enunciado para despejar la variable sobrante, sustitúyela y anota el dominio físico ($> 0$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se dispone de $60\\text{ m}$ de malla para cercar un corral rectangular junto a un muro recto (el muro cubre uno de los lados largos). Expresa el área $A(x)$ en función del ancho $x$ perpendicular al muro e indica su dominio.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Definir variables y restricción de malla",
+              "expresion": "$$2x + y = 60 \\implies y = 60 - 2x$$",
+              "explicacion": "Solo se cercan dos lados de longitud $x$ y uno de longitud $y$."
+            },
+            {
+              "titulo": "Paso 2: Sustituir en la fórmula del área",
+              "expresion": "$$A(x) = x \\cdot y = x(60 - 2x) = 60x - 2x^2$$",
+              "explicacion": "El área queda expresada únicamente en términos de $x$."
+            },
+            {
+              "titulo": "Paso 3: Determinar el dominio físico",
+              "expresion": "$$x > 0 \\; \\text{y} \\; 60 - 2x > 0 \\implies 0 < x < 30$$",
+              "explicacion": "Ambas dimensiones deben ser positivas."
+            }
+          ],
+          "resultado_final": "$$A(x) = 60x - 2x^2, \\quad \\text{Dom}(A) = (0, 30)$$"
+        },
+        "trampas_examen": [
+          "Contar los cuatro lados del rectángulo cuando el enunciado indica que un lado aprovecha una pared o río.",
+          "Olvidar escribir el dominio físico del problema (por ejemplo, permitir valores negativos o mayores al material disponible)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dominio físico de un modelo",
+        "enunciado_latex": "De una lámina cuadrada de $20\\text{ cm}$ de lado se recorta en cada esquina un cuadrado de lado $x$ para doblar una caja abierta. ¿Cuál es el volumen $V(x)$ y su dominio?",
+        "opciones": [
+          "$V(x) = x(20 - 2x)^2$ con $x \\in (0, 10)$",
+          "$V(x) = x(20 - x)^2$ con $x \\in (0, 20)$",
+          "$V(x) = x(20 - 2x)^2$ con $x \\in (0, 20)$",
+          "$V(x) = 4x(20 - 2x)$ con $x \\in (0, 10)$"
+        ],
+        "respuesta_correcta": "$V(x) = x(20 - 2x)^2$ con $x \\in (0, 10)$",
+        "explicacion": "Se recorta $x$ en ambos extremos de cada lado, quedando base $(20 - 2x)$ y altura $x$; para que $20 - 2x > 0$ y $x > 0$ se requiere $0 < x < 10$."
+      },
+      "paso2_practica": {
+        "titulo": "Modelo de área con perímetro fijo",
+        "enunciado_latex": "Un rectángulo tiene perímetro fijo de $40\\text{ cm}$. Expresa su área $A(x)$ como función de su base $x$ (en forma desarrollada).",
+        "respuesta_correcta": "20x - x^2",
+        "respuestas_aceptadas": [
+          "20x - x^2",
+          "-x^2 + 20x",
+          "20x-x^2",
+          "-x^2+20x",
+          "x(20-x)",
+          "x(20 - x)"
+        ],
+        "pista": "De $2x + 2y = 40$ despeja $y = 20 - x$ y multiplica $x \\cdot y$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Modelado de distancia y costo",
+        "enunciado_latex": "Un cilindro sin tapa debe tener volumen fijo de $100\\pi\\text{ cm}^3$. Expresa el área superficial total $S(r)$ (base circular más pared lateral) únicamente en función del radio $r$ e indica el dominio físico para $r$.",
+        "prerrequisito_evaluado": "Volumen y área de cilindro y despeje de fórmulas",
+        "instrucciones": "Escribe $V = \\pi r^2 h = 100\\pi$, despeja $h$ en términos de $r$ y sustitúyelo en $S = \\pi r^2 + 2\\pi r h$."
+      }
+    },
+    {
+      "id": "prec_funcion_exponencial",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 4: Exponenciales y Logaritmos",
+      "nombre": "Función Exponencial y Modelos de Crecimiento",
+      "area": "Exponenciales y Logaritmos",
+      "prerrequisito_id": "prec_modelado_funcional",
+      "xp": 105,
+      "tip_auxiliar": "En $f(x) = c\\cdot a^{x - h} + k$, la asíntota horizontal siempre está en $y = k$ y el rango está acotado por $k$ (hacia arriba si $c > 0$, hacia abajo si $c < 0$).",
+      "guia_aprendizaje": {
+        "idea_clave": "La función exponencial $f(x) = a^x$ ($a > 0, a \\neq 1$) crece si $a > 1$ y decae si $0 < a < 1$. Su dominio es todo $\\mathbb{R}$, su rango es $(0, \\infty)$, pasa por $(0, 1)$ y tiene asíntota horizontal en $y = 0$. El número $e \\approx 2.71828$ modela procesos de crecimiento continuo e interés compuesto continuo.",
+        "formulas": [
+          {
+            "nombre": "Interés compuesto ($n$ periodos/año)",
+            "latex": "$$A(t) = P\\left(1 + \\frac{r}{n}\\right)^{nt}$$"
+          },
+          {
+            "nombre": "Crecimiento continuo",
+            "latex": "$$A(t) = P\\,e^{rt}$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica la base $a$: si $a > 1$ hay crecimiento; si $0 < a < 1$ (o exponente negativo con $a > 1$) hay decaimiento.",
+          "2. Determina la asíntota horizontal mirando el desplazamiento vertical $+k$.",
+          "3. Para modelos poblacionales o financieros, sustituye el valor inicial $P$, la tasa $r$ en decimal y el tiempo $t$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la asíntota horizontal, el intercepto con el eje $y$ y el rango de $f(x) = 3 - 2^{x + 1}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar la asíntota horizontal",
+              "expresion": "$$\\text{Como } 2^{x+1} > 0, \\text{ al desplazar } +3 \\text{ la asíntota es } y = 3$$",
+              "explicacion": "Cuando $x \\to -\\infty$, $2^{x+1} \\to 0$, así que $f(x) \\to 3$."
+            },
+            {
+              "titulo": "Paso 2: Determinar el rango",
+              "expresion": "$$2^{x+1} > 0 \\implies -2^{x+1} < 0 \\implies 3 - 2^{x+1} < 3 \\implies \\text{Ran}(f) = (-\\infty, 3)$$",
+              "explicacion": "El signo negativo delante de $2^{x+1}$ refleja la gráfica por debajo de $y = 3$."
+            },
+            {
+              "titulo": "Paso 3: Calcular el intercepto con el eje $y$",
+              "expresion": "$$f(0) = 3 - 2^{0+1} = 3 - 2 = 1 \\implies (0, 1)$$",
+              "explicacion": "Evaluamos en $x = 0$."
+            }
+          ],
+          "resultado_final": "$$\\text{AH: } y = 3, \\; \\text{Ran: } (-\\infty, 3), \\; \\text{intercepto } y: (0, 1)$$"
+        },
+        "trampas_examen": [
+          "Confundir $a^x$ con $x^a$ (función potencia).",
+          "Olvidar convertir la tasa porcentual a decimal (por ejemplo, usar $r = 5$ en vez de $r = 0.05$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Asíntota y rango exponencial",
+        "enunciado_latex": "¿Cuál es el rango y la asíntota horizontal de $f(x) = 4\\cdot e^{x - 2} - 5$?",
+        "opciones": [
+          "Rango $(-5, \\infty)$ y asíntota $y = -5$",
+          "Rango $(-\\infty, -5)$ y asíntota $y = -5$",
+          "Rango $(0, \\infty)$ y asíntota $y = 0$",
+          "Rango $[-5, \\infty)$ y asíntota $y = 2$"
+        ],
+        "respuesta_correcta": "Rango $(-5, \\infty)$ y asíntota $y = -5$",
+        "explicacion": "Como $4e^{x-2} > 0$ para todo real, al restar $5$ se obtiene $f(x) > -5$ con asíntota horizontal $y = -5$."
+      },
+      "paso2_practica": {
+        "titulo": "Modelo de duplicación exponencial",
+        "enunciado_latex": "Una colonia inicia con $P_0 = 200$ bacterias y se duplica cada hora según $P(t) = 200 \\cdot 2^t$. ¿Cuántas bacterias habrá tras $t = 4$ horas?",
+        "respuesta_correcta": "3200",
+        "respuestas_aceptadas": [
+          "3200",
+          "3,200"
+        ],
+        "pista": "Evalúa $200 \\cdot 2^4 = 200 \\cdot 16$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Gráfica exponencial e interés",
+        "enunciado_latex": "Grafica $f(x) = \\left(\\frac{1}{2}\\right)^x - 2$ indicando su dominio, rango, asíntota horizontal e interceptos con ambos ejes. Además, plantea la expresión para un capital de $\\$1000$ al $6\\%$ anual compuesto trimestralmente durante $3$ años.",
+        "prerrequisito_evaluado": "Transformaciones gráficas y leyes de exponentes",
+        "instrucciones": "Evalúa al menos 3 puntos ($x = -1, 0, 1$), traza la asíntota punteada $y = -2$ y sustituye $P, r, n, t$ en la fórmula."
+      }
+    },
+    {
+      "id": "prec_funcion_logaritmica_propiedades",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 4: Exponenciales y Logaritmos",
+      "nombre": "Función Logarítmica, Leyes y Cambio de Base",
+      "area": "Exponenciales y Logaritmos",
+      "prerrequisito_id": "prec_funcion_exponencial",
+      "xp": 110,
+      "tip_auxiliar": "No existe ninguna ley para $\\log_b(A + B)$ ni para $\\frac{\\log_b A}{\\log_b B}$; las leyes solo transforman productos, cocientes y potencias del argumento.",
+      "guia_aprendizaje": {
+        "idea_clave": "El logaritmo $\\log_b(x) = y$ es la función inversa de $b^y = x$ ($b > 0, b \\neq 1$). Por ello su dominio exige argumento estrictamente positivo ($x > 0$), su asíntota es vertical en $x = 0$ y su rango es $\\mathbb{R}$. Sus leyes convierten productos en sumas, cocientes en restas y exponentes en coeficientes.",
+        "formulas": [
+          {
+            "nombre": "Equivalencia exponencial",
+            "latex": "$$\\log_b(x) = y \\iff b^y = x \\quad (x > 0, \\; b > 0, \\; b \\neq 1)$$"
+          },
+          {
+            "nombre": "Leyes de los logaritmos",
+            "latex": "$$\\log_b(MN) = \\log_b M + \\log_b N, \\quad \\log_b\\!\\left(\\frac{M}{N}\\right) = \\log_b M - \\log_b N, \\quad \\log_b(M^k) = k\\log_b M$$"
+          },
+          {
+            "nombre": "Cambio de base",
+            "latex": "$$\\log_b(x) = \\frac{\\ln x}{\\ln b} = \\frac{\\log x}{\\log b}$$"
+          }
+        ],
+        "receta": [
+          "1. Para el dominio de $\\log_b(u(x))$, resuelve la inecuación estricta $u(x) > 0$.",
+          "2. Para expandir, aplica primero cociente, luego producto y al final baja los exponentes.",
+          "3. Para condensar en un solo logaritmo, sube primero los coeficientes como exponentes y luego agrupa sumas (producto) y restas (cociente)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Condensa la expresión $2\\ln x - \\frac{1}{2}\\ln(x + 1) + 3\\ln y$ en un único logaritmo e indica su dominio.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Subir coeficientes como exponentes",
+              "expresion": "$$\\ln(x^2) - \\ln\\!\\left((x + 1)^{1/2}\\right) + \\ln(y^3)$$",
+              "explicacion": "Todo factor delante del logaritmo pasa como potencia de su argumento."
+            },
+            {
+              "titulo": "Paso 2: Agrupar sumas y restas",
+              "expresion": "$$\\ln\\!\\left(\\frac{x^2 y^3}{\\sqrt{x + 1}}\\right)$$",
+              "explicacion": "Los términos positivos multiplican en el numerador y el negativo divide en el denominador."
+            },
+            {
+              "titulo": "Paso 3: Verificar dominio de la expresión original",
+              "expresion": "$$x > 0, \\quad x + 1 > 0, \\quad y > 0 \\implies x > 0 \\; \\text{y} \\; y > 0$$",
+              "explicacion": "Cada argumento original debe ser estrictamente positivo."
+            }
+          ],
+          "resultado_final": "$$\\ln\\!\\left(\\frac{x^2 y^3}{\\sqrt{x + 1}}\\right), \\quad x > 0, \\; y > 0$$"
+        },
+        "trampas_examen": [
+          "Aplicar la falsa regla $\\log(x + y) = \\log x + \\log y$.",
+          "Confundir $\\frac{\\log A}{\\log B}$ con $\\log(A - B)$ o con $\\log(A/B)$.",
+          "Permitir argumento igual a $0$ en el dominio de un logaritmo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dominio de una función logarítmica",
+        "enunciado_latex": "¿Cuál es el dominio real de $f(x) = \\ln(x^2 - 9)$?",
+        "opciones": [
+          "$(-\\infty, -3) \\cup (3, \\infty)$",
+          "$(3, \\infty)$",
+          "$(-\\infty, -3] \\cup [3, \\infty)$",
+          "$(-3, 3)$"
+        ],
+        "respuesta_correcta": "$(-\\infty, -3) \\cup (3, \\infty)$",
+        "explicacion": "El argumento debe ser estrictamente positivo: $x^2 - 9 > 0 \\implies (x - 3)(x + 3) > 0$, lo que ocurre para $x < -3$ o $x > 3$."
+      },
+      "paso2_practica": {
+        "titulo": "Evalúa usando propiedades logarítmicas",
+        "enunciado_latex": "Calcula el valor numérico exacto de $\\log_2(24) - \\log_2(3) + \\log_5(1)$.",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3"
+        ],
+        "pista": "Agrupa $\\log_2(24/3) = \\log_2(8)$ y recuerda que $\\log_b(1) = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Expansión y cambio de base",
+        "enunciado_latex": "Expande completamente $\\log_3\\!\\left(\\frac{9x^2\\sqrt{y}}{z^4}\\right)$ ($x, y, z > 0$) simplificando cualquier término numérico exacto, y expresa $\\log_4(15)$ usando logaritmos naturales.",
+        "prerrequisito_evaluado": "Leyes de exponentes y radicales",
+        "instrucciones": "Aplica las leyes paso a paso hasta que $\\log_3(9) = 2$ quede simplificado y aplica la fórmula de cambio de base."
+      }
+    },
+    {
+      "id": "prec_ecuaciones_exp_log",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 4: Exponenciales y Logaritmos",
+      "nombre": "Ecuaciones Exponenciales y Logarítmicas",
+      "area": "Exponenciales y Logaritmos",
+      "prerrequisito_id": "prec_funcion_logaritmica_propiedades",
+      "xp": 120,
+      "tip_auxiliar": "Al resolver una ecuación logarítmica, SIEMPRE sustituye las raíces obtenidas en la ecuación original para descartar soluciones extrañas que vuelvan negativo o cero algún argumento.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las ecuaciones exponenciales se resuelven igualando bases, aplicando $\\ln$ en ambos lados o usando una sustitución $u = a^x$ cuando aparece una forma cuadrática. Las ecuaciones logarítmicas se condensan hasta $\\log_b(A) = \\log_b(B)$ o $\\log_b(A) = c$, pero exigen comprobar al final que todo argumento original sea $> 0$.",
+        "formulas": [
+          {
+            "nombre": "Inyectividad exponencial",
+            "latex": "$$b^u = b^v \\iff u = v \\quad (b > 0, \\; b \\neq 1)$$"
+          },
+          {
+            "nombre": "Bajada de exponente con $\\ln$",
+            "latex": "$$a^x = c \\implies x = \\frac{\\ln c}{\\ln a} \\quad (c > 0)$$"
+          },
+          {
+            "nombre": "Eliminación de logaritmo",
+            "latex": "$$\\log_b(u) = c \\implies u = b^c \\quad (\\text{verificar } u > 0)$$"
+          }
+        ],
+        "receta": [
+          "1. Si es exponencial: aísla la potencia; iguala bases si son compatibles, aplica $\\ln$ si no lo son, o haz $u = a^x$ si hay $a^{2x}$ y $a^x$.",
+          "2. Si es logarítmica: condensa los logaritmos de un mismo lado y convierte a forma exponencial.",
+          "3. Comprueba cada candidato en los argumentos originales y descarta cualquiera que dé $\\le 0$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve la ecuación $\\log_2(x) + \\log_2(x - 2) = 3$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Condensar en un solo logaritmo",
+              "expresion": "$$\\log_2\\bigl(x(x - 2)\\bigr) = 3$$",
+              "explicacion": "La suma de logaritmos de igual base se convierte en producto."
+            },
+            {
+              "titulo": "Paso 2: Pasar a forma exponencial y resolver la cuadrática",
+              "expresion": "$$x(x - 2) = 2^3 \\implies x^2 - 2x - 8 = 0 \\implies (x - 4)(x + 2) = 0$$",
+              "explicacion": "Obtenemos dos candidatos: $x = 4$ y $x = -2$."
+            },
+            {
+              "titulo": "Paso 3: Verificar dominio en la ecuación original",
+              "expresion": "$$x = -2 \\implies \\log_2(-2) \\text{ no existe}; \\qquad x = 4 \\implies \\log_2(4) + \\log_2(2) = 2 + 1 = 3$$",
+              "explicacion": "Descartamos $x = -2$ por solución extraña."
+            }
+          ],
+          "resultado_final": "$$x = 4$$"
+        },
+        "trampas_examen": [
+          "Aceptar $x = -2$ sin verificar que $\\log_2(x)$ exige $x > 0$.",
+          "En $e^{2x} - 5e^x + 6 = 0$, olvidar que tras hallar $u = 2$ y $u = 3$ aún falta despejar $x = \\ln 2$ y $x = \\ln 3$ (y descartar $u \\le 0$ si aparece)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Descarte de soluciones extrañas",
+        "enunciado_latex": "Al resolver $\\ln(x + 1) + \\ln(x - 1) = \\ln(8)$, ¿qué conjunto solución es válido?",
+        "opciones": [
+          "$\\{3\\}$",
+          "$\\{-3, 3\\}$",
+          "$\\{-3\\}$",
+          "$\\emptyset$"
+        ],
+        "respuesta_correcta": "$\\{3\\}$",
+        "explicacion": "$(x+1)(x-1) = 8 \\implies x^2 = 9 \\implies x = \\pm 3$, pero $x = -3$ vuelve negativos ambos argumentos originales."
+      },
+      "paso2_practica": {
+        "titulo": "Ecuación exponencial por igualación de bases",
+        "enunciado_latex": "Resuelve para $x$: $4^{x - 1} = 8^{x - 2}$.",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "x = 4",
+          "x=4"
+        ],
+        "pista": "Escribe ambas bases como potencias de $2$: $2^{2(x-1)} = 2^{3(x-2)}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Sustitución exponencial y logaritmos",
+        "enunciado_latex": "Resuelve las dos ecuaciones: (a) $e^{2x} - 4e^x + 3 = 0$, y (b) $\\log_3(x + 6) - \\log_3(x) = 2$, verificando el dominio en (b).",
+        "prerrequisito_evaluado": "Factorización cuadrática y leyes de logaritmos",
+        "instrucciones": "En (a) indica la sustitución $u = e^x$ y despeja $x$ con $\\ln$; en (b) condensa el cociente y comprueba la solución."
+      }
+    },
+    {
+      "id": "prec_modelos_periodicos",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "80%",
+      "prioridad": "📌 Base clave",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 5: Modelos Periódicos, Progresiones y Binomio",
+      "nombre": "Modelos Periódicos y Ondas Senoidales",
+      "area": "Modelado Periódico",
+      "prerrequisito_id": "prec_ecuaciones_exp_log",
+      "xp": 105,
+      "tip_auxiliar": "Para hallar el desfase correcto en $A\\sin(Bx - C) + D$, factoriza $B$: $A\\sin\\bigl(B(x - \\tfrac{C}{B})\\bigr) + D$; el desfase es $\\frac{C}{B}$, no $C$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Fenómenos cíclicos como mareas, temperatura diaria, resortes o corriente alterna se modelan con $y = A\\sin(Bx - C) + D$ (o coseno). Los parámetros físicos se leen directamente de la gráfica: línea media $D = \\frac{\\text{máx}+\\text{mín}}{2}$, amplitud $|A| = \\frac{\\text{máx}-\\text{mín}}{2}$, periodo $T = \\frac{2\\pi}{|B|}$ y desfase $\\frac{C}{B}$.",
+        "formulas": [
+          {
+            "nombre": "Forma estándar senoidal",
+            "latex": "$$y = A\\sin\\!\\left(B\\left(x - \\frac{C}{B}\\right)\\right) + D$$"
+          },
+          {
+            "nombre": "Amplitud, línea media y periodo",
+            "latex": "$$|A| = \\frac{\\text{Máx} - \\text{Mín}}{2}, \\quad D = \\frac{\\text{Máx} + \\text{Mín}}{2}, \\quad T = \\frac{2\\pi}{|B|}$$"
+          }
+        ],
+        "receta": [
+          "1. A partir de los valores máximo y mínimo, calcula $D$ (promedio) y $|A|$ (semidiferencia).",
+          "2. A partir del periodo $T$ del fenómeno, despeja $B = \\frac{2\\pi}{T}$.",
+          "3. Factoriza $B$ dentro del argumento si necesitas leer el desfase horizontal $\\frac{C}{B}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "La profundidad del agua en un muelle varía periódicamente entre $2\\text{ m}$ (marea baja) y $8\\text{ m}$ (marea alta) cada $12\\text{ horas}$. Determina amplitud, línea media y parámetro $B > 0$ del modelo.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular amplitud y línea media",
+              "expresion": "$$|A| = \\frac{8 - 2}{2} = 3, \\qquad D = \\frac{8 + 2}{2} = 5$$",
+              "explicacion": "La altura oscila $3\\text{ m}$ alrededor de la línea media $5\\text{ m}$."
+            },
+            {
+              "titulo": "Paso 2: Calcular el parámetro $B$ desde el periodo",
+              "expresion": "$$T = 12 \\implies B = \\frac{2\\pi}{12} = \\frac{\\pi}{6}$$",
+              "explicacion": "Un ciclo completo tarda $12\\text{ horas}$."
+            },
+            {
+              "titulo": "Paso 3: Escribir el modelo base",
+              "expresion": "$$h(t) = 3\\sin\\!\\left(\\frac{\\pi}{6}t - \\phi\\right) + 5$$",
+              "explicacion": "El desfase $\\phi$ se ajusta según la hora en que ocurre la marea alta o media."
+            }
+          ],
+          "resultado_final": "$$|A| = 3, \\; D = 5, \\; B = \\frac{\\pi}{6}$$"
+        },
+        "trampas_examen": [
+          "Tomar $C$ como el desfase directo en $\\sin(Bx - C)$ sin dividir entre $B$.",
+          "Confundir el periodo $T$ con el coeficiente $B$ en lugar de usar $B = \\frac{2\\pi}{T}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Parámetros de una onda senoidal",
+        "enunciado_latex": "Para $f(t) = -4\\cos\\left(3t - \\frac{\\pi}{2}\\right) + 7$, ¿cuál es su amplitud, periodo y desfase?",
+        "opciones": [
+          "Amplitud $4$, periodo $\\frac{2\\pi}{3}$ y desfase $\\frac{\\pi}{6}$ a la derecha",
+          "Amplitud $-4$, periodo $3$ y desfase $\\frac{\\pi}{2}$ a la derecha",
+          "Amplitud $4$, periodo $\\frac{2\\pi}{3}$ y desfase $\\frac{\\pi}{2}$ a la derecha",
+          "Amplitud $7$, periodo $\\frac{2\\pi}{3}$ y desfase $\\frac{\\pi}{6}$ a la izquierda"
+        ],
+        "respuesta_correcta": "Amplitud $4$, periodo $\\frac{2\\pi}{3}$ y desfase $\\frac{\\pi}{6}$ a la derecha",
+        "explicacion": "La amplitud es $|-4|=4$, $T = \\frac{2\\pi}{3}$ y factorizando $3(t - \\frac{\\pi}{6})$ el desfase es $\\frac{\\pi}{6}$ a la derecha."
+      },
+      "paso2_practica": {
+        "titulo": "Periodo y rango de modelo periódico",
+        "enunciado_latex": "La temperatura en un invernadero sigue $T(t) = 6\\sin\\left(\\frac{\\pi}{12}t\\right) + 22$ (en °C, $t$ en horas). ¿Cuál es la temperatura máxima en °C?",
+        "respuesta_correcta": "28",
+        "respuestas_aceptadas": [
+          "28",
+          "28 C",
+          "28 °C"
+        ],
+        "pista": "El valor máximo de $\\sin(\\theta)$ es $+1$, así que $T_{\\text{máx}} = 6(1) + 22$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Construcción de modelo periódico",
+        "enunciado_latex": "Una noria de feria tiene diámetro $20\\text{ m}$, su punto más bajo está a $2\\text{ m}$ del suelo y da una vuelta completa cada $40\\text{ s}$. Halla amplitud, línea media, $B$ y escribe la función altura $h(t)$ si a $t = 0$ el pasajero está en el punto más bajo usando $-A\\cos(Bt) + D$.",
+        "prerrequisito_evaluado": "Gráficas de seno y coseno",
+        "instrucciones": "Calcula altura mínima y máxima, obtén $A, D, B$ y comprueba que $h(0) = 2$."
+      }
+    },
+    {
+      "id": "prec_progresiones_arit_geom",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 5: Modelos Periódicos, Progresiones y Binomio",
+      "nombre": "Progresiones Aritméticas y Geométricas",
+      "area": "Sucesiones y Series",
+      "prerrequisito_id": "prec_modelos_periodicos",
+      "xp": 110,
+      "tip_auxiliar": "Una serie geométrica infinita solo converge a $\\frac{a_1}{1 - r}$ cuando $|r| < 1$; si $|r| \\ge 1$, la suma infinita diverge.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una progresión aritmética (PA) suma una diferencia constante $d$ en cada paso (crecimiento lineal). Una progresión geométrica (PG) multiplica por una razón constante $r$ en cada paso (crecimiento exponencial), y cuando $|r| < 1$ la suma de sus infinitos términos converge a un valor finito.",
+        "formulas": [
+          {
+            "nombre": "Progresión Aritmética",
+            "latex": "$$a_n = a_1 + (n - 1)d, \\qquad S_n = \\frac{n(a_1 + a_n)}{2}$$"
+          },
+          {
+            "nombre": "Progresión Geométrica",
+            "latex": "$$a_n = a_1 r^{n-1}, \\qquad S_n = a_1\\frac{1 - r^n}{1 - r} \\; (r \\neq 1)$$"
+          },
+          {
+            "nombre": "Serie geométrica infinita",
+            "latex": "$$S_\\infty = \\frac{a_1}{1 - r} \\quad \\text{si } |r| < 1$$"
+          }
+        ],
+        "receta": [
+          "1. Verifica si la diferencia $a_{k+1} - a_k$ es constante (PA) o si el cociente $a_{k+1}/a_k$ es constante (PG).",
+          "2. Identifica $a_1$, $d$ o $r$, y el número de términos $n$.",
+          "3. Aplica la fórmula de término general o suma; para suma infinita comprueba primero $|r| < 1$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la suma infinita de la progresión geométrica $12 - 4 + \\frac{4}{3} - \\frac{4}{9} + \\dots$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar $a_1$ y la razón $r$",
+              "expresion": "$$a_1 = 12, \\qquad r = \\frac{-4}{12} = -\\frac{1}{3}$$",
+              "explicacion": "Dividimos el segundo término entre el primero (con su signo)."
+            },
+            {
+              "titulo": "Paso 2: Verificar convergencia",
+              "expresion": "$$|r| = \\left|-\\frac{1}{3}\\right| = \\frac{1}{3} < 1 \\implies \\text{Converge}$$",
+              "explicacion": "Como $|r| < 1$, la suma infinita existe."
+            },
+            {
+              "titulo": "Paso 3: Aplicar $S_\\infty = \\frac{a_1}{1 - r}$",
+              "expresion": "$$S_\\infty = \\frac{12}{1 - (-\\tfrac{1}{3})} = \\frac{12}{\\tfrac{4}{3}} = 9$$",
+              "explicacion": "Cuidamos el doble signo negativo en $1 - (-1/3)$."
+            }
+          ],
+          "resultado_final": "$$S_\\infty = 9$$"
+        },
+        "trampas_examen": [
+          "Usar $n$ en lugar de $(n - 1)$ en $a_n = a_1 + (n - 1)d$ o $a_1 r^{n-1}$.",
+          "Aplicar $S_\\infty = \\frac{a_1}{1 - r}$ cuando $|r| \\ge 1$, donde la serie en realidad diverge."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Convergencia de serie geométrica",
+        "enunciado_latex": "¿Cuál es la suma infinita de $8 + 4 + 2 + 1 + \\dots$?",
+        "opciones": [
+          "$16$",
+          "$15$",
+          "$32$",
+          "Diverge"
+        ],
+        "respuesta_correcta": "$16$",
+        "explicacion": "Tiene $a_1 = 8$ y $r = \\frac{1}{2}$ ($|r| < 1$), luego $S_\\infty = \\frac{8}{1 - 1/2} = 16$."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de progresión aritmética",
+        "enunciado_latex": "Calcula la suma de los primeros $20$ términos de la progresión aritmética $3, 7, 11, 15, \\dots$",
+        "respuesta_correcta": "820",
+        "respuestas_aceptadas": [
+          "820"
+        ],
+        "pista": "Halla $a_{20} = 3 + 19(4) = 79$ y luego aplica $S_{20} = \\frac{20(3 + 79)}{2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: PA y PG aplicadas",
+        "enunciado_latex": "(a) En una progresión aritmética, $a_3 = 11$ y $a_8 = 31$; halla $a_1, d$ y $S_{10}$. (b) Una pelota cae desde $18\\text{ m}$ y cada rebote alcanza $\\frac{2}{3}$ de la altura anterior; calcula la suma infinita de las alturas de rebote (hacia arriba) usando $S_\\infty$.",
+        "prerrequisito_evaluado": "Sistemas lineales y fracciones",
+        "instrucciones": "Plantea $a_8 - a_3 = 5d$ en (a) y verifica $|r| < 1$ en (b) con $a_1 = 12$."
+      }
+    },
+    {
+      "id": "prec_notacion_sigma_binomio",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "83%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Funciones y Precálculo",
+      "unidad": "Unidad 5: Modelos Periódicos, Progresiones y Binomio",
+      "nombre": "Notación Sumatoria y Binomio de Newton",
+      "area": "Sucesiones y Series",
+      "prerrequisito_id": "prec_progresiones_arit_geom",
+      "xp": 115,
+      "tip_auxiliar": "El $r$-ésimo término del desarrollo de $(a + b)^n$ corresponde a $k = r - 1$, porque el índice $k$ empieza en $0$, no en $1$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La notación sigma $\\sum_{k=m}^{n} a_k$ abrevia sumas ordenadas y es lineal respecto a sumas y constantes. El coeficiente binomial $\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$ cuenta combinaciones y genera cada término del Teorema del Binomio de Newton $(a + b)^n$.",
+        "formulas": [
+          {
+            "nombre": "Linealidad y suma de primeros $n$ enteros",
+            "latex": "$$\\sum_{k=1}^{n} (c\\,a_k + b_k) = c\\sum_{k=1}^{n} a_k + \\sum_{k=1}^{n} b_k, \\qquad \\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}$$"
+          },
+          {
+            "nombre": "Coeficiente binomial",
+            "latex": "$$\\binom{n}{k} = \\frac{n!}{k!(n - k)!}$$"
+          },
+          {
+            "nombre": "Teorema del Binomio de Newton",
+            "latex": "$$(a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k$$"
+          }
+        ],
+        "receta": [
+          "1. En sumatorias, separa sumas/restas, saca constantes fuera de $\\sum$ y cuida que $\\sum_{k=1}^n c = nc$.",
+          "2. Para hallar un término específico de $(a + b)^n$, usa $T_{k+1} = \\binom{n}{k} a^{n-k} b^k$ identificando primero el valor de $k$.",
+          "3. Si $b$ tiene signo negativo o fracción (ej. $-\\frac{2}{x}$), inclúyelo dentro del paréntesis de $b^k$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla el término que contiene $x^4$ en el desarrollo de $(x^2 - 3)^5$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Escribir el término general $T_{k+1}$",
+              "expresion": "$$T_{k+1} = \\binom{5}{k} (x^2)^{5-k} (-3)^k = \\binom{5}{k} (-3)^k x^{10 - 2k}$$",
+              "explicacion": "Aplicamos $a = x^2$, $b = -3$ y $n = 5$."
+            },
+            {
+              "titulo": "Paso 2: Igualar el exponente de $x$ a $4$",
+              "expresion": "$$10 - 2k = 4 \\implies 2k = 6 \\implies k = 3$$",
+              "explicacion": "El término buscado corresponde a $k = 3$ (cuarto término)."
+            },
+            {
+              "titulo": "Paso 3: Evaluar coeficiente binomial y potencia",
+              "expresion": "$$T_4 = \\binom{5}{3} (-3)^3 x^4 = 10 \\cdot (-27) x^4 = -270x^4$$",
+              "explicacion": "Calculamos $\\binom{5}{3} = \\frac{5 \\cdot 4}{2 \\cdot 1} = 10$."
+            }
+          ],
+          "resultado_final": "$$-270x^4$$"
+        },
+        "trampas_examen": [
+          "Evaluar $\\sum_{k=1}^{5} 3$ como $3$ en lugar de $5 \\cdot 3 = 15$.",
+          "Usar $k = 4$ cuando piden el cuarto término de $(a+b)^n$, olvidando que $k$ inicia en $0$ (el cuarto término es $k = 3$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Propiedades de sumatoria y término binomial",
+        "enunciado_latex": "¿Cuánto vale $\\sum_{k=1}^{4} (2k + 3)$?",
+        "opciones": [
+          "$32$",
+          "$23$",
+          "$26$",
+          "$20$"
+        ],
+        "respuesta_correcta": "$32$",
+        "explicacion": "$2\\sum_{k=1}^4 k + \\sum_{k=1}^4 3 = 2\\cdot\\frac{4\\cdot 5}{2} + 4\\cdot 3 = 20 + 12 = 32$."
+      },
+      "paso2_practica": {
+        "titulo": "Coeficiente en el Binomio de Newton",
+        "enunciado_latex": "Calcula el coeficiente numérico de $x^3$ en el desarrollo de $(x + 2)^5$.",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40"
+        ],
+        "pista": "Para $x^3 = x^{5-k}$ se requiere $k = 2$: calcula $\\binom{5}{2} \\cdot 2^2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Binomio completo y término específico",
+        "enunciado_latex": "Expande completamente $(2x - 1)^4$ usando el Teorema del Binomio de Newton, y además calcula el término independiente de $x$ en $\\left(x + \\frac{1}{x}\\right)^6$.",
+        "prerrequisito_evaluado": "Leyes de exponentes y productos notables",
+        "instrucciones": "Muestra los coeficientes binomiales $\\binom{n}{k}$, los signos alternantes y la ecuación para hallar el exponente cero en el segundo ejercicio."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_prec_01",
+      "skill_id": "prec_funcion_evaluacion",
+      "nivel_nodo": 1,
+      "area": "Fundamentos de Funciones",
+      "tema": "Evaluación Simbólica",
+      "enunciado_latex": "Dada $f(x) = x^2 - 5x + 1$, ¿cuál es el valor de $f(-2)$?",
+      "opciones": [
+        "$15$",
+        "$-5$",
+        "$7$",
+        "$-13$"
+      ],
+      "respuesta_correcta": "$15$",
+      "explicacion_breve": "$f(-2) = (-2)^2 - 5(-2) + 1 = 4 + 10 + 1 = 15$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prec_02",
+      "skill_id": "prec_funcion_evaluacion",
+      "nivel_nodo": 2,
+      "area": "Fundamentos de Funciones",
+      "tema": "Cociente Incremental",
+      "enunciado_latex": "Un estudiante simplificó $\\frac{f(x+h) - f(x)}{h}$ para $f(x) = x^2 + 3x$ así:\nPaso 1: $f(x+h) = x^2 + h^2 + 3x + 3h$\nPaso 2: $\\frac{f(x+h) - f(x)}{h} = \\frac{h^2 + 3h}{h}$\nPaso 3: $= h + 3$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, al expandir $(x+h)^2$ omitió el término cruzado $+2xh$",
+        "En el Paso 2, porque debía sumar $f(x)$ en lugar de restarlo",
+        "En el Paso 3, porque $\\frac{h^2 + 3h}{h} = h^2 + 3$",
+        "No hay error, el resultado es $h + 3$"
+      ],
+      "respuesta_correcta": "En el Paso 1, al expandir $(x+h)^2$ omitió el término cruzado $+2xh$",
+      "explicacion_breve": "$(x+h)^2 = x^2 + 2xh + h^2$, por lo que el cociente simplificado correcto es $2x + h + 3$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_prec_03",
+      "skill_id": "prec_dominio_rango_aplicado",
+      "nivel_nodo": 2,
+      "area": "Fundamentos de Funciones",
+      "tema": "Dominio con Restricciones Combinadas",
+      "enunciado_latex": "¿Cuál es el dominio real de $f(x) = \\frac{\\sqrt{x + 2}}{x^2 - 1}$?",
+      "opciones": [
+        "$[-2, -1) \\cup (-1, 1) \\cup (1, \\infty)$",
+        "$[-2, \\infty)$",
+        "$(-2, -1) \\cup (-1, 1) \\cup (1, \\infty)$",
+        "$[-2, 1) \\cup (1, \\infty)$"
+      ],
+      "respuesta_correcta": "$[-2, -1) \\cup (-1, 1) \\cup (1, \\infty)$",
+      "explicacion_breve": "El radical exige $x \\ge -2$ y el denominador excluye $x = -1$ y $x = 1$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_04",
+      "skill_id": "prec_lectura_propiedades_graficas",
+      "nivel_nodo": 1,
+      "area": "Fundamentos de Funciones",
+      "tema": "Simetría Par e Impar",
+      "enunciado_latex": "Si $f$ es una función impar y $f(-3) = 7$, ¿cuál es el valor de $f(3)$?",
+      "opciones": [
+        "$-7$",
+        "$7$",
+        "$\\frac{1}{7}$",
+        "$-\\frac{1}{7}$"
+      ],
+      "respuesta_correcta": "$-7$",
+      "explicacion_breve": "Por definición de función impar, $f(-x) = -f(x)$, así que $7 = f(-3) = -f(3) \\implies f(3) = -7$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prec_05",
+      "skill_id": "prec_transformaciones_graficas",
+      "nivel_nodo": 2,
+      "area": "Gráficas y Transformaciones",
+      "tema": "Traslaciones Gráficas",
+      "enunciado_latex": "La gráfica de $g(x) = (x - 2)^3 + 5$ se obtiene trasladando $f(x) = x^3$:",
+      "opciones": [
+        "$2$ unidades a la derecha y $5$ unidades hacia arriba",
+        "$2$ unidades a la izquierda y $5$ unidades hacia arriba",
+        "$2$ unidades a la derecha y $5$ unidades hacia abajo",
+        "$5$ unidades a la derecha y $2$ unidades hacia arriba"
+      ],
+      "respuesta_correcta": "$2$ unidades a la derecha y $5$ unidades hacia arriba",
+      "explicacion_breve": "En $f(x - h) + k$ con $h = 2$ y $k = 5$, el desplazamiento es $2$ a la derecha y $5$ hacia arriba.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_06",
+      "skill_id": "prec_tramos_valor_absoluto",
+      "nivel_nodo": 1,
+      "area": "Gráficas y Transformaciones",
+      "tema": "Funciones por Tramos",
+      "enunciado_latex": "Sea $f(x) = \\begin{cases} x^2 + 2, & x < 0 \\\\ 4x - 1, & x \\ge 0 \\end{cases}$. ¿Cuál es el valor de $f(0) + f(-3)$?",
+      "opciones": [
+        "$10$",
+        "$13$",
+        "$8$",
+        "$12$"
+      ],
+      "respuesta_correcta": "$10$",
+      "explicacion_breve": "$f(0) = 4(0) - 1 = -1$ y $f(-3) = (-3)^2 + 2 = 11$; la suma es $-1 + 11 = 10$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prec_07",
+      "skill_id": "prec_polinomiales_racionales_asintotas",
+      "nivel_nodo": 3,
+      "area": "Gráficas y Transformaciones",
+      "tema": "Huecos y Asíntotas Verticales",
+      "enunciado_latex": "Al analizar $r(x) = \\frac{x^2 - 4}{x^2 - 5x + 6}$, un estudiante escribió:\nPaso 1: Factorizó el denominador como $(x - 2)(x - 3)$\nPaso 2: Igualó el denominador a cero: $x = 2$ y $x = 3$\nPaso 3: Concluyó que $r(x)$ tiene asíntotas verticales en $x = 2$ y $x = 3$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3, porque $(x - 2)$ se cancela con el numerador generando un hueco en $x = 2$, no una asíntota",
+        "En el Paso 1, porque la factorización correcta es $(x + 2)(x - 3)$",
+        "En el Paso 2, porque el denominador debe ser mayor que cero",
+        "No hay error, ambos valores son asíntotas verticales"
+      ],
+      "respuesta_correcta": "En el Paso 3, porque $(x - 2)$ se cancela con el numerador generando un hueco en $x = 2$, no una asíntota",
+      "explicacion_breve": "$\\frac{(x-2)(x+2)}{(x-2)(x-3)}$ se simplifica a $\\frac{x+2}{x-3}$ ($x \\neq 2$), por lo que $x = 2$ es un hueco y solo $x = 3$ es asíntota vertical.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_prec_08",
+      "skill_id": "prec_polinomiales_racionales_asintotas",
+      "nivel_nodo": 2,
+      "area": "Gráficas y Transformaciones",
+      "tema": "Asíntota Horizontal",
+      "enunciado_latex": "¿Cuál es la asíntota horizontal de $f(x) = \\frac{5x^2 - 1}{2x^2 + 3x + 4}$?",
+      "opciones": [
+        "$y = \\frac{5}{2}$",
+        "$y = 0$",
+        "$y = -\\frac{1}{4}$",
+        "No tiene asíntota horizontal"
+      ],
+      "respuesta_correcta": "$y = \\frac{5}{2}$",
+      "explicacion_breve": "Como numerador y denominador tienen el mismo grado ($2$), la asíntota horizontal es el cociente de coeficientes principales: $y = \\frac{5}{2}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_09",
+      "skill_id": "prec_operaciones_composicion",
+      "nivel_nodo": 2,
+      "area": "Composición e Inversa",
+      "tema": "Orden de Composición",
+      "enunciado_latex": "Si $f(x) = 3x - 2$ y $g(x) = x^2 + 1$, ¿cuál es la expresión de $(f \\circ g)(x)$?",
+      "opciones": [
+        "$3x^2 + 1$",
+        "$9x^2 - 12x + 5$",
+        "$3x^2 - 1$",
+        "$x^2 + 3x - 1$"
+      ],
+      "respuesta_correcta": "$3x^2 + 1$",
+      "explicacion_breve": "$(f \\circ g)(x) = f(g(x)) = 3(x^2 + 1) - 2 = 3x^2 + 1$ (el distractor $9x^2 - 12x + 5$ corresponde a $(g \\circ f)(x)$).",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_10",
+      "skill_id": "prec_inyectividad_inversa",
+      "nivel_nodo": 2,
+      "area": "Composición e Inversa",
+      "tema": "Función Inversa",
+      "enunciado_latex": "Dada $f(x) = \\frac{x + 5}{2x - 1}$, ¿cuál es su función inversa $f^{-1}(x)$?",
+      "opciones": [
+        "$\\frac{x + 5}{2x - 1}$",
+        "$\\frac{2x - 1}{x + 5}$",
+        "$\\frac{x - 5}{2x + 1}$",
+        "$\\frac{5 - x}{2x + 1}$"
+      ],
+      "respuesta_correcta": "$\\frac{x + 5}{2x - 1}$",
+      "explicacion_breve": "De $y(2x - 1) = x + 5 \\implies x(2y - 1) = y + 5 \\implies x = \\frac{y + 5}{2y - 1}$; coincide consigo misma (el distractor $\\frac{2x-1}{x+5}$ es el recíproco $\\frac{1}{f(x)}$).",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_prec_11",
+      "skill_id": "prec_inyectividad_inversa",
+      "nivel_nodo": 1,
+      "area": "Composición e Inversa",
+      "tema": "Inyectividad y Simetría",
+      "enunciado_latex": "¿Cuál de las siguientes afirmaciones es siempre verdadera sobre una función inyectiva $f$ y su inversa $f^{-1}$?",
+      "opciones": [
+        "La gráfica de $f^{-1}$ es simétrica a la de $f$ respecto a la recta $y = x$",
+        "Se cumple $f^{-1}(x) = \\frac{1}{f(x)}$ para todo $x$ del dominio",
+        "El dominio de $f^{-1}$ coincide con el dominio de $f$",
+        "Toda recta vertical corta la gráfica de $f$ en al menos dos puntos"
+      ],
+      "respuesta_correcta": "La gráfica de $f^{-1}$ es simétrica a la de $f$ respecto a la recta $y = x$",
+      "explicacion_breve": "Al intercambiar $(a, b)$ por $(b, a)$, los puntos se reflejan respecto a la bisectriz $y = x$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prec_12",
+      "skill_id": "prec_modelado_funcional",
+      "nivel_nodo": 2,
+      "area": "Modelado Matemático",
+      "tema": "Modelado Geométrico",
+      "enunciado_latex": "Se desea cercar un jardín rectangular de área fija $100\\text{ m}^2$. Si un lado mide $x$ metros, ¿qué función expresa el perímetro $P(x)$ en función de $x$?",
+      "opciones": [
+        "$P(x) = 2x + \\frac{200}{x}$",
+        "$P(x) = x + \\frac{100}{x}$",
+        "$P(x) = 2x + \\frac{100}{x}$",
+        "$P(x) = 200x - 2x^2$"
+      ],
+      "respuesta_correcta": "$P(x) = 2x + \\frac{200}{x}$",
+      "explicacion_breve": "De $xy = 100$ resulta $y = \\frac{100}{x}$, luego $P(x) = 2x + 2y = 2x + \\frac{200}{x}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_13",
+      "skill_id": "prec_funcion_exponencial",
+      "nivel_nodo": 2,
+      "area": "Exponenciales y Logaritmos",
+      "tema": "Gráfica Exponencial",
+      "enunciado_latex": "¿Cuál es la asíntota horizontal y el intercepto con el eje $y$ de $f(x) = 2\\cdot 3^{x} - 4$?",
+      "opciones": [
+        "Asíntota $y = -4$ e intercepto $(0, -2)$",
+        "Asíntota $y = 2$ e intercepto $(0, -2)$",
+        "Asíntota $y = -4$ e intercepto $(0, -4)$",
+        "Asíntota $y = 0$ e intercepto $(0, 2)$"
+      ],
+      "respuesta_correcta": "Asíntota $y = -4$ e intercepto $(0, -2)$",
+      "explicacion_breve": "El desplazamiento $-4$ fija la asíntota en $y = -4$, y $f(0) = 2(1) - 4 = -2$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_14",
+      "skill_id": "prec_funcion_logaritmica_propiedades",
+      "nivel_nodo": 2,
+      "area": "Exponenciales y Logaritmos",
+      "tema": "Leyes de Logaritmos",
+      "enunciado_latex": "Un estudiante intentó simplificar $\\ln(x^2 + y^2)$ así:\nPaso 1: $\\ln(x^2 + y^2) = \\ln(x^2) + \\ln(y^2)$\nPaso 2: $= 2\\ln x + 2\\ln y$\nPaso 3: $= 2\\ln(xy)$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque $\\ln(A + B)$ no es igual a $\\ln A + \\ln B$",
+        "En el Paso 2, porque el exponente $2$ pasa dividiendo",
+        "En el Paso 3, porque $\\ln x + \\ln y = \\ln(x + y)$",
+        "No hay error, todas las equivalencias son válidas"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque $\\ln(A + B)$ no es igual a $\\ln A + \\ln B$",
+      "explicacion_breve": "La ley del producto aplica a $\\ln(A \\cdot B)$, nunca a una suma dentro del argumento.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_prec_15",
+      "skill_id": "prec_funcion_logaritmica_propiedades",
+      "nivel_nodo": 2,
+      "area": "Exponenciales y Logaritmos",
+      "tema": "Condensación de Logaritmos",
+      "enunciado_latex": "¿Cuál es la forma condensada de $3\\log x - \\log(x - 1)$ para $x > 1$?",
+      "opciones": [
+        "$\\log\\!\\left(\\frac{x^3}{x - 1}\\right)$",
+        "$\\log\\!\\left(\\frac{3x}{x - 1}\\right)$",
+        "$\\log(x^3 - x + 1)$",
+        "$\\frac{\\log(x^3)}{\\log(x - 1)}$"
+      ],
+      "respuesta_correcta": "$\\log\\!\\left(\\frac{x^3}{x - 1}\\right)$",
+      "explicacion_breve": "$3\\log x = \\log(x^3)$ y la resta de logaritmos equivale al logaritmo del cociente.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_16",
+      "skill_id": "prec_ecuaciones_exp_log",
+      "nivel_nodo": 3,
+      "area": "Exponenciales y Logaritmos",
+      "tema": "Ecuaciones Logarítmicas y Dominio",
+      "enunciado_latex": "Un estudiante resolvió $\\log_5(x - 1) + \\log_5(x + 3) = 1$ así:\nPaso 1: $\\log_5\\bigl((x - 1)(x + 3)\\bigr) = 1$\nPaso 2: $x^2 + 2x - 3 = 5 \\implies x^2 + 2x - 8 = 0$\nPaso 3: Concluyó que las soluciones son $x = 2$ y $x = -4$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3, al no descartar $x = -4$, que hace negativos los argumentos originales",
+        "En el Paso 1, porque debía sumar $(x - 1) + (x + 3)$",
+        "En el Paso 2, porque $5^1$ equivale a $1$",
+        "No hay error, ambas soluciones satisfacen la ecuación"
+      ],
+      "respuesta_correcta": "En el Paso 3, al no descartar $x = -4$, que hace negativos los argumentos originales",
+      "explicacion_breve": "En $x = -4$, tanto $x - 1 = -5$ como $x + 3 = -1$ son negativos, por lo que $\\log_5$ no está definido; solo $x = 2$ es válida.",
+      "tiempo_segundos": 90
+    },
+    {
+      "id": "exam_prec_17",
+      "skill_id": "prec_modelos_periodicos",
+      "nivel_nodo": 2,
+      "area": "Modelado Periódico",
+      "tema": "Frecuencia y Periodo Senoidal",
+      "enunciado_latex": "La altura de una boya respecto al nivel medio oscila según $y(t) = 1.5\\sin\\left(\\frac{\\pi}{4}t\\right) + 3$. ¿Cuál es el periodo de oscilación en segundos?",
+      "opciones": [
+        "$8\\text{ s}$",
+        "$4\\text{ s}$",
+        "$\\frac{\\pi}{4}\\text{ s}$",
+        "$2\\pi\\text{ s}$"
+      ],
+      "respuesta_correcta": "$8\\text{ s}$",
+      "explicacion_breve": "$T = \\frac{2\\pi}{B} = \\frac{2\\pi}{\\pi/4} = 8\\text{ s}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_18",
+      "skill_id": "prec_progresiones_arit_geom",
+      "nivel_nodo": 2,
+      "area": "Sucesiones y Series",
+      "tema": "Progresión Geométrica Infinita",
+      "enunciado_latex": "¿Cuál es la suma de la serie geométrica infinita $27 + 9 + 3 + 1 + \\dots$?",
+      "opciones": [
+        "$\\frac{81}{2}$",
+        "$40$",
+        "$\\frac{27}{2}$",
+        "Diverge"
+      ],
+      "respuesta_correcta": "$\\frac{81}{2}$",
+      "explicacion_breve": "Con $a_1 = 27$ y $r = \\frac{1}{3}$, como $|r| < 1$, $S_\\infty = \\frac{27}{1 - 1/3} = \\frac{81}{2}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_prec_19",
+      "skill_id": "prec_progresiones_arit_geom",
+      "nivel_nodo": 1,
+      "area": "Sucesiones y Series",
+      "tema": "Término General Aritmético",
+      "enunciado_latex": "En una progresión aritmética con $a_1 = 5$ y diferencia $d = 3$, ¿cuál es el término $a_{12}$?",
+      "opciones": [
+        "$38$",
+        "$41$",
+        "$36$",
+        "$35$"
+      ],
+      "respuesta_correcta": "$38$",
+      "explicacion_breve": "$a_{12} = 5 + (12 - 1)\\cdot 3 = 5 + 33 = 38$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prec_20",
+      "skill_id": "prec_notacion_sigma_binomio",
+      "nivel_nodo": 3,
+      "area": "Sucesiones y Series",
+      "tema": "Binomio de Newton",
+      "enunciado_latex": "¿Cuál es el tercer término del desarrollo de $(2x - 1)^4$?",
+      "opciones": [
+        "$24x^2$",
+        "$-24x^2$",
+        "$12x^2$",
+        "$-32x^3$"
+      ],
+      "respuesta_correcta": "$24x^2$",
+      "explicacion_breve": "El tercer término corresponde a $k = 2$: $\\binom{4}{2}(2x)^2(-1)^2 = 6 \\cdot 4x^2 \\cdot 1 = 24x^2$.",
+      "tiempo_segundos": 75
+    }
+  ]
+}
