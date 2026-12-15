@@ -1,0 +1,1644 @@
+{
+  "id": "algebra_ecuaciones",
+  "nombre": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+  "codigo": "NIV-1 · ALG2",
+  "nivel": 1,
+  "etapa": "pre_u",
+  "area": "matematicas",
+  "icono": "bi-sliders",
+  "color": "purple",
+  "descripcion": "Resuelve ecuaciones lineales, despejes de fórmulas, cuadráticas con discriminante y complejos, ecuaciones especiales, inecuaciones con tabla de signos y sistemas lineales y no lineales.",
+  "unidades": [
+    {
+      "id": "alg2_u1",
+      "titulo": "Unidad 1: Ecuaciones Lineales y Despeje",
+      "descripcion": "Ecuaciones de primer grado con agrupación y fracciones, despeje de fórmulas literales y modelado verbal.",
+      "bases_requeridas": [
+        {
+          "id": "alg1_terminos_semejantes",
+          "nombre": "Términos Semejantes y Signos de Agrupación"
+        },
+        {
+          "id": "alg1_frac_suma_resta_complejas",
+          "nombre": "Suma, Resta y Fracciones Compuestas"
+        }
+      ],
+      "nodos_ids": [
+        "alg2_ecuaciones_lineales",
+        "alg2_despeje_formulas",
+        "alg2_modelado_lineal"
+      ]
+    },
+    {
+      "id": "alg2_u2",
+      "titulo": "Unidad 2: Ecuaciones Cuadráticas y Complejos",
+      "descripcion": "Ecuaciones cuadráticas por factorización, completación de cuadrados, fórmula general, discriminante e introducción a números complejos.",
+      "bases_requeridas": [
+        {
+          "id": "alg1_factor_trinomios",
+          "nombre": "Factorización de Trinomios"
+        },
+        {
+          "id": "alg1_productos_cuadraticos",
+          "nombre": "Productos Notables Cuadráticos"
+        },
+        {
+          "id": "alg2_ecuaciones_lineales",
+          "nombre": "Ecuaciones Lineales y Tipos de Solución"
+        }
+      ],
+      "nodos_ids": [
+        "alg2_cuadraticas_factor",
+        "alg2_completar_cuadrado_formula",
+        "alg2_discriminante_complejos"
+      ]
+    },
+    {
+      "id": "alg2_u3",
+      "titulo": "Unidad 3: Ecuaciones Especiales",
+      "descripcion": "Ecuaciones polinómicas de grado superior, ecuaciones racionales con restricciones y ecuaciones con radicales o valor absoluto.",
+      "bases_requeridas": [
+        {
+          "id": "alg1_factor_diferencias_ruffini",
+          "nombre": "Diferencia de Cuadrados, Cubos y Ruffini"
+        },
+        {
+          "id": "alg1_frac_simplificacion",
+          "nombre": "Dominio y Simplificación de Fracciones"
+        },
+        {
+          "id": "alg2_completar_cuadrado_formula",
+          "nombre": "Completación de Cuadrados y Fórmula General"
+        }
+      ],
+      "nodos_ids": [
+        "alg2_ecuaciones_polinomicas",
+        "alg2_ecuaciones_racionales",
+        "alg2_ecuaciones_radicales_abs"
+      ]
+    },
+    {
+      "id": "alg2_u4",
+      "titulo": "Unidad 4: Inecuaciones e Intervalos",
+      "descripcion": "Intervalos en la recta real, inecuaciones lineales, cuadráticas y polinómicas por tabla de signos, racionales y con valor absoluto.",
+      "bases_requeridas": [
+        {
+          "id": "alg2_ecuaciones_lineales",
+          "nombre": "Ecuaciones Lineales y Tipos de Solución"
+        },
+        {
+          "id": "alg2_ecuaciones_polinomicas",
+          "nombre": "Ecuaciones Polinómicas y Bicuadráticas"
+        },
+        {
+          "id": "alg2_ecuaciones_racionales",
+          "nombre": "Ecuaciones Racionales y Soluciones Extrañas"
+        }
+      ],
+      "nodos_ids": [
+        "alg2_inecuaciones_lineales",
+        "alg2_inecuaciones_cuadraticas",
+        "alg2_inecuaciones_racionales_abs"
+      ]
+    },
+    {
+      "id": "alg2_u5",
+      "titulo": "Unidad 5: Sistemas de Ecuaciones",
+      "descripcion": "Sistemas lineales 2x2 y 3x3 por eliminación y determinantes básicos, sistemas no lineales y problemas aplicados.",
+      "bases_requeridas": [
+        {
+          "id": "alg2_despeje_formulas",
+          "nombre": "Ecuaciones Literales y Despeje de Fórmulas"
+        },
+        {
+          "id": "alg2_cuadraticas_factor",
+          "nombre": "Ecuaciones Cuadráticas por Factorización"
+        }
+      ],
+      "nodos_ids": [
+        "alg2_sistemas_2x2_metodos",
+        "alg2_sistemas_3x3",
+        "alg2_sistemas_no_lineales"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "alg2_ecuaciones_lineales",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 1: Ecuaciones Lineales y Despeje",
+      "nombre": "Ecuaciones Lineales y Tipos de Solución",
+      "area": "Ecuaciones Lineales",
+      "prerrequisito_id": null,
+      "xp": 85,
+      "tip_auxiliar": "Cuando la ecuación tiene denominadores numéricos, multiplica **toda** la ecuación por el MCM de los denominadores desde el primer paso; si aparece $-\\frac{x-1}{2}$, protege $(x-1)$ con paréntesis.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una ecuación lineal en una variable tiene la forma $ax + b = 0$. Al despejar, pueden ocurrir tres casos: solución única ($a \\neq 0$), identidad con infinitas soluciones ($0 = 0$) o ecuación incompatible sin solución ($0 = k$ con $k \\neq 0$).",
+        "formulas": [
+          {
+            "nombre": "Forma estándar",
+            "latex": "$$ax = b \\implies x = \\frac{b}{a} \\quad (a \\neq 0)$$"
+          },
+          {
+            "nombre": "Casos especiales",
+            "latex": "$$0x = 0 \\;(\\text{identidad, } \\infty \\text{ soluciones}), \\qquad 0x = k \\neq 0 \\;(\\text{sin solución})$$"
+          }
+        ],
+        "receta": [
+          "Si hay fracciones numéricas, multiplica ambos lados por el MCM de los denominadores para trabajar con enteros.",
+          "Elimina paréntesis distribuyendo coeficientes y signos negativos con cuidado.",
+          "Agrupa los términos con $x$ en un miembro y las constantes en el otro, reduce y despeja."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve la ecuación: $$\\frac{2x - 1}{3} - \\frac{x + 3}{2} = \\frac{x - 5}{6}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Multiplicar toda la ecuación por el MCM ($6$)",
+              "expresion": "$$2(2x - 1) - 3(x + 3) = 1(x - 5)$$",
+              "explicacion": "Dividimos $6$ entre cada denominador y protegemos cada numerador entre paréntesis."
+            },
+            {
+              "titulo": "Paso 2: Distribuir y agrupar términos",
+              "expresion": "$$4x - 2 - 3x - 9 = x - 5 \\implies x - 11 = x - 5 \\implies -11 = -5$$",
+              "explicacion": "La variable $x$ se cancela y queda una igualdad falsa ($-11 = -5$)."
+            }
+          ],
+          "resultado_final": "$$\\text{Sin solución (ecuación incompatible, } \\emptyset\\text{)}$$"
+        },
+        "trampas_examen": [
+          "Olvidar multiplicar un término entero sin denominador por el MCM (por ejemplo, dejar $+1$ sin multiplicar por $6$).",
+          "Interpretar $0 = 0$ como $x = 0$ en lugar de infinitas soluciones (todos los reales)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación de soluciones lineales",
+        "enunciado_latex": "Al resolver $3(2x - 1) - 6x = 5$, se llega a $-3 = 5$. ¿Qué significa este resultado?",
+        "opciones": [
+          "La ecuación es incompatible y no tiene solución ($\\emptyset$)",
+          "La única solución es $x = 0$",
+          "Tiene infinitas soluciones (identidad)",
+          "La solución es $x = 8$"
+        ],
+        "respuesta_correcta": "La ecuación es incompatible y no tiene solución ($\\emptyset$)",
+        "explicacion": "Al cancelarse $6x - 6x = 0$ y quedar una falsedad ($-3 = 5$), ningún valor de $x$ satisface la igualdad."
+      },
+      "paso2_practica": {
+        "titulo": "Ecuación con denominadores numéricos",
+        "enunciado_latex": "Resuelve para $x$: $$\\frac{x + 2}{4} - \\frac{x - 1}{3} = 1$$",
+        "respuesta_correcta": "-2",
+        "respuestas_aceptadas": [
+          "-2",
+          "x=-2",
+          "x = -2"
+        ],
+        "pista": "Multiplica toda la ecuación por $12$: $3(x + 2) - 4(x - 1) = 12$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación lineal completa en cuaderno",
+        "enunciado_latex": "Resuelve paso a paso y clasifica el tipo de solución:\n$$\\frac{3x - 2}{5} - \\frac{x - 4}{2} = \\frac{x + 1}{10} - 1$$",
+        "prerrequisito_evaluado": "Eliminación de denominadores con MCM y control de signos negativos.",
+        "instrucciones": "Multiplica por $10$ en el primer paso protegiendo cada numerador con paréntesis y verifica tu solución sustituyendo en la ecuación original."
+      }
+    },
+    {
+      "id": "alg2_despeje_formulas",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 1: Ecuaciones Lineales y Despeje",
+      "nombre": "Ecuaciones Literales y Despeje de Fórmulas",
+      "area": "Ecuaciones Lineales",
+      "prerrequisito_id": "alg2_ecuaciones_lineales",
+      "xp": 90,
+      "tip_auxiliar": "Si la variable que quieres despejar aparece en dos términos distintos (como $ax + b = cx + d$), agrúpalos en un mismo lado y **extrae factor común** antes de dividir.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una ecuación literal contiene varias letras donde una actúa como incógnita principal y las demás como parámetros conocidos. Despejar consiste en aislar la variable objetivo aplicando operaciones inversas en orden contrario a la jerarquía operativa y factorizándola cuando aparece repetida.",
+        "formulas": [
+          {
+            "nombre": "Incógnita repetida",
+            "latex": "$$ax - cx = d - b \\implies x(a - c) = d - b \\implies x = \\frac{d - b}{a - c} \\;(a \\neq c)$$"
+          },
+          {
+            "nombre": "Suma de recíprocos",
+            "latex": "$$\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} \\implies R = \\frac{R_1 R_2}{R_1 + R_2}$$"
+          }
+        ],
+        "receta": [
+          "Si hay fracciones, multiplica toda la fórmula por el común denominador para eliminar divisiones.",
+          "Reúne todos los términos que contienen la variable objetivo en el lado izquierdo y el resto en el derecho.",
+          "Si la variable aparece en más de un término, extráela como factor común.",
+          "Divide por el factor acompañante (anotando que debe ser distinto de cero) o aplica raíz si está elevada a una potencia."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Despeja $r$ de la fórmula $S = \\frac{a - rL}{1 - r}$ (con $r \\neq 1$ y $S \\neq L$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Eliminar el denominador multiplicando por $(1 - r)$",
+              "expresion": "$$S(1 - r) = a - rL \\implies S - Sr = a - rL$$",
+              "explicacion": "Distribuimos $S$ para liberar la variable $r$ del paréntesis."
+            },
+            {
+              "titulo": "Paso 2: Agrupar términos con $r$ y factorizar",
+              "expresion": "$$rL - Sr = a - S \\implies r(L - S) = a - S \\implies r = \\frac{a - S}{L - S}$$",
+              "explicacion": "Al agrupar $rL - Sr$ y factorizar $r$, queda un solo factor multiplicando."
+            }
+          ],
+          "resultado_final": "$$r = \\frac{a - S}{L - S}$$"
+        },
+        "trampas_examen": [
+          "Error grave en $\\frac{1}{f} = \\frac{1}{p} + \\frac{1}{q}$: invertir cada término por separado escribiendo $f = p + q$. ¡Primero hay que sumar las fracciones con denominador común $pq$!",
+          "Intentar dividir entre un término que no multiplica a todo el miembro."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Despeje en suma de recíprocos",
+        "enunciado_latex": "En la relación $\\frac{1}{T} = \\frac{1}{a} + \\frac{1}{b}$ (con $a, b, a+b \\neq 0$), ¿cuál es el despeje correcto de $T$?",
+        "opciones": [
+          "$T = \\frac{ab}{a + b}$",
+          "$T = a + b$",
+          "$T = \\frac{a + b}{ab}$",
+          "$T = \\frac{1}{a + b}$"
+        ],
+        "respuesta_correcta": "$T = \\frac{ab}{a + b}$",
+        "explicacion": "Sumamos primero las fracciones: $\\frac{1}{T} = \\frac{b + a}{ab}$, y luego invertimos ambos lados: $T = \\frac{ab}{a + b}$."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación tras despejar fórmula",
+        "enunciado_latex": "De la fórmula $A = \\frac{(B + b)h}{2}$, despeja $b$ y calcula su valor numérico cuando $A = 30$, $h = 5$ y $B = 8$.",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "b=4",
+          "b = 4"
+        ],
+        "pista": "Despejando: $b = \\frac{2A}{h} - B = \\frac{60}{5} - 8$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Despeje con variable repetida en cuaderno",
+        "enunciado_latex": "Despeja la variable $x$ en términos de $a, b, y$ (indicando la condición del denominador):\n$$y = \\frac{ax + b}{cx - d}$$",
+        "prerrequisito_evaluado": "Eliminación de denominador, agrupación de incógnita y factorización de factor común.",
+        "instrucciones": "Multiplica por $(cx - d)$, agrupa los términos con $x$ a la izquierda y extrae $x$ como factor común."
+      }
+    },
+    {
+      "id": "alg2_modelado_lineal",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 1: Ecuaciones Lineales y Despeje",
+      "nombre": "Modelado y Problemas Verbales Lineales",
+      "area": "Ecuaciones Lineales",
+      "prerrequisito_id": "alg2_despeje_formulas",
+      "xp": 95,
+      "tip_auxiliar": "Antes de escribir cualquier ecuación, define explícitamente qué representa $x$ con sus unidades (ej. 'litros de solución al 20%'). Al final, verifica si el enunciado pide $x$ u otra cantidad derivada.",
+      "guia_aprendizaje": {
+        "idea_clave": "Modelar un problema verbal consiste en traducir relaciones de edades, costos, mezclas o trayectos a una ecuación lineal con una incógnita. La clave está en expresar todas las cantidades desconocidas en función de una misma variable $x$ y plantear la igualdad de equilibrio (total, concentración o distancia).",
+        "formulas": [
+          {
+            "nombre": "Mezclas por concentración",
+            "latex": "$$C_1 V_1 + C_2 V_2 = C_f (V_1 + V_2)$$"
+          },
+          {
+            "nombre": "Trayecto uniforme",
+            "latex": "$$d = v \\cdot t$$"
+          }
+        ],
+        "receta": [
+          "Lee el problema completo y define la incógnita $x$ con claridad.",
+          "Expresa el resto de datos del enunciado usando $x$ (ej. 'el resto de $50$ litros' es $50 - x$).",
+          "Plantea la ecuación de balance, resuélvela y comprueba que la respuesta tenga sentido físico/cotidiano."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un laboratorio mezcla $x$ litros de una solución ácida al $20\\%$ con otra al $50\\%$ para obtener $30$ litros de mezcla al $30\\%$. ¿Cuántos litros de cada solución necesita?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Definir las cantidades y plantear balance de ácido puro",
+              "expresion": "$$0.20x + 0.50(30 - x) = 0.30(30)$$",
+              "explicacion": "Si hay $x$ litros al $20\\%$, los litros al $50\\%$ son $30 - x$."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar por $100$ y despejar $x$",
+              "expresion": "$$20x + 1500 - 50x = 900 \\implies -30x = -600 \\implies x = 20$$",
+              "explicacion": "Necesita $20\\text{ L}$ al $20\\%$ y $30 - 20 = 10\\text{ L}$ al $50\\%$."
+            }
+          ],
+          "resultado_final": "$$20\\text{ L al }20\\% \\text{ y } 10\\text{ L al }50\\%$$"
+        },
+        "trampas_examen": [
+          "Responder el valor de $x$ sin revisar si la pregunta pedía la edad de la otra persona o la cantidad dentro de $5$ años.",
+          "En mezclas, sumar porcentajes directamente ($20\\% + 50\\%$) en vez de multiplicar cada porcentaje por su volumen."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Planteamiento de ecuación de edades",
+        "enunciado_latex": "Ana tiene actualmente el triple de la edad de Luis. Dentro de $6$ años, la edad de Ana será el doble de la de Luis. Si $x$ es la edad actual de Luis, ¿qué ecuación modela el problema?",
+        "opciones": [
+          "$3x + 6 = 2(x + 6)$",
+          "$3x + 6 = 2x + 6$",
+          "$3(x + 6) = 2x$",
+          "$x + 6 = 2(3x + 6)$"
+        ],
+        "respuesta_correcta": "$3x + 6 = 2(x + 6)$",
+        "explicacion": "Dentro de $6$ años ambos suman $6$ años: Ana tendrá $3x + 6$ y Luis $x + 6$; entonces $3x + 6 = 2(x + 6)$."
+      },
+      "paso2_practica": {
+        "titulo": "Problema de trayecto y encuentro",
+        "enunciado_latex": "Dos ciclistas salen al encuentro desde ciudades separadas por $150\\text{ km}$. Uno avanza a $20\\text{ km/h}$ y el otro a $30\\text{ km/h}$. ¿En cuántas horas se encuentran?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "3 horas",
+          "3h"
+        ],
+        "pista": "La suma de distancias recorridas es $20t + 30t = 150$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Modelado verbal completo en papel",
+        "enunciado_latex": "Un comercio invierte $\\$4000$ en total repartidos en dos productos: el primero deja una ganancia del $8\\%$ y el segundo del $12\\%$. Si la ganancia total fue de $\\$416$, ¿cuánto dinero invirtió en cada producto?",
+        "prerrequisito_evaluado": "Definición de incógnita, ecuación porcentual lineal y comprobación.",
+        "instrucciones": "Define $x$ claramente, plantea la ecuación multiplicando por $100$ para evitar decimales y escribe ambos montos en la respuesta final."
+      }
+    },
+    {
+      "id": "alg2_cuadraticas_factor",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 2: Ecuaciones Cuadráticas y Complejos",
+      "nombre": "Ecuaciones Cuadráticas por Factorización",
+      "area": "Ecuaciones Cuadráticas",
+      "prerrequisito_id": "alg2_modelado_lineal",
+      "xp": 100,
+      "tip_auxiliar": "**Nunca** dividas ambos lados de una ecuación como $x^2 = 5x$ entre $x$: perderías la solución $x = 0$. Pasa todo a un lado ($x^2 - 5x = 0$) y factoriza.",
+      "guia_aprendizaje": {
+        "idea_clave": "La propiedad del producto cero establece que $A \\cdot B = 0$ si y solo si $A = 0$ o $B = 0$. Para resolver una ecuación cuadrática por factorización, primero debe quedar igualada a cero en forma estándar $ax^2 + bx + c = 0$, luego se factoriza y se iguala cada factor a cero.",
+        "formulas": [
+          {
+            "nombre": "Propiedad del producto cero",
+            "latex": "$$A \\cdot B = 0 \\iff A = 0 \\;\\lor\\; B = 0$$"
+          },
+          {
+            "nombre": "Incompleta pura ($b=0$)",
+            "latex": "$$x^2 = k \\;(k \\ge 0) \\implies x = \\pm\\sqrt{k}$$"
+          }
+        ],
+        "receta": [
+          "Lleva todos los términos al lado izquierdo para que el lado derecho sea exactamente $0$.",
+          "Factoriza el polinomio (factor común si falta $c$, diferencia de cuadrados si falta $b$, o trinomio).",
+          "Iguala cada factor que contenga $x$ a cero y despeja ambas raíces."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve la ecuación cuadrática: $$2x^2 + 5x = 3$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Igualar a cero en forma estándar",
+              "expresion": "$$2x^2 + 5x - 3 = 0$$",
+              "explicacion": "Nunca aplicamos producto cero si el lado derecho no es $0$."
+            },
+            {
+              "titulo": "Paso 2: Factorizar e igualar cada factor a cero",
+              "expresion": "$$(2x - 1)(x + 3) = 0 \\implies 2x - 1 = 0 \\;\\lor\\; x + 3 = 0$$",
+              "explicacion": "Despejamos cada ecuación lineal obteniendo $x_1 = \\frac{1}{2}$ y $x_2 = -3$."
+            }
+          ],
+          "resultado_final": "$$x_1 = \\frac{1}{2}, \\quad x_2 = -3$$"
+        },
+        "trampas_examen": [
+          "Error clásico: en $(x - 2)(x + 1) = 4$, escribir $x - 2 = 4$ o $x + 1 = 4$. ¡El producto debe ser igual a $0$, nunca a $4$!",
+          "Dividir $x^2 = 7x$ entre $x$ obteniendo solo $x = 7$ y perdiendo $x = 0$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Peligro al dividir por la variable",
+        "enunciado_latex": "¿Cuál es el conjunto solución completo de la ecuación $3x^2 = 12x$?",
+        "opciones": [
+          "$\\{0, 4\\}$",
+          "$\\{4\\}$",
+          "$\\{-4, 4\\}$",
+          "$\\{0, -4\\}$"
+        ],
+        "respuesta_correcta": "$\\{0, 4\\}$",
+        "explicacion": "Pasamos $12x$ a restar: $3x^2 - 12x = 0 \\implies 3x(x - 4) = 0$, de donde $x = 0$ o $x = 4$."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de soluciones por factorización",
+        "enunciado_latex": "Encuentra las dos soluciones de $x^2 - 7x + 10 = 0$ e indica cuánto vale el producto de ambas raíces ($x_1 \\cdot x_2$).",
+        "respuesta_correcta": "10",
+        "respuestas_aceptadas": [
+          "10"
+        ],
+        "pista": "$(x - 5)(x - 2) = 0$, así que las raíces son $5$ y $2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cuadráticas por factorización en papel",
+        "enunciado_latex": "Resuelve ambas ecuaciones en tu cuaderno igualando primero a cero y factorizando:\n1) $4x^2 - 9 = 0$\n2) $(x + 1)(x - 3) = 5$",
+        "prerrequisito_evaluado": "Diferencia de cuadrados y expansión previa para igualar a cero.",
+        "instrucciones": "En la segunda ecuación desarrolla el producto, pasa el $5$ a restar y luego factoriza el trinomio resultante."
+      }
+    },
+    {
+      "id": "alg2_completar_cuadrado_formula",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 2: Ecuaciones Cuadráticas y Complejos",
+      "nombre": "Completación de Cuadrados y Fórmula General",
+      "area": "Ecuaciones Cuadráticas",
+      "prerrequisito_id": "alg2_cuadraticas_factor",
+      "xp": 105,
+      "tip_auxiliar": "En la fórmula general $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$, la barra de fracción divide a **todo** el numerador (a $-b$ y a la raíz), y si $b$ es negativo, $-b$ se vuelve positivo.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando un trinomio cuadrático no se factoriza fácilmente con enteros, podemos completar el cuadrado perfecto sumando $(b/2)^2$ (con $a=1$) o aplicar directamente la fórmula general deducida de ese mismo método.",
+        "formulas": [
+          {
+            "nombre": "Fórmula general cuadrática",
+            "latex": "$$ax^2 + bx + c = 0 \\implies x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a} \\quad (a \\neq 0)$$"
+          },
+          {
+            "nombre": "Completación de cuadrado ($a=1$)",
+            "latex": "$$x^2 + bx = \\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$$"
+          }
+        ],
+        "receta": [
+          "Ordena la ecuación como $ax^2 + bx + c = 0$ e identifica $a$, $b$ y $c$ con sus signos.",
+          "Para completar cuadrado: si $a \\neq 1$, divide entre $a$, pasa el término independiente al otro lado y suma $(b/2)^2$ a ambos miembros.",
+          "Si usas la fórmula general, sustituye $-b$ y $b^2$ entre paréntesis, simplifica la raíz y divide ambos términos entre $2a$ solo si factorizas el numerador."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve por fórmula general: $$2x^2 - 4x - 1 = 0$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar coeficientes y sustituir",
+              "expresion": "$$a = 2, \\; b = -4, \\; c = -1 \\implies x = \\frac{-(-4) \\pm \\sqrt{(-4)^2 - 4(2)(-1)}}{2(2)}$$",
+              "explicacion": "Protegemos $(-4)^2 = +16$ y cuidamos el doble signo $-4(2)(-1) = +8$."
+            },
+            {
+              "titulo": "Paso 2: Simplificar radical y fracción",
+              "expresion": "$$x = \\frac{4 \\pm \\sqrt{24}}{4} = \\frac{4 \\pm 2\\sqrt{6}}{4} = \\frac{2(2 \\pm \\sqrt{6})}{4} = \\frac{2 \\pm \\sqrt{6}}{2}$$",
+              "explicacion": "Extraemos factor común $2$ en el numerador antes de simplificar con $4$."
+            }
+          ],
+          "resultado_final": "$$x = \\frac{2 + \\sqrt{6}}{2}, \\quad x = \\frac{2 - \\sqrt{6}}{2}$$"
+        },
+        "trampas_examen": [
+          "Error clásico: en $\\frac{4 \\pm 2\\sqrt{6}}{4}$, cancelar $4$ con $4$ escribiendo $1 \\pm 2\\sqrt{6}$ sin dividir el término $2\\sqrt{6}$.",
+          "Olvidar el signo $\\pm$ al sacar raíz cuadrada al final de una completación de cuadrados."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Sustitución en la fórmula general",
+        "enunciado_latex": "Al aplicar la fórmula general a $3x^2 - 5x - 2 = 0$, ¿cuál es el valor correcto dentro de la raíz ($b^2 - 4ac$)?",
+        "opciones": [
+          "$49$",
+          "$1$",
+          "$-1$",
+          "$13$"
+        ],
+        "respuesta_correcta": "$49$",
+        "explicacion": "$(-5)^2 - 4(3)(-2) = 25 + 24 = 49$."
+      },
+      "paso2_practica": {
+        "titulo": "Completación de cuadrado",
+        "enunciado_latex": "Al reescribir $x^2 - 6x + 2 = 0$ en la forma $(x - h)^2 = k$, ¿cuál es el valor numérico de $k$?",
+        "respuesta_correcta": "7",
+        "respuestas_aceptadas": [
+          "7"
+        ],
+        "pista": "$x^2 - 6x + 9 = -2 + 9 \\implies (x - 3)^2 = 7$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Fórmula general y simplificación de radical",
+        "enunciado_latex": "Resuelve por completación de cuadrados o fórmula general simplificando el radical al máximo:\n$$x^2 + 6x + 4 = 0$$",
+        "prerrequisito_evaluado": "Completación de cuadrados / fórmula general y simplificación de $\\sqrt{20}$.",
+        "instrucciones": "Muestra todos los pasos de sustitución o completación y simplifica $\\sqrt{20} = 2\\sqrt{5}$ antes de dividir por $2$."
+      }
+    },
+    {
+      "id": "alg2_discriminante_complejos",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 2: Ecuaciones Cuadráticas y Complejos",
+      "nombre": "Discriminante y Números Complejos ($\\Delta < 0$)",
+      "area": "Ecuaciones Cuadráticas",
+      "prerrequisito_id": "alg2_completar_cuadrado_formula",
+      "xp": 110,
+      "tip_auxiliar": "Cuando el discriminante $\\Delta = b^2 - 4ac$ es negativo, la ecuación no tiene raíces reales, pero sí dos soluciones complejas conjugadas usando $i = \\sqrt{-1}$ ($\\sqrt{-k} = i\\sqrt{k}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "El discriminante $\\Delta = b^2 - 4ac$ anticipa cuántas soluciones reales tiene una ecuación cuadrática sin resolverla por completo. Si $\\Delta < 0$, aparece la raíz cuadrada de un número negativo, lo que introduce la unidad imaginaria $i = \\sqrt{-1}$ ($i^2 = -1$) y números complejos de la forma $a + bi$.",
+        "formulas": [
+          {
+            "nombre": "Criterio del discriminante",
+            "latex": "$$\\Delta > 0: \\;2\\text{ reales distintas}; \\quad \\Delta = 0: \\;1\\text{ real doble}; \\quad \\Delta < 0: \\;2\\text{ complejas conjugadas}$$"
+          },
+          {
+            "nombre": "Unidad imaginaria",
+            "latex": "$$i = \\sqrt{-1}, \\quad i^2 = -1, \\quad \\sqrt{-k} = i\\sqrt{k} \\;(k > 0)$$"
+          }
+        ],
+        "receta": [
+          "Calcula $\\Delta = b^2 - 4ac$ respetando los signos de $a, b, c$.",
+          "Si $\\Delta < 0$, escribe $\\Delta = -|\\Delta|$ y reemplaza $\\sqrt{-|\\Delta|} = i\\sqrt{|\\Delta|}$.",
+          "Separa parte real e imaginaria para expresar las raíces en forma estándar $a \\pm bi$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve en los números complejos: $$x^2 - 4x + 13 = 0$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el discriminante",
+              "expresion": "$$\\Delta = (-4)^2 - 4(1)(13) = 16 - 52 = -36 < 0$$",
+              "explicacion": "Al ser $\\Delta < 0$, no existen soluciones reales sino complejas conjugadas."
+            },
+            {
+              "titulo": "Paso 2: Expresar $\\sqrt{-36}$ con $i$ y separar $a \\pm bi$",
+              "expresion": "$$x = \\frac{4 \\pm \\sqrt{-36}}{2} = \\frac{4 \\pm 6i}{2} = 2 \\pm 3i$$",
+              "explicacion": "$\\sqrt{-36} = \\sqrt{36}\\cdot\\sqrt{-1} = 6i$; luego dividimos $4/2 = 2$ y $6i/2 = 3i$."
+            }
+          ],
+          "resultado_final": "$$x_1 = 2 + 3i, \\quad x_2 = 2 - 3i$$"
+        },
+        "trampas_examen": [
+          "Error clásico: escribir $\\sqrt{-4}\\cdot\\sqrt{-9} = \\sqrt{36} = 6$. ¡Con negativos dentro de la raíz primero se extrae $i$: $(2i)(3i) = 6i^2 = -6$!",
+          "Olvidar que cuando $\\Delta = 0$, la solución es única (multiplicidad $2$), no 'sin solución'."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación del discriminante",
+        "enunciado_latex": "¿Para qué valor de $k$ la ecuación $x^2 + kx + 9 = 0$ tiene **una única solución real** (raíz doble) con $k > 0$?",
+        "opciones": [
+          "$6$",
+          "$3$",
+          "$9$",
+          "$18$"
+        ],
+        "respuesta_correcta": "$6$",
+        "explicacion": "Exigimos $\\Delta = k^2 - 4(1)(9) = 0 \\implies k^2 = 36 \\implies k = 6$ (para $k > 0$)."
+      },
+      "paso2_practica": {
+        "titulo": "Raíces complejas conjugadas",
+        "enunciado_latex": "Las soluciones complejas de $x^2 + 2x + 5 = 0$ tienen la forma $a \\pm bi$ ($b > 0$). ¿Cuánto vale $a + b$?",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1",
+          "+1"
+        ],
+        "pista": "$\\Delta = 4 - 20 = -16$, luego $x = \\frac{-2 \\pm 4i}{2} = -1 \\pm 2i$, así que $a = -1$ y $b = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Discriminante y forma estándar $a \\pm bi$",
+        "enunciado_latex": "Analiza el discriminante y encuentra las soluciones en forma $a \\pm bi$:\n$$x^2 - 6x + 25 = 0$$",
+        "prerrequisito_evaluado": "Cálculo de $\\Delta < 0$, extracción de $i$ y separación en parte real e imaginaria.",
+        "instrucciones": "Muestra el cálculo de $\\Delta$, la conversión de $\\sqrt{-64}$ a $8i$ y la división de ambos términos entre $2$."
+      }
+    },
+    {
+      "id": "alg2_ecuaciones_polinomicas",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 3: Ecuaciones Especiales",
+      "nombre": "Ecuaciones Polinómicas y Bicuadráticas",
+      "area": "Ecuaciones Especiales",
+      "prerrequisito_id": "alg2_discriminante_complejos",
+      "xp": 115,
+      "tip_auxiliar": "En una bicuadrática $ax^4 + bx^2 + c = 0$, usa el cambio $u = x^2$; al despejar $u$, recuerda que solo valores $u \\ge 0$ producen raíces reales ($x = \\pm\\sqrt{u}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Las ecuaciones polinómicas de grado $3$ o mayor se resuelven llevándolas a cero y factorizando por Ruffini, factor común o agrupación. Un caso especial muy común es la ecuación bicuadrática $ax^4 + bx^2 + c = 0$, que se convierte en una cuadrática mediante la sustitución $u = x^2$.",
+        "formulas": [
+          {
+            "nombre": "Cambio bicuadrático",
+            "latex": "$$ax^4 + bx^2 + c = 0 \\xrightarrow{u = x^2} au^2 + bu + c = 0$$"
+          },
+          {
+            "nombre": "Teorema de raíces racionales",
+            "latex": "$$\\text{Posibles raíces enteras de } P(x) \\text{ mónico} \\subseteq \\{\\text{divisores del término independiente}\\}$$"
+          }
+        ],
+        "receta": [
+          "Iguala la ecuación a cero y verifica primero si hay factor común o agrupación.",
+          "Si solo aparecen potencias $x^4$ y $x^2$, sustituye $u = x^2$, resuelve para $u$ y vuelve a $x = \\pm\\sqrt{u}$.",
+          "Para grado $\\ge 3$ general, encuentra una raíz por Ruffini para bajar a cuadrática y resuelve el cociente."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Encuentra todas las soluciones reales de: $$x^4 - 5x^2 + 4 = 0$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar el cambio de variable $u = x^2$",
+              "expresion": "$$u^2 - 5u + 4 = 0 \\implies (u - 4)(u - 1) = 0 \\implies u = 4 \\;\\lor\\; u = 1$$",
+              "explicacion": "La ecuación de grado $4$ se transforma en un trinomio cuadrático sencillo en $u$."
+            },
+            {
+              "titulo": "Paso 2: Deshacer el cambio $x^2 = u$",
+              "expresion": "$$x^2 = 4 \\implies x = \\pm 2; \\qquad x^2 = 1 \\implies x = \\pm 1$$",
+              "explicacion": "Ambos valores de $u$ son positivos, generando $4$ soluciones reales."
+            }
+          ],
+          "resultado_final": "$$x \\in \\{-2, -1, 1, 2\\}$$"
+        },
+        "trampas_examen": [
+          "Detenerse al hallar $u = 4$ y $u = 1$ olvidando deshacer la sustitución $x = \\pm\\sqrt{u}$.",
+          "Generar raíces reales a partir de un $u$ negativo como $x^2 = -9$ (en $\\mathbb{R}$, $x^2 = -9$ no aporta raíces reales)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cantidad de raíces reales en bicuadrática",
+        "enunciado_latex": "¿Cuántas **soluciones reales** tiene la ecuación $x^4 - 3x^2 - 4 = 0$?",
+        "opciones": [
+          "$2$",
+          "$4$",
+          "$1$",
+          "$0$"
+        ],
+        "respuesta_correcta": "$2$",
+        "explicacion": "Con $u = x^2$: $(u - 4)(u + 1) = 0$. Solo $u = 4$ da raíces reales ($x = \\pm 2$); $u = -1$ no tiene solución real."
+      },
+      "paso2_practica": {
+        "titulo": "Raíz mayor de ecuación cúbica",
+        "enunciado_latex": "Encuentra las tres soluciones reales de $x^3 - 2x^2 - 5x + 6 = 0$ e indica la **mayor** de ellas.",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "+3"
+        ],
+        "pista": "Prueba $x = 1$ en Ruffini: $(x - 1)(x^2 - x - 6) = 0 \\implies (x - 1)(x - 3)(x + 2) = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación polinómica de grado 3 en cuaderno",
+        "enunciado_latex": "Resuelve completamente en $\\mathbb{R}$ mostrando la tabla de Ruffini:\n$$x^3 - 3x^2 - 4x + 12 = 0$$",
+        "prerrequisito_evaluado": "Factorización por agrupación o Ruffini e igualación de factores a cero.",
+        "instrucciones": "Encuentra una raíz entre los divisores de $12$, reduce a grado $2$ y resuelve la cuadrática resultante."
+      }
+    },
+    {
+      "id": "alg2_ecuaciones_racionales",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 3: Ecuaciones Especiales",
+      "nombre": "Ecuaciones Racionales y Soluciones Extrañas",
+      "area": "Ecuaciones Especiales",
+      "prerrequisito_id": "alg2_ecuaciones_polinomicas",
+      "xp": 120,
+      "tip_auxiliar": "Antes de multiplicar por el MCD para quitar denominadores, **anota los valores prohibidos** (donde algún denominador se anula). Si una solución coincide con un valor prohibido, es una **solución extraña** y debes descartarla.",
+      "guia_aprendizaje": {
+        "idea_clave": "Al multiplicar una ecuación racional por un denominador que contiene la variable $x$, podemos introducir soluciones extrañas que anulan un denominador original (división entre cero). Por eso, restringir el dominio desde el inicio y verificar las raíces obtenidas es obligatorio.",
+        "formulas": [
+          {
+            "nombre": "Restricción previa",
+            "latex": "$$\\frac{A(x)}{D(x)} = \\frac{B(x)}{E(x)} \\implies D(x) \\neq 0 \\;\\land\\; E(x) \\neq 0$$"
+          }
+        ],
+        "receta": [
+          "Factoriza todos los denominadores y anota las restricciones ($x \\neq \\dots$).",
+          "Multiplica toda la ecuación por el Mínimo Común Denominador (MCD).",
+          "Resuelve la ecuación polinómica resultante (lineal o cuadrática).",
+          "Descarta cualquier valor que coincida con las restricciones anotadas en el Paso 1."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve: $$\\frac{x}{x - 2} + \\frac{2}{x + 2} = \\frac{8}{x^2 - 4}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Factorizar denominadores y anotar restricciones",
+              "expresion": "$$x^2 - 4 = (x - 2)(x + 2) \\implies x \\neq 2, \\; x \\neq -2$$",
+              "explicacion": "El MCD es $(x - 2)(x + 2)$ y ningún denominador puede valer $0$."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar por el MCD, resolver y comprobar",
+              "expresion": "$$x(x + 2) + 2(x - 2) = 8 \\implies x^2 + 4x - 12 = 0 \\implies (x + 6)(x - 2) = 0$$",
+              "explicacion": "Obtenemos $x = -6$ y $x = 2$, pero $x = 2$ anula el denominador original y se descarta por ser solución extraña."
+            }
+          ],
+          "resultado_final": "$$x = -6$$"
+        },
+        "trampas_examen": [
+          "Aceptar como válida una raíz que hace cero un denominador original (solución extraña).",
+          "Multiplicar por el producto de denominadores sin factorizar, generando grados innecesariamente altos."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Detección de solución extraña",
+        "enunciado_latex": "Al multiplicar $\\frac{x}{x - 3} = \\frac{3}{x - 3} + 2$ por $(x - 3)$ se obtiene $x = 3 + 2(x - 3)$, cuya solución algebraica es $x = 3$. ¿Cuál es el conjunto solución real de la ecuación original?",
+        "opciones": [
+          "No tiene solución ($\\emptyset$)",
+          "$\\{3\\}$",
+          "$\\{0, 3\\}$",
+          "Todos los reales excepto $3$"
+        ],
+        "respuesta_correcta": "No tiene solución ($\\emptyset$)",
+        "explicacion": "$x = 3$ anula el denominador $(x - 3)$, por lo que es una solución extraña y debe descartarse."
+      },
+      "paso2_practica": {
+        "titulo": "Solución válida tras descartar extrañas",
+        "enunciado_latex": "Resuelve $\\frac{x^2}{x - 1} = \\frac{3x - 2}{x - 1} + 1$ e indica la única solución válida.",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "x=3",
+          "x = 3"
+        ],
+        "pista": "Con $x \\neq 1$, multiplicando por $(x - 1)$ queda $x^2 = 3x - 2 + (x - 1) \\implies x^2 - 4x + 3 = 0$. Descarta $x = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación racional con restricciones en cuaderno",
+        "enunciado_latex": "Anota las restricciones de dominio, resuelve y descarta soluciones extrañas si aparecen:\n$$\\frac{2}{x - 1} - \\frac{1}{x + 1} = \\frac{4}{x^2 - 1}$$",
+        "prerrequisito_evaluado": "Factorización de $x^2 - 1$, multiplicación por MCD y verificación de dominio.",
+        "instrucciones": "Escribe explícitamente $x \\neq 1, -1$ antes de multiplicar por $(x-1)(x+1)$ y comprueba si la raíz obtenida es válida."
+      }
+    },
+    {
+      "id": "alg2_ecuaciones_radicales_abs",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "91%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 3: Ecuaciones Especiales",
+      "nombre": "Ecuaciones con Radicales y Valor Absoluto",
+      "area": "Ecuaciones Especiales",
+      "prerrequisito_id": "alg2_ecuaciones_racionales",
+      "xp": 120,
+      "tip_auxiliar": "Al elevar ambos lados al cuadrado para eliminar una raíz cuadrada, **es obligatorio comprobar** todas las respuestas en la ecuación original (pueden aparecer raíces extrañas). Con $|A| = k$ ($k \\ge 0$), resuelve los dos casos $A = k$ y $A = -k$.",
+      "guia_aprendizaje": {
+        "idea_clave": "En ecuaciones con radicales se aísla la raíz en un miembro antes de elevar al cuadrado, y al final se comprueba cada candidato porque elevar al cuadrado no siempre es reversible (una raíz cuadrada principal nunca es negativa). En ecuaciones con valor absoluto $|A| = k$, si $k < 0$ no hay solución; si $k \\ge 0$, se desdobla en dos ecuaciones.",
+        "formulas": [
+          {
+            "nombre": "Valor absoluto básico",
+            "latex": "$$|A| = k \\;(k \\ge 0) \\iff A = k \\;\\lor\\; A = -k$$"
+          },
+          {
+            "nombre": "Raíz cuadrada principal",
+            "latex": "$$\\sqrt{A} = B \\implies B \\ge 0 \\;\\land\\; A = B^2$$"
+          }
+        ],
+        "receta": [
+          "Para radicales: aísla el radical en un lado, eleva al cuadrado ambos miembros y resuelve la ecuación resultante.",
+          "Sustituye cada solución candidata en la ecuación original con raíz para verificar que ambos lados coincidan.",
+          "Para valor absoluto: aísla $|A|$ primero; si queda igualado a un número negativo, concluye $\\emptyset$; si es $\\ge 0$, resuelve $A = k$ y $A = -k$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve: $$\\sqrt{x + 7} = x + 1$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elevar ambos miembros al cuadrado",
+              "expresion": "$$x + 7 = (x + 1)^2 \\implies x + 7 = x^2 + 2x + 1 \\implies x^2 + x - 6 = 0$$",
+              "explicacion": "Factorizamos: $(x + 3)(x - 2) = 0$, obteniendo candidatos $x = -3$ y $x = 2$."
+            },
+            {
+              "titulo": "Paso 2: Comprobar en la ecuación original",
+              "expresion": "$$x = -3: \\sqrt{4} = 2 \\neq -2 \\;(\\text{extraña}); \\qquad x = 2: \\sqrt{9} = 3 = 2 + 1 \\;(\\text{válida})$$",
+              "explicacion": "Descartamos $x = -3$ porque haría negativa la parte derecha de la raíz principal."
+            }
+          ],
+          "resultado_final": "$$x = 2$$"
+        },
+        "trampas_examen": [
+          "Elevar $(\\sqrt{x + 7} - 1)^2$ sin aislar la raíz primero o distribuyendo el cuadrado sobre la resta.",
+          "Resolver $|2x - 1| = -5$ como $2x - 1 = -5$ y $2x - 1 = 5$. ¡Un valor absoluto jamás puede ser negativo!"
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Valor absoluto igualado a negativo",
+        "enunciado_latex": "¿Cuál es la solución de la ecuación $|3x - 5| + 4 = 1$?",
+        "opciones": [
+          "No tiene solución ($\\emptyset$)",
+          "$x = \\frac{2}{3}$ y $x = \\frac{8}{3}$",
+          "$x = 2$",
+          "$x = -\\frac{2}{3}$"
+        ],
+        "respuesta_correcta": "No tiene solución ($\\emptyset$)",
+        "explicacion": "Al aislar el valor absoluto queda $|3x - 5| = -3$, lo cual es imposible porque $|\\cdot| \\ge 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de soluciones de valor absoluto",
+        "enunciado_latex": "Calcula la **suma** de todas las soluciones reales de $|2x - 3| = 5$.",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "+3"
+        ],
+        "pista": "De $2x - 3 = 5$ sale $x = 4$; de $2x - 3 = -5$ sale $x = -1$. Suma ambos valores."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación con radical y comprobación en cuaderno",
+        "enunciado_latex": "Resuelve comprobando todas las raíces candidatas:\n$$\\sqrt{3x + 4} - x = -2$$",
+        "prerrequisito_evaluado": "Aislamiento de radical, desarrollo de $(x - 2)^2$ y descarte de soluciones extrañas.",
+        "instrucciones": "Pasa $-x$ al lado derecho antes de elevar al cuadrado y muestra explícitamente la prueba en la ecuación original para cada candidato."
+      }
+    },
+    {
+      "id": "alg2_inecuaciones_lineales",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 4: Inecuaciones e Intervalos",
+      "nombre": "Intervalos e Inecuaciones Lineales",
+      "area": "Inecuaciones",
+      "prerrequisito_id": "alg2_ecuaciones_radicales_abs",
+      "xp": 115,
+      "tip_auxiliar": "Regla de oro de las desigualdades: si multiplicas o divides ambos miembros por un **número negativo**, el sentido de la desigualdad ($<$ pasa a $>$, $\\le$ pasa a $\\ge$) **se invierte**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una inecuación lineal representa un conjunto infinito de números reales expresado como intervalo. Sumar o restar cualquier número conserva la desigualdad, pero multiplicar o dividir por un número negativo invierte el orden en la recta real.",
+        "formulas": [
+          {
+            "nombre": "Inversión por negativo",
+            "latex": "$$a < b \\;\\land\\; c < 0 \\implies ac > bc$$"
+          },
+          {
+            "nombre": "Notación de intervalos",
+            "latex": "$$(a, b): \\; a < x < b; \\qquad [a, b]: \\; a \\le x \\le b; \\qquad [a, \\infty): \\; x \\ge a$$"
+          }
+        ],
+        "receta": [
+          "Opera paréntesis y denominadores positivos igual que en una ecuación lineal.",
+          "Agrupa las $x$ en un lado y las constantes en el otro.",
+          "Si el coeficiente final de $x$ es negativo y divides entre él, invierte inmediatamente el símbolo de desigualdad.",
+          "Escribe la solución final en notación de intervalo usando corchetes para $\\le, \\ge$ y paréntesis para $<, >, \\pm\\infty$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve la inecuación doble: $$-3 < 2x - 1 \\le 7$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Sumar $1$ a los tres miembros",
+              "expresion": "$$-3 + 1 < 2x \\le 7 + 1 \\implies -2 < 2x \\le 8$$",
+              "explicacion": "Sumar una constante mantiene intactos ambos signos de desigualdad."
+            },
+            {
+              "titulo": "Paso 2: Dividir los tres miembros entre $+2$",
+              "expresion": "$$-1 < x \\le 4 \\implies x \\in (-1, 4]$$",
+              "explicacion": "Como dividimos por $+2 > 0$, no se invierten los signos; $-1$ queda abierto y $4$ cerrado."
+            }
+          ],
+          "resultado_final": "$$(-1, 4]$$"
+        },
+        "trampas_examen": [
+          "Olvidar invertir el signo en $-3x \\ge 12$, escribiendo $x \\ge -4$ en lugar de $x \\le -4$.",
+          "Poner corchete junto al infinito: siempre es $(-\\infty, a]$ o $[a, \\infty)$, nunca $[a, \\infty]$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cambio de sentido al dividir por negativo",
+        "enunciado_latex": "¿Cuál es el conjunto solución en intervalo de $5 - 2x \\ge 11$?",
+        "opciones": [
+          "$(-\\infty, -3]$",
+          "$[-3, \\infty)$",
+          "$(-\\infty, -3)$",
+          "$[3, \\infty)$"
+        ],
+        "respuesta_correcta": "$(-\\infty, -3]$",
+        "explicacion": "$-2x \\ge 6$; al dividir por $-2$ invertimos el sentido: $x \\le -3$, es decir, $(-\\infty, -3]$."
+      },
+      "paso2_practica": {
+        "titulo": "Enteros en una inecuación doble",
+        "enunciado_latex": "¿Cuántos números **enteros** satisfacen la inecuación $-4 \\le 1 - 2x < 5$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4"
+        ],
+        "pista": "Resta $1$ ($-5 \\le -2x < 4$) y divide entre $-2$ invirtiendo signos: $-2 < x \\le 2.5$. Los enteros son $-1, 0, 1, 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Inecuación lineal con fracciones y gráfica",
+        "enunciado_latex": "Resuelve, grafica en la recta real y expresa en notación de intervalo:\n$$\\frac{x - 3}{2} - \\frac{2x + 1}{3} \\le 1$$",
+        "prerrequisito_evaluado": "Multiplicación por MCM positivo, control de signo negativo y cambio de sentido.",
+        "instrucciones": "Multiplica por $6$, agrupa $x$ y muestra claramente el paso donde divides entre el coeficiente negativo."
+      }
+    },
+    {
+      "id": "alg2_inecuaciones_cuadraticas",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 4: Inecuaciones e Intervalos",
+      "nombre": "Inecuaciones Cuadráticas y Tabla de Signos",
+      "area": "Inecuaciones",
+      "prerrequisito_id": "alg2_inecuaciones_lineales",
+      "xp": 125,
+      "tip_auxiliar": "**Nunca** resuelvas $x^2 > 9$ escribiendo simplemente $x > \\pm 3$. Pasa todo a un lado ($x^2 - 9 > 0$), factoriza $(x-3)(x+3) > 0$ y evalúa los signos en cada intervalo entre raíces.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una inecuación cuadrática o polinómica solo cambia de signo al cruzar sus raíces reales (puntos críticos). Factorizando la expresión comparada con cero, podemos construir una tabla de signos por intervalos y elegir exactamente las regiones donde el producto es positivo ($>0$) o negativo ($<0$).",
+        "formulas": [
+          {
+            "nombre": "Comparación con cero",
+            "latex": "$$(x - r_1)(x - r_2) > 0 \\quad \\text{o} \\quad (x - r_1)(x - r_2) < 0$$"
+          }
+        ],
+        "receta": [
+          "Pasa todos los términos al lado izquierdo para comparar con $0$.",
+          "Factoriza el polinomio por completo para hallar todos los puntos críticos (raíces).",
+          "Ubica las raíces en orden sobre la recta real dividiéndola en intervalos.",
+          "Evalúa un valor de prueba en cada intervalo (o analiza el signo de cada factor) y selecciona los intervalos que cumplen el signo pedido."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve: $$x^2 - 2x \\le 8$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Comparar con cero y factorizar",
+              "expresion": "$$x^2 - 2x - 8 \\le 0 \\implies (x - 4)(x + 2) \\le 0$$",
+              "explicacion": "Los puntos críticos son $x = -2$ y $x = 4$ (incluidos por ser $\\le$)."
+            },
+            {
+              "titulo": "Paso 2: Analizar signos en $(-\\infty, -2)$, $(-2, 4)$ y $(4, \\infty)$",
+              "expresion": "$$x = -3: (-)(-) = (+); \\quad x = 0: (-)(+) = (-); \\quad x = 5: (+)(+) = (+)$$",
+              "explicacion": "Buscamos donde el producto es $\\le 0$ (negativo o cero), lo que ocurre en $[-2, 4]$."
+            }
+          ],
+          "resultado_final": "$$x \\in [-2, 4]$$"
+        },
+        "trampas_examen": [
+          "Con $x^2 < 9$, responder $x < 3$ en lugar de $(-3, 3)$.",
+          "Olvidar que un factor con exponente par como $(x - 1)^2$ no cambia de signo al cruzar $x = 1$ (rebota)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Inecuación cuadrática básica",
+        "enunciado_latex": "¿Cuál es el conjunto solución de $x^2 - 9 > 0$?",
+        "opciones": [
+          "$(-\\infty, -3) \\cup (3, \\infty)$",
+          "$(-3, 3)$",
+          "$(3, \\infty)$",
+          "$(-\\infty, -3] \\cup [3, \\infty)$"
+        ],
+        "respuesta_correcta": "$(-\\infty, -3) \\cup (3, \\infty)$",
+        "explicacion": "$(x - 3)(x + 3) > 0$ es positivo fuera de las raíces $-3$ y $3$, sin incluirlas porque es $>$ estricto."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de enteros en inecuación cuadrática",
+        "enunciado_latex": "Encuentra el conjunto solución de $x^2 - 3x - 4 \\le 0$ y calcula la **suma** de todos los números enteros que pertenecen a él.",
+        "respuesta_correcta": "9",
+        "respuestas_aceptadas": [
+          "9",
+          "+9"
+        ],
+        "pista": "$(x - 4)(x + 1) \\le 0 \\implies [-1, 4]$. Suma $-1 + 0 + 1 + 2 + 3 + 4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tabla de signos de polinomio en cuaderno",
+        "enunciado_latex": "Construye la tabla de signos y expresa la solución en intervalos:\n$$x(x - 2)^2(x + 3) \\ge 0$$",
+        "prerrequisito_evaluado": "Puntos críticos de multiplicidad par e impar en tabla de signos.",
+        "instrucciones": "Marca los puntos críticos $-3, 0, 2$ en la recta, anota los signos en los 4 intervalos y recuerda incluir $x = 2$ porque la desigualdad es $\\ge 0$."
+      }
+    },
+    {
+      "id": "alg2_inecuaciones_racionales_abs",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 4: Inecuaciones e Intervalos",
+      "nombre": "Inecuaciones Racionales y Valor Absoluto",
+      "area": "Inecuaciones",
+      "prerrequisito_id": "alg2_inecuaciones_cuadraticas",
+      "xp": 130,
+      "tip_auxiliar": "**Prohibido** multiplicar en cruz por un denominador con $x$ en una inecuación (no sabes si es positivo o negativo). Lleva todo a un lado, unifica en una sola fracción $\\frac{N(x)}{D(x)} \\ge 0$ y usa tabla de signos dejando **siempre abiertos** los ceros del denominador.",
+      "guia_aprendizaje": {
+        "idea_clave": "En inecuaciones racionales, el signo del cociente sigue las mismas reglas que el del producto, excepto que los ceros del denominador **nunca** pueden incluirse en la solución (intervalo siempre abierto). Para valor absoluto, $|A| < k$ equivale a estar encerrado ($-k < A < k$), mientras $|A| > k$ equivale a estar en los extremos ($A < -k$ o $A > k$).",
+        "formulas": [
+          {
+            "nombre": "Valor absoluto en desigualdades ($k > 0$)",
+            "latex": "$$|A| < k \\iff -k < A < k; \\qquad |A| > k \\iff A < -k \\;\\lor\\; A > k$$"
+          },
+          {
+            "nombre": "Inecuación racional estándar",
+            "latex": "$$\\frac{P(x)}{Q(x)} \\ge 0 \\implies \\text{tabla de signos con } Q(x) \\neq 0$$"
+          }
+        ],
+        "receta": [
+          "Para racionales: pasa todo al miembro izquierdo, suma/resta con MCD y factoriza numerador y denominador.",
+          "Anota puntos críticos del numerador (cerrados si hay $\\le, \\ge$) y del denominador (**siempre abiertos**).",
+          "Para valor absoluto: aplica $-k < A < k$ (intersección) si es menor, o $A < -k \\;\\lor\\; A > k$ (unión) si es mayor."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve la inecuación racional: $$\\frac{x + 1}{x - 2} \\ge 0$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar puntos críticos y restricciones",
+              "expresion": "$$\\text{Numerador: } x = -1 \\;(\\text{cerrado}); \\qquad \\text{Denominador: } x = 2 \\;(\\text{siempre abierto})$$",
+              "explicacion": "$x = -1$ hace $0/(-3) = 0$ (válido en $\\ge 0$), pero $x = 2$ divide por cero."
+            },
+            {
+              "titulo": "Paso 2: Tabla de signos en $(-\\infty, -1)$, $(-1, 2)$ y $(2, \\infty)$",
+              "expresion": "$$x = -2: \\frac{-}{-} = (+); \\quad x = 0: \\frac{+}{-} = (-); \\quad x = 3: \\frac{+}{+} = (+)$$",
+              "explicacion": "Tomamos los intervalos positivos respetando el paréntesis abierto en $2$."
+            }
+          ],
+          "resultado_final": "$$(-\\infty, -1] \\cup (2, \\infty)$$"
+        },
+        "trampas_examen": [
+          "Multiplicar $\\frac{x + 1}{x - 2} \\ge 3$ por $(x - 2)$ escribiendo $x + 1 \\ge 3(x - 2)$, perdiendo los casos donde $x - 2 < 0$.",
+          "Cerrar el corchete en la raíz del denominador: $\\frac{N(x)}{D(x)} \\ge 0$ nunca incluye donde $D(x) = 0$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Desigualdad con valor absoluto",
+        "enunciado_latex": "¿Cuál es el conjunto solución de $|x - 2| \\le 3$?",
+        "opciones": [
+          "$[-1, 5]$",
+          "$(-\\infty, -1] \\cup [5, \\infty)$",
+          "$[-5, 1]$",
+          "$(-1, 5)$"
+        ],
+        "respuesta_correcta": "$[-1, 5]$",
+        "explicacion": "$-3 \\le x - 2 \\le 3$; sumando $2$ en los tres miembros queda $-1 \\le x \\le 5$."
+      },
+      "paso2_practica": {
+        "titulo": "Inecuación racional con comparación a 1",
+        "enunciado_latex": "Al resolver $\\frac{x + 3}{x - 1} > 1$, un estudiante pasó el $1$ a restar obteniendo $\\frac{a}{x - 1} > 0$. ¿Cuál es el valor numérico de $a$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "+4"
+        ],
+        "pista": "$\\frac{x + 3}{x - 1} - 1 = \\frac{(x + 3) - (x - 1)}{x - 1} = \\frac{4}{x - 1}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Inecuación racional completa en cuaderno",
+        "enunciado_latex": "Resuelve sin multiplicar en cruz por la variable y expresa en intervalos:\n$$\\frac{2x - 1}{x + 2} \\le 1$$",
+        "prerrequisito_evaluado": "Trasposición a cero, MCD, tabla de signos y exclusión estricta del denominador.",
+        "instrucciones": "Pasa el $1$ a restar, unifica en una sola fracción, construye la tabla de signos y marca claramente que $x = -2$ queda abierto."
+      }
+    },
+    {
+      "id": "alg2_sistemas_2x2_metodos",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 5: Sistemas de Ecuaciones",
+      "nombre": "Sistemas Lineales 2x2 y Clasificación",
+      "area": "Sistemas de Ecuaciones",
+      "prerrequisito_id": "alg2_inecuaciones_racionales_abs",
+      "xp": 125,
+      "tip_auxiliar": "El método de **reducción** (eliminación) suele ser el más rápido: multiplica una o ambas ecuaciones por constantes para que una incógnita quede con coeficientes opuestos y súmalas.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un sistema lineal $2\\times 2$ busca el par $(x, y)$ que satisface simultáneamente dos rectas. Puede resolverse por sustitución, igualación o reducción. Geométricamente corresponde a dos rectas que se cortan en un punto (compatible determinado), coinciden (infinitas soluciones) o son paralelas (incompatible).",
+        "formulas": [
+          {
+            "nombre": "Clasificación $2\\times 2$",
+            "latex": "$$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2} \\;(\\text{única}); \\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2} \\;(\\infty); \\qquad \\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2} \\;(\\text{sin solución})$$"
+          }
+        ],
+        "receta": [
+          "Ordena ambas ecuaciones en la forma $ax + by = c$.",
+          "Si una variable ya tiene coeficiente $1$ o $-1$, usa sustitución; si no, aplica reducción igualando coeficientes con signos opuestos.",
+          "Tras hallar una incógnita, sustituye en la ecuación más simple para obtener la otra y comprueba el par $(x, y)$ en ambas."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve por reducción: $$\\begin{cases} 3x + 2y = 12 \\\\ 5x - 4y = -2 \\end{cases}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Multiplicar la primera ecuación por $2$ para eliminar $y$",
+              "expresion": "$$\\begin{cases} 6x + 4y = 24 \\\\ 5x - 4y = -2 \\end{cases} \\xrightarrow{\\text{sumar}} 11x = 22 \\implies x = 2$$",
+              "explicacion": "Los términos $+4y$ y $-4y$ se cancelan al sumar verticalmente."
+            },
+            {
+              "titulo": "Paso 2: Sustituir $x = 2$ para hallar $y$",
+              "expresion": "$$3(2) + 2y = 12 \\implies 2y = 6 \\implies y = 3$$",
+              "explicacion": "Verificamos en la segunda ecuación: $5(2) - 4(3) = 10 - 12 = -2$."
+            }
+          ],
+          "resultado_final": "$$(x, y) = (2, 3)$$"
+        },
+        "trampas_examen": [
+          "Al multiplicar una ecuación por un número (ej. $\\times 2$), olvidar multiplicar el término independiente del lado derecho.",
+          "Restar ecuaciones con signos negativos sin cambiar el signo de toda la segunda ecuación."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Sistema incompatible sin solución",
+        "enunciado_latex": "¿Qué valor de $k$ hace que el sistema $\\begin{cases} 2x - 3y = 7 \\\\ 4x - ky = 10 \\end{cases}$ **no tenga solución**?",
+        "opciones": [
+          "$6$",
+          "$-6$",
+          "$3$",
+          "$14$"
+        ],
+        "respuesta_correcta": "$6$",
+        "explicacion": "Para rectas paralelas distintas debe cumplirse $\\frac{2}{4} = \\frac{-3}{-k} \\neq \\frac{7}{10}$, de donde $k = 6$."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de solución en sistema 2x2",
+        "enunciado_latex": "Resuelve el sistema $\\begin{cases} 2x + y = 9 \\\\ x - 2y = 2 \\end{cases}$ y calcula el valor de $x + y$.",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5",
+          "+5"
+        ],
+        "pista": "Multiplica la primera por $2$: $4x + 2y = 18$; suma con $x - 2y = 2$ para hallar $x = 4, y = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Sistema 2x2 por reducción en cuaderno",
+        "enunciado_latex": "Resuelve por reducción y comprueba el par $(x, y)$ en ambas ecuaciones:\n$$\\begin{cases} 4x - 3y = 11 \\\\ 3x + 5y = 1 \\end{cases}$$",
+        "prerrequisito_evaluado": "Eliminación cruzada multiplicando ambas ecuaciones y sustitución inversa.",
+        "instrucciones": "Multiplica para cancelar $y$ (por $5$ y por $3$), halla $x$, luego $y$ y escribe la comprobación final."
+      }
+    },
+    {
+      "id": "alg2_sistemas_3x3",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 5: Sistemas de Ecuaciones",
+      "nombre": "Sistemas 3x3 y Determinantes Básicos",
+      "area": "Sistemas de Ecuaciones",
+      "prerrequisito_id": "alg2_sistemas_2x2_metodos",
+      "xp": 130,
+      "tip_auxiliar": "Al reducir un sistema $3\\times 3$ a uno $2\\times 2$, asegúrate de eliminar la **misma** variable en dos parejas distintas de ecuaciones; si eliminas $z$ en una pareja y $y$ en otra, seguirás teniendo $3$ incógnitas.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un sistema lineal $3\\times 3$ se resuelve ordenadamente reduciéndolo a un sistema $2\\times 2$ mediante eliminación escalonada (eliminando una misma variable en dos pares de ecuaciones), o usando determinantes $2\\times 2$ y $3\\times 3$ (regla de Cramer / Sarrus) cuando el determinante principal es distinto de cero.",
+        "formulas": [
+          {
+            "nombre": "Determinante $2\\times 2$",
+            "latex": "$$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc$$"
+          },
+          {
+            "nombre": "Estrategia $3\\times 3 \\to 2\\times 2$",
+            "latex": "$$\\text{Ec.1 y Ec.2} \\xrightarrow{\\text{elimina } z} \\text{Ec.A}; \\qquad \\text{Ec.2 y Ec.3} \\xrightarrow{\\text{elimina } z} \\text{Ec.B}$$"
+          }
+        ],
+        "receta": [
+          "Numera las ecuaciones (1), (2) y (3) y elige la variable más fácil de eliminar.",
+          "Combina (1) con (2) y luego (1) con (3) eliminando esa misma variable para obtener un sistema $2\\times 2$.",
+          "Resuelve el sistema $2\\times 2$ resultante y sustituye en cualquiera de las ecuaciones originales para hallar la tercera incógnita."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve el sistema $3\\times 3$: $$\\begin{cases} x + y + z = 6 \\\\ 2x - y + z = 3 \\\\ x + 2y - z = 2 \\end{cases}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Eliminar $z$ combinando (1) con (3) y (2) con (3)",
+              "expresion": "$$(1)+(3): \\; 2x + 3y = 8; \\qquad (2)+(3): \\; 3x + y = 5$$",
+              "explicacion": "Como $z$ tiene signos $+1$ y $-1$, sumar directamente la elimina en ambos pares."
+            },
+            {
+              "titulo": "Paso 2: Resolver el sistema $2\\times 2$ y hallar $z$",
+              "expresion": "$$y = 5 - 3x \\implies 2x + 3(5 - 3x) = 8 \\implies -7x = -7 \\implies x = 1, \\; y = 2, \\; z = 3$$",
+              "explicacion": "Sustituyendo $x=1, y=2$ en (1): $1 + 2 + z = 6 \\implies z = 3$."
+            }
+          ],
+          "resultado_final": "$$(x, y, z) = (1, 2, 3)$$"
+        },
+        "trampas_examen": [
+          "Usar solo dos ecuaciones para formar el $2\\times 2$ sin involucrar la tercera ecuación.",
+          "En determinantes $2\\times 2$, sumar $ad + bc$ en lugar de restar $ad - bc$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cálculo de determinante básico",
+        "enunciado_latex": "¿Cuál es el valor del determinante $\\begin{vmatrix} 3 & -2 \\\\ 4 & 5 \\end{vmatrix}$?",
+        "opciones": [
+          "$23$",
+          "$7$",
+          "$-23$",
+          "$-7$"
+        ],
+        "respuesta_correcta": "$23$",
+        "explicacion": "$(3)(5) - (-2)(4) = 15 - (-8) = 15 + 8 = 23$."
+      },
+      "paso2_practica": {
+        "titulo": "Tercera incógnita en sistema 3x3",
+        "enunciado_latex": "Resuelve el sistema $\\begin{cases} x + y + z = 9 \\\\ x - y + z = 3 \\\\ 2x + y - z = 4 \\end{cases}$ e indica el valor de $z$.",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "z=4",
+          "z = 4"
+        ],
+        "pista": "Resta la segunda de la primera para hallar $2y = 6 \\implies y = 3$; luego suma la primera y tercera."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Sistema 3x3 por eliminación escalonada",
+        "enunciado_latex": "Resuelve paso a paso reduciendo primero a $2\\times 2$:\n$$\\begin{cases} x + y - z = 0 \\\\ 2x - y + 2z = 9 \\\\ x + 3y + z = 10 \\end{cases}$$",
+        "prerrequisito_evaluado": "Eliminación consistente de una variable en dos pares de ecuaciones y sustitución inversa.",
+        "instrucciones": "Numera las ecuaciones, elimina $z$ en dos parejas para formar el sistema $2\\times 2$ y comprueba $(x, y, z)$ al final."
+      }
+    },
+    {
+      "id": "alg2_sistemas_no_lineales",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "unidad": "Unidad 5: Sistemas de Ecuaciones",
+      "nombre": "Sistemas No Lineales y Problemas Aplicados",
+      "area": "Sistemas de Ecuaciones",
+      "prerrequisito_id": "alg2_sistemas_3x3",
+      "xp": 135,
+      "tip_auxiliar": "En un sistema lineal-cuadrático, despeja siempre la variable más simple de la **ecuación lineal** y sustitúyela en la ecuación cuadrática. Recuerda entregar pares ordenados $(x, y)$ completos.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un sistema no lineal combina al menos una ecuación cuadrática (como una parábola o circunferencia) con una ecuación lineal u otra cuadrática. Geométricamente representa los puntos de intersección entre curvas, pudiendo tener $0, 1, 2$ o más pares solución $(x, y)$.",
+        "formulas": [
+          {
+            "nombre": "Estrategia lineal-cuadrática",
+            "latex": "$$y = mx + n \\;\\longrightarrow\\; \\text{sustituir en } Ax^2 + By^2 + Cx + Dy + E = 0$$"
+          }
+        ],
+        "receta": [
+          "Despeja $y$ (o $x$) en la ecuación lineal.",
+          "Sustituye esa expresión en la ecuación cuadrática para obtener una ecuación de segundo grado en una sola variable.",
+          "Resuelve la cuadrática y sustituye **cada** raíz obtenida en la ecuación lineal para emparejar cada $x$ con su $y$ correspondiente."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve el sistema: $$\\begin{cases} x^2 + y^2 = 25 \\\\ y - x = 1 \\end{cases}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Despejar $y$ de la lineal y sustituir en la cuadrática",
+              "expresion": "$$y = x + 1 \\implies x^2 + (x + 1)^2 = 25 \\implies 2x^2 + 2x - 24 = 0$$",
+              "explicacion": "Dividimos entre $2$: $x^2 + x - 12 = 0 \\implies (x + 4)(x - 3) = 0$."
+            },
+            {
+              "titulo": "Paso 2: Emparejar cada $x$ con su $y = x + 1$",
+              "expresion": "$$x_1 = -4 \\implies y_1 = -3; \\qquad x_2 = 3 \\implies y_2 = 4$$",
+              "explicacion": "Cada valor de $x$ genera un punto distinto de intersección entre la recta y la circunferencia."
+            }
+          ],
+          "resultado_final": "$$(-4, -3) \\;\\text{ y }\\; (3, 4)$$"
+        },
+        "trampas_examen": [
+          "Mezclar las coordenadas de las soluciones (por ejemplo, responder $(-4, 4)$ y $(3, -3)$).",
+          "En problemas geométricos aplicados (lados de un rectángulo), olvidar descartar longitudes negativas."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Intersección recta-parábola",
+        "enunciado_latex": "¿Cuáles son los puntos de intersección del sistema $\\begin{cases} y = x^2 \\\\ y = 2x + 3 \\end{cases}$?",
+        "opciones": [
+          "$(-1, 1)$ y $(3, 9)$",
+          "$(1, 1)$ y $(-3, 9)$",
+          "$(-1, 5)$ y $(3, 9)$",
+          "$(0, 3)$ y $(2, 4)$"
+        ],
+        "respuesta_correcta": "$(-1, 1)$ y $(3, 9)$",
+        "explicacion": "Igualando: $x^2 = 2x + 3 \\implies x^2 - 2x - 3 = 0 \\implies (x - 3)(x + 1) = 0$, luego $x=-1 \\to y=1$ y $x=3 \\to y=9$."
+      },
+      "paso2_practica": {
+        "titulo": "Problema aplicado con sistema no lineal",
+        "enunciado_latex": "El perímetro de un rectángulo es $26\\text{ cm}$ y su área es $40\\text{ cm}^2$. ¿Cuánto mide su lado **mayor** (en cm)?",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8",
+          "8 cm"
+        ],
+        "pista": "$x + y = 13$ y $xy = 40 \\implies x(13 - x) = 40 \\implies x^2 - 13x + 40 = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Sistema no lineal completo en cuaderno",
+        "enunciado_latex": "Encuentra todos los pares $(x, y)$ reales que resuelven el sistema:\n$$\\begin{cases} x^2 - y = 4 \\\\ 2x - y = 1 \\end{cases}$$",
+        "prerrequisito_evaluado": "Sustitución de ecuación lineal en cuadrática y emparejamiento correcto de soluciones.",
+        "instrucciones": "Despeja $y$ de la segunda ecuación, sustituye en la primera, factoriza la cuadrática y entrega los pares ordenados verificados."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_alg2_01",
+      "skill_id": "alg2_ecuaciones_lineales",
+      "nivel_nodo": 1,
+      "area": "Ecuaciones Lineales",
+      "tema": "Ecuación Lineal con Fracciones",
+      "enunciado_latex": "Un estudiante resolvió $\\frac{x + 1}{2} - \\frac{x - 3}{4} = 2$ así:\nPaso 1: $2(x + 1) - (x - 3) = 8$\nPaso 2: $2x + 2 - x - 3 = 8$\nPaso 3: $x = 9$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, al escribir $-3$ en lugar de $+3$ tras quitar $-(x - 3)$",
+        "En el Paso 1, porque el lado derecho debía quedar como $2$",
+        "En el Paso 1, porque la primera fracción no se multiplica por $2$",
+        "No hay error, la solución es $x = 9$"
+      ],
+      "respuesta_correcta": "En el Paso 2, al escribir $-3$ en lugar de $+3$ tras quitar $-(x - 3)$",
+      "explicacion_breve": "$-(x - 3) = -x + 3$, por lo que $x + 5 = 8 \\implies x = 3$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_alg2_02",
+      "skill_id": "alg2_ecuaciones_lineales",
+      "nivel_nodo": 1,
+      "area": "Ecuaciones Lineales",
+      "tema": "Clasificación de Ecuaciones",
+      "enunciado_latex": "¿Cuál es la solución de $4(x - 2) + 5 = 4x - 3$?",
+      "opciones": [
+        "Infinitas soluciones (identidad para todo $x \\in \\mathbb{R}$)",
+        "No tiene solución ($\\emptyset$)",
+        "$x = 0$",
+        "$x = 3$"
+      ],
+      "respuesta_correcta": "Infinitas soluciones (identidad para todo $x \\in \\mathbb{R}$)",
+      "explicacion_breve": "$4x - 8 + 5 = 4x - 3 \\implies 4x - 3 = 4x - 3$, que se cumple para todo real.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_alg2_03",
+      "skill_id": "alg2_despeje_formulas",
+      "nivel_nodo": 2,
+      "area": "Ecuaciones Lineales",
+      "tema": "Despeje de Variable Repetida",
+      "enunciado_latex": "Al despejar $x$ de la ecuación literal $ax + b = cx + d$ (con $a \\neq c$), se obtiene:",
+      "opciones": [
+        "$x = \\frac{d - b}{a - c}$",
+        "$x = \\frac{b - d}{a - c}$",
+        "$x = \\frac{d - b}{a + c}$",
+        "$x = \\frac{d + b}{a - c}$"
+      ],
+      "respuesta_correcta": "$x = \\frac{d - b}{a - c}$",
+      "explicacion_breve": "Agrupamos $ax - cx = d - b \\implies x(a - c) = d - b \\implies x = \\frac{d - b}{a - c}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_alg2_04",
+      "skill_id": "alg2_modelado_lineal",
+      "nivel_nodo": 3,
+      "area": "Ecuaciones Lineales",
+      "tema": "Modelado Lineal",
+      "enunciado_latex": "La suma de tres números enteros consecutivos es $72$. ¿Cuál es el **mayor** de ellos?",
+      "opciones": [
+        "$25$",
+        "$24$",
+        "$23$",
+        "$26$"
+      ],
+      "respuesta_correcta": "$25$",
+      "explicacion_breve": "$x + (x + 1) + (x + 2) = 72 \\implies 3x + 3 = 72 \\implies x = 23$; el mayor es $23 + 2 = 25$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_alg2_05",
+      "skill_id": "alg2_cuadraticas_factor",
+      "nivel_nodo": 4,
+      "area": "Ecuaciones Cuadráticas",
+      "tema": "Error al Dividir por la Variable",
+      "enunciado_latex": "Revisa la resolución de $x^2 = 5x$:\nPaso 1: Dividir ambos lados entre $x$: $\\frac{x^2}{x} = \\frac{5x}{x}$\nPaso 2: $x = 5$\n¿Qué falla en este procedimiento?",
+      "opciones": [
+        "Al dividir entre $x$ se asume $x \\neq 0$ y se pierde la solución $x = 0$",
+        "Al dividir $x^2$ entre $x$ debía quedar $x^2$",
+        "La única solución real es $x = -5$",
+        "El procedimiento es correcto y completo"
+      ],
+      "respuesta_correcta": "Al dividir entre $x$ se asume $x \\neq 0$ y se pierde la solución $x = 0$",
+      "explicacion_breve": "Lo correcto es $x^2 - 5x = 0 \\implies x(x - 5) = 0$, obteniendo $x = 0$ y $x = 5$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_alg2_06",
+      "skill_id": "alg2_completar_cuadrado_formula",
+      "nivel_nodo": 5,
+      "area": "Ecuaciones Cuadráticas",
+      "tema": "Completar el Cuadrado",
+      "enunciado_latex": "Para resolver $x^2 + 8x = 9$ completando el cuadrado perfecto, ¿qué número se debe sumar a ambos miembros?",
+      "opciones": [
+        "$16$",
+        "$8$",
+        "$64$",
+        "$4$"
+      ],
+      "respuesta_correcta": "$16$",
+      "explicacion_breve": "Sumamos $(8/2)^2 = 4^2 = 16$, obteniendo $(x + 4)^2 = 25$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_alg2_07",
+      "skill_id": "alg2_completar_cuadrado_formula",
+      "nivel_nodo": 5,
+      "area": "Ecuaciones Cuadráticas",
+      "tema": "Fórmula General",
+      "enunciado_latex": "Las soluciones de $x^2 - 6x + 7 = 0$ son:",
+      "opciones": [
+        "$3 \\pm \\sqrt{2}$",
+        "$6 \\pm \\sqrt{2}$",
+        "$3 \\pm 2\\sqrt{2}$",
+        "$-3 \\pm \\sqrt{2}$"
+      ],
+      "respuesta_correcta": "$3 \\pm \\sqrt{2}$",
+      "explicacion_breve": "$x = \\frac{6 \\pm \\sqrt{36 - 28}}{2} = \\frac{6 \\pm 2\\sqrt{2}}{2} = 3 \\pm \\sqrt{2}$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_alg2_08",
+      "skill_id": "alg2_discriminante_complejos",
+      "nivel_nodo": 6,
+      "area": "Ecuaciones Cuadráticas",
+      "tema": "Raíces Complejas cuando $\\Delta < 0$",
+      "enunciado_latex": "Resuelve en los números complejos la ecuación $x^2 - 2x + 10 = 0$:",
+      "opciones": [
+        "$1 \\pm 3i$",
+        "$-1 \\pm 3i$",
+        "$1 \\pm 6i$",
+        "$2 \\pm 3i$"
+      ],
+      "respuesta_correcta": "$1 \\pm 3i$",
+      "explicacion_breve": "$\\Delta = 4 - 40 = -36$, luego $x = \\frac{2 \\pm 6i}{2} = 1 \\pm 3i$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_alg2_09",
+      "skill_id": "alg2_ecuaciones_polinomicas",
+      "nivel_nodo": 7,
+      "area": "Ecuaciones Especiales",
+      "tema": "Ecuación Bicuadrática",
+      "enunciado_latex": "¿Cuántas soluciones **reales** distintas tiene la ecuación $x^4 - 13x^2 + 36 = 0$?",
+      "opciones": [
+        "$4$",
+        "$2$",
+        "$3$",
+        "$0$"
+      ],
+      "respuesta_correcta": "$4$",
+      "explicacion_breve": "$(x^2 - 9)(x^2 - 4) = 0$ produce $x = \\pm 3$ y $x = \\pm 2$: $4$ soluciones reales.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_alg2_10",
+      "skill_id": "alg2_ecuaciones_racionales",
+      "nivel_nodo": 8,
+      "area": "Ecuaciones Especiales",
+      "tema": "Soluciones Extrañas en Racionales",
+      "enunciado_latex": "Resuelve la ecuación $\\frac{x^2}{x - 2} = \\frac{4}{x - 2} + 1$ e indica su conjunto solución real:",
+      "opciones": [
+        "$\\{-1\\}$",
+        "$\\{-1, 2\\}$",
+        "$\\{2\\}$",
+        "No tiene solución ($\\emptyset$)"
+      ],
+      "respuesta_correcta": "$\\{-1\\}$",
+      "explicacion_breve": "Con $x \\neq 2$: $x^2 = 4 + x - 2 \\implies x^2 - x - 2 = 0 \\implies (x - 2)(x + 1) = 0$. Se descarta $x = 2$ y queda $\\{-1\\}$.",
+      "tiempo_segundos": 70
+    },
+    {
+      "id": "exam_alg2_11",
+      "skill_id": "alg2_ecuaciones_radicales_abs",
+      "nivel_nodo": 9,
+      "area": "Ecuaciones Especiales",
+      "tema": "Comprobación en Radicales",
+      "enunciado_latex": "Al resolver $\\sqrt{2x + 3} = x$ se obtienen dos candidatos al elevar al cuadrado. ¿Cuál es la única solución válida?",
+      "opciones": [
+        "$x = 3$",
+        "$x = -1$",
+        "$x = 3$ y $x = -1$",
+        "No tiene solución"
+      ],
+      "respuesta_correcta": "$x = 3$",
+      "explicacion_breve": "$x^2 - 2x - 3 = 0 \\implies x = 3$ o $x = -1$. Como $\\sqrt{2(-1)+3} = 1 \\neq -1$, se descarta $-1$ y queda $x = 3$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_alg2_12",
+      "skill_id": "alg2_ecuaciones_radicales_abs",
+      "nivel_nodo": 9,
+      "area": "Ecuaciones Especiales",
+      "tema": "Ecuación con Valor Absoluto",
+      "enunciado_latex": "¿Cuál es el producto de las dos soluciones de $|x - 4| = 6$?",
+      "opciones": [
+        "$-20$",
+        "$20$",
+        "$-10$",
+        "$12$"
+      ],
+      "respuesta_correcta": "$-20$",
+      "explicacion_breve": "$x - 4 = 6 \\implies x = 10$ y $x - 4 = -6 \\implies x = -2$; su producto es $(10)(-2) = -20$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_alg2_13",
+      "skill_id": "alg2_inecuaciones_lineales",
+      "nivel_nodo": 10,
+      "area": "Inecuaciones",
+      "tema": "Sentido de Desigualdad",
+      "enunciado_latex": "Un estudiante resolvió $3 - 4x < 15$ así:\nPaso 1: $-4x < 12$\nPaso 2: $x < -3$\n¿Qué error cometió?",
+      "opciones": [
+        "En el Paso 2, al dividir entre $-4$ olvidó invertir el signo a $x > -3$",
+        "En el Paso 1, debía sumar $3$ quedando $18$",
+        "En el Paso 2, debía quedar $x > 3$",
+        "No cometió ningún error"
+      ],
+      "respuesta_correcta": "En el Paso 2, al dividir entre $-4$ olvidó invertir el signo a $x > -3$",
+      "explicacion_breve": "Dividir entre un número negativo invierte la desigualdad: $x > -3$, es decir, $(-3, \\infty)$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_alg2_14",
+      "skill_id": "alg2_inecuaciones_cuadraticas",
+      "nivel_nodo": 11,
+      "area": "Inecuaciones",
+      "tema": "Inecuación Cuadrática",
+      "enunciado_latex": "¿Cuál es el conjunto solución de $x^2 - 5x + 6 < 0$?",
+      "opciones": [
+        "$(2, 3)$",
+        "$(-\\infty, 2) \\cup (3, \\infty)$",
+        "$[2, 3]$",
+        "$(-3, -2)$"
+      ],
+      "respuesta_correcta": "$(2, 3)$",
+      "explicacion_breve": "$(x - 2)(x - 3) < 0$ es negativo estrictamente entre sus raíces $2$ y $3$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_alg2_15",
+      "skill_id": "alg2_inecuaciones_racionales_abs",
+      "nivel_nodo": 12,
+      "area": "Inecuaciones",
+      "tema": "Inecuación Racional",
+      "enunciado_latex": "Observa el intento de resolver $\\frac{x + 2}{x - 1} \\ge 2$:\nPaso 1: $x + 2 \\ge 2(x - 1)$\nPaso 2: $x + 2 \\ge 2x - 2 \\implies x \\le 4$\n¿Cuál es el error principal del Paso 1?",
+      "opciones": [
+        "Multiplicó por $(x - 1)$ sin saber su signo; debía restar $2$ y usar tabla de signos",
+        "Distribuyó mal $2(x - 1)$ en el Paso 2",
+        "Solo faltó excluir $x = 4$ de la respuesta",
+        "El procedimiento es válido si $x \\neq 1$"
+      ],
+      "respuesta_correcta": "Multiplicó por $(x - 1)$ sin saber su signo; debía restar $2$ y usar tabla de signos",
+      "explicacion_breve": "Multiplicar por $(x-1)$ ignora el cambio de sentido cuando $x < 1$. Lo correcto es $\\frac{4 - x}{x - 1} \\ge 0 \\implies (1, 4]$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_alg2_16",
+      "skill_id": "alg2_inecuaciones_racionales_abs",
+      "nivel_nodo": 12,
+      "area": "Inecuaciones",
+      "tema": "Inecuación con Valor Absoluto",
+      "enunciado_latex": "¿Cuál es el conjunto solución de $|2x + 1| > 5$?",
+      "opciones": [
+        "$(-\\infty, -3) \\cup (2, \\infty)$",
+        "$(-3, 2)$",
+        "$(-\\infty, -2) \\cup (3, \\infty)$",
+        "$(-\\infty, -3] \\cup [2, \\infty)$"
+      ],
+      "respuesta_correcta": "$(-\\infty, -3) \\cup (2, \\infty)$",
+      "explicacion_breve": "$2x + 1 < -5 \\implies x < -3$ o $2x + 1 > 5 \\implies x > 2$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_alg2_17",
+      "skill_id": "alg2_sistemas_2x2_metodos",
+      "nivel_nodo": 13,
+      "area": "Sistemas de Ecuaciones",
+      "tema": "Sistema Lineal 2x2",
+      "enunciado_latex": "Si $(x, y)$ es la solución de $\\begin{cases} 3x + 2y = 16 \\\\ 2x - y = 6 \\end{cases}$, ¿cuánto vale $x \\cdot y$?",
+      "opciones": [
+        "$8$",
+        "$6$",
+        "$12$",
+        "$10$"
+      ],
+      "respuesta_correcta": "$8$",
+      "explicacion_breve": "Multiplicando la segunda por $2$: $4x - 2y = 12$; sumando con la primera: $7x = 28 \\implies x = 4, y = 2$, luego $4 \\cdot 2 = 8$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_alg2_18",
+      "skill_id": "alg2_sistemas_3x3",
+      "nivel_nodo": 14,
+      "area": "Sistemas de Ecuaciones",
+      "tema": "Sistema 3x3",
+      "enunciado_latex": "En el sistema $\\begin{cases} x + y + z = 10 \\\\ x + y - z = 2 \\\\ x - y + z = 4 \\end{cases}$, ¿cuál es la terna $(x, y, z)$?",
+      "opciones": [
+        "$(3, 3, 4)$",
+        "$(4, 3, 3)$",
+        "$(2, 4, 4)$",
+        "$(3, 4, 3)$"
+      ],
+      "respuesta_correcta": "$(3, 3, 4)$",
+      "explicacion_breve": "Restando (1)-(2): $2z = 8 \\implies z = 4$; restando (1)-(3): $2y = 6 \\implies y = 3$; luego $x = 10 - 3 - 4 = 3$.",
+      "tiempo_segundos": 70
+    },
+    {
+      "id": "exam_alg2_19",
+      "skill_id": "alg2_sistemas_no_lineales",
+      "nivel_nodo": 15,
+      "area": "Sistemas de Ecuaciones",
+      "tema": "Sistema Lineal-Cuadrático",
+      "enunciado_latex": "¿Cuántos puntos de intersección reales tiene el sistema $\\begin{cases} y = x^2 + 1 \\\\ y = 2x \\end{cases}$?",
+      "opciones": [
+        "$1$ punto: $(1, 2)$",
+        "$2$ puntos: $(1, 2)$ y $(-1, -2)$",
+        "Ninguno ($0$ puntos)",
+        "$1$ punto: $(0, 1)$"
+      ],
+      "respuesta_correcta": "$1$ punto: $(1, 2)$",
+      "explicacion_breve": "$x^2 + 1 = 2x \\implies (x - 1)^2 = 0$, dando una única solución $x = 1, y = 2$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_alg2_20",
+      "skill_id": "alg2_sistemas_no_lineales",
+      "nivel_nodo": 15,
+      "area": "Sistemas de Ecuaciones",
+      "tema": "Problema Aplicado con Sistemas",
+      "enunciado_latex": "La diferencia entre dos números positivos es $3$ y la suma de sus cuadrados es $65$. ¿Cuál es el número **mayor**?",
+      "opciones": [
+        "$7$",
+        "$8$",
+        "$6$",
+        "$9$"
+      ],
+      "respuesta_correcta": "$7$",
+      "explicacion_breve": "$x - y = 3 \\implies x = y + 3$. Entonces $(y + 3)^2 + y^2 = 65 \\implies 2y^2 + 6y - 56 = 0 \\implies y = 4, x = 7$.",
+      "tiempo_segundos": 75
+    }
+  ]
+}
