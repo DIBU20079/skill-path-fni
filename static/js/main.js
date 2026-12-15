@@ -806,8 +806,8 @@ function bindEvents() {
   );
   dom["btn-toggle-step3-formulas"]?.addEventListener("click", toggleStep3FormulasDrawer);
   dom["btn-diff-base"]?.addEventListener("click", () => selectPracticeDifficulty("base"));
-  dom["btn-diff-parcial"]?.addEventListener("click", () =>
-    selectPracticeDifficulty("parcial_fni")
+  dom["btn-diff-desafio"]?.addEventListener("click", () =>
+    selectPracticeDifficulty("desafio")
   );
   dom["btn-step3-generate-ai"]?.addEventListener("click", () =>
     handleGenerateDynamicExercise({ stayOnCurrentStep: true })

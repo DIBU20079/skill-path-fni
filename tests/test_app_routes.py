@@ -382,3 +382,120 @@ def test_api_generar_ejercicio_mockeada_sin_gemini(
     )
     assert resp.status_code == 200
     assert resp.get_json() == ejercicio_simulado
+
+
+def test_api_generar_ejercicio_normaliza_desafio_y_alias_parcial_fni(
+    client, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """POST /api/generar-ejercicio acepta 'desafio' y normaliza el alias heredado 'parcial_fni'."""
+    import services.ai_generator as ai_gen_module
+
+    payload_gemini = {
+        "paso1_concepto": {
+            "titulo": "Concepto",
+            "enunciado_latex": "¿Cuál es la derivada de $x^2$?",
+            "opciones": ["$2x$", "$x$", "$x^2$", "$2$"],
+            "respuesta_correcta": "$2x$",
+            "explicacion": "Por regla de la potencia.",
+        },
+        "paso2_practica": {
+            "titulo": "Práctica",
+            "enunciado_latex": "Calcula $d/dx(3x^2)$ en $x=1$.",
+            "respuesta_correcta": "6",
+            "respuestas_aceptadas": ["6"],
+            "pista": "Multiplica coeficiente por exponente.",
+        },
+        "paso3_reto_foto": {
+            "titulo": "Reto",
+            "enunciado_latex": "Deriva $f(x)=x^3-2x$ paso a paso.",
+            "prerrequisito_evaluado": "Potencias",
+            "instrucciones": "Muestra cada paso en tu hoja.",
+        },
+    }
+
+    prompts_capturados: list[str] = []
+
+    def fake_invocar_gemini_json(contents, _config):
+        prompts_capturados.append(str(contents[0]))
+        return payload_gemini
+
+    monkeypatch.setattr(ai_gen_module, "_invocar_gemini_json", fake_invocar_gemini_json)
+
+    for diff_entrada in ("desafio", "parcial_fni"):
+        resp = client.post(
+            "/api/generar-ejercicio",
+            json={
+                "materia": "Cálculo I",
+                "tema": "Derivadas",
+                "dificultad": diff_entrada,
+            },
+        )
+        assert resp.status_code == 200
+        body = resp.get_json()
+        assert body["dificultad"] == "desafio"
+
+    assert len(prompts_capturados) == 2
+    for prompt in prompts_capturados:
+        assert "NIVEL DESAFÍO" in prompt
+        assert "parcial" not in prompt.lower()
+        assert "fni" not in prompt.lower()
+
+
+def test_vocabulario_agnostico_frontend_y_limpieza_heredada() -> None:
+    """Verifica el refactor agnóstico de etiquetas e identificadores en templates, CSS y JS."""
+    root_dir = Path(__file__).resolve().parents[1]
+    challenge_html = (
+        root_dir / "templates" / "partials" / "challenge_modal.html"
+    ).read_text(encoding="utf-8")
+    skills_stats_html = (
+        root_dir / "templates" / "partials" / "skills_stats.html"
+    ).read_text(encoding="utf-8")
+    skilltree_html = (
+        root_dir / "templates" / "partials" / "skilltree.html"
+    ).read_text(encoding="utf-8")
+    modals_css = (root_dir / "static" / "css" / "modals.css").read_text(encoding="utf-8")
+    challenge_js = (root_dir / "static" / "js" / "challenge.js").read_text(encoding="utf-8")
+    diagnostic_js = (root_dir / "static" / "js" / "diagnostic.js").read_text(encoding="utf-8")
+    main_js = (root_dir / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(encoding="utf-8")
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+
+    # Nuevas etiquetas e identificadores obligatorios
+    assert 'id="btn-diff-desafio"' in challenge_html
+    assert 'data-diff="desafio"' in challenge_html
+    assert "🔥 Nivel Desafío" in challenge_html
+    assert "⚠️ Puntos clave que debes reforzar:" in skills_stats_html
+    assert "Importancia del tema y tu progreso real por tema." in skilltree_html
+    assert '.difficulty-pill.active[data-diff="desafio"]' in modals_css
+    assert "🔥 +35 XP Nivel Desafío" in challenge_js
+    assert "🏆 EVALUACIÓN FINAL" in diagnostic_js
+    assert "Sigue reforzando estos temas" in diagnostic_js
+    assert "¡Dominio alcanzado!" in diagnostic_js
+    assert 'dom["btn-diff-desafio"]' in main_js
+    assert "🏆 Evaluación Final" in skilltree_js
+    assert '"🔥 Tema Esencial"' in state_js
+    assert '"btn-diff-desafio"' in state_js
+
+    # Sin vocabulario antiguo de parcial ni identificadores obsoletos
+    for contenido in (
+        challenge_html,
+        skills_stats_html,
+        skilltree_html,
+        modals_css,
+        challenge_js,
+        diagnostic_js,
+        main_js,
+        skilltree_js,
+    ):
+        assert "Nivel Parcial" not in contenido
+        assert "Fijo en Parcial" not in contenido
+        assert "Simulacro de Parcial" not in contenido
+        assert "SIMULACRO DE PARCIAL" not in contenido
+        assert "btn-diff-parcial" not in contenido
+        assert "¡Listo para el parcial!" not in contenido
+        assert "Sigue reforzando para tu parcial" not in contenido
+        assert "Dominio Parcial" not in contenido
+
+    # Conserva limpieza heredada en state.js
+    assert "delete cleanState.nota_parcial;" in state_js
+    assert "delete cleanState.notas_parciales;" in state_js

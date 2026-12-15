@@ -187,7 +187,7 @@
         "prerrequisito_evaluado": "Álgebra vectorial por componentes, Teorema de Pitágoras y función inversa $\\arctan(R_y/R_x)$.",
         "instrucciones": "Calcula componente a componente $2\\vec{A} - \\vec{B}$ en tu hoja, halla $\\|\\vec{R}\\|$ y determina el ángulo de dirección."
       },
-      "prioridad": "🔥 Fijo en Parcial"
+      "prioridad": "🔥 Tema Esencial"
     },
     {
       "id": "fac_fis_01b_cinematica_1d",
@@ -365,7 +365,7 @@
         "prerrequisito_evaluado": "Descomposición trigonométrica de velocidad inicial y ecuaciones independientes de MRU y caída libre.",
         "instrucciones": "Descompón $v_0$ en tu hoja usando $\\sin(30^\\circ) = 0.5$ y $\\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}$, halla el tiempo total cuando $y = 0$ y calcula el alcance $R = v_{0x} T$."
       },
-      "prioridad": "🔥 Fijo en Parcial"
+      "prioridad": "🔥 Tema Esencial"
     },
     {
       "id": "fac_fis_03_dinamica",

@@ -473,7 +473,7 @@ function renderSimulacroPathNode(container, materia, skills) {
   btn.setAttribute(
     "aria-label",
     unlocked
-      ? `Iniciar Simulacro de Parcial de ${materia.nombre}`
+      ? `Iniciar Evaluación Final de ${materia.nombre}`
       : `Simulacro bloqueado: faltan ${missing} temas`
   );
   btn.innerHTML = unlocked
@@ -490,7 +490,7 @@ function renderSimulacroPathNode(container, materia, skills) {
   const labelCard = document.createElement("div");
   labelCard.className = `node-label-card${unlocked ? " node-label-simulacro" : ""}`;
   labelCard.innerHTML = `
-    <div class="node-label-title">🏆 Simulacro de Parcial</div>
+    <div class="node-label-title">🏆 Evaluación Final</div>
     <div class="node-label-meta">${
       unlocked
         ? `4-5 preguntas · 05:00 min · Apruebas con ≥ 51/100 (+100 XP)${

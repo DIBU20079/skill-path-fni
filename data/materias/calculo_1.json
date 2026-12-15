@@ -212,7 +212,7 @@
         "prerrequisito_evaluado": "Factorización de diferencia de cuadrados, regla de multiplicidad par y exclusión de raíces del denominador.",
         "instrucciones": "Factoriza $x^2 - 4$, marca qué puntos van cerrados y cuáles abiertos, elabora la tabla de signos en tu cuaderno y revisa si $x = 1$ satisface $\\le 0$."
       },
-      "prioridad": "🔥 Fijo en Parcial"
+      "prioridad": "🔥 Tema Esencial"
     },
     {
       "id": "fac_cal_01b_funciones_dominios",
@@ -306,7 +306,7 @@
         "prerrequisito_evaluado": "Inecuaciones cuadráticas, existencia del logaritmo, exclusión de ceros del denominador e intersección de intervalos.",
         "instrucciones": "Plantea cada restricción en tu cuaderno, resuelve las desigualdades e intersecta los intervalos en la recta real antes de subir tu foto."
       },
-      "prioridad": "🔥 Fijo en Parcial"
+      "prioridad": "🔥 Tema Esencial"
     },
     {
       "id": "fac_cal_02_limites_alg",
@@ -396,7 +396,7 @@
         "prerrequisito_evaluado": "Racionalización por conjugado, diferencia de cuadrados $x^2 - 1$ y simplificación de $(x - 1)$.",
         "instrucciones": "Verifica la indeterminación $0/0$, multiplica por el conjugado del numerador, factoriza $x^2 - 1$, simplifica y evalúa en $x = 1$."
       },
-      "prioridad": "🔥 Fijo en Parcial"
+      "prioridad": "🔥 Tema Esencial"
     },
     {
       "id": "fac_cal_03_limites_trig",
@@ -665,7 +665,7 @@
         "prerrequisito_evaluado": "Regla del producto, regla de la cadena para potencias fraccionarias y suma de fracciones algebraicas.",
         "instrucciones": "Deriva aplicando producto + cadena, unifica en un solo cociente simplificado, halla la pendiente $m = f'(1)$ y escribe la recta tangente $y - y_0 = m(x - x_0)$."
       },
-      "prioridad": "🔥 Fijo en Parcial"
+      "prioridad": "🔥 Tema Esencial"
     },
     {
       "id": "fac_cal_04b_deriv_implicita_log",

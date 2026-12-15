@@ -50,7 +50,7 @@ const AUDIT_LOADING_MESSAGES = [
 export const modalSession = {
   mode: "lesson", // "lesson" | "error_drill"
   activeTab: "learn", // "learn" | "practice"
-  difficulty: "base", // "base" | "parcial_fni" (selector actual)
+  difficulty: "base", // "base" | "desafio" (selector actual)
   activeDifficulty: "base", // dificultad del ejercicio activo actual
   skill: null,
   errorTarget: null,
@@ -864,10 +864,10 @@ export function switchModalTab(tabName = "learn") {
 }
 
 export function selectPracticeDifficulty(diff = "base") {
-  const cleanDiff = diff === "parcial_fni" ? "parcial_fni" : "base";
+  const cleanDiff = diff === "desafio" || diff === "parcial_fni" ? "desafio" : "base";
   modalSession.difficulty = cleanDiff;
   dom["btn-diff-base"]?.classList.toggle("active", cleanDiff === "base");
-  dom["btn-diff-parcial"]?.classList.toggle("active", cleanDiff === "parcial_fni");
+  dom["btn-diff-desafio"]?.classList.toggle("active", cleanDiff === "desafio");
 }
 
 function renderFormulasCardsInto(containerEl, formulas) {
@@ -1572,7 +1572,7 @@ export async function handleGenerateDynamicExercise({ stayOnCurrentStep = false 
     dom["modal-ai-gen-badge"]?.classList.remove("d-none");
     dom["modal-difficulty-badge"]?.classList.toggle(
       "d-none",
-      modalSession.activeDifficulty !== "parcial_fni"
+      modalSession.activeDifficulty !== "desafio"
     );
 
     if (onlyStep3 && modalSession.activeExercise) {
@@ -1591,13 +1591,13 @@ export async function handleGenerateDynamicExercise({ stayOnCurrentStep = false 
       feedbackEl.className = "small text-success fw-semibold mt-2";
       if (onlyStep3) {
         feedbackEl.textContent =
-          modalSession.activeDifficulty === "parcial_fni"
-            ? "🔥 Nuevo reto en papel Nivel Parcial generado (+35 XP extra al aprobar)."
+          modalSession.activeDifficulty === "desafio"
+            ? "🔥 Nuevo reto en papel Nivel Desafío generado (+35 XP extra al aprobar)."
             : "✨ Se actualizó únicamente el reto foto del Paso 3 con IA.";
       } else {
         feedbackEl.textContent =
-          modalSession.activeDifficulty === "parcial_fni"
-            ? "🔥 Nueva práctica completa Nivel Parcial generada (+35 XP extra al aprobar)."
+          modalSession.activeDifficulty === "desafio"
+            ? "🔥 Nueva práctica completa Nivel Desafío generada (+35 XP extra al aprobar)."
             : "✨ Se regeneraron los 3 pasos de práctica con IA.";
       }
       feedbackEl.classList.remove("d-none");
@@ -2492,9 +2492,9 @@ function processAuditResponse(data) {
           incrementMedallaCounter("rescate_critico", 1);
           bonusChips.push("🛟 +50 XP Bono de Rescate");
         }
-        if (modalSession.activeDifficulty === "parcial_fni") {
+        if (modalSession.activeDifficulty === "desafio") {
           state.xp += 35;
-          bonusChips.push("🔥 +35 XP Dominio Parcial");
+          bonusChips.push("🔥 +35 XP Nivel Desafío");
         }
         modalSession.exerciseApprovedAwarded = true;
       }
