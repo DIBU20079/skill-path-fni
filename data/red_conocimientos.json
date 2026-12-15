@@ -172,7 +172,7 @@
     },
     {
       "id": "fisica_1",
-      "nombre": "Física I",
+      "nombre": "Física I: Medición, Vectores y Cinemática",
       "codigo": "NIV-1 · FIS",
       "nivel": 1,
       "etapa": "facultad",
@@ -180,7 +180,7 @@
       "grupo_id": "fisica",
       "orden_en_grupo": 1,
       "archivo": "fisica_1.json",
-      "descripcion": "Domina Física I por Unidades: vectores, cinemática 1D/2D, dinámica con fricción y poleas, y energía mecánica."
+      "descripcion": "Medición y análisis dimensional, álgebra vectorial 2D/3D, cinemática 1D y gráficas, caída libre, movimiento parabólico, movimiento circular y velocidad relativa."
     }
   ],
   "conexiones": [
@@ -699,18 +699,18 @@
         },
         {
           "materia_id": "fisica_1",
-          "nodo_id": "fac_fis_01b_cinematica_1d",
-          "nombre": "Cinemática 1D (MRU, MRUV y Caída Libre)"
+          "nodo_id": "fis1_mruv_ecuaciones",
+          "nombre": "Ecuaciones del MRUV y Encuentro"
         },
         {
           "materia_id": "fisica_1",
-          "nodo_id": "fac_fis_02_cinematica",
-          "nombre": "Movimiento en 2D y Tiro Parabólico"
+          "nodo_id": "fis1_graficas_cinematicas",
+          "nombre": "Gráficas Cinemáticas x-t, v-t y a-t"
         },
         {
           "materia_id": "fisica_1",
-          "nodo_id": "fac_fis_04_energia",
-          "nombre": "Trabajo y Conservación de la Energía"
+          "nodo_id": "fis1_parabolico_oblicuo",
+          "nombre": "Movimiento Parabólico Oblicuo"
         }
       ]
     }
