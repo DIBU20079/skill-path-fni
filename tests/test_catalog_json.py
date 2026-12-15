@@ -354,3 +354,70 @@ def test_catalogo_sin_br_literal_ni_caracteres_control_latex() -> None:
     assert "$144$ no, solo $126$" not in exam_4["opciones"]
     assert "$150$" in exam_4["opciones"]
     assert exam_4["respuesta_correcta"] == "$162$"
+
+
+def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
+    """Valida el contrato raíz `grupos` y que cada materia tenga `grupo_id` válido y `orden_en_grupo`."""
+    red = _cargar_json(RED_PATH)
+    grupos = red.get("grupos")
+    assert isinstance(grupos, list) and len(grupos) == 6, (
+        "data/red_conocimientos.json debe definir exactamente 6 grupos ordenados."
+    )
+
+    campos_grupo = {"id", "nombre", "descripcion", "icono", "color", "orden"}
+    ids_esperados_en_orden = [
+        "aritmetica",
+        "algebra",
+        "geometria_trigonometria",
+        "calculo",
+        "fisica",
+        "probabilidad_estadistica",
+    ]
+    ids_grupos: list[str] = []
+    ordenes_grupos: list[int] = []
+
+    for grp in grupos:
+        assert isinstance(grp, dict)
+        faltantes = campos_grupo - set(grp.keys())
+        assert not faltantes, f"Grupo sin campos obligatorios: {faltantes}"
+        grp_id = str(grp["id"]).strip()
+        assert grp_id
+        assert str(grp["nombre"]).strip()
+        assert str(grp["descripcion"]).strip()
+        assert str(grp["icono"]).strip()
+        assert str(grp["color"]).strip()
+        assert isinstance(grp["orden"], int) and grp["orden"] > 0
+
+        texto_agnostico = f"{grp['nombre']} {grp['descripcion']}".lower()
+        assert "fni" not in texto_agnostico
+        assert "ingenier" not in texto_agnostico
+
+        ids_grupos.append(grp_id)
+        ordenes_grupos.append(grp["orden"])
+
+    assert ids_grupos == ids_esperados_en_orden
+    assert ordenes_grupos == [1, 2, 3, 4, 5, 6]
+
+    ids_grupos_set = set(ids_grupos)
+    asignacion_esperada = {
+        "aritmetica_inicial": ("aritmetica", 1),
+        "aritmetica": ("aritmetica", 2),
+        "algebra_base": ("algebra", 1),
+        "trigonometria": ("geometria_trigonometria", 1),
+        "geometria_analitica": ("geometria_trigonometria", 2),
+        "calculo_1": ("calculo", 1),
+        "fisica_1": ("fisica", 1),
+    }
+
+    for entry in red["materias"]:
+        mat_id = entry["id"]
+        grupo_id = entry.get("grupo_id")
+        orden_en_grupo = entry.get("orden_en_grupo")
+        assert grupo_id in ids_grupos_set, (
+            f"Materia '{mat_id}' tiene grupo_id inválido: {grupo_id!r}"
+        )
+        assert isinstance(orden_en_grupo, int) and orden_en_grupo > 0, (
+            f"Materia '{mat_id}' debe tener orden_en_grupo entero positivo."
+        )
+        if mat_id in asignacion_esperada:
+            assert (grupo_id, orden_en_grupo) == asignacion_esperada[mat_id]

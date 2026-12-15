@@ -250,6 +250,16 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
     assert isinstance(red, dict)
     assert len(red.get("materias", [])) == 7
     assert len(red.get("conexiones", [])) >= 1
+    assert isinstance(data.get("grupos"), list) and len(data["grupos"]) == 6
+    assert isinstance(red.get("grupos"), list) and len(red["grupos"]) == 6
+
+    grupo_ids = {g["id"] for g in red["grupos"]}
+    for mat in materias:
+        assert mat.get("grupo_id") in grupo_ids
+        assert isinstance(mat.get("orden_en_grupo"), int) and mat["orden_en_grupo"] > 0
+    for red_mat in red["materias"]:
+        assert red_mat.get("grupo_id") in grupo_ids
+        assert isinstance(red_mat.get("orden_en_grupo"), int) and red_mat["orden_en_grupo"] > 0
 
     assert data["pre_u"]["id"] == "pre_u"
     assert len(data["pre_u"]["materias"]) == 5
@@ -603,3 +613,34 @@ def test_primer_nodo_materia_nueva_siempre_activo() -> None:
     assert "ensureMateriaFirstNodeActive(activeMat" in main_js
     assert 'else if (status === "active") iconClass = "bi-star-fill";' in skilltree_js
     assert 'floatTag.textContent = status === "blocker" ? "¡REFUERZO!" : "¡EMPEZAR!";' in skilltree_js
+
+
+def test_vista_materias_dos_niveles_y_selector_agrupado(client) -> None:
+    """Verifica la navegación Materias Grandes -> Submaterias, selector topbar agrupado y mapa curricular."""
+    root_dir = Path(__file__).resolve().parent.parent
+    materias_html = (root_dir / "templates" / "partials" / "materias.html").read_text(
+        encoding="utf-8"
+    )
+    navbar_html = (root_dir / "templates" / "partials" / "navbar.html").read_text(
+        encoding="utf-8"
+    )
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(encoding="utf-8")
+    main_js = (root_dir / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+    network_js = (root_dir / "static" / "js" / "network.js").read_text(encoding="utf-8")
+    mapa_md = root_dir / "docs" / "MAPA_CURRICULAR.md"
+
+    assert "onclick=" not in materias_html.lower()
+    assert "onclick=" not in navbar_html.lower()
+    assert 'id="topbar-subject-menu"' in navbar_html
+    assert "export function getActiveCurriculumGroups(" in state_js
+    assert "renderMateriasGroupsOverview" in skilltree_js
+    assert "renderMateriaGroupDetail" in skilltree_js
+    assert "Volver a materias" in skilltree_js
+    assert "renderTopbarSubjectMenu" in main_js
+    assert "findGroupForMateria" in network_js
+    assert mapa_md.exists()
+
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert 'id="topbar-subject-menu"' in resp.get_data(as_text=True)

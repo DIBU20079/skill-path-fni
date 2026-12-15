@@ -16,9 +16,11 @@ import {
   escapeHtml,
   findMateriaById,
   findSkillGlobal,
+  getActiveCurriculumGroups,
   getActiveMateria,
   getActiveMateriaSkills,
   getAllMaterias,
+  getKnowledgeNetwork,
   getMateriaSkills,
   getMateriaUnidades,
   getShortSkillLabel,
@@ -42,10 +44,57 @@ const SUBJECT_ICON_COLORS = Object.freeze({
   teal: "subject-icon-teal",
   coral: "subject-icon-coral",
   blue: "subject-icon-blue",
+  purple: "subject-icon-purple",
+  amber: "subject-icon-amber",
 });
 
 function getSubjectIconClass(color) {
   return SUBJECT_ICON_COLORS[color] || "subject-icon-blue";
+}
+
+function getGroupAccentClass(color) {
+  const valid = new Set(["green", "teal", "coral", "blue", "purple", "amber"]);
+  return valid.has(color) ? `group-accent-${color}` : "group-accent-blue";
+}
+
+function computeGroupProgress(group) {
+  const materias = Array.isArray(group?.materias) ? group.materias : [];
+  let totalNodes = 0;
+  let doneNodes = 0;
+  let totalWeightedPct = 0;
+
+  materias.forEach((mat) => {
+    const skills = getMateriaSkills(mat);
+    totalNodes += skills.length;
+    skills.forEach((s) => {
+      const prog = obtenerProgresoNodo(s.id, state);
+      if (prog.status === "unlocked") doneNodes += 1;
+      totalWeightedPct += prog.percent;
+    });
+  });
+
+  const pct =
+    totalNodes > 0 ? Math.max(0, Math.min(100, Math.round(totalWeightedPct / totalNodes))) : 0;
+  return { totalNodes, doneNodes, pct };
+}
+
+function getMateriaPrerequisiteNames(materiaId) {
+  const network = getKnowledgeNetwork();
+  const conns = Array.isArray(network?.conexiones) ? network.conexiones : [];
+  const names = [];
+  const seen = new Set();
+
+  conns.forEach((conn) => {
+    if (conn.destino !== materiaId || conn.tipo !== "prerrequisito") return;
+    if (!conn.origen || seen.has(conn.origen)) return;
+    seen.add(conn.origen);
+    const found = findMateriaById(conn.origen)?.materia;
+    if (found?.nombre) {
+      names.push(found.nombre);
+    }
+  });
+
+  return names;
 }
 
 let openNodeHandler = () => {};
@@ -585,16 +634,239 @@ export function renderCriticalRanking(skills = getActiveMateriaSkills()) {
 }
 
 /* ========================================================================
-   Sección B: Materias (Catálogo Estructurado por Etapa)
+   Sección B: Materias (Navegación en 2 Niveles: Materias Grandes -> Submaterias)
    ======================================================================== */
+
+function openSubmateriaCamino(mat) {
+  if (!mat) return;
+  const matStageKey = mat.etapa || (Number(mat.nivel ?? 0) === 0 ? "pre_u" : "facultad");
+  const initiated = Boolean(state.is_tester) || isMateriaIniciada(mat.id);
+
+  state.etapa = matStageKey;
+  state.materia_activa = mat.id;
+  appContext.skillsSelectedMateriaId = mat.id;
+  ensureMateriaFirstNodeActive(mat, {
+    markInitiated: Boolean(state.is_tester),
+    persist: false,
+  });
+  if (initiated || state.is_tester) {
+    ensureConsistentNodeStatesForStage(matStageKey, { persist: false });
+  }
+  saveState();
+  enterSectionHandler("camino");
+}
+
+function renderMateriasGroupsOverview(container, activeGroups) {
+  const row = document.createElement("div");
+  row.className = "row g-3 g-md-4";
+
+  activeGroups.forEach((group) => {
+    const { totalNodes, doneNodes, pct } = computeGroupProgress(group);
+    const routeCount = group.materias.length;
+    const routeLabel = routeCount === 1 ? "1 ruta" : `${routeCount} rutas`;
+    const containsActive = group.materias.some((m) => m.id === state.materia_activa);
+    const iconColorClass = getSubjectIconClass(group.color);
+    const accentClass = getGroupAccentClass(group.color);
+
+    const col = document.createElement("div");
+    col.className = "col-12 col-md-6";
+
+    const card = document.createElement("article");
+    card.className = `duo-card subject-group-card ${accentClass} p-3 p-sm-4 h-100 d-flex flex-column${containsActive ? " is-active-subject" : ""}`;
+    card.dataset.groupId = group.id;
+
+    card.innerHTML = `
+      <div class="d-flex align-items-start gap-3 mb-2 min-w-0">
+        <span class="subject-icon-box ${iconColorClass}">
+          <i class="bi ${escapeHtml(group.icono || "bi-journals")}" aria-hidden="true"></i>
+        </span>
+        <div class="min-w-0 flex-grow-1">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <span class="badge rounded-pill text-bg-light border text-secondary">${escapeHtml(routeLabel)}</span>
+            ${
+              containsActive
+                ? '<span class="badge rounded-pill subject-active-badge">Activa</span>'
+                : ""
+            }
+          </div>
+          <h3 class="h5 fw-black mb-0">${escapeHtml(group.nombre)}</h3>
+        </div>
+      </div>
+
+      <p class="small text-secondary subject-card-desc mb-3">${escapeHtml(group.descripcion || "")}</p>
+
+      <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center small fw-bold mb-1 gap-2">
+          <span class="text-secondary">${doneNodes}/${totalNodes} temas dominados</span>
+          <span class="text-success flex-shrink-0">${pct}%</span>
+        </div>
+        <div class="duo-progress-track duo-progress-track-slim">
+          <div class="duo-progress-fill" style="width: ${pct}%;"></div>
+        </div>
+      </div>
+
+      <div class="mt-auto pt-1">
+        <button type="button" class="btn btn-duo btn-duo-outline-primary w-100 btn-open-subject-group">
+          <span>Ver ${routeCount === 1 ? "ruta" : "rutas"}</span>
+          <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+        </button>
+      </div>
+    `;
+
+    const openGroup = () => {
+      appContext.selectedMateriaGroupId = group.id;
+      renderMateriasSection();
+    };
+
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return;
+      openGroup();
+    });
+    card.querySelector(".btn-open-subject-group")?.addEventListener("click", openGroup);
+
+    col.appendChild(card);
+    row.appendChild(col);
+  });
+
+  container.appendChild(row);
+}
+
+function renderMateriaGroupDetail(container, group) {
+  const { totalNodes, doneNodes, pct } = computeGroupProgress(group);
+  const routeCount = group.materias.length;
+  const routeLabel = routeCount === 1 ? "1 ruta disponible" : `${routeCount} rutas disponibles`;
+  const iconColorClass = getSubjectIconClass(group.color);
+  const accentClass = getGroupAccentClass(group.color);
+
+  const headerCard = document.createElement("div");
+  headerCard.className = `duo-card subject-group-detail-header ${accentClass} p-3 p-sm-4`;
+  headerCard.innerHTML = `
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+      <button type="button" id="btn-materias-group-back" class="btn btn-duo btn-duo-outline-secondary btn-sm btn-group-back">
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a materias
+      </button>
+      <span class="badge rounded-pill text-bg-light border text-secondary">${escapeHtml(routeLabel)}</span>
+    </div>
+
+    <div class="d-flex align-items-start gap-3 mb-3 min-w-0">
+      <span class="subject-icon-box ${iconColorClass}">
+        <i class="bi ${escapeHtml(group.icono || "bi-journals")}" aria-hidden="true"></i>
+      </span>
+      <div class="min-w-0 flex-grow-1">
+        <h3 class="h4 fw-black mb-1">${escapeHtml(group.nombre)}</h3>
+        <p class="small text-secondary mb-0">${escapeHtml(group.descripcion || "")}</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="d-flex justify-content-between align-items-center small fw-bold mb-1 gap-2">
+        <span class="text-secondary">Progreso del área · ${doneNodes}/${totalNodes} temas</span>
+        <span class="text-success flex-shrink-0">${pct}%</span>
+      </div>
+      <div class="duo-progress-track duo-progress-track-slim">
+        <div class="duo-progress-fill" style="width: ${pct}%;"></div>
+      </div>
+    </div>
+  `;
+
+  headerCard.querySelector("#btn-materias-group-back")?.addEventListener("click", () => {
+    appContext.selectedMateriaGroupId = null;
+    renderMateriasSection();
+  });
+
+  container.appendChild(headerCard);
+
+  const row = document.createElement("div");
+  row.className = "row g-3 g-md-4";
+
+  group.materias.forEach((mat) => {
+    const skills = getMateriaSkills(mat);
+    const doneMat = skills.filter((s) => state.nodos_estado?.[s.id] === "unlocked").length;
+    const pctMat = calcularDominioMateria(mat, state);
+    const initiated = Boolean(state.is_tester) || isMateriaIniciada(mat.id);
+    const isCurrentActive = state.materia_activa === mat.id;
+    const nivel = Number(mat.nivel ?? (mat.etapa === "facultad" ? 1 : 0));
+    const iconColorClassMat = getSubjectIconClass(mat.color || group.color);
+    const levelText = mat.codigo ? `Nivel ${nivel} · ${mat.codigo}` : `Nivel ${nivel}`;
+    const btnLabel = initiated ? "Continuar" : "Entrar";
+    const prereqNames = getMateriaPrerequisiteNames(mat.id);
+    const prereqText =
+      prereqNames.length > 0
+        ? `Bases sugeridas: ${prereqNames.join(", ")}`
+        : "Punto de inicio recomendado";
+
+    const col = document.createElement("div");
+    col.className = "col-12 col-md-6";
+
+    const card = document.createElement("article");
+    card.className = `duo-card subject-catalog-card p-3 p-sm-4 h-100 d-flex flex-column${isCurrentActive ? " is-active-subject" : ""}`;
+    card.dataset.materiaId = mat.id;
+
+    card.innerHTML = `
+      <div class="d-flex align-items-start gap-3 mb-2 min-w-0">
+        <span class="subject-icon-box ${iconColorClassMat}">
+          <i class="bi ${escapeHtml(mat.icono || "bi-book-fill")}" aria-hidden="true"></i>
+        </span>
+        <div class="min-w-0 flex-grow-1">
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+            <span class="small fw-bold text-secondary">${escapeHtml(levelText)}</span>
+            ${
+              isCurrentActive
+                ? '<span class="badge rounded-pill subject-active-badge">Activa</span>'
+                : ""
+            }
+          </div>
+          <h4 class="h5 fw-black mb-0">${escapeHtml(mat.nombre)}</h4>
+        </div>
+      </div>
+
+      <p class="small text-secondary subject-card-desc mb-2">${escapeHtml(mat.descripcion || "")}</p>
+
+      <div class="subject-prereq-meta small text-secondary mb-3">
+        <i class="bi bi-diagram-3 me-1" aria-hidden="true"></i>${escapeHtml(prereqText)}
+      </div>
+
+      <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center small fw-bold mb-1 gap-2">
+          <span class="text-secondary">${doneMat}/${skills.length} temas</span>
+          <span class="text-success flex-shrink-0">${pctMat}%</span>
+        </div>
+        <div class="duo-progress-track duo-progress-track-slim">
+          <div class="duo-progress-fill" style="width: ${pctMat}%;"></div>
+        </div>
+      </div>
+
+      <div class="mt-auto pt-1">
+        <button type="button" class="btn btn-duo btn-duo-green w-100 btn-go-subject-path">
+          ${btnLabel}
+        </button>
+      </div>
+    `;
+
+    card.querySelector(".btn-go-subject-path")?.addEventListener("click", () => {
+      openSubmateriaCamino(mat);
+    });
+
+    col.appendChild(card);
+    row.appendChild(col);
+  });
+
+  container.appendChild(row);
+}
 
 export function renderMateriasSection() {
   const container = dom["subjects-catalog-container"];
   if (!appContext.skillsDB) return;
 
   const allMaterias = getAllMaterias();
+  const activeGroups = getActiveCurriculumGroups();
+
+  if (dom["materias-kicker"]) {
+    dom["materias-kicker"].textContent =
+      `${activeGroups.length} MATERIAS · ${allMaterias.length} RUTAS ACTIVAS`;
+  }
   if (dom["materias-stage-pill"]) {
-    dom["materias-stage-pill"].textContent = `${allMaterias.length} Materias · Acceso Libre`;
+    dom["materias-stage-pill"].textContent = `${allMaterias.length} Rutas · Acceso Libre`;
   }
 
   const mode = appContext.materiasViewMode === "network" ? "network" : "levels";
@@ -614,99 +886,16 @@ export function renderMateriasSection() {
   if (!container) return;
   container.innerHTML = "";
 
-  const levelConfigs = [
-    {
-      nivel: 0,
-      stageKey: "pre_u",
-      label: "Nivel 0 · Fundamentos",
-    },
-    {
-      nivel: 1,
-      stageKey: "facultad",
-      label: "Nivel 1 · Ciencias Básicas I",
-    },
-  ];
+  const selectedGroup = appContext.selectedMateriaGroupId
+    ? activeGroups.find((g) => g.id === appContext.selectedMateriaGroupId) || null
+    : null;
 
-  levelConfigs.forEach(({ nivel, stageKey, label }) => {
-    const materias = allMaterias.filter((m) => Number(m.nivel ?? (m.etapa === "facultad" ? 1 : 0)) === nivel);
-    if (materias.length === 0) return;
-
-    const groupDiv = document.createElement("div");
-    const heading = document.createElement("div");
-    heading.className = "stage-group-heading";
-    heading.textContent = label;
-    groupDiv.appendChild(heading);
-
-    const row = document.createElement("div");
-    row.className = "row g-3 g-md-4";
-
-    materias.forEach((mat) => {
-      const pct = calcularDominioMateria(mat, state);
-      const initiated = Boolean(state.is_tester) || isMateriaIniciada(mat.id);
-      const isCurrentActive = initiated && state.materia_activa === mat.id;
-      const matStageKey = mat.etapa || stageKey;
-      const iconColorClass = getSubjectIconClass(mat.color);
-      const levelText = mat.codigo ? `Nivel ${nivel} · ${mat.codigo}` : `Nivel ${nivel}`;
-      const btnLabel = initiated ? "Continuar" : "Entrar";
-
-      const col = document.createElement("div");
-      col.className = "col-12 col-md-6";
-
-      const card = document.createElement("article");
-      card.className = `duo-card subject-catalog-card p-3 p-sm-4 h-100 d-flex flex-column${isCurrentActive ? " is-active-subject" : ""}`;
-
-      card.innerHTML = `
-        <div class="d-flex align-items-center gap-3 mb-2 min-w-0">
-          <span class="subject-icon-box ${iconColorClass}">
-            <i class="bi ${escapeHtml(mat.icono || "bi-book-fill")}"></i>
-          </span>
-          <div class="min-w-0 flex-grow-1">
-            <div class="small fw-bold text-secondary">${escapeHtml(levelText)}</div>
-            <h3 class="h5 fw-black mb-0">${escapeHtml(mat.nombre)}</h3>
-          </div>
-        </div>
-
-        <p class="small text-secondary subject-card-desc mb-3">${escapeHtml(mat.descripcion || "")}</p>
-
-        <div class="mb-3">
-          <div class="d-flex justify-content-between small fw-bold mb-1">
-            <span class="text-secondary">Progreso</span>
-            <span class="text-success">${pct}%</span>
-          </div>
-          <div class="duo-progress-track duo-progress-track-slim">
-            <div class="duo-progress-fill" style="width: ${pct}%;"></div>
-          </div>
-        </div>
-
-        <div class="mt-auto pt-1">
-          <button type="button" class="btn btn-duo btn-duo-green w-100 btn-go-subject-path">
-            ${btnLabel}
-          </button>
-        </div>
-      `;
-
-      card.querySelector(".btn-go-subject-path")?.addEventListener("click", () => {
-        state.etapa = matStageKey;
-        state.materia_activa = mat.id;
-        appContext.skillsSelectedMateriaId = mat.id;
-        ensureMateriaFirstNodeActive(mat, {
-          markInitiated: Boolean(state.is_tester),
-          persist: false,
-        });
-        if (initiated || state.is_tester) {
-          ensureConsistentNodeStatesForStage(matStageKey, { persist: false });
-        }
-        saveState();
-        enterSectionHandler("camino");
-      });
-
-      col.appendChild(card);
-      row.appendChild(col);
-    });
-
-    groupDiv.appendChild(row);
-    container.appendChild(groupDiv);
-  });
+  if (!selectedGroup) {
+    appContext.selectedMateriaGroupId = null;
+    renderMateriasGroupsOverview(container, activeGroups);
+  } else {
+    renderMateriaGroupDetail(container, selectedGroup);
+  }
 }
 
 /* ========================================================================

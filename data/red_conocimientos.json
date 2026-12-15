@@ -1,4 +1,54 @@
 {
+  "grupos": [
+    {
+      "id": "aritmetica",
+      "nombre": "Aritmética",
+      "descripcion": "Números, operaciones fundamentales, fracciones, decimales, proporciones y escala científica.",
+      "icono": "bi-calculator-fill",
+      "color": "green",
+      "orden": 1
+    },
+    {
+      "id": "algebra",
+      "nombre": "Álgebra",
+      "descripcion": "Expresiones simbólicas, factorización, despejes, ecuaciones, inecuaciones y sistemas.",
+      "icono": "bi-superscript",
+      "color": "blue",
+      "orden": 2
+    },
+    {
+      "id": "geometria_trigonometria",
+      "nombre": "Geometría y Trigonometría",
+      "descripcion": "Formas, medidas, razones trigonométricas, identidades, plano cartesiano y cónicas.",
+      "icono": "bi-triangle-fill",
+      "color": "teal",
+      "orden": 3
+    },
+    {
+      "id": "calculo",
+      "nombre": "Cálculo",
+      "descripcion": "Funciones, límites, continuidad, derivación, optimización, integración y modelos de cambio.",
+      "icono": "bi-graph-up-arrow",
+      "color": "purple",
+      "orden": 4
+    },
+    {
+      "id": "fisica",
+      "nombre": "Física",
+      "descripcion": "Magnitudes, vectores, movimiento, fuerzas, energía y fenómenos físicos fundamentales.",
+      "icono": "bi-lightning-charge-fill",
+      "color": "coral",
+      "orden": 5
+    },
+    {
+      "id": "probabilidad_estadistica",
+      "nombre": "Probabilidad y Estadística",
+      "descripcion": "Análisis de datos, combinatoria, modelado de incertidumbre e inferencia estadística.",
+      "icono": "bi-bar-chart-line-fill",
+      "color": "amber",
+      "orden": 6
+    }
+  ],
   "materias": [
     {
       "id": "aritmetica_inicial",
@@ -7,6 +57,8 @@
       "nivel": 0,
       "etapa": "pre_u",
       "area": "matematicas",
+      "grupo_id": "aritmetica",
+      "orden_en_grupo": 1,
       "archivo": "aritmetica_inicial.json",
       "descripcion": "Primeros pasos con los números naturales: contar, sumar, restar, multiplicar, repartir, primeras fracciones y decimales cotidianos."
     },
@@ -17,6 +69,8 @@
       "nivel": 0,
       "etapa": "pre_u",
       "area": "matematicas",
+      "grupo_id": "aritmetica",
+      "orden_en_grupo": 2,
       "archivo": "aritmetica.json",
       "descripcion": "Dominio numérico esencial desde cero: recta numérica, signos, jerarquía, divisibilidad, fracciones y decimales."
     },
@@ -27,6 +81,8 @@
       "nivel": 0,
       "etapa": "pre_u",
       "area": "matematicas",
+      "grupo_id": "algebra",
+      "orden_en_grupo": 1,
       "archivo": "algebra_base.json",
       "descripcion": "Fundamentos operativos reales para sobrevivir a Cálculo I y Física I sin errores de signo, factorización o despeje."
     },
@@ -37,6 +93,8 @@
       "nivel": 0,
       "etapa": "pre_u",
       "area": "matematicas",
+      "grupo_id": "geometria_trigonometria",
+      "orden_en_grupo": 1,
       "archivo": "trigonometria.json",
       "descripcion": "Círculo trigonométrico, vectores no ortogonales, identidades y ecuaciones indispensables para Cálculo I y Física I."
     },
@@ -47,6 +105,8 @@
       "nivel": 0,
       "etapa": "pre_u",
       "area": "matematicas",
+      "grupo_id": "geometria_trigonometria",
+      "orden_en_grupo": 2,
       "archivo": "geometria_analitica.json",
       "descripcion": "Pendientes, distancias, rectas tangentes/normales y cónicas para visualizar funciones, optimización y trayectorias."
     },
@@ -57,6 +117,8 @@
       "nivel": 1,
       "etapa": "facultad",
       "area": "matematicas",
+      "grupo_id": "calculo",
+      "orden_en_grupo": 1,
       "archivo": "calculo_1.json",
       "descripcion": "Domina Cálculo I por Unidades: inecuaciones, dominios, límites, derivación, optimización e integrales."
     },
@@ -67,6 +129,8 @@
       "nivel": 1,
       "etapa": "facultad",
       "area": "fisica",
+      "grupo_id": "fisica",
+      "orden_en_grupo": 1,
       "archivo": "fisica_1.json",
       "descripcion": "Domina Física I por Unidades: vectores, cinemática 1D/2D, dinámica con fricción y poleas, y energía mecánica."
     }
