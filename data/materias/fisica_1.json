@@ -15,8 +15,8 @@
       "descripcion": "Descomposición vectorial 2D/3D, MRU/MRUV, caída libre y movimiento parabólico.",
       "bases_requeridas": [
         {
-          "id": "trig_01_razones_circulo",
-          "nombre": "Razones, Círculo Trigonométrico y Descomposición Vectorial"
+          "id": "trig_descomposicion_vectorial",
+          "nombre": "Descomposición en Componentes Rectangulares"
         },
         {
           "id": "geo_01_plano_distancias",
@@ -43,8 +43,8 @@
           "nombre": "Lenguaje Algebraico y Evaluación Numérica"
         },
         {
-          "id": "trig_02_ley_senos_cosenos",
-          "nombre": "Ley de Senos, Ley de Cosenos y Triángulos Aplicados"
+          "id": "trig_ley_cosenos",
+          "nombre": "Ley de Cosenos y Área Trigonométrica"
         },
         {
           "id": "geo_03_circunferencia",

@@ -112,15 +112,15 @@
     },
     {
       "id": "trigonometria",
-      "nombre": "Trigonometría Aplicada",
-      "codigo": "NIV-0 · TRIG",
-      "nivel": 0,
+      "nombre": "Trigonometría",
+      "codigo": "NIV-1 · TRIG",
+      "nivel": 1,
       "etapa": "pre_u",
       "area": "matematicas",
       "grupo_id": "geometria_trigonometria",
       "orden_en_grupo": 2,
       "archivo": "trigonometria.json",
-      "descripcion": "Círculo trigonométrico, vectores no ortogonales, identidades y ecuaciones indispensables para Cálculo I y Física I."
+      "descripcion": "Radianes y grados, razones trigonométricas, círculo unitario, gráficas e inversas, ley de senos y cosenos, componentes, identidades y ecuaciones trigonométricas."
     },
     {
       "id": "geometria_analitica",
@@ -430,13 +430,13 @@
       "temas_clave": [
         {
           "materia_id": "trigonometria",
-          "nodo_id": "trig_01_razones_circulo",
-          "nombre": "Razones, Círculo Trigonométrico y Descomposición Vectorial"
+          "nodo_id": "trig_razones_rectangulo",
+          "nombre": "Razones en Triángulo Rectángulo"
         },
         {
           "materia_id": "trigonometria",
-          "nodo_id": "trig_02_ley_senos_cosenos",
-          "nombre": "Ley de Senos, Ley de Cosenos y Triángulos Aplicados"
+          "nodo_id": "trig_ley_cosenos",
+          "nombre": "Ley de Cosenos y Área Trigonométrica"
         }
       ]
     },
@@ -450,18 +450,18 @@
       "temas_clave": [
         {
           "materia_id": "trigonometria",
-          "nodo_id": "trig_03_identidades_pitagoricas",
+          "nodo_id": "trig_identidades_fundamentales",
           "nombre": "Identidades Fundamentales y Pitagóricas"
         },
         {
           "materia_id": "trigonometria",
-          "nodo_id": "trig_04_angulo_doble_compuesto",
-          "nombre": "Ángulo Compuesto, Doble y Mitad"
+          "nodo_id": "trig_angulo_doble_mitad",
+          "nombre": "Ángulo Doble, Mitad y Reducción"
         },
         {
           "materia_id": "trigonometria",
-          "nodo_id": "trig_05_ecuaciones_trig",
-          "nombre": "Ecuaciones Trigonométricas e Inversas Acotadas"
+          "nodo_id": "trig_ecuaciones_con_identidades",
+          "nombre": "Ecuaciones con Identidades y Ángulo Múltiple"
         }
       ]
     },
@@ -475,13 +475,13 @@
       "temas_clave": [
         {
           "materia_id": "trigonometria",
-          "nodo_id": "trig_01_razones_circulo",
-          "nombre": "Razones, Círculo Trigonométrico y Descomposición Vectorial"
+          "nodo_id": "trig_descomposicion_vectorial",
+          "nombre": "Descomposición en Componentes Rectangulares"
         },
         {
           "materia_id": "trigonometria",
-          "nodo_id": "trig_02_ley_senos_cosenos",
-          "nombre": "Ley de Senos, Ley de Cosenos y Triángulos Aplicados"
+          "nodo_id": "trig_ley_cosenos",
+          "nombre": "Ley de Cosenos y Área Trigonométrica"
         }
       ]
     },
