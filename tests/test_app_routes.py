@@ -393,7 +393,7 @@ def test_api_generar_ejercicio_mockeada_sin_gemini(
 
     resp = client.post(
         "/api/generar-ejercicio",
-        json={"materia": "Cálculo I", "tema": "Derivadas"},
+        json={"materia": "Cálculo Diferencial", "tema": "Derivadas"},
     )
     assert resp.status_code == 200
     assert resp.get_json() == ejercicio_simulado
@@ -440,7 +440,7 @@ def test_api_generar_ejercicio_normaliza_desafio_y_alias_parcial_fni(
         resp = client.post(
             "/api/generar-ejercicio",
             json={
-                "materia": "Cálculo I",
+                "materia": "Cálculo Diferencial",
                 "tema": "Derivadas",
                 "dificultad": diff_entrada,
             },
@@ -563,7 +563,7 @@ def test_evaluacion_final_escalable_y_temporizador_proporcional() -> None:
         (root_dir / "data" / "materias" / "calculo_1.json").read_text(encoding="utf-8")
     )
     assert len(aritmetica["preguntas_examen"]) == 20
-    assert len(calculo_1["preguntas_examen"]) == 9
+    assert len(calculo_1["preguntas_examen"]) == 20
 
 
 def test_helper_rich_math_y_css_responsivo_badges() -> None:
