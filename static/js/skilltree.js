@@ -487,13 +487,19 @@ function renderSimulacroPathNode(container, materia, skills) {
   ring.appendChild(btn);
   wrapper.appendChild(ring);
 
+  const bankCount = Array.isArray(materia?.preguntas_examen) && materia.preguntas_examen.length > 0
+    ? Math.min(20, materia.preguntas_examen.length)
+    : Math.min(20, skills.length);
+  const estSeconds = Math.max(300, Math.min(1500, bankCount * 60));
+  const estMinsLabel = `${String(Math.floor(estSeconds / 60)).padStart(2, "0")}:00`;
+
   const labelCard = document.createElement("div");
   labelCard.className = `node-label-card${unlocked ? " node-label-simulacro" : ""}`;
   labelCard.innerHTML = `
     <div class="node-label-title">🏆 Evaluación Final</div>
     <div class="node-label-meta">${
       unlocked
-        ? `4-5 preguntas · 05:00 min · Apruebas con ≥ 51/100 (+100 XP)${
+        ? `${bankCount} preguntas · ${estMinsLabel} min · Apruebas con ≥ 51/100 (+100 XP)${
             typeof bestScore === "number" ? ` · Mejor nota: ${bestScore}/100` : ""
           }`
         : `Domina ${requiredCount} temas (${unlockedCount}/${requiredCount} listos · ≥ 60%)`
@@ -504,7 +510,7 @@ function renderSimulacroPathNode(container, materia, skills) {
     const startBtn = document.createElement("button");
     startBtn.type = "button";
     startBtn.className = "btn btn-duo btn-duo-green btn-skip-level mt-2";
-    startBtn.textContent = "🏆 Iniciar Simulacro (+100 XP)";
+    startBtn.textContent = "🏆 Iniciar Evaluación Final (+100 XP)";
     startBtn.addEventListener("click", () => startSimulacroHandler(materia.id));
     labelCard.appendChild(startBtn);
   }
