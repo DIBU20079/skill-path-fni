@@ -550,3 +550,35 @@ def test_evaluacion_final_escalable_y_temporizador_proporcional() -> None:
     )
     assert len(aritmetica["preguntas_examen"]) == 20
     assert len(calculo_1["preguntas_examen"]) == 9
+
+
+def test_helper_rich_math_y_css_responsivo_badges() -> None:
+    """Verifica el helper XSS-safe formatRichMathHtml/renderRichMath y wrapping responsivo de badges."""
+    root_dir = Path(__file__).resolve().parents[1]
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+    diagnostic_js = (root_dir / "static" / "js" / "diagnostic.js").read_text(
+        encoding="utf-8"
+    )
+    challenge_js = (root_dir / "static" / "js" / "challenge.js").read_text(
+        encoding="utf-8"
+    )
+    modals_css = (root_dir / "static" / "css" / "modals.css").read_text(encoding="utf-8")
+    base_css = (root_dir / "static" / "css" / "base.css").read_text(encoding="utf-8")
+
+    # Helper compartido en state.js
+    assert "export function formatRichMathHtml(" in state_js
+    assert "export function renderRichMath(" in state_js
+    assert "escapeHtml(rawText" in state_js
+    assert "@@MATHBLOCK_" in state_js
+
+    # Integrado en diagnostic.js y challenge.js
+    assert "formatRichMathHtml" in diagnostic_js
+    assert "renderRichMath" in diagnostic_js
+    assert "formatRichMathHtml" in challenge_js
+
+    # Reglas responsivas para badges largos y KaTeX en móvil
+    assert "#ai-result-prereq-badge" in modals_css
+    assert "overflow-wrap: anywhere;" in modals_css
+    assert "white-space: normal;" in modals_css
+    assert ".option-label {" in base_css
+    assert ".math-prompt-box .katex" in base_css

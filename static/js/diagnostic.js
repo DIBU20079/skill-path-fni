@@ -15,6 +15,7 @@ import {
   escapeHtml,
   findMateriaById,
   findSkillGlobal,
+  formatRichMathHtml,
   getActiveMateria,
   getAllStageSkills,
   getDiagnosticAreasForStage,
@@ -24,6 +25,7 @@ import {
   launchConfetti,
   markPracticedToday,
   renderMath,
+  renderRichMath,
   renderSkillsLoadError,
   resetState,
   saveState,
@@ -621,8 +623,7 @@ function renderExamQuestion() {
   renderDiagnosticDots();
 
   if (dom["diag-question-latex"]) {
-    dom["diag-question-latex"].textContent = q.enunciado_latex || "";
-    renderMath(dom["diag-question-latex"]);
+    renderRichMath(dom["diag-question-latex"], q.enunciado_latex || "");
   }
 
   if (dom["diag-feedback-box"]) {
@@ -651,7 +652,7 @@ function renderExamQuestion() {
 
       const textSpan = document.createElement("span");
       textSpan.className = "option-label";
-      textSpan.textContent = optionText;
+      textSpan.innerHTML = formatRichMathHtml(optionText);
 
       btn.appendChild(keySpan);
       btn.appendChild(textSpan);
@@ -840,7 +841,7 @@ function evaluateCurrentExamQuestion(timedOut) {
           ? "✅ ¡Correcto! "
           : "✅ ¡Correcto! (+15 XP) "
         : "❌ Respuesta incorrecta. ";
-    feedbackBox.innerHTML = `<strong>${escapeHtml(prefix)}</strong>${escapeHtml(q.explicacion_breve || "")}`;
+    feedbackBox.innerHTML = `<strong>${escapeHtml(prefix)}</strong>${formatRichMathHtml(q.explicacion_breve || "")}`;
     renderMath(feedbackBox);
   }
 

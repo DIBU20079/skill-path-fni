@@ -318,3 +318,39 @@ def test_prioridades_catalogo_agnosticas() -> None:
     assert esenciales_encontrados > 0, (
         "Se esperaba al menos un skill con prioridad '🔥 Tema Esencial' en el catálogo."
     )
+
+
+def test_catalogo_sin_br_literal_ni_caracteres_control_latex() -> None:
+    """Verifica que ningún JSON de materias contenga <br> literal ni caracteres de control LaTeX (\b, \f, \t)."""
+    patron_br = re.compile(r"<br\s*/?>", re.IGNORECASE)
+    controles_prohibidos = ("\x08", "\x0c", "\x09", "\x0b")
+
+    def _verificar_recursivo(obj: object, ruta_archivo: str, camino: str) -> None:
+        if isinstance(obj, str):
+            assert not patron_br.search(obj), (
+                f"{ruta_archivo} contiene '<br>' literal en {camino}: {obj[:120]!r}"
+            )
+            for ctrl in controles_prohibidos:
+                assert ctrl not in obj, (
+                    f"{ruta_archivo} contiene carácter de control {ctrl!r} (posible LaTeX mal escapado) "
+                    f"en {camino}: {obj[:120]!r}"
+                )
+        elif isinstance(obj, list):
+            for idx, item in enumerate(obj):
+                _verificar_recursivo(item, ruta_archivo, f"{camino}[{idx}]")
+        elif isinstance(obj, dict):
+            for clave, valor in obj.items():
+                _verificar_recursivo(valor, ruta_archivo, f"{camino}.{clave}")
+
+    for ruta in sorted(MATERIAS_DIR.glob("*.json")):
+        data = _cargar_json(ruta)
+        _verificar_recursivo(data, ruta.name, "root")
+
+    # Confirmar distractor corregido en aritmetica.json (exam_arit_4)
+    aritmetica = _cargar_json(MATERIAS_DIR / "aritmetica.json")
+    exam_4 = next(
+        q for q in aritmetica["preguntas_examen"] if q.get("id") == "exam_arit_4"
+    )
+    assert "$144$ no, solo $126$" not in exam_4["opciones"]
+    assert "$150$" in exam_4["opciones"]
+    assert exam_4["respuesta_correcta"] == "$162$"

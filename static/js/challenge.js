@@ -18,6 +18,7 @@ import {
   dom,
   escapeHtml,
   findSkillGlobal,
+  formatRichMathHtml,
   getActiveMateria,
   getHistorialResumenes,
   getMateriaSkills,
@@ -977,7 +978,7 @@ async function handleExplainGuidedStep(stepIdx, stepCard, whyBtn) {
       paso_actual: pasoActualTexto,
       explicacion_actual: currentStep.explicacion || "",
     });
-    box.textContent = data.aclaracion || "";
+    box.innerHTML = formatRichMathHtml(data.aclaracion || "");
     renderModalMath(box);
   } catch (error) {
     box.dataset.errorState = "1";
@@ -1011,12 +1012,12 @@ function renderGuidedExample(exampleObj) {
   }
 
   if (enunEl) {
-    enunEl.textContent = exampleObj.enunciado || "";
+    enunEl.innerHTML = formatRichMathHtml(exampleObj.enunciado || "");
     renderModalMath(enunEl);
   }
 
   if (finalEl) {
-    finalEl.innerHTML = `<strong>Resultado final:</strong> ${escapeHtml(exampleObj.resultado_final || "")}`;
+    finalEl.innerHTML = `<strong>Resultado final:</strong> ${formatRichMathHtml(exampleObj.resultado_final || "")}`;
     finalEl.classList.add("d-none");
   }
 
@@ -1029,13 +1030,13 @@ function renderGuidedExample(exampleObj) {
 
       card.innerHTML = `
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
-          <span class="guided-step-title">${escapeHtml(step.titulo || `Paso ${idx + 1}`)}</span>
+          <span class="guided-step-title">${formatRichMathHtml(step.titulo || `Paso ${idx + 1}`)}</span>
           <button type="button" class="btn btn-outline-primary btn-sm btn-why-step">
             ❓ ¿Por qué pasó esto?
           </button>
         </div>
-        <div class="guided-step-expr">${escapeHtml(step.expresion || "")}</div>
-        <div class="guided-step-expl">${escapeHtml(step.explicacion || "")}</div>
+        <div class="guided-step-expr">${formatRichMathHtml(step.expresion || "")}</div>
+        <div class="guided-step-expl">${formatRichMathHtml(step.explicacion || "")}</div>
       `;
 
       const whyBtn = card.querySelector(".btn-why-step");
@@ -1113,8 +1114,9 @@ function populateLearnAndFormulas(skill) {
   const guia = skill?.guia_aprendizaje || {};
 
   if (dom["learn-idea-clave"]) {
-    dom["learn-idea-clave"].textContent =
-      guia.idea_clave || skill.tip_auxiliar || "Domina las propiedades fundamentales de este tema paso a paso.";
+    dom["learn-idea-clave"].innerHTML = formatRichMathHtml(
+      guia.idea_clave || skill.tip_auxiliar || "Domina las propiedades fundamentales de este tema paso a paso."
+    );
   }
 
   renderFormulasCardsInto(dom["learn-formulas-grid"], guia.formulas);
@@ -1132,7 +1134,7 @@ function populateLearnAndFormulas(skill) {
     dom["learn-receta-list"].innerHTML = "";
     receta.forEach((stepTxt) => {
       const li = document.createElement("li");
-      li.textContent = stepTxt;
+      li.innerHTML = formatRichMathHtml(stepTxt);
       dom["learn-receta-list"].appendChild(li);
     });
     if (dom["learn-receta-count"]) {
@@ -1147,7 +1149,7 @@ function populateLearnAndFormulas(skill) {
     dom["learn-traps-list"].innerHTML = "";
     trampas.forEach((trapTxt) => {
       const li = document.createElement("li");
-      li.textContent = trapTxt;
+      li.innerHTML = formatRichMathHtml(trapTxt);
       dom["learn-traps-list"].appendChild(li);
     });
     if (dom["learn-traps-count"]) {
@@ -1447,13 +1449,15 @@ export async function abrirRetoSuperarError(errorObj) {
       dom["step3-title"].textContent = drill.objetivo || `Refuerzo en ${temaNombre}`;
     }
     if (dom["step3-instructions"]) {
-      dom["step3-instructions"].textContent = `💡 Pista preventiva: ${drill.pista_inicial}`;
+      dom["step3-instructions"].innerHTML = formatRichMathHtml(
+        `💡 Pista preventiva: ${drill.pista_inicial}`
+      );
+      renderModalMath(dom["step3-instructions"]);
     }
     if (dom["step3-enunciado-latex"]) {
-      dom["step3-enunciado-latex"].textContent = drill.enunciado || "";
+      dom["step3-enunciado-latex"].innerHTML = formatRichMathHtml(drill.enunciado || "");
       renderModalMath(dom["step3-enunciado-latex"]);
     }
-    renderModalMath(dom["step3-instructions"]);
   } catch (_err) {
     if (
       modalSession.mode !== "error_drill" ||
@@ -1462,7 +1466,7 @@ export async function abrirRetoSuperarError(errorObj) {
       return;
     }
     const fallbackDrill = {
-      enunciado: `Plantea y resuelve paso a paso en tu cuaderno un ejercicio representativo de **${temaNombre}** verificando especialmente no cometer el error: *${detalleError}*.`,
+      enunciado: `Plantea y resuelve paso a paso en tu cuaderno un ejercicio representativo de **${temaNombre}** verificando especialmente no cometer el error: **${detalleError}**.`,
       pista_inicial: `Verifica signos, restricciones y cada paso algebraico relacionado con "${detalleError}".`,
       objetivo: `Demostrar dominio sin repetir "${detalleError}".`,
     };
@@ -1471,10 +1475,14 @@ export async function abrirRetoSuperarError(errorObj) {
       dom["step3-title"].textContent = `Refuerzo práctico: ${temaNombre}`;
     }
     if (dom["step3-instructions"]) {
-      dom["step3-instructions"].textContent = `💡 Pista preventiva: ${fallbackDrill.pista_inicial}`;
+      dom["step3-instructions"].innerHTML = formatRichMathHtml(
+        `💡 Pista preventiva: ${fallbackDrill.pista_inicial}`
+      );
+      renderModalMath(dom["step3-instructions"]);
     }
     if (dom["step3-enunciado-latex"]) {
-      dom["step3-enunciado-latex"].textContent = fallbackDrill.enunciado;
+      dom["step3-enunciado-latex"].innerHTML = formatRichMathHtml(fallbackDrill.enunciado);
+      renderModalMath(dom["step3-enunciado-latex"]);
     }
   } finally {
     modalSession.isGenerating = false;
@@ -1622,8 +1630,9 @@ function populateStep1(paso1) {
   if (!paso1) return;
   if (dom["step1-title"]) dom["step1-title"].textContent = paso1.titulo || "Concepto clave";
   if (dom["step1-question-latex"]) {
-    dom["step1-question-latex"].textContent =
-      paso1.enunciado_latex || paso1.pregunta_latex || "";
+    dom["step1-question-latex"].innerHTML = formatRichMathHtml(
+      paso1.enunciado_latex || paso1.pregunta_latex || ""
+    );
     renderModalMath(dom["step1-question-latex"]);
   }
 
@@ -1653,7 +1662,7 @@ function populateStep1(paso1) {
 
     const labelSpan = document.createElement("span");
     labelSpan.className = "option-label";
-    labelSpan.textContent = optText;
+    labelSpan.innerHTML = formatRichMathHtml(optText);
 
     btn.appendChild(keySpan);
     btn.appendChild(labelSpan);
@@ -1698,7 +1707,7 @@ export function checkStep1() {
     feedback.classList.remove("d-none", "is-success", "is-error");
     feedback.classList.add(isCorrect ? "is-success" : "is-error");
     feedback.innerHTML = isCorrect
-      ? `<strong>✅ ¡Concepto dominado!</strong> ${escapeHtml(paso1.explicacion || "")}`
+      ? `<strong>✅ ¡Concepto dominado!</strong> ${formatRichMathHtml(paso1.explicacion || "")}`
       : "<strong>❌ No exactamente.</strong> Revisa la propiedad fundamental e intenta con otra opción.";
     renderModalMath(feedback);
   }
@@ -1720,7 +1729,7 @@ function populateStep2(paso2) {
   if (!paso2) return;
   if (dom["step2-title"]) dom["step2-title"].textContent = paso2.titulo || "Práctica directa";
   if (dom["step2-enunciado-latex"]) {
-    dom["step2-enunciado-latex"].textContent = paso2.enunciado_latex || "";
+    dom["step2-enunciado-latex"].innerHTML = formatRichMathHtml(paso2.enunciado_latex || "");
     renderModalMath(dom["step2-enunciado-latex"]);
   }
   if (dom["step2-answer-input"]) {
@@ -1728,7 +1737,8 @@ function populateStep2(paso2) {
     dom["step2-answer-input"].disabled = false;
   }
   if (dom["step2-hint-text"]) {
-    dom["step2-hint-text"].textContent = paso2.pista || "";
+    dom["step2-hint-text"].innerHTML = formatRichMathHtml(paso2.pista || "");
+    renderModalMath(dom["step2-hint-text"]);
   }
   dom["step2-hint-box"]?.classList.add("d-none");
   if (dom["step2-feedback"]) {
@@ -1798,11 +1808,11 @@ function populateStep3(paso3) {
     renderModalMath(dom["step3-title"]);
   }
   if (dom["step3-instructions"]) {
-    dom["step3-instructions"].textContent = paso3.instrucciones || "";
+    dom["step3-instructions"].innerHTML = formatRichMathHtml(paso3.instrucciones || "");
     renderModalMath(dom["step3-instructions"]);
   }
   if (dom["step3-enunciado-latex"]) {
-    dom["step3-enunciado-latex"].textContent = paso3.enunciado_latex || "";
+    dom["step3-enunciado-latex"].innerHTML = formatRichMathHtml(paso3.enunciado_latex || "");
     renderModalMath(dom["step3-enunciado-latex"]);
   }
 
@@ -1898,18 +1908,18 @@ export async function handleShowAnalogousExample() {
     modalSession.analogousExample = example;
 
     if (dom["analogous-enunciado"]) {
-      dom["analogous-enunciado"].textContent = example.enunciado || "";
+      dom["analogous-enunciado"].innerHTML = formatRichMathHtml(example.enunciado || "");
     }
     if (dom["analogous-pasos-list"]) {
       dom["analogous-pasos-list"].innerHTML = "";
       (example.pasos || []).forEach((stepText) => {
         const li = document.createElement("li");
-        li.textContent = stepText;
+        li.innerHTML = formatRichMathHtml(stepText);
         dom["analogous-pasos-list"].appendChild(li);
       });
     }
     if (dom["analogous-conclusion"]) {
-      dom["analogous-conclusion"].textContent = example.conclusion || "";
+      dom["analogous-conclusion"].innerHTML = formatRichMathHtml(example.conclusion || "");
     }
 
     dom["analogous-example-body"]?.classList.remove("d-none");
@@ -2414,7 +2424,7 @@ function processAuditResponse(data) {
   const blockProgreso = dom["ai-block-progreso"];
   if (blockProgreso && dom["ai-res-progreso"]) {
     if (progreso) {
-      dom["ai-res-progreso"].textContent = progreso;
+      dom["ai-res-progreso"].innerHTML = formatRichMathHtml(progreso);
       blockProgreso.classList.remove("d-none");
     } else {
       dom["ai-res-progreso"].textContent = "";
@@ -2423,16 +2433,16 @@ function processAuditResponse(data) {
   }
 
   if (dom["ai-res-ubicacion"]) {
-    dom["ai-res-ubicacion"].textContent = data.ubicacion_error || "";
+    dom["ai-res-ubicacion"].innerHTML = formatRichMathHtml(data.ubicacion_error || "");
   }
   if (dom["ai-res-explicacion"]) {
-    dom["ai-res-explicacion"].textContent = data.explicacion_error || "";
+    dom["ai-res-explicacion"].innerHTML = formatRichMathHtml(data.explicacion_error || "");
   }
   if (dom["ai-res-pista"]) {
-    dom["ai-res-pista"].textContent = data.pista_socratica || "-";
+    dom["ai-res-pista"].innerHTML = formatRichMathHtml(data.pista_socratica || "-");
   }
   if (dom["ai-res-tip"]) {
-    dom["ai-res-tip"].textContent = ctx.tipAuxiliar || "-";
+    dom["ai-res-tip"].innerHTML = formatRichMathHtml(ctx.tipAuxiliar || "-");
   }
   if (dom["ai-res-baul-text"]) {
     dom["ai-res-baul-text"].textContent = data.resumen_baul || "";
