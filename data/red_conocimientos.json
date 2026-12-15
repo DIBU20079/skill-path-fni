@@ -76,7 +76,7 @@
     },
     {
       "id": "algebra_base",
-      "nombre": "Álgebra de Supervivencia",
+      "nombre": "Álgebra I: Expresiones y Factorización",
       "codigo": "NIV-0 · ALG",
       "nivel": 0,
       "etapa": "pre_u",
@@ -84,7 +84,7 @@
       "grupo_id": "algebra",
       "orden_en_grupo": 1,
       "archivo": "algebra_base.json",
-      "descripcion": "Fundamentos operativos reales para sobrevivir a Cálculo I y Física I sin errores de signo, factorización o despeje."
+      "descripcion": "Expresiones algebraicas, exponentes y radicales, polinomios, regla de Ruffini, productos notables, factorización completa y fracciones algebraicas."
     },
     {
       "id": "trigonometria",
@@ -216,13 +216,13 @@
       "temas_clave": [
         {
           "materia_id": "algebra_base",
-          "nodo_id": "alg_03_factorizacion_notables",
-          "nombre": "Factorización y Productos Notables (Fórmulas Inversas)"
+          "nodo_id": "alg1_factor_trinomios",
+          "nombre": "Factorización de Trinomios"
         },
         {
           "materia_id": "algebra_base",
-          "nodo_id": "alg_05_despejes_formulas",
-          "nombre": "Despeje de Fórmulas Físicas y Variables Restringidas"
+          "nodo_id": "alg1_productos_cuadraticos",
+          "nombre": "Productos Notables Cuadráticos"
         }
       ]
     },
@@ -236,18 +236,18 @@
       "temas_clave": [
         {
           "materia_id": "algebra_base",
-          "nodo_id": "alg_01_potencias_raices",
-          "nombre": "Leyes de Exponentes, Potencias Negativas y Radicales"
+          "nodo_id": "alg1_leyes_exponentes",
+          "nombre": "Leyes de Exponentes Enteros"
         },
         {
           "materia_id": "algebra_base",
-          "nodo_id": "alg_04_fracciones_racionalizacion",
-          "nombre": "Fracciones Complejas, Cancelación Válida y Racionalización"
+          "nodo_id": "alg1_radicales_algebraicos",
+          "nombre": "Radicales Algebraicos y Racionalización"
         },
         {
           "materia_id": "algebra_base",
-          "nodo_id": "alg_06_inecuaciones_validez",
-          "nombre": "Valor Absoluto, Inecuaciones y Conjuntos de Validez"
+          "nodo_id": "alg1_frac_simplificacion",
+          "nombre": "Dominio y Simplificación de Fracciones"
         }
       ]
     },
@@ -261,13 +261,13 @@
       "temas_clave": [
         {
           "materia_id": "algebra_base",
-          "nodo_id": "alg_02_signos_jerarquia",
-          "nombre": "Jerarquía de Operaciones, Signos y Radicales Anidados"
+          "nodo_id": "alg1_terminos_semejantes",
+          "nombre": "Términos Semejantes y Signos de Agrupación"
         },
         {
           "materia_id": "algebra_base",
-          "nodo_id": "alg_05_despejes_formulas",
-          "nombre": "Despeje de Fórmulas Físicas y Variables Restringidas"
+          "nodo_id": "alg1_radicales_algebraicos",
+          "nombre": "Radicales Algebraicos y Racionalización"
         }
       ]
     },
