@@ -135,6 +135,18 @@
       "descripcion": "Plano cartesiano, línea recta, circunferencia, parábola, elipse, hipérbola y clasificación de cónicas."
     },
     {
+      "id": "precalculo_funciones",
+      "nombre": "Funciones y Precálculo",
+      "codigo": "NIV-1 · PREC",
+      "nivel": 1,
+      "etapa": "pre_u",
+      "area": "matematicas",
+      "grupo_id": "calculo",
+      "orden_en_grupo": 1,
+      "archivo": "precalculo_funciones.json",
+      "descripcion": "Funciones, dominio analítico, transformaciones gráficas, composición e inversa, modelado, exponenciales, logaritmos, modelos periódicos, progresiones y binomio de Newton."
+    },
+    {
       "id": "calculo_1",
       "nombre": "Cálculo I",
       "codigo": "NIV-1 · CAL",
@@ -142,7 +154,7 @@
       "etapa": "facultad",
       "area": "matematicas",
       "grupo_id": "calculo",
-      "orden_en_grupo": 1,
+      "orden_en_grupo": 2,
       "archivo": "calculo_1.json",
       "descripcion": "Domina Cálculo I por Unidades: inecuaciones, dominios, límites, derivación, optimización e integrales."
     },
@@ -532,6 +544,96 @@
           "materia_id": "geometria_analitica",
           "nodo_id": "geoa_parabola_aplicaciones",
           "nombre": "Construcción y Aplicaciones de la Parábola"
+        }
+      ]
+    },
+    {
+      "id": "conn_alg2_prec",
+      "origen": "algebra_ecuaciones",
+      "destino": "precalculo_funciones",
+      "tipo": "prerrequisito",
+      "etiqueta": "Despejes, ecuaciones e inecuaciones para funciones",
+      "descripcion": "Determinar dominios con restricciones reales, hallar funciones inversas y resolver ecuaciones exponenciales o logarítmicas se apoya directamente en despejes, factorización e inecuaciones por tabla de signos.",
+      "temas_clave": [
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_despeje_formulas",
+          "nombre": "Ecuaciones Literales y Despeje de Fórmulas"
+        },
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_inecuaciones_cuadraticas",
+          "nombre": "Inecuaciones Cuadráticas y Tabla de Signos"
+        },
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_inecuaciones_racionales_abs",
+          "nombre": "Inecuaciones Racionales y Valor Absoluto"
+        }
+      ]
+    },
+    {
+      "id": "conn_trig_prec",
+      "origen": "trigonometria",
+      "destino": "precalculo_funciones",
+      "tipo": "prerrequisito",
+      "etiqueta": "Gráficas senoidales y periodo para modelos periódicos",
+      "descripcion": "El modelado de fenómenos periódicos con amplitud, frecuencia, periodo y desfase extiende directamente las gráficas de seno y coseno.",
+      "temas_clave": [
+        {
+          "materia_id": "trigonometria",
+          "nodo_id": "trig_graficas_sen_cos",
+          "nombre": "Gráficas de Seno y Coseno"
+        },
+        {
+          "materia_id": "trigonometria",
+          "nodo_id": "trig_circulo_unitario",
+          "nombre": "Círculo Unitario y Ángulos de Referencia"
+        }
+      ]
+    },
+    {
+      "id": "conn_geo_prec",
+      "origen": "geometria_analitica",
+      "destino": "precalculo_funciones",
+      "tipo": "prerrequisito",
+      "etiqueta": "Plano cartesiano, simetrías y distancia en modelado",
+      "descripcion": "La lectura de gráficas, simetrías respecto a ejes o al origen, transformaciones en el plano y el modelado de distancias usan las herramientas del plano cartesiano.",
+      "temas_clave": [
+        {
+          "materia_id": "geometria_analitica",
+          "nodo_id": "geoa_plano_distancia",
+          "nombre": "Plano Cartesiano y Distancia entre Puntos"
+        },
+        {
+          "materia_id": "geometria_analitica",
+          "nodo_id": "geoa_pendiente_ecuaciones",
+          "nombre": "Pendiente y Formas de la Recta"
+        }
+      ]
+    },
+    {
+      "id": "conn_prec_cal1",
+      "origen": "precalculo_funciones",
+      "destino": "calculo_1",
+      "tipo": "prerrequisito",
+      "etiqueta": "Funciones, cociente incremental, asíntotas y modelado",
+      "descripcion": "Los límites, asíntotas, regla de la cadena por composición, derivadas exponenciales/logarítmicas y optimización de Cálculo I parten directamente de Funciones y Precálculo.",
+      "temas_clave": [
+        {
+          "materia_id": "precalculo_funciones",
+          "nodo_id": "prec_funcion_evaluacion",
+          "nombre": "Concepto de Función y Evaluación Simbólica"
+        },
+        {
+          "materia_id": "precalculo_funciones",
+          "nodo_id": "prec_operaciones_composicion",
+          "nombre": "Álgebra y Composición de Funciones"
+        },
+        {
+          "materia_id": "precalculo_funciones",
+          "nodo_id": "prec_modelado_funcional",
+          "nombre": "Modelado Funcional en Una Variable"
         }
       ]
     },

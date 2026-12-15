@@ -407,7 +407,8 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         "geometria_plana": ("geometria_trigonometria", 1),
         "trigonometria": ("geometria_trigonometria", 2),
         "geometria_analitica": ("geometria_trigonometria", 3),
-        "calculo_1": ("calculo", 1),
+        "precalculo_funciones": ("calculo", 1),
+        "calculo_1": ("calculo", 2),
         "fisica_1": ("fisica", 1),
     }
 
