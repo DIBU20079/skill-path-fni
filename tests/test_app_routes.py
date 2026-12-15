@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -499,3 +500,53 @@ def test_vocabulario_agnostico_frontend_y_limpieza_heredada() -> None:
     # Conserva limpieza heredada en state.js
     assert "delete cleanState.nota_parcial;" in state_js
     assert "delete cleanState.notas_parciales;" in state_js
+
+
+def test_evaluacion_final_escalable_y_temporizador_proporcional() -> None:
+    """Verifica selección balanceada (hasta 20), temporizador proporcional (300..1500s) y copy de Evaluación Final."""
+    root_dir = Path(__file__).resolve().parents[1]
+    diagnostic_js = (root_dir / "static" / "js" / "diagnostic.js").read_text(
+        encoding="utf-8"
+    )
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(
+        encoding="utf-8"
+    )
+
+    # Constantes y funciones de Evaluación Final escalable
+    assert "const SIMULACRO_MAX_QUESTIONS = 20;" in diagnostic_js
+    assert "const SIMULACRO_SECONDS_PER_QUESTION = 60;" in diagnostic_js
+    assert "const SIMULACRO_MIN_DURATION_SECONDS = 300;" in diagnostic_js
+    assert "const SIMULACRO_MAX_DURATION_SECONDS = 1500;" in diagnostic_js
+    assert "export function computeSimulacroDurationSeconds(" in diagnostic_js
+    assert "export function buildSimulacroQuestionsForMateria(" in diagnostic_js
+    assert "const SIMULACRO_DURATION_SECONDS = 300;" not in diagnostic_js
+    assert "picked.slice(0, Math.min(5" not in diagnostic_js
+    assert "if (picked.length >= 5) return;" not in diagnostic_js
+
+    # Copy actualizado en resultados y preservación de claves persistidas
+    assert "🏆 ¡EVALUACIÓN FINAL APROBADA!" in diagnostic_js
+    assert "📝 EVALUACIÓN FINAL COMPLETADA" in diagnostic_js
+    assert "¡Evaluación Final Aprobada!" in diagnostic_js
+    assert "Temas de la Evaluación Final" in diagnostic_js
+    assert "Tema acertado en la evaluación" in diagnostic_js
+    assert "¡SIMULACRO APROBADO!" not in diagnostic_js
+    assert "SIMULACRO FINALIZADO" not in diagnostic_js
+    assert "¡Simulacro Aprobado!" not in diagnostic_js
+    assert "Temas del Simulacro" not in diagnostic_js
+    assert "Tema acertado en el simulacro" not in diagnostic_js
+    assert "state.simulacros_mejor_nota" in diagnostic_js
+    assert '"simulacros_aprobados"' in diagnostic_js
+
+    # Tarjeta del nodo final en Camino refleja conteo dinámico y copy actualizado
+    assert "4-5 preguntas · 05:00 min" not in skilltree_js
+    assert "🏆 Iniciar Evaluación Final (+100 XP)" in skilltree_js
+
+    # Confirmar bancos de preguntas clave para cálculo de duración
+    aritmetica = json.loads(
+        (root_dir / "data" / "materias" / "aritmetica.json").read_text(encoding="utf-8")
+    )
+    calculo_1 = json.loads(
+        (root_dir / "data" / "materias" / "calculo_1.json").read_text(encoding="utf-8")
+    )
+    assert len(aritmetica["preguntas_examen"]) == 20
+    assert len(calculo_1["preguntas_examen"]) == 9

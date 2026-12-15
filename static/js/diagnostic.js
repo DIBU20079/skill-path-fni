@@ -2,7 +2,7 @@
  * Motor de Examen Reutilizable:
  * - Modo 1 ("placement"): Examen de Ubicación por materia (4-6 preguntas de básico a avanzado).
  * - Modo 2 ("skip"): Examen de Salto de Nivel ("⚡ Saltar aquí", 3-4 preguntas de nodos anteriores, aprueba con >= 75%).
- * - Modo 3 ("simulacro"): Evaluación Final con temporizador global (05:00) y nota sobre 100 (>= 51 aprueba).
+ * - Modo 3 ("simulacro"): Evaluación Final escalable (hasta 20 preguntas balanceadas por unidad, 60s/pregunta entre 05:00 y 25:00) y nota sobre 100 (>= 51 aprueba).
  */
 
 import { fetchSkillsDB } from "./api.js";
@@ -33,7 +33,19 @@ import {
   updateTopbar,
 } from "./state.js";
 
-const SIMULACRO_DURATION_SECONDS = 300;
+const SIMULACRO_MAX_QUESTIONS = 20;
+const SIMULACRO_SECONDS_PER_QUESTION = 60;
+const SIMULACRO_MIN_DURATION_SECONDS = 300;
+const SIMULACRO_MAX_DURATION_SECONDS = 1500;
+
+export function computeSimulacroDurationSeconds(questionCount) {
+  const count = Math.max(0, Number(questionCount) || 0);
+  const raw = count * SIMULACRO_SECONDS_PER_QUESTION;
+  return Math.max(
+    SIMULACRO_MIN_DURATION_SECONDS,
+    Math.min(SIMULACRO_MAX_DURATION_SECONDS, raw)
+  );
+}
 
 const examSession = {
   mode: "placement", // "placement" | "skip" | "simulacro"
@@ -425,10 +437,10 @@ function shuffleArray(list) {
   return arr;
 }
 
-function buildSimulacroQuestionsForMateria(materia) {
+export function buildSimulacroQuestionsForMateria(materia) {
   const skills = getMateriaSkills(materia);
   const bank = Array.isArray(materia?.preguntas_examen) ? materia.preguntas_examen : [];
-  const candidates = [];
+  const sourcePool = [];
   const seenPrompts = new Set();
 
   bank.forEach((q, idx) => {
@@ -438,12 +450,12 @@ function buildSimulacroQuestionsForMateria(materia) {
     const linkedSkill =
       skills.find((s) => s.id === q.skill_id) ||
       skills[Math.min(idx, Math.max(0, skills.length - 1))];
-    candidates.push({
+    sourcePool.push({
       id: q.id || `sim_bank_${materia.id}_${idx + 1}`,
       skill_id: q.skill_id || linkedSkill?.id || "",
       tema: q.tema || linkedSkill?.nombre || materia.nombre,
       area: q.area || linkedSkill?.area || materia.nombre,
-      tiempo_segundos: SIMULACRO_DURATION_SECONDS,
+      tiempo_segundos: SIMULACRO_MIN_DURATION_SECONDS,
       enunciado_latex: prompt,
       opciones: Array.isArray(q.opciones) ? q.opciones : [],
       respuesta_correcta: q.respuesta_correcta || "",
@@ -451,45 +463,82 @@ function buildSimulacroQuestionsForMateria(materia) {
     });
   });
 
-  skills.forEach((s) => {
-    const p1 = s.paso1_concepto || {};
-    const prompt = String(p1.enunciado_latex || p1.pregunta_latex || "").trim();
-    if (!prompt || seenPrompts.has(prompt)) return;
-    seenPrompts.add(prompt);
-    candidates.push({
-      id: `sim_p1_${s.id}`,
-      skill_id: s.id,
-      tema: s.nombre,
-      area: s.area || materia.nombre,
-      tiempo_segundos: SIMULACRO_DURATION_SECONDS,
-      enunciado_latex: prompt,
-      opciones: Array.isArray(p1.opciones) ? p1.opciones : [],
-      respuesta_correcta: p1.respuesta_correcta || "",
-      explicacion_breve: p1.explicacion || "",
+  if (sourcePool.length === 0) {
+    skills.forEach((s) => {
+      const p1 = s.paso1_concepto || {};
+      const prompt = String(p1.enunciado_latex || p1.pregunta_latex || "").trim();
+      if (!prompt || seenPrompts.has(prompt)) return;
+      seenPrompts.add(prompt);
+      sourcePool.push({
+        id: `sim_p1_${s.id}`,
+        skill_id: s.id,
+        tema: s.nombre,
+        area: s.area || materia.nombre,
+        tiempo_segundos: SIMULACRO_MIN_DURATION_SECONDS,
+        enunciado_latex: prompt,
+        opciones: Array.isArray(p1.opciones) ? p1.opciones : [],
+        respuesta_correcta: p1.respuesta_correcta || "",
+        explicacion_breve: p1.explicacion || "",
+      });
+    });
+  }
+
+  // Agrupar preguntas por unidad (usando materia.unidades[].nodos_ids) con bucket de respaldo
+  const unidades = getMateriaUnidades(materia);
+  const skillToUnitId = new Map();
+  const unitBuckets = new Map();
+  unidades.forEach((u, uIdx) => {
+    const unitKey = String(u?.id || `unit_${uIdx + 1}`);
+    if (!unitBuckets.has(unitKey)) unitBuckets.set(unitKey, []);
+    (Array.isArray(u?.nodos_ids) ? u.nodos_ids : []).forEach((nodeId) => {
+      if (nodeId) skillToUnitId.set(String(nodeId), unitKey);
     });
   });
+  const fallbackBucketKey = "__otras__";
+  unitBuckets.set(fallbackBucketKey, []);
 
-  // Priorizar variedad de temas mezclando candidatos
-  const picked = [];
-  const usedSkills = new Set();
-  const shuffled = shuffleArray(candidates);
-
-  shuffled.forEach((q) => {
-    if (picked.length >= 5) return;
-    if (q.skill_id && !usedSkills.has(q.skill_id)) {
-      usedSkills.add(q.skill_id);
-      picked.push(q);
-    }
+  sourcePool.forEach((q) => {
+    const unitKey = skillToUnitId.get(String(q.skill_id || "")) || fallbackBucketKey;
+    if (!unitBuckets.has(unitKey)) unitBuckets.set(unitKey, []);
+    unitBuckets.get(unitKey).push(q);
   });
 
-  shuffled.forEach((q) => {
-    if (picked.length >= 5) return;
-    if (!picked.some((item) => item.id === q.id)) {
-      picked.push(q);
-    }
-  });
+  let selected = [];
+  if (sourcePool.length <= SIMULACRO_MAX_QUESTIONS) {
+    selected = shuffleArray(sourcePool);
+  } else {
+    const activeBuckets = shuffleArray(
+      Array.from(unitBuckets.values())
+        .filter((bucket) => bucket.length > 0)
+        .map((bucket) => shuffleArray(bucket))
+    );
+    const seenIds = new Set();
+    let round = 0;
 
-  return picked.slice(0, Math.min(5, Math.max(4, picked.length)));
+    while (selected.length < SIMULACRO_MAX_QUESTIONS) {
+      let addedInRound = false;
+      for (let b = 0; b < activeBuckets.length; b += 1) {
+        if (selected.length >= SIMULACRO_MAX_QUESTIONS) break;
+        const candidate = activeBuckets[b][round];
+        if (!candidate) continue;
+        if (!seenIds.has(candidate.id)) {
+          seenIds.add(candidate.id);
+          selected.push(candidate);
+          addedInRound = true;
+        }
+      }
+      if (!addedInRound) break;
+      round += 1;
+    }
+
+    selected = shuffleArray(selected);
+  }
+
+  const totalDurationSeconds = computeSimulacroDurationSeconds(selected.length);
+  return selected.map((q) => ({
+    ...q,
+    tiempo_segundos: totalDurationSeconds,
+  }));
 }
 
 export async function startSimulacroExam(materiaId = state.materia_activa) {
@@ -507,6 +556,8 @@ export async function startSimulacroExam(materiaId = state.materia_activa) {
   const { materia, stageKey } = found;
   const questions = buildSimulacroQuestionsForMateria(materia);
   if (questions.length === 0) return;
+
+  const totalDurationSeconds = computeSimulacroDurationSeconds(questions.length);
 
   stopDiagnosticTimer();
   state.etapa = stageKey;
@@ -526,8 +577,8 @@ export async function startSimulacroExam(materiaId = state.materia_activa) {
     confirmed: false,
     answers: [],
     timerId: null,
-    secondsLeft: SIMULACRO_DURATION_SECONDS,
-    totalSeconds: SIMULACRO_DURATION_SECONDS,
+    secondsLeft: totalDurationSeconds,
+    totalSeconds: totalDurationSeconds,
     isGlobalTimer: true,
   });
 
@@ -548,7 +599,7 @@ export async function startSimulacroExam(materiaId = state.materia_activa) {
   updateGreetingUI();
   updateTopbar();
   showView("diagnostic");
-  startGlobalSimulacroTimer(SIMULACRO_DURATION_SECONDS);
+  startGlobalSimulacroTimer(totalDurationSeconds);
   renderExamQuestion();
 }
 
@@ -662,11 +713,18 @@ function startQuestionTimer(seconds) {
   }, 1000);
 }
 
-function startGlobalSimulacroTimer(totalSeconds = SIMULACRO_DURATION_SECONDS) {
+function startGlobalSimulacroTimer(totalSeconds = SIMULACRO_MIN_DURATION_SECONDS) {
   stopDiagnosticTimer();
+  const safeTotal = Math.max(
+    SIMULACRO_MIN_DURATION_SECONDS,
+    Math.min(
+      SIMULACRO_MAX_DURATION_SECONDS,
+      Math.floor(Number(totalSeconds) || SIMULACRO_MIN_DURATION_SECONDS)
+    )
+  );
   examSession.isGlobalTimer = true;
-  examSession.totalSeconds = totalSeconds;
-  examSession.secondsLeft = totalSeconds;
+  examSession.totalSeconds = safeTotal;
+  examSession.secondsLeft = safeTotal;
   updateTimerUI();
 
   examSession.timerId = window.setInterval(() => {
@@ -1144,12 +1202,12 @@ function renderSimulacroResults({
 
   if (dom["diag-result-pill"]) {
     dom["diag-result-pill"].textContent = passed
-      ? `🏆 ¡SIMULACRO APROBADO! · ${materia.nombre.toUpperCase()}`
-      : `📝 SIMULACRO FINALIZADO · ${materia.nombre.toUpperCase()}`;
+      ? `🏆 ¡EVALUACIÓN FINAL APROBADA! · ${materia.nombre.toUpperCase()}`
+      : `📝 EVALUACIÓN FINAL COMPLETADA · ${materia.nombre.toUpperCase()}`;
   }
   if (dom["diag-result-title"]) {
     dom["diag-result-title"].textContent = passed
-      ? "¡Simulacro Aprobado!"
+      ? "¡Evaluación Final Aprobada!"
       : "Sigue reforzando estos temas";
   }
   if (dom["diag-overall-score"]) {
@@ -1159,7 +1217,7 @@ function renderSimulacroResults({
       `${score100} / 100 (${correctCount}/${totalCount} aciertos${xpNote})${timeNote}`;
   }
   if (dom["diag-breakdown-heading"]) {
-    dom["diag-breakdown-heading"].textContent = "Temas del Simulacro";
+    dom["diag-breakdown-heading"].textContent = "Temas de la Evaluación Final";
   }
 
   dom["diag-radar-col"]?.classList.remove("d-none");
@@ -1184,7 +1242,7 @@ function renderSimulacroResults({
         <div>
           <div class="fw-bold small">Pregunta #${idx + 1}: ${escapeHtml(ans.tema || materia.nombre)}</div>
           <div class="text-secondary" style="font-size: 0.75rem;">${
-            ans.isCorrect ? "Tema acertado en el simulacro" : "Conviene repasar este nodo"
+            ans.isCorrect ? "Tema acertado en la evaluación" : "Conviene repasar este nodo"
           }</div>
         </div>
         <span class="badge rounded-pill ${ans.isCorrect ? "text-bg-success" : "text-bg-danger"}">
