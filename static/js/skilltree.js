@@ -297,7 +297,7 @@ function renderSubjectOnboardingCard(materia, skills) {
     dom["onboarding-topics-preview"].innerHTML = skills
       .map(
         (s) =>
-          `<span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">#${escapeHtml(s.ranking_criticidad)} ${escapeHtml(s.nombre)}</span>`
+          `<span class="onboarding-topic-chip">#${escapeHtml(s.ranking_criticidad)} ${escapeHtml(s.nombre)}</span>`
       )
       .join("");
   }
@@ -734,47 +734,66 @@ function renderMateriasGroupsOverview(container, activeGroups) {
 function renderMateriaGroupDetail(container, group) {
   const { totalNodes, doneNodes, pct } = computeGroupProgress(group);
   const routeCount = group.materias.length;
-  const routeLabel = routeCount === 1 ? "1 ruta disponible" : `${routeCount} rutas disponibles`;
+  const routeLabel = routeCount === 1 ? "1 ruta" : `${routeCount} rutas`;
   const iconColorClass = getSubjectIconClass(group.color);
-  const accentClass = getGroupAccentClass(group.color);
 
-  const headerCard = document.createElement("div");
-  headerCard.className = `duo-card subject-group-detail-header ${accentClass} p-3 p-sm-4`;
-  headerCard.innerHTML = `
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  const detailWrap = document.createElement("div");
+  detailWrap.className = "subject-group-detail-view";
+
+  const headerSection = document.createElement("header");
+  headerSection.className = "subject-group-detail-header";
+  headerSection.innerHTML = `
+    <div class="subject-group-detail-topbar">
       <button type="button" id="btn-materias-group-back" class="btn btn-duo btn-duo-outline-secondary btn-sm btn-group-back">
         <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Volver a materias
       </button>
-      <span class="badge rounded-pill text-bg-light border text-secondary">${escapeHtml(routeLabel)}</span>
+      <span class="subject-group-route-counter">${escapeHtml(routeLabel)}</span>
     </div>
 
-    <div class="d-flex align-items-start gap-3 mb-3 min-w-0">
-      <span class="subject-icon-box ${iconColorClass}">
-        <i class="bi ${escapeHtml(group.icono || "bi-journals")}" aria-hidden="true"></i>
-      </span>
-      <div class="min-w-0 flex-grow-1">
-        <h3 class="h4 fw-black mb-1">${escapeHtml(group.nombre)}</h3>
-        <p class="small text-secondary mb-0">${escapeHtml(group.descripcion || "")}</p>
+    <div class="subject-group-context-panel">
+      <div class="d-flex align-items-start gap-3 min-w-0">
+        <span class="subject-icon-box subject-icon-box-sm ${iconColorClass}">
+          <i class="bi ${escapeHtml(group.icono || "bi-journals")}" aria-hidden="true"></i>
+        </span>
+        <div class="min-w-0 flex-grow-1">
+          <h3 class="subject-group-context-title">${escapeHtml(group.nombre)}</h3>
+          <p class="subject-group-context-desc">${escapeHtml(group.descripcion || "")}</p>
+        </div>
       </div>
-    </div>
 
-    <div>
-      <div class="d-flex justify-content-between align-items-center small fw-bold mb-1 gap-2">
-        <span class="text-secondary">Progreso del área · ${doneNodes}/${totalNodes} temas</span>
-        <span class="text-success flex-shrink-0">${pct}%</span>
-      </div>
-      <div class="duo-progress-track duo-progress-track-slim">
-        <div class="duo-progress-fill" style="width: ${pct}%;"></div>
+      <div class="subject-group-context-progress">
+        <div class="d-flex justify-content-between align-items-center small fw-bold mb-1 gap-2">
+          <span class="text-secondary">Progreso del área · ${doneNodes}/${totalNodes} temas</span>
+          <span class="text-success flex-shrink-0">${pct}%</span>
+        </div>
+        <div class="duo-progress-track duo-progress-track-slim">
+          <div class="duo-progress-fill subject-group-progress-fill"></div>
+        </div>
       </div>
     </div>
   `;
 
-  headerCard.querySelector("#btn-materias-group-back")?.addEventListener("click", () => {
+  const progressFill = headerSection.querySelector(".subject-group-progress-fill");
+  if (progressFill) {
+    progressFill.style.width = `${pct}%`;
+  }
+
+  headerSection.querySelector("#btn-materias-group-back")?.addEventListener("click", () => {
     appContext.selectedMateriaGroupId = null;
     renderMateriasSection();
   });
 
-  container.appendChild(headerCard);
+  detailWrap.appendChild(headerSection);
+
+  const divider = document.createElement("div");
+  divider.className = "subject-group-routes-divider";
+  divider.innerHTML = `
+    <span class="subject-group-routes-label">
+      <i class="bi bi-signpost-split me-1" aria-hidden="true"></i>ELIGE TU RUTA
+    </span>
+    <span class="subject-group-routes-line" aria-hidden="true"></span>
+  `;
+  detailWrap.appendChild(divider);
 
   const row = document.createElement("div");
   row.className = "row g-3 g-md-4";
@@ -851,7 +870,8 @@ function renderMateriaGroupDetail(container, group) {
     row.appendChild(col);
   });
 
-  container.appendChild(row);
+  detailWrap.appendChild(row);
+  container.appendChild(detailWrap);
 }
 
 export function renderMateriasSection() {
