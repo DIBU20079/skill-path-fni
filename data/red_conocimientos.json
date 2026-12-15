@@ -1,6 +1,16 @@
 {
   "materias": [
     {
+      "id": "aritmetica_inicial",
+      "nombre": "Aritmética Inicial",
+      "codigo": "NIV-0 · AINI",
+      "nivel": 0,
+      "etapa": "pre_u",
+      "area": "matematicas",
+      "archivo": "aritmetica_inicial.json",
+      "descripcion": "Primeros pasos con los números naturales: contar, sumar, restar, multiplicar, repartir, primeras fracciones y decimales cotidianos."
+    },
+    {
       "id": "aritmetica",
       "nombre": "Aritmética",
       "codigo": "NIV-0 · ARI",
@@ -62,6 +72,31 @@
     }
   ],
   "conexiones": [
+    {
+      "id": "conn_aini_arit",
+      "origen": "aritmetica_inicial",
+      "destino": "aritmetica",
+      "tipo": "prerrequisito",
+      "etiqueta": "Operaciones básicas, orden, fracciones y decimales",
+      "descripcion": "Dominar las cuatro operaciones con naturales, el orden básico con paréntesis, fracciones visuales y decimales cotidianos prepara el salto a enteros, divisibilidad y fracciones complejas.",
+      "temas_clave": [
+        {
+          "materia_id": "aritmetica_inicial",
+          "nodo_id": "aini_orden_basico",
+          "nombre": "Orden Básico de Operaciones"
+        },
+        {
+          "materia_id": "aritmetica_inicial",
+          "nodo_id": "aini_fracciones_mismo_den",
+          "nombre": "Fracciones con Mismo Denominador"
+        },
+        {
+          "materia_id": "aritmetica_inicial",
+          "nodo_id": "aini_decimales_cotidianos",
+          "nombre": "Decimales Cotidianos y Punto Decimal"
+        }
+      ]
+    },
     {
       "id": "conn_arit_alg",
       "origen": "aritmetica",
