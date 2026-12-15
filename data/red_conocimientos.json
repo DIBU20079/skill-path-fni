@@ -159,6 +159,18 @@
       "descripcion": "Límites, continuidad, reglas y técnicas de derivación, regla de L'Hôpital, análisis de curvas, razones de cambio, optimización y diferenciales."
     },
     {
+      "id": "calculo_integral",
+      "nombre": "Cálculo Integral",
+      "codigo": "NIV-2 · CALI",
+      "nivel": 2,
+      "etapa": "facultad",
+      "area": "matematicas",
+      "grupo_id": "calculo",
+      "orden_en_grupo": 3,
+      "archivo": "calculo_integral.json",
+      "descripcion": "Antiderivadas, sustitución, integración por partes, potencias y sustitución trigonométrica, fracciones parciales, Teorema Fundamental del Cálculo, áreas, volúmenes e integrales impropias."
+    },
+    {
       "id": "fisica_1",
       "nombre": "Física I",
       "codigo": "NIV-1 · FIS",
@@ -634,6 +646,31 @@
           "materia_id": "precalculo_funciones",
           "nodo_id": "prec_modelado_funcional",
           "nombre": "Modelado Funcional en Una Variable"
+        }
+      ]
+    },
+    {
+      "id": "conn_cal1_cali",
+      "origen": "calculo_1",
+      "destino": "calculo_integral",
+      "tipo": "prerrequisito",
+      "etiqueta": "Derivación, regla de la cadena y límites para integrar",
+      "descripcion": "La sustitución u-du revierte la regla de la cadena, el Teorema Fundamental del Cálculo conecta derivadas e integrales y las integrales impropias dependen de límites al infinito y laterales.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_1",
+          "nodo_id": "calcd_limites_trig_infinito",
+          "nombre": "Límites Trigonométricos y al Infinito"
+        },
+        {
+          "materia_id": "calculo_1",
+          "nodo_id": "calcd_derivadas_trascendentes",
+          "nombre": "Derivadas Trigonométricas, Exponenciales y Logarítmicas"
+        },
+        {
+          "materia_id": "calculo_1",
+          "nodo_id": "calcd_regla_cadena",
+          "nombre": "Regla de la Cadena"
         }
       ]
     },
