@@ -1,738 +1,1694 @@
 {
   "id": "fisica_1",
-  "nombre": "Física I",
+  "nombre": "Física I: Medición, Vectores y Cinemática",
   "codigo": "NIV-1 · FIS",
   "nivel": 1,
   "etapa": "facultad",
   "area": "fisica",
   "icono": "bi-lightning-charge-fill",
   "color": "coral",
-  "descripcion": "Domina Física I por Unidades: vectores, cinemática 1D/2D, dinámica con fricción y poleas, y energía mecánica.",
+  "descripcion": "Domina las bases de la física clásica paso a paso: sistema de unidades, análisis dimensional, cifras e incertidumbre, álgebra vectorial 2D/3D, cinemática 1D, gráficas de movimiento, caída libre, tiro parabólico, movimiento circular y velocidad relativa.",
   "unidades": [
     {
       "id": "fis1_u1",
-      "titulo": "Unidad 1: Vectores y Cinemática 1D/2D",
-      "descripcion": "Descomposición vectorial 2D/3D, MRU/MRUV, caída libre y movimiento parabólico.",
+      "titulo": "Unidad 1: Medición, Dimensiones y Errores",
+      "descripcion": "Magnitudes del Sistema Internacional, conversiones compuestas, análisis dimensional, cifras significativas e incertidumbre experimental.",
+      "bases_requeridas": [
+        {
+          "id": "arit_notacion_cientifica",
+          "nombre": "Notación Científica y Órdenes de Magnitud"
+        },
+        {
+          "id": "geop_unidades_lineales",
+          "nombre": "Sistema Internacional y Conversiones Lineales"
+        },
+        {
+          "id": "geop_unidades_area_volumen",
+          "nombre": "Conversiones de Área y Volumen"
+        }
+      ],
+      "nodos_ids": [
+        "fis1_magnitudes_conversiones",
+        "fis1_analisis_dimensional",
+        "fis1_cifras_incertidumbre"
+      ]
+    },
+    {
+      "id": "fis1_u2",
+      "titulo": "Unidad 2: Vectores en 2D y 3D",
+      "descripcion": "Componentes rectangulares, suma analítica con vectores unitarios en 2D y 3D, producto escalar y producto vectorial.",
       "bases_requeridas": [
         {
           "id": "trig_descomposicion_vectorial",
           "nombre": "Descomposición en Componentes Rectangulares"
         },
         {
-          "id": "geoa_plano_distancia",
-          "nombre": "Plano Cartesiano y Distancia entre Puntos"
+          "id": "geop_pitagoras_aplicado",
+          "nombre": "Teorema de Pitágoras Aplicado"
         },
         {
-          "id": "geoa_parabola_aplicaciones",
-          "nombre": "Construcción y Aplicaciones de la Parábola"
+          "id": "fis1_magnitudes_conversiones",
+          "nombre": "Magnitudes del SI y Conversiones Compuestas"
         }
       ],
       "nodos_ids": [
-        "fac_fis_01_vectores",
-        "fac_fis_01b_cinematica_1d",
-        "fac_fis_02_cinematica"
-      ]
-    },
-    {
-      "id": "fis1_u2",
-      "titulo": "Unidad 2: Dinámica y Leyes de Newton",
-      "descripcion": "Diagramas de cuerpo libre en planos inclinados, rozamiento, poleas y fuerza centrípeta.",
-      "bases_requeridas": [
-        {
-          "id": "alg1_lenguaje_evaluacion",
-          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
-        },
-        {
-          "id": "trig_ley_cosenos",
-          "nombre": "Ley de Cosenos y Área Trigonométrica"
-        },
-        {
-          "id": "geoa_circunferencia_ordinaria",
-          "nombre": "Circunferencia en Forma Ordinaria"
-        },
-        {
-          "id": "fac_fis_01_vectores",
-          "nombre": "Vectores y Descomposición 2D/3D"
-        },
-        {
-          "id": "fac_fis_01b_cinematica_1d",
-          "nombre": "Cinemática 1D (MRU, MRUV y Caída Libre)"
-        },
-        {
-          "id": "fac_fis_02_cinematica",
-          "nombre": "Movimiento en 2D y Tiro Parabólico"
-        }
-      ],
-      "nodos_ids": [
-        "fac_fis_03_dinamica",
-        "fac_fis_03b_poleas_circular"
+        "fis1_vectores_componentes",
+        "fis1_suma_analitica_unitarios",
+        "fis1_productos_vectoriales"
       ]
     },
     {
       "id": "fis1_u3",
-      "titulo": "Unidad 3: Trabajo y Energía",
-      "descripcion": "Teorema trabajo-energía, conservación mecánica y pérdidas por fricción.",
+      "titulo": "Unidad 3: Cinemática 1D y Gráficas",
+      "descripcion": "Posición, desplazamiento, velocidad media, MRU, ecuaciones del MRUV con problemas de encuentro y lectura de gráficas x-t, v-t y a-t.",
       "bases_requeridas": [
         {
-          "id": "alg1_lenguaje_evaluacion",
-          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
+          "id": "alg2_ecuaciones_lineales",
+          "nombre": "Ecuaciones Lineales y Tipos de Solución"
         },
         {
-          "id": "alg1_terminos_semejantes",
-          "nombre": "Términos Semejantes y Signos de Agrupación"
+          "id": "alg2_completar_cuadrado_formula",
+          "nombre": "Completación de Cuadrados y Fórmula General"
         },
         {
-          "id": "fac_fis_01_vectores",
-          "nombre": "Vectores y Descomposición 2D/3D"
-        },
-        {
-          "id": "fac_fis_03_dinamica",
-          "nombre": "Leyes de Newton y Plano Inclinado"
-        },
-        {
-          "id": "fac_fis_03b_poleas_circular",
-          "nombre": "Poleas, Tensión y Dinámica Circular"
+          "id": "fis1_vectores_componentes",
+          "nombre": "Vectores y Componentes Rectangulares"
         }
       ],
       "nodos_ids": [
-        "fac_fis_04_energia"
+        "fis1_posicion_desplazamiento_mru",
+        "fis1_mruv_ecuaciones",
+        "fis1_graficas_cinematicas"
+      ]
+    },
+    {
+      "id": "fis1_u4",
+      "titulo": "Unidad 4: Caída Libre y Movimiento en 2D",
+      "descripcion": "Caída libre y tiro vertical con convención de signos, lanzamiento parabólico horizontal y movimiento parabólico oblicuo.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_mruv_ecuaciones",
+          "nombre": "Ecuaciones del MRUV y Encuentro"
+        },
+        {
+          "id": "fis1_vectores_componentes",
+          "nombre": "Vectores y Componentes Rectangulares"
+        },
+        {
+          "id": "trig_razones_rectangulo",
+          "nombre": "Razones en Triángulo Rectángulo"
+        }
+      ],
+      "nodos_ids": [
+        "fis1_caida_libre_tiro_vertical",
+        "fis1_parabolico_horizontal",
+        "fis1_parabolico_oblicuo"
+      ]
+    },
+    {
+      "id": "fis1_u5",
+      "titulo": "Unidad 5: Movimiento Circular y Relativo",
+      "descripcion": "Movimiento circular uniforme y variado, aceleración centrípeta, tangencial y total, y velocidad relativa en 1D y 2D.",
+      "bases_requeridas": [
+        {
+          "id": "trig_radianes_grados",
+          "nombre": "Radianes, Grados y Coterminales"
+        },
+        {
+          "id": "fis1_suma_analitica_unitarios",
+          "nombre": "Suma Analítica y Vectores Unitarios"
+        },
+        {
+          "id": "fis1_parabolico_oblicuo",
+          "nombre": "Movimiento Parabólico Oblicuo"
+        }
+      ],
+      "nodos_ids": [
+        "fis1_mcu_angular",
+        "fis1_mcuv_aceleracion_total",
+        "fis1_movimiento_relativo"
       ]
     }
   ],
   "skills": [
     {
-      "id": "fac_fis_01_vectores",
+      "id": "fis1_magnitudes_conversiones",
       "ranking_criticidad": 1,
-      "frecuencia_examen": "96%",
-      "materia": "Física I",
-      "unidad": "Unidad 1: Vectores y Cinemática 1D/2D",
-      "nombre": "Vectores y Descomposición 2D/3D",
-      "area": "Álgebra y Trig.",
-      "prerrequisito_id": null,
-      "xp": 120,
-      "tip_auxiliar": "Dibuja siempre el ángulo respecto al eje elegido antes de asignar $\\cos(\\theta)$ y $\\sin(\\theta)$: no siempre $x$ lleva coseno si el ángulo se mide desde la vertical.",
-      "guia_aprendizaje": {
-        "idea_clave": "Los vectores representan magnitudes con dirección y sentido (fuerzas, velocidades, desplazamientos). Descomponer en ejes ortogonales permite sumar cualquier sistema vectorial mediante álgebra escalar por componentes.",
-        "formulas": [
-          {
-            "nombre": "Descomposición cartesiana",
-            "latex": "$$A_x = A\\cos\\theta, \\qquad A_y = A\\sin\\theta$$"
-          },
-          {
-            "nombre": "Módulo en 3D",
-            "latex": "$$\\|\\vec{A}\\| = \\sqrt{A_x^2 + A_y^2 + A_z^2}$$"
-          },
-          {
-            "nombre": "Producto escalar",
-            "latex": "$$\\vec{A}\\cdot\\vec{B} = A_x B_x + A_y B_y + A_z B_z = \\|\\vec{A}\\|\\|\\vec{B}\\|\\cos\\theta$$"
-          }
-        ],
-        "receta": [
-          "Traza el sistema de coordenadas y mide el ángulo de cada vector respecto al eje elegido.",
-          "Descompón cada vector aplicando el signo ($+$ o $-$) según el cuadrante al que apunta.",
-          "Suma independientemente las componentes en $x$, $y$ y $z$ para hallar $\\vec{R} = (R_x, R_y, R_z)$.",
-          "Calcula el módulo con Pitágoras y verifica el cuadrante antes de tomar $\\arctan(|R_y|/|R_x|)$."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Dados $\\vec{F}_1 = 10\\text{ N}$ a $37^\\circ$ sobre $+x$ ($\\cos 37^\\circ \\approx 0.8$, $\\sin 37^\\circ \\approx 0.6$) y $\\vec{F}_2 = (-2, 0)\\text{ N}$, halla la resultante $\\vec{R} = \\vec{F}_1 + \\vec{F}_2$ y su módulo.",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Descomponer F1 en componentes",
-              "expresion": "$$F_{1x} = 10(0.8) = 8\\text{ N}, \\qquad F_{1y} = 10(0.6) = 6\\text{ N}$$",
-              "explicacion": "Proyectamos la magnitud de $\\vec{F}_1$ sobre los ejes $x$ e $y$ en el primer cuadrante."
-            },
-            {
-              "titulo": "Paso 2: Sumar componente a componente",
-              "expresion": "$$R_x = 8 + (-2) = 6\\text{ N}, \\qquad R_y = 6 + 0 = 6\\text{ N}$$",
-              "explicacion": "Cada eje se suma de manera independiente respetando los signos."
-            },
-            {
-              "titulo": "Paso 3: Calcular el módulo resultante",
-              "expresion": "$$\\|\\vec{R}\\| = \\sqrt{6^2 + 6^2} = \\sqrt{72} = 6\\sqrt{2}\\text{ N}$$",
-              "explicacion": "Aplicamos el teorema de Pitágoras sobre el vector resultante $\\vec{R} = (6, 6)\\text{ N}$."
-            }
-          ],
-          "resultado_final": "$$\\vec{R} = (6, 6)\\text{ N}, \\quad \\|\\vec{R}\\| = 6\\sqrt{2}\\text{ N}$$"
-        },
-        "trampas_examen": [
-          "Usar $\\cos\\theta$ automáticamente para $x$ cuando el problema da el ángulo medido respecto al eje vertical $y$.",
-          "Sumar magnitudes escalarmente ($A + B$) sin tener en cuenta que apuntan en direcciones distintas."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Condición de perpendicularidad",
-        "enunciado_latex": "Si dos vectores no nulos $\\vec{A}$ y $\\vec{B}$ cumplen que su producto escalar es $\\vec{A} \\cdot \\vec{B} = 0$, ¿qué ángulo forman entre sí?",
-        "opciones": [
-          "$90^\\circ$ (son perpendiculares)",
-          "$0^\\circ$ (son paralelos)",
-          "$180^\\circ$ (son opuestos)",
-          "$45^\\circ$"
-        ],
-        "respuesta_correcta": "$90^\\circ$ (son perpendiculares)",
-        "explicacion": "Como $\\vec{A} \\cdot \\vec{B} = \\|\\vec{A}\\|\\|\\vec{B}\\|\\cos(\\theta) = 0$ con módulos no nulos, necesariamente $\\theta = 90^\\circ$."
-      },
-      "paso2_practica": {
-        "titulo": "Módulo en 3D",
-        "enunciado_latex": "Calcula el módulo numérico exacto del vector $\\vec{R} = 3\\hat{\\imath} - 4\\hat{\\jmath} + 12\\hat{k}$.",
-        "respuesta_correcta": "13",
-        "respuestas_aceptadas": [
-          "13",
-          "13.0"
-        ],
-        "pista": "Calcula $\\sqrt{3^2 + (-4)^2 + 12^2}$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Resultante vectorial",
-        "enunciado_latex": "Dados los vectores fuerza $\\vec{A} = (3, 4)\\text{ N}$ y $\\vec{B} = (-2, 2)\\text{ N}$, determina las componentes del vector resultante $\\vec{R} = 2\\vec{A} - \\vec{B}$, su módulo $\\|\\vec{R}\\|$ y el ángulo $\\theta$ respecto al semieje $+x$.",
-        "prerrequisito_evaluado": "Álgebra vectorial por componentes, Teorema de Pitágoras y función inversa $\\arctan(R_y/R_x)$.",
-        "instrucciones": "Calcula componente a componente $2\\vec{A} - \\vec{B}$ en tu hoja, halla $\\|\\vec{R}\\|$ y determina el ángulo de dirección."
-      },
-      "prioridad": "🔥 Tema Esencial"
-    },
-    {
-      "id": "fac_fis_01b_cinematica_1d",
-      "ranking_criticidad": 2,
-      "frecuencia_examen": "93%",
-      "materia": "Física I",
-      "unidad": "Unidad 1: Vectores y Cinemática 1D/2D",
-      "nombre": "Cinemática 1D (MRU, MRUV y Caída Libre)",
-      "area": "Física I",
-      "prerrequisito_id": "fac_fis_01_vectores",
-      "xp": 130,
-      "tip_auxiliar": "En problemas de encuentro entre dos móviles fija UN único origen de coordenadas $x = 0$ y UN mismo reloj $t$; si uno sale después, su tiempo de viaje es $(t - t_0)$.",
-      "guia_aprendizaje": {
-        "idea_clave": "La cinemática rectilínea describe posición, velocidad y aceleración en una dimensión. El movimiento rectilíneo uniformemente variado (MRUV) y la caída libre vertical ($a = -g$) rigen problemas clásicos de frenado, alcance y encuentros.",
-        "formulas": [
-          {
-            "nombre": "Velocidad en MRUV",
-            "latex": "$$v = v_0 + a t$$"
-          },
-          {
-            "nombre": "Posición en MRUV",
-            "latex": "$$x = x_0 + v_0 t + \\frac{1}{2}a t^2$$"
-          },
-          {
-            "nombre": "Ecuación sin tiempo (Torricelli)",
-            "latex": "$$v^2 = v_0^2 + 2a(x - x_0)$$"
-          }
-        ],
-        "receta": [
-          "Elige un origen fijo $x = 0$ (o $y = 0$ al nivel del suelo) y define qué sentido es positivo.",
-          "Lista los datos conocidos verificando unidades coherentes en el SI (pasa $\\text{km/h}$ a $\\text{m/s}$ dividiendo entre $3.6$).",
-          "Elige la ecuación de MRUV que contiene únicamente una incógnita (usa Torricelli si falta el tiempo).",
-          "En problemas de encuentro, escribe $x_1(t)$ y $x_2(t)$ en función del mismo reloj $t$ e iguala $x_1(t) = x_2(t)$."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Un automóvil viaja a $72\\text{ km/h}$ y frena con desaceleración constante de $4\\text{ m/s}^2$ hasta detenerse. ¿Qué distancia recorre durante el frenado?",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Convertir la velocidad a m/s y asignar signos",
-              "expresion": "$$v_0 = \\frac{72}{3.6} = 20\\text{ m/s}, \\qquad v_f = 0, \\qquad a = -4\\text{ m/s}^2$$",
-              "explicacion": "Pasamos a unidades del SI y colocamos aceleración negativa porque se opone al movimiento."
-            },
-            {
-              "titulo": "Paso 2: Aplicar la ecuación independiente del tiempo",
-              "expresion": "$$0^2 = 20^2 + 2(-4)d \\implies 8d = 400$$",
-              "explicacion": "Como no conocemos el tiempo de frenado, la ecuación cuadrática de velocidades despeja $d$ directo."
-            },
-            {
-              "titulo": "Paso 3: Despejar la distancia de frenado",
-              "expresion": "$$d = \\frac{400}{8} = 50\\text{ m}$$",
-              "explicacion": "Obtenemos el recorrido total antes del reposo."
-            }
-          ],
-          "resultado_final": "$$d = 50\\text{ m}$$"
-        },
-        "trampas_examen": [
-          "Mezclar $\\text{km/h}$ con $\\text{m/s}^2$ sin convertir entre $3.6$.",
-          "Poner signo positivo a la aceleración cuando el móvil está frenando."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Signo en desaceleración",
-        "enunciado_latex": "Si un móvil avanza hacia $+x$ con rapidez decreciente, ¿cuáles son los signos de su velocidad $v_x$ y aceleración $a_x$?",
-        "opciones": [
-          "$v_x > 0$ y $a_x < 0$ (tienen sentidos opuestos)",
-          "$v_x > 0$ y $a_x > 0$",
-          "$v_x < 0$ y $a_x < 0$",
-          "$v_x = 0$ y $a_x = 0$"
-        ],
-        "respuesta_correcta": "$v_x > 0$ y $a_x < 0$ (tienen sentidos opuestos)",
-        "explicacion": "Frenar significa que el vector aceleración apunta en dirección opuesta al vector velocidad."
-      },
-      "paso2_practica": {
-        "titulo": "Distancia recorrida desde el reposo",
-        "enunciado_latex": "Un tren parte del reposo con aceleración constante $a = 2\\text{ m/s}^2$. ¿Cuántos metros recorre en los primeros $6\\text{ s}$?",
-        "respuesta_correcta": "36",
-        "respuestas_aceptadas": [
-          "36",
-          "36.0"
-        ],
-        "pista": "Usa $d = \\frac{1}{2}at^2$ con $v_0 = 0$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Encuentro con MRU y MRUV",
-        "enunciado_latex": "Un motociclista en reposo parte con aceleración constante $a = 2\\text{ m/s}^2$ justo en el instante en que un camión lo adelanta con velocidad constante de $12\\text{ m/s}$. ¿En qué tiempo $t$ y a qué distancia $x$ del punto de partida alcanza la moto al camión?",
-        "prerrequisito_evaluado": "Planteamiento simultáneo de posiciones $x_{\\text{moto}}(t) = x_{\\text{camión}}(t)$ y descarte de $t = 0$.",
-        "instrucciones": "Escribe las ecuaciones de posición de ambos vehículos respecto al mismo origen, iguala $x_1(t) = x_2(t)$, resuelve $t > 0$ y calcula $x$."
-      },
-      "prioridad": "⭐ Muy frecuente"
-    },
-    {
-      "id": "fac_fis_02_cinematica",
-      "ranking_criticidad": 3,
       "frecuencia_examen": "94%",
-      "materia": "Física I",
-      "unidad": "Unidad 1: Vectores y Cinemática 1D/2D",
-      "nombre": "Movimiento en 2D y Tiro Parabólico",
-      "area": "Física I",
-      "prerrequisito_id": "fac_fis_01b_cinematica_1d",
-      "xp": 140,
-      "tip_auxiliar": "El tiempo $t$ une el eje $x$ (MRU: $x = v_{0x}t$) con el eje $y$ (MRUV: $y = y_0 + v_{0y}t - \\frac{1}{2}gt^2$). En altura máxima, $v_y = 0$, pero $v_x$ NO es cero.",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 1: Medición, Dimensiones y Errores",
+      "nombre": "Magnitudes del SI y Conversiones Compuestas",
+      "area": "Medición y Unidades",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "Para pasar de $\\text{km/h}$ a $\\text{m/s}$, divide entre $3.6$; para pasar de $\\text{m/s}$ a $\\text{km/h}$, multiplica por $3.6$.",
       "guia_aprendizaje": {
-        "idea_clave": "El movimiento parabólico resulta de superponer dos movimientos independientes: horizontal uniforme ($a_x = 0$) y vertical bajo gravedad constante ($a_y = -g$). La única variable compartida entre ambos ejes es el tiempo $t$.",
+        "idea_clave": "El Sistema Internacional (SI) define siete magnitudes fundamentales (longitud $\\text{m}$, masa $\\text{kg}$, tiempo $\\text{s}$, etc.) de las que se derivan todas las demás. Las conversiones compuestas encadenan factores unitarios de conversión hasta cancelar las unidades originales.",
         "formulas": [
           {
-            "nombre": "Velocidades iniciales",
-            "latex": "$$v_{0x} = v_0\\cos\\theta, \\qquad v_{0y} = v_0\\sin\\theta$$"
+            "nombre": "Conversión de rapidez",
+            "latex": "$$1\\text{ m/s} = 3.6\\text{ km/h}, \\qquad v_{\\text{m/s}} = \\frac{v_{\\text{km/h}}}{3.6}$$"
           },
           {
-            "nombre": "Ecuaciones paramétricas",
-            "latex": "$$x(t) = v_{0x}t, \\qquad y(t) = y_0 + v_{0y}t - \\frac{1}{2}gt^2$$"
-          },
-          {
-            "nombre": "Altura máxima y alcance simétrico",
-            "latex": "$$H_{\\max} = \\frac{v_{0y}^2}{2g}, \\qquad R = \\frac{v_0^2\\sin(2\\theta)}{g} \\;(y_{\\text{fin}}=y_0)$$"
+            "nombre": "Densidad y velocidad angular",
+            "latex": "$$1\\text{ g/cm}^3 = 1000\\text{ kg/m}^3, \\qquad 1\\text{ rpm} = \\frac{2\\pi}{60}\\text{ rad/s}$$"
           }
         ],
         "receta": [
-          "Descompón la velocidad inicial en $v_{0x}$ y $v_{0y}$ al principio del ejercicio.",
-          "Anota si el lanzamiento parte y vuelve al mismo nivel ($y = y_0$) o desde una elevación ($y_0 > 0$).",
-          "Usa el eje vertical $y$ para despejar el tiempo (altura máxima con $v_y = 0$, o impacto con $y(t) = y_{\\text{objetivo}}$).",
-          "Reemplaza el tiempo hallado en $x = v_{0x}t$ o calcula la rapidez final $\\sqrt{v_x^2 + v_y^2}$."
+          "1. Escribe la cantidad inicial como fracción con sus unidades visibles.",
+          "2. Multiplica por fracciones iguales a $1$ (factores de conversión) colocando la unidad a cancelar en el lado opuesto.",
+          "3. Si una unidad está elevada a una potencia ($\\text{cm}^3$), eleva todo el factor de conversión a esa misma potencia."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Desde el borde de un edificio de $h = 45\\text{ m}$ se lanza horizontalmente una esfera con $v_0 = 15\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Calcula el tiempo de caída y el alcance horizontal.",
+          "enunciado": "Convierte una densidad de $2.7\\text{ g/cm}^3$ a $\\text{kg/m}^3$ usando factores unitarios.",
           "pasos": [
             {
-              "titulo": "Paso 1: Identificar componentes iniciales horizontales y verticales",
-              "expresion": "$$v_{0x} = 15\\text{ m/s}, \\qquad v_{0y} = 0\\text{ m/s}, \\qquad y_0 = 45\\text{ m}$$",
-              "explicacion": "Al lanzarse horizontalmente ($\\theta = 0^\\circ$), la velocidad vertical inicial es nula."
+              "titulo": "Paso 1: Plantear los factores de masa y volumen",
+              "expresion": "$$2.7\\,\\frac{\\text{g}}{\\text{cm}^3} \\times \\frac{1\\text{ kg}}{10^3\\text{ g}} \\times \\left(\\frac{10^2\\text{ cm}}{1\\text{ m}}\\right)^3$$",
+              "explicacion": "Elevamos al cubo el factor de longitud ($10^2\\text{ cm} = 1\\text{ m}$) para cancelar $\\text{cm}^3$."
             },
             {
-              "titulo": "Paso 2: Hallar el tiempo hasta llegar al suelo (y = 0)",
-              "expresion": "$$0 = 45 + 0 - \\frac{1}{2}(10)t^2 \\implies 5t^2 = 45 \\implies t = 3\\text{ s}$$",
-              "explicacion": "Resolvemos la caída vertical seleccionando la raíz positiva del tiempo."
-            },
-            {
-              "titulo": "Paso 3: Calcular el alcance horizontal",
-              "expresion": "$$x = v_{0x} \\cdot t = 15 \\cdot 3 = 45\\text{ m}$$",
-              "explicacion": "La componente horizontal se mantiene constante durante los $3\\text{ s}$ de vuelo."
+              "titulo": "Paso 2: Desarrollar potencias de 10 y cancelar unidades",
+              "expresion": "$$2.7 \\times \\frac{10^6}{10^3}\\,\\frac{\\text{kg}}{\\text{m}^3} = 2.7 \\times 10^3\\,\\text{kg/m}^3$$",
+              "explicacion": "$(10^2)^3 = 10^6$ y $10^6 / 10^3 = 10^3$."
             }
           ],
-          "resultado_final": "$$t = 3\\text{ s}, \\qquad x = 45\\text{ m}$$"
+          "resultado_final": "$$2700\\text{ kg/m}^3$$"
         },
         "trampas_examen": [
-          "Aplicar $R = v_0^2 \\sin(2\\theta)/g$ cuando el punto de impacto está a distinta altura que el de lanzamiento.",
-          "Afirmar que la velocidad total del proyectil es cero en la altura máxima (solo $v_y = 0$; queda $v_x = v_{0x}$)."
+          "Multiplicar por $3.6$ en lugar de dividir al convertir $\\text{km/h} \\to \\text{m/s}$.",
+          "Convertir $\\text{cm}^3$ a $\\text{m}^3$ dividiendo entre $100$ en vez de $100^3 = 10^6$."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Velocidad en movimiento parabólico",
-        "enunciado_latex": "En un tiro parabólico ideal sin resistencia del aire, ¿cómo se comporta la componente horizontal de la velocidad $v_x$ durante todo el vuelo?",
+        "titulo": "Conversión de velocidad y densidad",
+        "enunciado_latex": "Un automóvil viaja a $90\\text{ km/h}$. ¿Cuál es su rapidez en $\\text{m/s}$?",
         "opciones": [
-          "Permanece constante porque $a_x = 0$",
-          "Se hace cero en el punto de altura máxima",
-          "Disminuye linealmente por efecto de la gravedad",
-          "Aumenta de manera constante hasta impactar"
+          "$25\\text{ m/s}$",
+          "$324\\text{ m/s}$",
+          "$15\\text{ m/s}$",
+          "$2.5\\text{ m/s}$"
         ],
-        "respuesta_correcta": "Permanece constante porque $a_x = 0$",
-        "explicacion": "La aceleración gravitatoria apunta únicamente en dirección vertical, por lo que no hay aceleración horizontal."
+        "respuesta_correcta": "$25\\text{ m/s}$",
+        "explicacion": "$\\frac{90}{3.6} = 25\\text{ m/s}$ (o $90 \\times \\frac{1000}{3600} = 25\\text{ m/s}$)."
       },
       "paso2_practica": {
-        "titulo": "Tiempo de subida vertical",
-        "enunciado_latex": "Se lanza una piedra verticalmente hacia arriba con rapidez inicial $v_0 = 20\\text{ m/s}$ (usa $g = 10\\text{ m/s}^2$). ¿Cuántos segundos tarda en alcanzar su altura máxima?",
-        "respuesta_correcta": "2",
-        "respuestas_aceptadas": [
-          "2",
-          "2.0"
-        ],
-        "pista": "En la altura máxima $v_y = 0$, usa $v_y = v_0 - g t$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Lanzamiento de proyectil",
-        "enunciado_latex": "Un proyectil se dispara desde el nivel del suelo con rapidez inicial $v_0 = 20\\text{ m/s}$ y ángulo $\\theta = 30^\\circ$ sobre la horizontal (usa $g = 10\\text{ m/s}^2$). Calcula $v_{0x}$, $v_{0y}$, el tiempo total de vuelo $T$ y el alcance horizontal máximo $R$.",
-        "prerrequisito_evaluado": "Descomposición trigonométrica de velocidad inicial y ecuaciones independientes de MRU y caída libre.",
-        "instrucciones": "Descompón $v_0$ en tu hoja usando $\\sin(30^\\circ) = 0.5$ y $\\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}$, halla el tiempo total cuando $y = 0$ y calcula el alcance $R = v_{0x} T$."
-      },
-      "prioridad": "🔥 Tema Esencial"
-    },
-    {
-      "id": "fac_fis_03_dinamica",
-      "ranking_criticidad": 4,
-      "frecuencia_examen": "92%",
-      "materia": "Física I",
-      "unidad": "Unidad 2: Dinámica y Leyes de Newton",
-      "nombre": "Leyes de Newton y Plano Inclinado",
-      "area": "Física I",
-      "prerrequisito_id": "fac_fis_02_cinematica",
-      "xp": 160,
-      "tip_auxiliar": "Nunca asumas $N = mg$ en un plano inclinado o si hay fuerzas diagonales. Haz siempre $\\sum F_y = 0$ en el eje perpendicular al plano para hallar la normal $N$ primero.",
-      "guia_aprendizaje": {
-        "idea_clave": "Las leyes de Newton conectan las fuerzas netas con la aceleración de un cuerpo ($\\sum \\vec{F} = m\\vec{a}$). El éxito en exámenes depende de dibujar un Diagrama de Cuerpo Libre (DCL) completo y rotar los ejes a lo largo del plano inclinado.",
-        "formulas": [
-          {
-            "nombre": "Segunda Ley de Newton",
-            "latex": "$$\\sum F_x = m a_x, \\qquad \\sum F_y = m a_y$$"
-          },
-          {
-            "nombre": "Fuerza de rozamiento cinético",
-            "latex": "$$f_k = \\mu_k N \\quad (\\text{siempre opuesta al deslizamiento})$$"
-          },
-          {
-            "nombre": "Componentes del peso en plano",
-            "latex": "$$W_\\parallel = mg\\sin\\theta, \\qquad W_\\perp = mg\\cos\\theta$$"
-          }
-        ],
-        "receta": [
-          "Aísla el bloque y dibuja todas las fuerzas reales en el DCL: peso $mg$ vertical hacia abajo, normal $N$ perpendicular a la superficie, tensiones y fricción contraria al movimiento.",
-          "Elige el eje $+x$ en la dirección esperada de la aceleración y el eje $y$ perpendicular a la superficie.",
-          "Resuelve primero $\\sum F_y = 0$ para obtener el valor numérico real de la fuerza normal $N$.",
-          "Calcula $f_k = \\mu_k N$ y sustituye en $\\sum F_x = ma$ para despejar $a$."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Un bloque de $m = 5\\text{ kg}$ es jalado por una fuerza $F = 30\\text{ N}$ inclinada $37^\\circ$ sobre la horizontal ($\\cos 37^\\circ = 0.8$, $\\sin 37^\\circ = 0.6$) sobre un piso con $\\mu_k = 0.2$ ($g = 10\\text{ m/s}^2$). Halla su aceleración.",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Hallar la normal N con sumatoria vertical",
-              "expresion": "$$N + F\\sin 37^\\circ - mg = 0 \\implies N = 5(10) - 30(0.6) = 32\\text{ N}$$",
-              "explicacion": "La componente vertical hacia arriba de $F$ alivia el contacto sobre el suelo, reduciendo $N$ por debajo de $mg$."
-            },
-            {
-              "titulo": "Paso 2: Calcular la fuerza de rozamiento cinético",
-              "expresion": "$$f_k = \\mu_k N = 0.2 \\times 32 = 6.4\\text{ N}$$",
-              "explicacion": "La fricción depende siempre de la normal $N$, nunca directamente de $mg$."
-            },
-            {
-              "titulo": "Paso 3: Aplicar Segunda Ley en el eje horizontal",
-              "expresion": "$$F\\cos 37^\\circ - f_k = ma \\implies 30(0.8) - 6.4 = 5a \\implies a = \\frac{17.6}{5} = 3.52\\text{ m/s}^2$$",
-              "explicacion": "Restamos la fricción de la fuerza impulsora horizontal y dividimos por la masa."
-            }
-          ],
-          "resultado_final": "$$a = 3.52\\text{ m/s}^2$$"
-        },
-        "trampas_examen": [
-          "Suponer $N = mg$ cuando hay fuerzas diagonales o plano inclinado.",
-          "Poner $f_k$ en el mismo sentido que el movimiento o olvidar incluir la normal en el DCL."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Componentes del peso en plano inclinado",
-        "enunciado_latex": "Para un bloque de masa $m$ sobre un plano inclinado ángulo $\\theta$ respecto a la horizontal, ¿cuál es la expresión de la fuerza normal $N$ si no hay otras fuerzas perpendiculares al plano?",
-        "opciones": [
-          "$N = mg\\cos(\\theta)$",
-          "$N = mg\\sin(\\theta)$",
-          "$N = mg$",
-          "$N = mg\\tan(\\theta)$"
-        ],
-        "respuesta_correcta": "$N = mg\\cos(\\theta)$",
-        "explicacion": "La componente perpendicular al plano del peso es $mg\\cos(\\theta)$, equilibrada con $N$."
-      },
-      "paso2_practica": {
-        "titulo": "Segunda Ley de Newton",
-        "enunciado_latex": "Un bloque de $m = 5\\text{ kg}$ sobre un piso horizontal sin fricción recibe $F_1 = 22\\text{ N}$ hacia la derecha y $F_2 = 7\\text{ N}$ hacia la izquierda. ¿Cuál es la magnitud de su aceleración en $\\text{m/s}^2$?",
-        "respuesta_correcta": "3",
-        "respuestas_aceptadas": [
-          "3",
-          "3.0"
-        ],
-        "pista": "Aplica $a = \\frac{F_{\\text{neta}}}{m}$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Plano inclinado con fricción",
-        "enunciado_latex": "Un bloque de $m = 4\\text{ kg}$ desciende por un plano inclinado $\\theta = 37^\\circ$ ($\\sin 37^\\circ \\approx 0.6$, $\\cos 37^\\circ \\approx 0.8$) con coeficiente de rozamiento cinético $\\mu_k = 0.25$ ($g = 10\\text{ m/s}^2$). Dibuja el diagrama de cuerpo libre (DCL) y calcula la normal $N$, la fuerza de fricción $f_k$ y la aceleración $a$.",
-        "prerrequisito_evaluado": "Descomposición del peso en plano inclinado, diagrama de cuerpo libre y fuerza de fricción $f_k = \\mu_k N$.",
-        "instrucciones": "Dibuja el DCL con ejes rotados en tu cuaderno, plantea $\\sum F_y = 0$ para hallar $N$, calcula $f_k$ y aplica $\\sum F_x = ma$."
-      },
-      "prioridad": "⭐ Muy frecuente"
-    },
-    {
-      "id": "fac_fis_03b_poleas_circular",
-      "ranking_criticidad": 5,
-      "frecuencia_examen": "88%",
-      "materia": "Física I",
-      "unidad": "Unidad 2: Dinámica y Leyes de Newton",
-      "nombre": "Poleas, Tensión y Dinámica Circular",
-      "area": "Física I",
-      "prerrequisito_id": "fac_fis_03_dinamica",
-      "xp": 170,
-      "tip_auxiliar": "En sistemas acoplados por una cuerda ideal, plantea las ecuaciones por separado de cada masa, súmalas para cancelar la tensión $T$ y luego sustituye $a$ para hallar $T$.",
-      "guia_aprendizaje": {
-        "idea_clave": "Cuando varios bloques se unen mediante cuerdas inextensibles sobre poleas ideales, todos comparten la misma magnitud de aceleración $a$ y tensión $T$. En trayectorias curvas, la fuerza neta hacia el centro produce aceleración centrípeta $a_c = v^2/R$.",
-        "formulas": [
-          {
-            "nombre": "Sistema acoplado",
-            "latex": "$$\\sum F_{\\text{sistema}} = (m_1 + m_2)a$$"
-          },
-          {
-            "nombre": "Aceleración y fuerza centrípeta",
-            "latex": "$$a_c = \\frac{v^2}{R} = \\omega^2 R, \\qquad \\sum F_{\\text{radial}} = m\\frac{v^2}{R}$$"
-          }
-        ],
-        "receta": [
-          "Dibuja un DCL separado para cada masa del sistema acoplado (ej. $m_1$ y $m_2$).",
-          "Define el sentido positivo de movimiento consistente para TODA la cuerda (si $m_2$ baja, $m_1$ avanza).",
-          "Escribe $\\sum F = m_i a$ para cada cuerpo y suma ambas ecuaciones para eliminar $T$ y hallar $a$.",
-          "En dinámica circular, recuerda que la fuerza centrípeta NO es una fuerza extra: es la resultante de fuerzas reales ($N, T, f, mg$) hacia el centro."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Dos bloques $m_1 = 3\\text{ kg}$ (sobre una mesa horizontal lisa) y $m_2 = 2\\text{ kg}$ (colgando verticalmente) se unen por una cuerda ideal sobre una polea sin fricción ($g = 10\\text{ m/s}^2$). Calcula $a$ y $T$.",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Ecuación de Newton para cada bloque",
-              "expresion": "$$\\text{Bloque 1: } T = m_1 a = 3a \\qquad \\text{Bloque 2: } m_2 g - T = m_2 a \\implies 20 - T = 2a$$",
-              "explicacion": "La mesa no tiene fricción, así que $T$ acelera a $m_1$, mientras que en $m_2$ el peso tira hacia abajo y $T$ hacia arriba."
-            },
-            {
-              "titulo": "Paso 2: Sumar las ecuaciones para cancelar T",
-              "expresion": "$$20 = (3 + 2)a \\implies 5a = 20 \\implies a = 4\\text{ m/s}^2$$",
-              "explicacion": "La suma elimina la tensión interna de la cuerda y despeja la aceleración común."
-            },
-            {
-              "titulo": "Paso 3: Calcular la tensión de la cuerda",
-              "expresion": "$$T = 3a = 3(4) = 12\\text{ N}$$",
-              "explicacion": "Sustituimos $a = 4\\text{ m/s}^2$ en la primera ecuación; nótese que $T = 12\\text{ N} < m_2 g = 20\\text{ N}$ porque $m_2$ acelera hacia abajo."
-            }
-          ],
-          "resultado_final": "$$a = 4\\text{ m/s}^2, \\qquad T = 12\\text{ N}$$"
-        },
-        "trampas_examen": [
-          "Asumir que la tensión $T$ iguala al peso colgante $m_2 g$ cuando el sistema está acelerando.",
-          "Dibujar la fuerza centrípeta como una flecha independiente adicional al peso, tensión o normal en un DCL."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Tensión en cuerpo acelerado verticalmente",
-        "enunciado_latex": "Si un bloque colgante de peso $mg$ desciende acelerando hacia abajo con aceleración $a > 0$, ¿cómo se compara la tensión de la cuerda $T$ respecto a $mg$?",
-        "opciones": [
-          "$T < mg$, porque $mg - T = ma > 0$",
-          "$T = mg$ siempre",
-          "$T > mg$ porque desciende",
-          "$T = 0$"
-        ],
-        "respuesta_correcta": "$T < mg$, porque $mg - T = ma > 0$",
-        "explicacion": "Para que acelere hacia abajo, la fuerza hacia abajo ($mg$) debe superar a la fuerza hacia arriba ($T$)."
-      },
-      "paso2_practica": {
-        "titulo": "Máquina de Atwood clásica",
-        "enunciado_latex": "En una máquina de Atwood ideal se cuelgan dos masas $m_1 = 2\\text{ kg}$ y $m_2 = 6\\text{ kg}$ ($g = 10\\text{ m/s}^2$). Calcula la magnitud de la aceleración del sistema en $\\text{m/s}^2$.",
-        "respuesta_correcta": "5",
-        "respuestas_aceptadas": [
-          "5",
-          "5.0"
-        ],
-        "pista": "Usa $a = \\frac{m_2 - m_1}{m_1 + m_2} g$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Polea con fricción en la mesa",
-        "enunciado_latex": "Un bloque de $m_1 = 4\\text{ kg}$ descansa sobre una mesa horizontal rugosa ($\\mu_k = 0.25$) unido mediante cuerda y polea ideal a un bloque colgante $m_2 = 6\\text{ kg}$ ($g = 10\\text{ m/s}^2$). Dibuja los DCL de ambos cuerpos y calcula la aceleración $a$ y la tensión $T$.",
-        "prerrequisito_evaluado": "DCL acoplados por cuerda ideal, normal y fricción en mesa horizontal y sistema de dos ecuaciones.",
-        "instrucciones": "Plantea por separado el DCL de $m_1$ (incluyendo $f_k = \\mu_k N_1$) y de $m_2$, suma las ecuaciones de movimiento para hallar $a$ y luego sustituye para hallar $T$."
-      },
-      "prioridad": "📌 Base clave"
-    },
-    {
-      "id": "fac_fis_04_energia",
-      "ranking_criticidad": 6,
-      "frecuencia_examen": "90%",
-      "materia": "Física I",
-      "unidad": "Unidad 3: Trabajo y Energía",
-      "nombre": "Trabajo y Conservación de la Energía",
-      "area": "Física I",
-      "prerrequisito_id": "fac_fis_03b_poleas_circular",
-      "xp": 180,
-      "tip_auxiliar": "Define claramente tu nivel de referencia $h = 0$ antes de escribir $E_M = K + U_g + U_e$. Si hay fricción, recuerda que $W_{f} = -f_k d = \\Delta E_M$.",
-      "guia_aprendizaje": {
-        "idea_clave": "El enfoque energético relaciona posiciones iniciales y finales sin depender de la geometría curva de la trayectoria ni de calcular la aceleración en cada instante. Solo las fuerzas no conservativas (como el rozamiento) alteran la energía mecánica total.",
-        "formulas": [
-          {
-            "nombre": "Energía mecánica total",
-            "latex": "$$E_M = \\frac{1}{2}mv^2 + mgh + \\frac{1}{2}kx^2$$"
-          },
-          {
-            "nombre": "Trabajo de fuerza constante",
-            "latex": "$$W = F\\,d\\cos\\phi$$"
-          },
-          {
-            "nombre": "Balance con fricción",
-            "latex": "$$E_{M,0} + W_{\\text{no cons.}} = E_{M,f} \\implies \\Delta E_M = -f_k d$$"
-          }
-        ],
-        "receta": [
-          "Identifica claramente el estado inicial (0) y el estado final (f) fijando el nivel de altura $h = 0$.",
-          "Anota qué formas de energía están presentes en cada punto ($K$ por rapidez, $U_g$ por altura, $U_e$ por resorte deformado).",
-          "Verifica si existen fuerzas no conservativas como rozamiento $f_k$ o fuerza externa en el tramo de distancia $d$.",
-          "Iguala $E_{M,0} - f_k d = E_{M,f}$ y despeja la rapidez, altura o compresión pedida."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Un bloque de $m = 2\\text{ kg}$ parte del reposo desde lo alto de un plano curvo liso a $h = 3.2\\text{ m}$ y luego frena sobre un piso rugoso horizontal con $\\mu_k = 0.4$ ($g = 10\\text{ m/s}^2$). ¿Qué distancia $d$ recorre sobre el piso rugoso hasta detenerse?",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Evaluar energía mecánica inicial y final",
-              "expresion": "$$E_{M,0} = mgh = (2)(10)(3.2) = 64\\text{ J}, \\qquad E_{M,f} = 0\\text{ J}$$",
-              "explicacion": "Inicia desde el reposo arriba ($K_0 = 0$) y termina detenido al nivel $h = 0$ ($E_{M,f} = 0$)."
-            },
-            {
-              "titulo": "Paso 2: Expresar el trabajo negativo de la fricción en el piso",
-              "expresion": "$$f_k = \\mu_k N = \\mu_k mg = 0.4(2)(10) = 8\\text{ N}, \\qquad W_f = -f_k d = -8d$$",
-              "explicacion": "Solo el tramo horizontal tiene rozamiento cinético opuesto al desplazamiento."
-            },
-            {
-              "titulo": "Paso 3: Aplicar el balance energético total",
-              "expresion": "$$64 - 8d = 0 \\implies d = 8\\text{ m}$$",
-              "explicacion": "Toda la energía potencial gravitatoria inicial se disipa por trabajo de fricción."
-            }
-          ],
-          "resultado_final": "$$d = 8\\text{ m}$$"
-        },
-        "trampas_examen": [
-          "Sumar $+f_k d$ en el lado equivocado de la igualdad (la fricción siempre DISIPA energía mecánica, $E_{M,f} < E_{M,0}$).",
-          "Olvidar la distancia total recorrida sobre la superficie inclinada al calcular $W_f = -f_k d$ usando la altura $h$ en vez de la hipotenusa $d$."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Teorema del Trabajo y la Energía Cinética",
-        "enunciado_latex": "Según el Teorema Trabajo-Energía, ¿a qué equivale el trabajo neto $W_{\\text{neto}}$ realizado sobre una partícula?",
-        "opciones": [
-          "A la variación de su energía cinética $\\Delta K = K_f - K_0$",
-          "A su energía potencial gravitatoria final $mgh_f$",
-          "A la suma de su masa y su aceleración",
-          "Siempre a cero si actúa la gravedad"
-        ],
-        "respuesta_correcta": "A la variación de su energía cinética $\\Delta K = K_f - K_0$",
-        "explicacion": "El trabajo neto de todas las fuerzas que actúan sobre un cuerpo iguala el cambio en su energía cinética $\\frac{1}{2}mv_f^2 - \\frac{1}{2}mv_0^2$."
-      },
-      "paso2_practica": {
-        "titulo": "Caída libre por conservación de energía",
-        "enunciado_latex": "Un cuerpo de $m = 2\\text{ kg}$ cae desde el reposo desde una altura $h = 5\\text{ m}$ sin rozamiento ($g = 10\\text{ m/s}^2$). ¿Con qué rapidez (en $\\text{m/s}$) llega al nivel del suelo?",
+        "titulo": "Conversión de rpm a rad/s",
+        "enunciado_latex": "Una rueda gira a $300\\text{ rpm}$. Si su rapidez angular es $k\\pi\\text{ rad/s}$, ¿cuánto vale $k$?",
         "respuesta_correcta": "10",
         "respuestas_aceptadas": [
           "10",
-          "10.0"
+          "k = 10",
+          "k=10"
         ],
-        "pista": "Iguala $mgh = \\frac{1}{2}mv^2$ y despeja $v = \\sqrt{2gh}$."
+        "pista": "$300\\,\\frac{\\text{rev}}{\\text{min}} \\times \\frac{2\\pi\\text{ rad}}{1\\text{ rev}} \\times \\frac{1\\text{ min}}{60\\text{ s}} = 10\\pi\\text{ rad/s}$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reto de examen: Rampa lisa y resorte",
-        "enunciado_latex": "Un bloque de $m = 2\\text{ kg}$ se suelta desde el reposo en una rampa lisa a altura $h = 2.5\\text{ m}$ sobre un tramo horizontal sin fricción, hasta comprimir un resorte ideal de constante $k = 400\\text{ N/m}$ ($g = 10\\text{ m/s}^2$). Calcula la compresión máxima $x$ del resorte por conservación de la energía mecánica.",
-        "prerrequisito_evaluado": "Energía potencial gravitatoria $mgh$, energía potencial elástica $\\frac{1}{2}kx^2$ y planteo de conservación energética.",
-        "instrucciones": "Identifica los estados inicial y final en tu hoja, plantea $E_{M,0} = E_{M,f}$ explicando qué energías se anulan y despeja la compresión máxima $x$."
+        "titulo": "Reto en cuaderno: Conversiones compuestas",
+        "enunciado_latex": "Convierte paso a paso mediante factores unitarios: (a) $72\\text{ km/h}$ a $\\text{m/s}$, y (b) $1.2\\text{ kg/L}$ a $\\text{g/cm}^3$ (sabiendo que $1\\text{ L} = 1000\\text{ cm}^3$).",
+        "prerrequisito_evaluado": "Notación científica y potencias de 10",
+        "instrucciones": "Muestra cada fracción de conversión tachando las unidades que se cancelan hasta llegar al resultado."
+      }
+    },
+    {
+      "id": "fis1_analisis_dimensional",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 1: Medición, Dimensiones y Errores",
+      "nombre": "Análisis Dimensional y Homogeneidad",
+      "area": "Medición y Unidades",
+      "prerrequisito_id": "fis1_magnitudes_conversiones",
+      "xp": 100,
+      "tip_auxiliar": "Principio de homogeneidad: solo se pueden sumar, restar o igualar términos que tengan EXACTAMENTE la misma dimensión; las funciones $\\sin, \\cos, e^u, \\ln u$ y sus argumentos son adimensionales ($[1]$).",
+      "guia_aprendizaje": {
+        "idea_clave": "El análisis dimensional expresa cualquier magnitud física en términos de dimensiones fundamentales ($L$ longitud, $M$ masa, $T$ tiempo). Permite comprobar si una fórmula física es coherente y deducir las dimensiones (y unidades) de constantes desconocidas.",
+        "formulas": [
+          {
+            "nombre": "Dimensiones mecánicas frecuentes",
+            "latex": "$$[v] = LT^{-1}, \\quad [a] = LT^{-2}, \\quad [F] = MLT^{-2}, \\quad [E] = ML^2T^{-2}$$"
+          },
+          {
+            "nombre": "Principio de homogeneidad",
+            "latex": "$$A = B + C \\implies [A] = [B] = [C]$$"
+          }
+        ],
+        "receta": [
+          "1. Sustituye cada variable física conocida por su dimensión ($L, M, T$) y toda constante numérica pura ($2, \\pi$) por $1$.",
+          "2. Si hay sumas o restas, iguala la dimensión de cada sumando con la del lado izquierdo.",
+          "3. Despeja la dimensión de la incógnita usando leyes de exponentes."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En la ecuación $x = A t^2 + B\\sin(\\omega t)$, donde $x$ es posición ($L$) y $t$ es tiempo ($T$), halla las dimensiones de $A$ y $\\omega$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Igualar dimensiones del primer término",
+              "expresion": "$$[x] = [A][t^2] \\implies L = [A] T^2 \\implies [A] = LT^{-2}$$",
+              "explicacion": "Por homogeneidad, $At^2$ debe tener dimensión de longitud $L$."
+            },
+            {
+              "titulo": "Paso 2: Argumento de función trigonométrica adimensional",
+              "expresion": "$$[\\omega t] = 1 \\implies [\\omega] T = 1 \\implies [\\omega] = T^{-1}$$",
+              "explicacion": "Todo argumento de $\\sin(\\cdot)$ es adimensional ($1$)."
+            }
+          ],
+          "resultado_final": "$$[A] = LT^{-2}, \\quad [\\omega] = T^{-1}$$"
+        },
+        "trampas_examen": [
+          "Asignar dimensiones a números puros como $\\frac{1}{2}$ o $\\pi$.",
+          "Olvidar que el argumento de $\\sin(\\omega t)$ o $e^{-kt}$ debe ser adimensional ($[1]$)."
+        ]
       },
-      "prioridad": "⭐ Muy frecuente"
+      "paso1_concepto": {
+        "titulo": "Deducción dimensional de una constante",
+        "enunciado_latex": "La fuerza de arrastre cumple $F = k v^2$, donde $[F] = MLT^{-2}$ y $[v] = LT^{-1}$. ¿Cuál es la dimensión de $k$?",
+        "opciones": [
+          "$ML^{-1}$",
+          "$MLT^{-1}$",
+          "$ML^{-1}T^{-2}$",
+          "$MT^{-1}$"
+        ],
+        "respuesta_correcta": "$ML^{-1}$",
+        "explicacion": "$[k] = \\frac{[F]}{[v]^2} = \\frac{MLT^{-2}}{L^2T^{-2}} = ML^{-1}$."
+      },
+      "paso2_practica": {
+        "titulo": "Exponente por análisis dimensional",
+        "enunciado_latex": "Si la energía cinética tiene forma $E = \\frac{1}{2} m^a v^b$ ($[E] = ML^2T^{-2}$, $[m]=M$, $[v]=LT^{-1}$), ¿cuánto vale $a + b$?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3"
+        ],
+        "pista": "$M^1 L^2 T^{-2} = M^a L^b T^{-b} \\implies a = 1, b = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Homogeneidad y gravitación",
+        "enunciado_latex": "En la ley de gravitación $F = G\\frac{m_1 m_2}{r^2}$ ($[F] = MLT^{-2}$, $[m] = M$, $[r] = L$), deduce la dimensión de $G$ y sus unidades en el SI.",
+        "prerrequisito_evaluado": "Despeje de fórmulas y leyes de exponentes",
+        "instrucciones": "Despeja $[G] = \\frac{[F][r]^2}{[m]^2}$, simplifica los exponentes de $M, L, T$ y traduce a $\\text{m, kg, s}$."
+      }
+    },
+    {
+      "id": "fis1_cifras_incertidumbre",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "80%",
+      "prioridad": "📌 Base clave",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 1: Medición, Dimensiones y Errores",
+      "nombre": "Cifras Significativas e Incertidumbre",
+      "area": "Medición y Unidades",
+      "prerrequisito_id": "fis1_analisis_dimensional",
+      "xp": 95,
+      "tip_auxiliar": "En suma/resta manda el menor número de DECIMALES; en multiplicación/división manda el menor número de CIFRAS SIGNIFICATIVAS.",
+      "guia_aprendizaje": {
+        "idea_clave": "Toda medición física tiene precisión limitada. Las cifras significativas indican los dígitos confiables (los ceros a la izquierda nunca cuentan). Al reportar mediciones $x_0 \\pm \\Delta x$, el error relativo $\\frac{\\Delta x}{x_0}$ permite comparar la precisión entre medidas de distinta escala.",
+        "formulas": [
+          {
+            "nombre": "Error absoluto, relativo y porcentual",
+            "latex": "$$\\varepsilon_{\\text{abs}} = |x_{\\text{med}} - x_{\\text{real}}|, \\quad \\varepsilon_{\\text{rel}} = \\frac{\\varepsilon_{\\text{abs}}}{x_{\\text{real}}}, \\quad \\varepsilon_{\\%} = \\varepsilon_{\\text{rel}} \\times 100\\%$$"
+          }
+        ],
+        "receta": [
+          "1. Para contar cifras significativas: ignora ceros a la izquierda; cuenta todos los dígitos desde el primer dígito no nulo.",
+          "2. En operaciones: conserva menos decimales si sumas/restas, y menos cifras significativas si multiplicas/divides.",
+          "3. Calcula el error porcentual dividiendo el error absoluto entre el valor de referencia y multiplicando por $100\\%$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un rectángulo mide $L = 4.25\\text{ cm}$ y $a = 2.1\\text{ cm}$. Calcula su área con las cifras significativas correctas.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Contar cifras significativas de cada factor",
+              "expresion": "$$L = 4.25\\text{ (3 c.s.)}, \\qquad a = 2.1\\text{ (2 c.s.)}$$",
+              "explicacion": "El resultado de un producto debe tener $2$ cifras significativas."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar y redondear",
+              "expresion": "$$A = 4.25 \\times 2.1 = 8.925\\text{ cm}^2 \\approx 8.9\\text{ cm}^2$$",
+              "explicacion": "Redondeamos a $2$ cifras significativas."
+            }
+          ],
+          "resultado_final": "$$8.9\\text{ cm}^2$$"
+        },
+        "trampas_examen": [
+          "Contar los ceros iniciales en $0.0045$ como cifras significativas (solo tiene $2$: el $4$ y el $5$).",
+          "Usar la regla de cifras significativas totales al sumar $12.5 + 0.34$ en vez de la regla de decimales ($12.8$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Conteo de cifras significativas",
+        "enunciado_latex": "¿Cuántas cifras significativas tiene la medición $0.03050\\text{ m}$?",
+        "opciones": [
+          "$4$",
+          "$6$",
+          "$3$",
+          "$5$"
+        ],
+        "respuesta_correcta": "$4$",
+        "explicacion": "Los ceros a la izquierda ($0.0$) no cuentan; cuentan $3, 0, 5, 0$ ($4$ cifras significativas)."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de error porcentual",
+        "enunciado_latex": "Una medición arroja $19.6\\text{ m/s}^2$ frente al valor real $20.0\\text{ m/s}^2$. ¿Cuál es el error porcentual (sin el símbolo %)?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2.0",
+          "2%"
+        ],
+        "pista": "$\\frac{|19.6 - 20.0|}{20.0} \\times 100\\% = \\frac{0.4}{20} \\times 100\\%$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Operaciones y propagación simple",
+        "enunciado_latex": "Realiza cada operación respetando cifras significativas: (a) $14.32\\text{ m} + 2.1\\text{ m}$, (b) $\\frac{8.40\\text{ m}}{2.0\\text{ s}}$, y (c) calcula el error relativo y porcentual de una longitud medida como $25.0 \\pm 0.5\\text{ cm}$.",
+        "prerrequisito_evaluado": "Porcentajes y redondeo decimal",
+        "instrucciones": "Indica cuántas cifras o decimales conserva cada operación y muestra la división del error."
+      }
+    },
+    {
+      "id": "fis1_vectores_componentes",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 2: Vectores en 2D y 3D",
+      "nombre": "Vectores y Componentes Rectangulares",
+      "area": "Vectores",
+      "prerrequisito_id": "fis1_cifras_incertidumbre",
+      "xp": 100,
+      "tip_auxiliar": "Verifica siempre el cuadrante del vector para asignar los signos de $A_x$ y $A_y$; si el ángulo se mide desde el eje $+x$, $A_x = A\\cos\\theta$ y $A_y = A\\sin\\theta$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un vector tiene magnitud (módulo) y dirección (no basta un número como en los escalares). Todo vector en el plano se descompone en dos componentes perpendiculares $(A_x, A_y)$ y se reconstruye mediante Pitágoras y la función $\\arctan(A_y/A_x)$ ajustada al cuadrante.",
+        "formulas": [
+          {
+            "nombre": "Descomposición (ángulo desde $+x$)",
+            "latex": "$$A_x = A\\cos\\theta, \\qquad A_y = A\\sin\\theta$$"
+          },
+          {
+            "nombre": "Magnitud y dirección",
+            "latex": "$$A = \\sqrt{A_x^2 + A_y^2}, \\qquad \\tan\\theta = \\frac{A_y}{A_x}$$"
+          }
+        ],
+        "receta": [
+          "1. Dibuja el vector desde el origen y ubica respecto a qué eje se mide el ángulo dado.",
+          "2. Calcula las proyecciones (el cateto adyacente al ángulo usa $\\cos$ y el opuesto usa $\\sin$) y asigna el signo según el cuadrante.",
+          "3. Para reconstruir un vector desde $(A_x, A_y)$, calcula el módulo por Pitágoras y ubica el cuadrante antes de dar $\\theta$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un vector $\\vec{A}$ tiene magnitud $10\\text{ N}$ y apunta a $120^\\circ$ respecto al eje $+x$. Halla sus componentes $A_x$ y $A_y$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar fórmulas con $\\theta = 120^\\circ$ (segundo cuadrante)",
+              "expresion": "$$A_x = 10\\cos(120^\\circ) = 10(-0.5) = -5\\text{ N}$$",
+              "explicacion": "En el segundo cuadrante la componente $x$ es negativa."
+            },
+            {
+              "titulo": "Paso 2: Calcular componente $y$",
+              "expresion": "$$A_y = 10\\sin(120^\\circ) = 10\\left(\\frac{\\sqrt{3}}{2}\\right) = 5\\sqrt{3}\\text{ N} \\approx 8.66\\text{ N}$$",
+              "explicacion": "En el segundo cuadrante la componente $y$ es positiva."
+            }
+          ],
+          "resultado_final": "$$A_x = -5\\text{ N}, \\quad A_y = 5\\sqrt{3}\\text{ N}$$"
+        },
+        "trampas_examen": [
+          "Usar siempre $A_x = A\\cos\\theta$ a ciegas incluso cuando el enunciado mide el ángulo respecto al eje $y$.",
+          "Olvidar sumar $180^\\circ$ cuando $\\arctan(A_y/A_x)$ cae en el segundo o tercer cuadrante ($A_x < 0$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Ángulo medido respecto al eje $y$",
+        "enunciado_latex": "Un desplazamiento $\\vec{d}$ de $20\\text{ m}$ apunta $30^\\circ$ al Este del Norte (es decir, $30^\\circ$ a la derecha del eje $+y$). ¿Cuáles son sus componentes $(d_x, d_y)$?",
+        "opciones": [
+          "$(10, 10\\sqrt{3})\\text{ m}$",
+          "$(10\\sqrt{3}, 10)\\text{ m}$",
+          "$(-10, 10\\sqrt{3})\\text{ m}$",
+          "$(10, -10\\sqrt{3})\\text{ m}$"
+        ],
+        "respuesta_correcta": "$(10, 10\\sqrt{3})\\text{ m}$",
+        "explicacion": "El ángulo estándar desde $+x$ es $90^\\circ - 30^\\circ = 60^\\circ$: $d_x = 20\\sin 30^\\circ = 10\\text{ m}$ y $d_y = 20\\cos 30^\\circ = 10\\sqrt{3}\\text{ m}$."
+      },
+      "paso2_practica": {
+        "titulo": "Magnitud desde componentes",
+        "enunciado_latex": "Un vector tiene componentes $F_x = -9\\text{ N}$ y $F_y = 12\\text{ N}$. ¿Cuál es su magnitud en $\\text{N}$?",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15",
+          "15 N"
+        ],
+        "pista": "$F = \\sqrt{(-9)^2 + 12^2} = \\sqrt{81 + 144}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Componentes y dirección estándar",
+        "enunciado_latex": "Un vector $\\vec{B}$ tiene componentes $B_x = -4\\sqrt{3}$ y $B_y = -4$. Dibuja el vector en el plano, calcula su magnitud y halla su ángulo medido en sentido antihorario desde el eje $+x$.",
+        "prerrequisito_evaluado": "Ángulos notables y Teorema de Pitágoras",
+        "instrucciones": "Identifica que está en el tercer cuadrante, calcula $|\\vec{B}|$ y suma $180^\\circ$ al ángulo de referencia."
+      }
+    },
+    {
+      "id": "fis1_suma_analitica_unitarios",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 2: Vectores en 2D y 3D",
+      "nombre": "Suma Analítica y Vectores Unitarios 2D/3D",
+      "area": "Vectores",
+      "prerrequisito_id": "fis1_vectores_componentes",
+      "xp": 105,
+      "tip_auxiliar": "Nunca sumes los módulos $|\\vec{A}| + |\\vec{B}|$ para hallar la resultante; suma componente a componente ($R_x = \\sum A_x$, $R_y = \\sum A_y$, $R_z = \\sum A_z$) y al final aplica Pitágoras.",
+      "guia_aprendizaje": {
+        "idea_clave": "Los vectores unitarios $\\hat{i}, \\hat{j}, \\hat{k}$ apuntan en las direcciones $+x, +y, +z$ con módulo $1$. Sumar o restar vectores en forma $\\vec{A} = A_x\\hat{i} + A_y\\hat{j} + A_z\\hat{k}$ se reduce a sumar cada eje por separado. Dividiendo un vector entre su propio módulo se obtiene su vector unitario $\\hat{u}_A = \\frac{\\vec{A}}{|\\vec{A}|}$.",
+        "formulas": [
+          {
+            "nombre": "Resultante en 3D",
+            "latex": "$$\\vec{R} = (A_x + B_x)\\hat{i} + (A_y + B_y)\\hat{j} + (A_z + B_z)\\hat{k}$$"
+          },
+          {
+            "nombre": "Módulo 3D y vector unitario",
+            "latex": "$$|\\vec{A}| = \\sqrt{A_x^2 + A_y^2 + A_z^2}, \\qquad \\hat{u}_A = \\frac{\\vec{A}}{|\\vec{A}|}$$"
+          }
+        ],
+        "receta": [
+          "1. Expresa cada vector en componentes $(\\hat{i}, \\hat{j}, \\hat{k})$.",
+          "2. Suma o resta eje por eje ($\\hat{i}$ con $\\hat{i}$, $\\hat{j}$ con $\\hat{j}$, $\\hat{k}$ con $\\hat{k}$).",
+          "3. Calcula la magnitud de $\\vec{R}$ con Pitágoras 2D/3D (o divide $\\vec{R}$ entre $|\\vec{R}|$ si te piden su dirección unitaria)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dados $\\vec{A} = 3\\hat{i} - 2\\hat{j} + 4\\hat{k}$ y $\\vec{B} = -\\hat{i} + 5\\hat{j} - 2\\hat{k}$, halla $\\vec{R} = 2\\vec{A} - \\vec{B}$ y su módulo.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $2\\vec{A}$",
+              "expresion": "$$2\\vec{A} = 6\\hat{i} - 4\\hat{j} + 8\\hat{k}$$",
+              "explicacion": "Multiplicamos cada componente de $\\vec{A}$ por $2$."
+            },
+            {
+              "titulo": "Paso 2: Restar $\\vec{B}$ componente a componente",
+              "expresion": "$$\\vec{R} = (6 - (-1))\\hat{i} + (-4 - 5)\\hat{j} + (8 - (-2))\\hat{k} = 7\\hat{i} - 9\\hat{j} + 10\\hat{k}$$",
+              "explicacion": "Cuidamos los signos negativos al restar."
+            },
+            {
+              "titulo": "Paso 3: Calcular el módulo $|\\vec{R}|$",
+              "expresion": "$$|\\vec{R}| = \\sqrt{7^2 + (-9)^2 + 10^2} = \\sqrt{49 + 81 + 100} = \\sqrt{230}$$",
+              "explicacion": "Aplicamos Pitágoras en tres dimensiones."
+            }
+          ],
+          "resultado_final": "$$\\vec{R} = 7\\hat{i} - 9\\hat{j} + 10\\hat{k}, \\quad |\\vec{R}| = \\sqrt{230}$$"
+        },
+        "trampas_examen": [
+          "Sumar directamente las magnitudes $|\\vec{A}| + |\\vec{B}|$ como si fueran colineales en el mismo sentido.",
+          "Olvidar elevar al cuadrado con signo positivo una componente negativa en $\\sqrt{(-9)^2}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Módulo y vector unitario en 3D",
+        "enunciado_latex": "¿Cuál es el vector unitario en la dirección de $\\vec{v} = 2\\hat{i} - 3\\hat{j} + 6\\hat{k}$?",
+        "opciones": [
+          "$\\frac{2}{7}\\hat{i} - \\frac{3}{7}\\hat{j} + \\frac{6}{7}\\hat{k}$",
+          "$\\frac{2}{11}\\hat{i} - \\frac{3}{11}\\hat{j} + \\frac{6}{11}\\hat{k}$",
+          "$\\frac{2}{5}\\hat{i} - \\frac{3}{5}\\hat{j} + \\frac{6}{5}\\hat{k}$",
+          "$2\\hat{i} - 3\\hat{j} + 6\\hat{k}$"
+        ],
+        "respuesta_correcta": "$\\frac{2}{7}\\hat{i} - \\frac{3}{7}\\hat{j} + \\frac{6}{7}\\hat{k}$",
+        "explicacion": "$|\\vec{v}| = \\sqrt{2^2 + (-3)^2 + 6^2} = \\sqrt{49} = 7$, por lo que $\\hat{u} = \\frac{\\vec{v}}{7}$."
+      },
+      "paso2_practica": {
+        "titulo": "Magnitud de suma analítica",
+        "enunciado_latex": "Si $\\vec{A} = 4\\hat{i} + 5\\hat{j}$ y $\\vec{B} = -\\hat{i} - 1\\hat{j}$, calcula la magnitud de $\\vec{A} + \\vec{B}$.",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "$\\vec{A} + \\vec{B} = 3\\hat{i} + 4\\hat{j}$; calcula $\\sqrt{3^2 + 4^2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Resultante de tres vectores",
+        "enunciado_latex": "Halla la magnitud y dirección de la resultante de: $\\vec{A} = 10\\text{ u}$ a $0^\\circ$, $\\vec{B} = 10\\text{ u}$ a $90^\\circ$ y $\\vec{C} = 5\\sqrt{2}\\text{ u}$ a $225^\\circ$.",
+        "prerrequisito_evaluado": "Descomposición rectangular y ángulos notables",
+        "instrucciones": "Descompón cada vector en $(x, y)$, suma $R_x$ y $R_y$, y halla $|\\vec{R}|$ y $\\theta$."
+      }
+    },
+    {
+      "id": "fis1_productos_vectoriales",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 2: Vectores en 2D y 3D",
+      "nombre": "Producto Escalar y Producto Vectorial",
+      "area": "Vectores",
+      "prerrequisito_id": "fis1_suma_analitica_unitarios",
+      "xp": 115,
+      "tip_auxiliar": "El producto escalar $\\vec{A}\\cdot\\vec{B}$ devuelve un NÚMERO (cero si son perpendiculares); el producto cruz $\\vec{A}\\times\\vec{B}$ devuelve un VECTOR perpendicular a ambos (no es conmutativo: $\\vec{A}\\times\\vec{B} = -\\vec{B}\\times\\vec{A}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Existen dos multiplicaciones entre vectores: el producto escalar (punto) mide alineación y permite hallar el ángulo entre dos vectores ($\\cos\\theta = \\frac{\\vec{A}\\cdot\\vec{B}}{AB}$); el producto vectorial (cruz) genera un tercer vector perpendicular al plano de ambos con magnitud igual al área del paralelogramo ($AB\\sin\\theta$).",
+        "formulas": [
+          {
+            "nombre": "Producto escalar",
+            "latex": "$$\\vec{A}\\cdot\\vec{B} = A_x B_x + A_y B_y + A_z B_z = AB\\cos\\theta$$"
+          },
+          {
+            "nombre": "Producto vectorial (determinante 3x3)",
+            "latex": "$$\\vec{A}\\times\\vec{B} = \\begin{vmatrix} \\hat{i} & \\hat{j} & \\hat{k} \\\\ A_x & A_y & A_z \\\\ B_x & B_y & B_z \\end{vmatrix}, \\qquad |\\vec{A}\\times\\vec{B}| = AB\\sin\\theta$$"
+          }
+        ],
+        "receta": [
+          "1. Para $\\vec{A}\\cdot\\vec{B}$, multiplica componente a componente y suma los tres resultados escalares.",
+          "2. Para el ángulo entre vectores, calcula $\\vec{A}\\cdot\\vec{B}$, $|\\vec{A}|$, $|\\vec{B}|$ y aplica $\\theta = \\arccos\\!\\left(\\frac{\\vec{A}\\cdot\\vec{B}}{AB}\\right)$.",
+          "3. Para $\\vec{A}\\times\\vec{B}$, desarrolla el determinante $3\\times 3$ cuidando el signo negativo en la componente $\\hat{j}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dados $\\vec{A} = 2\\hat{i} + 3\\hat{j} - \\hat{k}$ y $\\vec{B} = \\hat{i} - 2\\hat{j} + 4\\hat{k}$, calcula $\\vec{A}\\cdot\\vec{B}$ y $\\vec{A}\\times\\vec{B}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Producto escalar",
+              "expresion": "$$\\vec{A}\\cdot\\vec{B} = (2)(1) + (3)(-2) + (-1)(4) = 2 - 6 - 4 = -8$$",
+              "explicacion": "El resultado es un escalar negativo (ángulo obtuso entre ellos)."
+            },
+            {
+              "titulo": "Paso 2: Producto vectorial por cofactores",
+              "expresion": "$$\\vec{A}\\times\\vec{B} = \\bigl(3(4)-(-1)(-2)\\bigr)\\hat{i} - \\bigl(2(4)-(-1)(1)\\bigr)\\hat{j} + \\bigl(2(-2)-3(1)\\bigr)\\hat{k}$$",
+              "explicacion": "Mantenemos el signo $-$ delante del cofactor de $\\hat{j}$."
+            },
+            {
+              "titulo": "Paso 3: Simplificar componentes",
+              "expresion": "$$10\\hat{i} - 9\\hat{j} - 7\\hat{k}$$",
+              "explicacion": "Comprobación rápida: $\\vec{A}\\cdot(10, -9, -7) = 20 - 27 + 7 = 0$ (perpendicular)."
+            }
+          ],
+          "resultado_final": "$$\\vec{A}\\cdot\\vec{B} = -8; \\qquad \\vec{A}\\times\\vec{B} = 10\\hat{i} - 9\\hat{j} - 7\\hat{k}$$"
+        },
+        "trampas_examen": [
+          "Olvidar el signo menos en el cofactor de $\\hat{j}$ al calcular el determinante $3\\times 3$.",
+          "Dejar el resultado del producto punto como un vector con $\\hat{i}, \\hat{j}, \\hat{k}$ en vez de un escalar."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Perpendicularidad con producto punto",
+        "enunciado_latex": "¿Qué valor de $k$ hace que $\\vec{A} = 3\\hat{i} + k\\hat{j} - 2\\hat{k}$ sea perpendicular a $\\vec{B} = 4\\hat{i} - 2\\hat{j} + \\hat{k}$?",
+        "opciones": [
+          "$5$",
+          "$-5$",
+          "$7$",
+          "$0$"
+        ],
+        "respuesta_correcta": "$5$",
+        "explicacion": "Para perpendicularidad se exige $\\vec{A}\\cdot\\vec{B} = 12 - 2k - 2 = 0 \\implies 2k = 10 \\implies k = 5$."
+      },
+      "paso2_practica": {
+        "titulo": "Magnitud del producto cruz",
+        "enunciado_latex": "Dos vectores tienen módulos $A = 6$ y $B = 5$, y forman un ángulo de $30^\\circ$. Calcula la magnitud $|\\vec{A}\\times\\vec{B}|$.",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15"
+        ],
+        "pista": "$|\\vec{A}\\times\\vec{B}| = AB\\sin\\theta = 6\\cdot 5\\cdot\\sin(30^\\circ)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Ángulo y determinante 3x3",
+        "enunciado_latex": "Dados $\\vec{u} = \\hat{i} + 2\\hat{j} + 2\\hat{k}$ y $\\vec{v} = 3\\hat{i} + 0\\hat{j} + 4\\hat{k}$, calcula $\\cos\\theta$ (ángulo entre ellos) y el producto vectorial $\\vec{u}\\times\\vec{v}$.",
+        "prerrequisito_evaluado": "Módulo 3D y determinantes 3x3",
+        "instrucciones": "Halla $\\vec{u}\\cdot\\vec{v}$, $|\\vec{u}|$, $|\\vec{v}|$ para $\\cos\\theta$ y desarrolla el determinante para $\\vec{u}\\times\\vec{v}$."
+      }
+    },
+    {
+      "id": "fis1_posicion_desplazamiento_mru",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 3: Cinemática 1D y Gráficas",
+      "nombre": "Desplazamiento, Velocidad Media y MRU",
+      "area": "Cinemática 1D",
+      "prerrequisito_id": "fis1_productos_vectoriales",
+      "xp": 100,
+      "tip_auxiliar": "La rapidez media promedio de un viaje de ida y vuelta NO es el promedio aritmético $\\frac{v_1 + v_2}{2}$; usa siempre $v_{\\text{rapidez}} = \\frac{\\text{distancia total}}{\\text{tiempo total}}$ y $\\vec{v}_{\\text{media}} = \\frac{\\Delta x}{\\Delta t}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La distancia es la longitud total de la trayectoria (escalar $\\ge 0$), mientras que el desplazamiento $\\Delta x = x_f - x_i$ es el cambio neto de posición (vector con signo). En el Movimiento Rectilíneo Uniforme (MRU), la velocidad $v$ es constante y la posición crece linealmente con el tiempo.",
+        "formulas": [
+          {
+            "nombre": "Desplazamiento y velocidad media",
+            "latex": "$$\\Delta x = x_f - x_i, \\qquad v_m = \\frac{\\Delta x}{\\Delta t}, \\qquad \\text{Rapidez}_m = \\frac{d_{\\text{total}}}{\\Delta t}$$"
+          },
+          {
+            "nombre": "Ecuación del MRU",
+            "latex": "$$x(t) = x_0 + v\\,t$$"
+          }
+        ],
+        "receta": [
+          "1. Define un origen $x = 0$ y un sentido positivo (ej. derecha $+$) para todos los móviles.",
+          "2. Distingue distancia total (suma de tramos positivos) de desplazamiento neto ($x_f - x_i$).",
+          "3. En encuentros con MRU, escribe $x_A(t)$ y $x_B(t)$ en el mismo eje e iguala $x_A(t) = x_B(t)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un ciclista recorre $60\\text{ km}$ hacia el Este a $20\\text{ km/h}$ y luego regresa $60\\text{ km}$ hacia el Oeste a $30\\text{ km/h}$. Calcula su velocidad media y su rapidez media.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular tiempos de cada tramo",
+              "expresion": "$$t_1 = \\frac{60}{20} = 3\\text{ h}, \\qquad t_2 = \\frac{60}{30} = 2\\text{ h}, \\qquad t_{\\text{total}} = 5\\text{ h}$$",
+              "explicacion": "Calculamos el tiempo total sumando los tiempos de ida y vuelta."
+            },
+            {
+              "titulo": "Paso 2: Velocidad media (con desplazamiento neto)",
+              "expresion": "$$\\Delta x = 0\\text{ km} \\implies v_m = \\frac{0}{5} = 0\\text{ km/h}$$",
+              "explicacion": "Como regresa al punto de partida, el desplazamiento neto es cero."
+            },
+            {
+              "titulo": "Paso 3: Rapidez media (con distancia total)",
+              "expresion": "$$\\text{Rapidez}_m = \\frac{60 + 60}{5} = \\frac{120}{5} = 24\\text{ km/h}$$",
+              "explicacion": "Es menor que el promedio aritmético $(20+30)/2 = 25$ porque pasó más tiempo yendo lento."
+            }
+          ],
+          "resultado_final": "$$v_m = 0\\text{ km/h}; \\qquad \\text{Rapidez}_m = 24\\text{ km/h}$$"
+        },
+        "trampas_examen": [
+          "Promediar velocidades directamente $\\frac{v_1 + v_2}{2}$ cuando los tiempos de viaje son distintos.",
+          "Confundir distancia recorrida con desplazamiento neto en trayectorias con retorno."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Desplazamiento vs. distancia en un circuito",
+        "enunciado_latex": "Un atleta corre media vuelta de una pista circular de radio $R = 50\\text{ m}$ en $20\\text{ s}$. ¿Cuál es la magnitud de su velocidad media?",
+        "opciones": [
+          "$5\\text{ m/s}$",
+          "$2.5\\pi\\text{ m/s}$",
+          "$2.5\\text{ m/s}$",
+          "$0\\text{ m/s}$"
+        ],
+        "respuesta_correcta": "$5\\text{ m/s}$",
+        "explicacion": "En media vuelta el desplazamiento es el diámetro $2R = 100\\text{ m}$; $|\\vec{v}_m| = \\frac{100\\text{ m}}{20\\text{ s}} = 5\\text{ m/s}$."
+      },
+      "paso2_practica": {
+        "titulo": "Encuentro en MRU",
+        "enunciado_latex": "Dos trenes separados $300\\text{ km}$ parten simultáneamente uno hacia el otro a $70\\text{ km/h}$ y $80\\text{ km/h}$. ¿En cuántas horas se encuentran?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2 h",
+          "2 horas"
+        ],
+        "pista": "$70t + 80t = 300 \\implies 150t = 300$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Alcance con ventaja temporal",
+        "enunciado_latex": "Un ciclista parte de $x = 0$ a $12\\text{ m/s}$. Diez segundos después, un motociclista parte del mismo punto a $18\\text{ m/s}$ en la misma dirección. Escribe $x_1(t)$ y $x_2(t)$ y calcula en qué instante y posición lo alcanza.",
+        "prerrequisito_evaluado": "Ecuaciones lineales",
+        "instrucciones": "Usa $x_1(t) = 12t$ y $x_2(t) = 18(t - 10)$ para $t \\ge 10$, iguala y resuelve."
+      }
+    },
+    {
+      "id": "fis1_mruv_ecuaciones",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 3: Cinemática 1D y Gráficas",
+      "nombre": "Ecuaciones del MRUV y Encuentro",
+      "area": "Cinemática 1D",
+      "prerrequisito_id": "fis1_posicion_desplazamiento_mru",
+      "xp": 110,
+      "tip_auxiliar": "Cada ecuación del MRUV omite una variable diferente; elige la ecuación que NO contiene la variable que ni te dan ni te piden.",
+      "guia_aprendizaje": {
+        "idea_clave": "En el Movimiento Rectilíneo Uniformemente Variado (MRUV) la aceleración $a$ es constante: la velocidad cambia linealmente con el tiempo y la posición cambia cuadráticamente. Respetar los signos de $v_0, a$ y $\\Delta x$ permite resolver frenados, aceleraciones y encuentros entre móviles.",
+        "formulas": [
+          {
+            "nombre": "Sin $\\Delta x$ / Sin $v_f$",
+            "latex": "$$v_f = v_0 + at, \\qquad \\Delta x = v_0 t + \\frac{1}{2}at^2$$"
+          },
+          {
+            "nombre": "Sin $t$ (Torricelli) / Sin $a$",
+            "latex": "$$v_f^2 = v_0^2 + 2a\\Delta x, \\qquad \\Delta x = \\left(\\frac{v_0 + v_f}{2}\\right)t$$"
+          }
+        ],
+        "receta": [
+          "1. Lista las 5 variables ($\\Delta x, v_0, v_f, a, t$): anota las 3 conocidas, marca la incógnita y la variable ausente.",
+          "2. Selecciona la fórmula que excluye la variable ausente y cuida los signos (si frena moviéndose a $+x$, $a < 0$).",
+          "3. En encuentros MRU-MRUV, expresa ambos móviles en un mismo sistema $x(t)$ e iguala $x_1(t) = x_2(t)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un vehículo que avanza a $20\\text{ m/s}$ frena uniformemente hasta detenerse en una distancia de $50\\text{ m}$. Calcula su aceleración y el tiempo de frenado.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar datos ($v_f = 0$, falta $t$)",
+              "expresion": "$$v_0 = 20\\text{ m/s}, \\quad v_f = 0, \\quad \\Delta x = 50\\text{ m}$$",
+              "explicacion": "Usamos Torricelli porque no tenemos $t$ inicialmente."
+            },
+            {
+              "titulo": "Paso 2: Despejar aceleración $a$",
+              "expresion": "$$0^2 = 20^2 + 2a(50) \\implies 100a = -400 \\implies a = -4\\text{ m/s}^2$$",
+              "explicacion": "El signo negativo confirma que se opone a la velocidad."
+            },
+            {
+              "titulo": "Paso 3: Calcular el tiempo de frenado",
+              "expresion": "$$0 = 20 + (-4)t \\implies t = 5\\text{ s}$$",
+              "explicacion": "Usamos $v_f = v_0 + at$."
+            }
+          ],
+          "resultado_final": "$$a = -4\\text{ m/s}^2, \\quad t = 5\\text{ s}$$"
+        },
+        "trampas_examen": [
+          "Poner signo positivo a la aceleración cuando un móvil está frenando.",
+          "Olvidar convertir $\\text{km/h}$ a $\\text{m/s}$ antes de mezclarlos con aceleraciones en $\\text{m/s}^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Distancia de frenado sin tiempo",
+        "enunciado_latex": "Un tren parte del reposo con aceleración constante de $2\\text{ m/s}^2$. ¿Qué distancia recorre hasta alcanzar $16\\text{ m/s}$?",
+        "opciones": [
+          "$64\\text{ m}$",
+          "$32\\text{ m}$",
+          "$128\\text{ m}$",
+          "$16\\text{ m}$"
+        ],
+        "respuesta_correcta": "$64\\text{ m}$",
+        "explicacion": "Con $v_f^2 = v_0^2 + 2a\\Delta x$: $16^2 = 0 + 2(2)\\Delta x \\implies \\Delta x = \\frac{256}{4} = 64\\text{ m}$."
+      },
+      "paso2_practica": {
+        "titulo": "Desplazamiento en MRUV",
+        "enunciado_latex": "Un móvil parte con $v_0 = 5\\text{ m/s}$ y acelera a $a = 4\\text{ m/s}^2$ durante $6\\text{ s}$. ¿Cuántos metros recorre?",
+        "respuesta_correcta": "102",
+        "respuestas_aceptadas": [
+          "102",
+          "102 m"
+        ],
+        "pista": "$\\Delta x = 5(6) + \\frac{1}{2}(4)(6)^2 = 30 + 72$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Encuentro entre MRU y MRUV",
+        "enunciado_latex": "Un automóvil pasa por un semáforo con velocidad constante de $15\\text{ m/s}$. En ese mismo instante ($t = 0$), una patrulla parte del reposo desde el semáforo con aceleración constante de $3\\text{ m/s}^2$. ¿En qué instante y a qué distancia del semáforo alcanza la patrulla al automóvil?",
+        "prerrequisito_evaluado": "Ecuaciones cuadráticas por factorización",
+        "instrucciones": "Plantea $x_{\\text{auto}}(t) = 15t$ y $x_{\\text{patrulla}}(t) = \\frac{1}{2}(3)t^2$, iguala y descarta $t = 0$."
+      }
+    },
+    {
+      "id": "fis1_graficas_cinematicas",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 3: Cinemática 1D y Gráficas",
+      "nombre": "Gráficas Cinemáticas x-t, v-t y a-t",
+      "area": "Cinemática 1D",
+      "prerrequisito_id": "fis1_mruv_ecuaciones",
+      "xp": 110,
+      "tip_auxiliar": "Regla de oro gráfica: la PENDIENTE de $x$-$t$ da velocidad, la PENDIENTE de $v$-$t$ da aceleración, y el ÁREA bajo $v$-$t$ da el desplazamiento (con signo).",
+      "guia_aprendizaje": {
+        "idea_clave": "Las gráficas $x$-$t$, $v$-$t$ y $a$-$t$ conectan cinemática con geometría y cálculo: derivar (pendiente) baja un escalón ($x \\to v \\to a$) e integrar (área bajo la curva) sube un escalón ($a \\to v \\to \\Delta x$). En una gráfica $v$-$t$, cruzar el eje $t$ significa invertir el sentido de marcha.",
+        "formulas": [
+          {
+            "nombre": "Pendientes (tasa instantánea)",
+            "latex": "$$v = \\text{pendiente}(x\\text{-}t), \\qquad a = \\text{pendiente}(v\\text{-}t)$$"
+          },
+          {
+            "nombre": "Áreas (cambio neto)",
+            "latex": "$$\\Delta x = \\text{Área}(v\\text{-}t), \\qquad \\Delta v = \\text{Área}(a\\text{-}t)$$"
+          }
+        ],
+        "receta": [
+          "1. Lee primero los ejes de la gráfica ($x$-$t$, $v$-$t$ o $a$-$t$) antes de interpretar.",
+          "2. Si piden $a$ desde $v$-$t$, calcula la pendiente $\\frac{\\Delta v}{\\Delta t}$; si piden $\\Delta x$ desde $v$-$t$, calcula el área (rectángulos, triángulos, trapecios).",
+          "3. Para distancia recorrida en $v$-$t$, suma los valores absolutos de las áreas arriba y abajo del eje $t$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En una gráfica $v$-$t$, un objeto parte con $v = 0$ en $t = 0$, sube linealmente a $v = 12\\text{ m/s}$ en $t = 4\\text{ s}$, y se mantiene constante en $12\\text{ m/s}$ hasta $t = 10\\text{ s}$. Halla la aceleración en $[0, 4]$ y el desplazamiento total en $[0, 10]$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aceleración como pendiente en $[0, 4]$",
+              "expresion": "$$a = \\frac{12 - 0}{4 - 0} = 3\\text{ m/s}^2$$",
+              "explicacion": "La pendiente de la recta en $v$-$t$ es la aceleración."
+            },
+            {
+              "titulo": "Paso 2: Desplazamiento como área bajo $v$-$t$",
+              "expresion": "$$\\Delta x = \\underbrace{\\frac{4 \\times 12}{2}}_{\\text{triángulo}} + \\underbrace{6 \\times 12}_{\\text{rectángulo}} = 24 + 72 = 96\\text{ m}$$",
+              "explicacion": "Sumamos el área del triángulo en $[0, 4]$ y del rectángulo en $[4, 10]$."
+            }
+          ],
+          "resultado_final": "$$a = 3\\text{ m/s}^2; \\qquad \\Delta x = 96\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Confundir una recta horizontal en $v$-$t$ (velocidad constante, $a = 0$) con reposo (solo está en reposo si $v = 0$).",
+          "Calcular el área bajo $x$-$t$ creyendo que da velocidad, cuando la velocidad es la PENDIENTE de $x$-$t$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de gráfica $v$-$t$",
+        "enunciado_latex": "En una gráfica $v$-$t$, un tramo es una línea recta horizontal en $v = -6\\text{ m/s}$ desde $t = 2\\text{ s}$ hasta $t = 5\\text{ s}$. ¿Qué describe ese tramo?",
+        "opciones": [
+          "Movimiento a velocidad constante hacia el sentido negativo con aceleración nula",
+          "El objeto está en reposo",
+          "El objeto frena uniformemente",
+          "La posición permanece constante"
+        ],
+        "respuesta_correcta": "Movimiento a velocidad constante hacia el sentido negativo con aceleración nula",
+        "explicacion": "La pendiente de $v$-$t$ es $0$ ($a = 0$) y $v = -6\\text{ m/s} \\neq 0$, por lo que avanza a velocidad constante en sentido negativo."
+      },
+      "paso2_practica": {
+        "titulo": "Desplazamiento como área bajo $v$-$t$",
+        "enunciado_latex": "Una gráfica $v$-$t$ forma un triángulo desde $(0, 0)$ hasta $(6\\text{ s}, 10\\text{ m/s})$ y vuelve a $(10\\text{ s}, 0)$. ¿Cuál es el desplazamiento total en metros?",
+        "respuesta_correcta": "50",
+        "respuestas_aceptadas": [
+          "50",
+          "50 m"
+        ],
+        "pista": "Área del triángulo completo: $\\frac{\\text{base} \\times \\text{altura}}{2} = \\frac{10 \\times 10}{2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Área neta vs. distancia en $v$-$t$",
+        "enunciado_latex": "Una gráfica $v$-$t$ va linealmente de $(0, 8\\text{ m/s})$ a $(4\\text{ s}, 0)$ y continúa con la misma pendiente hasta $(6\\text{ s}, -4\\text{ m/s})$. Calcula: (a) la aceleración, (b) el desplazamiento neto, y (c) la distancia total recorrida.",
+        "prerrequisito_evaluado": "Áreas de triángulos y pendientes",
+        "instrucciones": "Dibuja la gráfica $v$-$t$, calcula el área positiva en $[0, 4]$ y la negativa en $[4, 6]$."
+      }
+    },
+    {
+      "id": "fis1_caida_libre_tiro_vertical",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 4: Caída Libre y Movimiento en 2D",
+      "nombre": "Caída Libre y Tiro Vertical",
+      "area": "Cinemática 1D y 2D",
+      "prerrequisito_id": "fis1_graficas_cinematicas",
+      "xp": 110,
+      "tip_auxiliar": "Define $+y$ hacia arriba: entonces $a_y = -g = -9.8\\text{ m/s}^2$ SIEMPRE (tanto al subir como al bajar y en la altura máxima, donde solo $v_y = 0$).",
+      "guia_aprendizaje": {
+        "idea_clave": "La caída libre y el tiro vertical son un MRUV vertical con aceleración constante hacia abajo ($g \\approx 9.8\\text{ m/s}^2$, o $10\\text{ m/s}^2$ si se indica). En el punto más alto la velocidad vertical se anula ($v_y = 0$), pero la gravedad sigue actuando con $a_y = -g$.",
+        "formulas": [
+          {
+            "nombre": "Ecuaciones verticales ($+y$ arriba)",
+            "latex": "$$v_y = v_{0y} - gt, \\qquad y = y_0 + v_{0y}t - \\frac{1}{2}gt^2, \\qquad v_y^2 = v_{0y}^2 - 2g\\Delta y$$"
+          },
+          {
+            "nombre": "Altura máxima y tiempo de subida",
+            "latex": "$$t_{\\text{sub}} = \\frac{v_{0y}}{g}, \\qquad h_{\\text{máx}} = \\frac{v_{0y}^2}{2g}$$"
+          }
+        ],
+        "receta": [
+          "1. Fija el origen $y = 0$ (suelo o punto de lanzamiento) y toma $+y$ hacia arriba ($a_y = -g$).",
+          "2. Si el objeto cae debajo del punto de lanzamiento, su desplazamiento $\\Delta y$ es NEGATIVO.",
+          "3. En la altura máxima impón $v_y = 0$; al regresar al mismo nivel de lanzamiento, $t_{\\text{bajada}} = t_{\\text{subida}}$ y $v_y = -v_{0y}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se lanza una piedra verticalmente hacia arriba a $20\\text{ m/s}$ desde el borde de un acantilado de $25\\text{ m}$ de altura (usa $g = 10\\text{ m/s}^2$). Halla la altura máxima respecto al suelo y el tiempo total en llegar al suelo.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Altura máxima ($v_y = 0$)",
+              "expresion": "$$\\Delta y_{\\text{sub}} = \\frac{20^2}{2(10)} = 20\\text{ m} \\implies y_{\\text{máx}} = 25 + 20 = 45\\text{ m}$$",
+              "explicacion": "Sube $20\\text{ m}$ por encima del acantilado."
+            },
+            {
+              "titulo": "Paso 2: Tiempo hasta el suelo ($y = 0$ desde $y_0 = 25$)",
+              "expresion": "$$0 = 25 + 20t - 5t^2 \\implies t^2 - 4t - 5 = 0 \\implies (t - 5)(t + 1) = 0$$",
+              "explicacion": "Tomamos la solución física positiva $t = 5\\text{ s}$."
+            }
+          ],
+          "resultado_final": "$$y_{\\text{máx}} = 45\\text{ m}; \\qquad t_{\\text{total}} = 5\\text{ s}$$"
+        },
+        "trampas_examen": [
+          "Afirmar que en el punto más alto la aceleración también vale cero ($a_y$ sigue siendo $-g$).",
+          "Poner $+25$ en vez de $-25$ en $\\Delta y$ cuando el origen se fijó en la azotea y el objeto cae al suelo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Velocidad y aceleración en la cima",
+        "enunciado_latex": "Se lanza una pelota verticalmente hacia arriba. En el instante exacto en que alcanza su altura máxima, ¿cuáles son su velocidad y su aceleración?",
+        "opciones": [
+          "$v = 0$ y $a = 9.8\\text{ m/s}^2$ hacia abajo",
+          "$v = 0$ y $a = 0$",
+          "$v = 9.8\\text{ m/s}$ y $a = 0$",
+          "$v = 0$ y $a = 9.8\\text{ m/s}^2$ hacia arriba"
+        ],
+        "respuesta_correcta": "$v = 0$ y $a = 9.8\\text{ m/s}^2$ hacia abajo",
+        "explicacion": "La velocidad se anula instantáneamente al cambiar de sentido, pero la gravedad continúa ejerciendo $a = g$ hacia abajo."
+      },
+      "paso2_practica": {
+        "titulo": "Altura máxima con $g = 10\\text{ m/s}^2$",
+        "enunciado_latex": "Una flecha se dispara verticalmente hacia arriba a $30\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). ¿Qué altura máxima en metros alcanza sobre el punto de lanzamiento?",
+        "respuesta_correcta": "45",
+        "respuestas_aceptadas": [
+          "45",
+          "45 m"
+        ],
+        "pista": "$h_{\\text{máx}} = \\frac{v_0^2}{2g} = \\frac{900}{20}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Encuentro vertical simultáneo",
+        "enunciado_latex": "Se deja caer una piedra desde una torre de $60\\text{ m}$ de altura ($v_{01} = 0$). Al mismo tiempo se lanza otra desde el suelo hacia arriba a $30\\text{ m/s}$ (usa $g = 10\\text{ m/s}^2$). ¿En qué instante y a qué altura se cruzan?",
+        "prerrequisito_evaluado": "Sistemas de ecuaciones cinemáticas",
+        "instrucciones": "Escribe $y_1(t) = 60 - 5t^2$ y $y_2(t) = 30t - 5t^2$, iguala $y_1 = y_2$ (nota que $-5t^2$ se cancela) y halla $t$ e $y$."
+      }
+    },
+    {
+      "id": "fis1_parabolico_horizontal",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 4: Caída Libre y Movimiento en 2D",
+      "nombre": "Tiro Parabólico Horizontal",
+      "area": "Cinemática 1D y 2D",
+      "prerrequisito_id": "fis1_caida_libre_tiro_vertical",
+      "xp": 110,
+      "tip_auxiliar": "El tiempo de caída en un lanzamiento horizontal depende EXCLUSIVAMENTE de la altura $h$ ($t = \\sqrt{2h/g}$), nunca de la velocidad horizontal $v_{0x}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Por el principio de independencia de movimientos de Galileo, un proyectil lanzado horizontalmente ($v_{0y} = 0$) combina dos movimientos simultáneos conectados solo por el tiempo $t$: MRU en el eje $x$ ($x = v_{0x} t$) y caída libre en el eje $y$ ($h = \\frac{1}{2}gt^2$).",
+        "formulas": [
+          {
+            "nombre": "Eje $x$ (MRU) y Eje $y$ (Caída libre)",
+            "latex": "$$x = v_{0x} t, \\qquad h = \\frac{1}{2}gt^2 \\implies t = \\sqrt{\\frac{2h}{g}}$$"
+          },
+          {
+            "nombre": "Rapidez de impacto",
+            "latex": "$$v_x = v_{0x}, \\qquad v_y = -gt, \\qquad v = \\sqrt{v_x^2 + v_y^2}$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica que en un lanzamiento horizontal $v_{0x} = v_0$ y $v_{0y} = 0$.",
+          "2. Usa el eje vertical $h = \\frac{1}{2}gt^2$ para despejar el tiempo de vuelo $t$.",
+          "3. Sustituye $t$ en $x = v_{0x} t$ para el alcance y en $v_y = -gt$ para la velocidad final."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una pelota rueda por una mesa de $1.25\\text{ m}$ de altura y sale horizontalmente a $4\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Calcula el alcance horizontal y la rapidez al tocar el suelo.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Tiempo de caída desde $h = 1.25\\text{ m}$",
+              "expresion": "$$1.25 = \\frac{1}{2}(10)t^2 \\implies t^2 = 0.25 \\implies t = 0.5\\text{ s}$$",
+              "explicacion": "La caída vertical inicia con $v_{0y} = 0$."
+            },
+            {
+              "titulo": "Paso 2: Alcance horizontal",
+              "expresion": "$$x = v_{0x} t = 4(0.5) = 2\\text{ m}$$",
+              "explicacion": "La velocidad horizontal permanece constante."
+            },
+            {
+              "titulo": "Paso 3: Rapidez de impacto",
+              "expresion": "$$v_x = 4, \\quad v_y = -10(0.5) = -5 \\implies v = \\sqrt{4^2 + (-5)^2} = \\sqrt{41}\\text{ m/s}$$",
+              "explicacion": "Combinamos ambas componentes perpendiculares por Pitágoras."
+            }
+          ],
+          "resultado_final": "$$x = 2\\text{ m}; \\qquad v = \\sqrt{41}\\text{ m/s}$$"
+        },
+        "trampas_examen": [
+          "Creer que un proyectil lanzado horizontalmente más rápido tarda menos tiempo en caer al suelo.",
+          "Dar solo $v_y$ como velocidad final olvidando que el proyectil aún conserva $v_x = v_{0x}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Independencia de ejes en caída",
+        "enunciado_latex": "Desde la misma altura se suelta una esfera A en caída libre y simultáneamente se lanza horizontalmente una esfera B a $15\\text{ m/s}$. Sin fricción del aire, ¿cuál llega primero al suelo?",
+        "opciones": [
+          "Llegan exactamente al mismo tiempo",
+          "Llega primero A porque recorre menor distancia",
+          "Llega primero B porque tiene mayor rapidez inicial",
+          "Depende de las masas de A y B"
+        ],
+        "respuesta_correcta": "Llegan exactamente al mismo tiempo",
+        "explicacion": "Ambas parten con $v_{0y} = 0$ y caen con $a_y = -g$ desde la misma altura $h$, por lo que $t = \\sqrt{2h/g}$ es idéntico."
+      },
+      "paso2_practica": {
+        "titulo": "Alcance horizontal",
+        "enunciado_latex": "Un paquete se suelta desde un dron que vuela horizontalmente a $20\\text{ m/s}$ y a $80\\text{ m}$ de altura ($g = 10\\text{ m/s}^2$). ¿Cuántos metros avanza horizontalmente mientras cae?",
+        "respuesta_correcta": "80",
+        "respuestas_aceptadas": [
+          "80",
+          "80 m"
+        ],
+        "pista": "$t = \\sqrt{\\frac{2(80)}{10}} = 4\\text{ s}$, luego $x = 20 \\times 4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Rapidez y ángulo de impacto",
+        "enunciado_latex": "Desde un acantilado de $45\\text{ m}$ de altura se lanza una piedra horizontalmente con rapidez $v_0 = 40\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). Halla el tiempo de vuelo, el alcance horizontal, la rapidez de impacto y el ángulo respecto a la horizontal con que golpea el agua.",
+        "prerrequisito_evaluado": "Componentes vectoriales y trigonometría",
+        "instrucciones": "Calcula $t$, $x$, $v_y = -gt$, $|\\vec{v}|$ y $\\theta = \\arctan(|v_y|/v_x)$ por debajo de la horizontal."
+      }
+    },
+    {
+      "id": "fis1_parabolico_oblicuo",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 4: Caída Libre y Movimiento en 2D",
+      "nombre": "Movimiento Parabólico Oblicuo",
+      "area": "Cinemática 1D y 2D",
+      "prerrequisito_id": "fis1_parabolico_horizontal",
+      "xp": 120,
+      "tip_auxiliar": "En el punto más alto de un tiro parabólico, $v_y = 0$ pero la rapidez NO es cero: el proyectil conserva su velocidad horizontal $v_x = v_0\\cos\\theta$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando un proyectil se lanza con rapidez $v_0$ y ángulo $\\theta$, sus componentes iniciales son $v_{0x} = v_0\\cos\\theta$ (constante) y $v_{0y} = v_0\\sin\\theta$ (varía con $-g$). Si sale y cae al mismo nivel horizontal, el tiempo de vuelo es $2v_{0y}/g$ y el alcance máximo ocurre a $45^\\circ$; si hay desnivel, resuelve $y(t) = y_f$ directamente.",
+        "formulas": [
+          {
+            "nombre": "Ecuaciones paramétricas",
+            "latex": "$$x(t) = (v_0\\cos\\theta)t, \\qquad y(t) = y_0 + (v_0\\sin\\theta)t - \\frac{1}{2}gt^2$$"
+          },
+          {
+            "nombre": "Altura máxima y alcance (mismo nivel)",
+            "latex": "$$H_{\\text{máx}} = \\frac{v_0^2\\sin^2\\theta}{2g}, \\qquad R = \\frac{v_0^2\\sin(2\\theta)}{g}$$"
+          }
+        ],
+        "receta": [
+          "1. Descompón siempre primero $v_{0x} = v_0\\cos\\theta$ y $v_{0y} = v_0\\sin\\theta$.",
+          "2. Usa $v_y = 0$ para la altura máxima (recuerda que $v = v_{0x}$ allí).",
+          "3. Si termina a distinta altura que la inicial, usa $y(t) = y_0 + v_{0y}t - \\frac{1}{2}gt^2$ en vez de las fórmulas de alcance simétrico."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un balón se patea desde el suelo con $v_0 = 20\\text{ m/s}$ a $30^\\circ$ ($g = 10\\text{ m/s}^2$). Halla la altura máxima y el alcance horizontal.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Componentes iniciales",
+              "expresion": "$$v_{0x} = 20\\cos 30^\\circ = 10\\sqrt{3}\\text{ m/s}, \\qquad v_{0y} = 20\\sin 30^\\circ = 10\\text{ m/s}$$",
+              "explicacion": "Calculamos por separado las velocidades iniciales en $x$ e $y$."
+            },
+            {
+              "titulo": "Paso 2: Altura máxima y tiempo de vuelo",
+              "expresion": "$$t_{\\text{sub}} = \\frac{10}{10} = 1\\text{ s} \\implies t_{\\text{vuelo}} = 2\\text{ s}; \\qquad H_{\\text{máx}} = \\frac{10^2}{2(10)} = 5\\text{ m}$$",
+              "explicacion": "Por simetría al mismo nivel, tarda $1\\text{ s}$ en subir y $1\\text{ s}$ en bajar."
+            },
+            {
+              "titulo": "Paso 3: Alcance horizontal",
+              "expresion": "$$R = v_{0x} \\cdot t_{\\text{vuelo}} = 10\\sqrt{3} \\times 2 = 20\\sqrt{3}\\text{ m} \\approx 34.64\\text{ m}$$",
+              "explicacion": "Multiplicamos la velocidad horizontal constante por el tiempo total."
+            }
+          ],
+          "resultado_final": "$$H_{\\text{máx}} = 5\\text{ m}; \\qquad R = 20\\sqrt{3}\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Usar la fórmula de alcance $R = \\frac{v_0^2\\sin(2\\theta)}{g}$ cuando el proyectil cae a una altura diferente de la de lanzamiento.",
+          "Decir que la rapidez en la altura máxima es $0$ olvidando $v_x = v_0\\cos\\theta$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Rapidez mínima en tiro parabólico",
+        "enunciado_latex": "Un proyectil se lanza a $50\\text{ m/s}$ con un ángulo de $53^\\circ$ sobre la horizontal ($\\cos 53^\\circ = 0.6$). ¿Cuál es su rapidez en el punto más alto de su trayectoria?",
+        "opciones": [
+          "$30\\text{ m/s}$",
+          "$0\\text{ m/s}$",
+          "$40\\text{ m/s}$",
+          "$50\\text{ m/s}$"
+        ],
+        "respuesta_correcta": "$30\\text{ m/s}$",
+        "explicacion": "En la cima $v_y = 0$, pero $v_x = v_0\\cos 53^\\circ = 50(0.6) = 30\\text{ m/s}$."
+      },
+      "paso2_practica": {
+        "titulo": "Alcance máximo a $45^\\circ$",
+        "enunciado_latex": "Con $v_0 = 20\\text{ m/s}$ y $g = 10\\text{ m/s}^2$, ¿cuál es el alcance horizontal máximo posible (en metros) sobre terreno plano?",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40",
+          "40 m"
+        ],
+        "pista": "El alcance máximo ocurre a $\\theta = 45^\\circ$: $R_{\\text{máx}} = \\frac{v_0^2}{g}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Lanzamiento con desnivel",
+        "enunciado_latex": "Desde una plataforma de $15\\text{ m}$ de altura se lanza una pelota a $20\\text{ m/s}$ con ángulo de $30^\\circ$ sobre la horizontal ($g = 10\\text{ m/s}^2$). Calcula el tiempo que tarda en llegar al suelo ($y = 0$) y la distancia horizontal recorrida.",
+        "prerrequisito_evaluado": "Ecuaciones cuadráticas y componentes trigonométricas",
+        "instrucciones": "Usa $y(t) = 15 + 10t - 5t^2 = 0$ para hallar $t > 0$ y multiplica por $v_{0x} = 10\\sqrt{3}$."
+      }
+    },
+    {
+      "id": "fis1_mcu_angular",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 5: Movimiento Circular y Relativo",
+      "nombre": "Movimiento Circular Uniforme (MCU)",
+      "area": "Movimiento Circular y Relativo",
+      "prerrequisito_id": "fis1_parabolico_oblicuo",
+      "xp": 110,
+      "tip_auxiliar": "Aunque la rapidez $v$ sea constante en el MCU, la velocidad $\\vec{v}$ cambia de dirección continuamente, por lo que SIEMPRE existe aceleración centrípeta apuntando hacia el centro.",
+      "guia_aprendizaje": {
+        "idea_clave": "En el Movimiento Circular Uniforme (MCU), un cuerpo describe una circunferencia de radio $r$ con rapidez angular constante $\\omega$ (en $\\text{rad/s}$). Se relaciona con el periodo $T$ (tiempo de una vuelta) y la frecuencia $f$ (vueltas por segundo). La aceleración centrípeta $a_c$ cambia la dirección de la velocidad tangencial $v$.",
+        "formulas": [
+          {
+            "nombre": "Periodo, frecuencia y rapidez angular",
+            "latex": "$$T = \\frac{1}{f}, \\qquad \\omega = \\frac{2\\pi}{T} = 2\\pi f$$"
+          },
+          {
+            "nombre": "Rapidez tangencial y aceleración centrípeta",
+            "latex": "$$v = \\omega r, \\qquad a_c = \\frac{v^2}{r} = \\omega^2 r$$"
+          }
+        ],
+        "receta": [
+          "1. Convierte siempre la frecuencia a $\\text{Hz}$ (rev/s) o $\\omega$ a $\\text{rad/s}$ y el radio $r$ a metros.",
+          "2. Relaciona variables lineales y angulares con $v = \\omega r$.",
+          "3. Calcula la aceleración centrípeta con $a_c = v^2/r$ o $a_c = \\omega^2 r$ según qué dato tengas."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una centrífuga de radio $r = 0.2\\text{ m}$ gira a $\\omega = 10\\text{ rad/s}$. Calcula su rapidez tangencial $v$ y su aceleración centrípeta $a_c$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Rapidez tangencial",
+              "expresion": "$$v = \\omega r = (10\\text{ rad/s})(0.2\\text{ m}) = 2\\text{ m/s}$$",
+              "explicacion": "Multiplicamos la rapidez angular en rad/s por el radio."
+            },
+            {
+              "titulo": "Paso 2: Aceleración centrípeta",
+              "expresion": "$$a_c = \\omega^2 r = (10)^2(0.2) = 20\\text{ m/s}^2$$",
+              "explicacion": "Apunta radialmente hacia el centro de la circunferencia."
+            }
+          ],
+          "resultado_final": "$$v = 2\\text{ m/s}; \\qquad a_c = 20\\text{ m/s}^2$$"
+        },
+        "trampas_examen": [
+          "Pensar que la aceleración en el MCU es cero porque la rapidez es constante.",
+          "Usar $\\omega$ en grados/s o rpm dentro de $v = \\omega r$ sin convertir primero a $\\text{rad/s}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dirección de $\\vec{v}$ y $\\vec{a}_c$ en el MCU",
+        "enunciado_latex": "Un cuerpo gira en sentido antihorario en una circunferencia horizontal. Cuando pasa por el punto más a la derecha (eje $+x$), ¿hacia dónde apuntan su velocidad $\\vec{v}$ y su aceleración centrípeta $\\vec{a}_c$?",
+        "opciones": [
+          "$\\vec{v}$ hacia $+y$ (arriba) y $\\vec{a}_c$ hacia $-x$ (al centro)",
+          "$\\vec{v}$ hacia $-x$ y $\\vec{a}_c$ hacia $+x$",
+          "$\\vec{v}$ hacia $+y$ y $\\vec{a}_c$ es cero",
+          "$\\vec{v}$ hacia $+x$ y $\\vec{a}_c$ hacia $+y$"
+        ],
+        "respuesta_correcta": "$\\vec{v}$ hacia $+y$ (arriba) y $\\vec{a}_c$ hacia $-x$ (al centro)",
+        "explicacion": "La velocidad es tangente a la trayectoria (hacia arriba en $+x$ si gira antihorario) y la aceleración centrípeta apunta siempre hacia el centro ($-x$)."
+      },
+      "paso2_practica": {
+        "titulo": "Aceleración centrípeta desde $v$ y $r$",
+        "enunciado_latex": "Un automóvil toma una curva circular de radio $r = 50\\text{ m}$ a rapidez constante de $20\\text{ m/s}$. ¿Cuál es la magnitud de su aceleración centrípeta en $\\text{m/s}^2$?",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8",
+          "8 m/s^2"
+        ],
+        "pista": "$a_c = \\frac{v^2}{r} = \\frac{20^2}{50}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Periodo, frecuencia y $a_c$",
+        "enunciado_latex": "Un satélite orbita en trayectoria circular de radio $r = 7.0 \\times 10^6\\text{ m}$ con un periodo de $T = 5600\\text{ s}$. Calcula su rapidez angular $\\omega$, su rapidez orbital $v$ y su aceleración centrípeta $a_c$ (en términos de $\\pi$ o decimal).",
+        "prerrequisito_evaluado": "Radianes y notación científica",
+        "instrucciones": "Calcula $\\omega = 2\\pi/T$, $v = \\omega r$ y $a_c = v^2/r$."
+      }
+    },
+    {
+      "id": "fis1_mcuv_aceleracion_total",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "84%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 5: Movimiento Circular y Relativo",
+      "nombre": "MCUV y Aceleración Total",
+      "area": "Movimiento Circular y Relativo",
+      "prerrequisito_id": "fis1_mcu_angular",
+      "xp": 115,
+      "tip_auxiliar": "$a_t$ y $a_c$ son SIEMPRE perpendiculares entre sí (tangencial vs. radial); por eso la magnitud de la aceleración total es $a = \\sqrt{a_t^2 + a_c^2}$, nunca $a_t + a_c$.",
+      "guia_aprendizaje": {
+        "idea_clave": "En el Movimiento Circular Uniformemente Variado (MCUV), la aceleración angular $\\alpha$ es constante y cambia el módulo de la velocidad. Las ecuaciones angulares son análogas al MRUV ($\\theta, \\omega, \\alpha$). La aceleración lineal total tiene dos componentes ortogonales: tangencial $a_t = \\alpha r$ (cambia la rapidez) y centrípeta $a_c = \\omega^2 r$ (cambia la dirección).",
+        "formulas": [
+          {
+            "nombre": "Ecuaciones del MCUV",
+            "latex": "$$\\omega_f = \\omega_0 + \\alpha t, \\qquad \\Delta\\theta = \\omega_0 t + \\frac{1}{2}\\alpha t^2, \\qquad \\omega_f^2 = \\omega_0^2 + 2\\alpha\\Delta\\theta$$"
+          },
+          {
+            "nombre": "Aceleración tangencial y total",
+            "latex": "$$a_t = \\alpha r, \\qquad a_c = \\omega^2 r, \\qquad a = \\sqrt{a_t^2 + a_c^2}$$"
+          }
+        ],
+        "receta": [
+          "1. Resuelve la cinemática angular ($\\omega, \\alpha, \\Delta\\theta$) con las mismas ecuaciones del MRUV.",
+          "2. En el instante pedido, calcula $a_t = \\alpha r$ y $a_c = \\omega^2 r$ (usando la $\\omega$ instantánea).",
+          "3. Combina ambas por Pitágoras: $a = \\sqrt{a_t^2 + a_c^2}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un disco de radio $r = 0.5\\text{ m}$ parte del reposo con aceleración angular $\\alpha = 4\\text{ rad/s}^2$. En $t = 1\\text{ s}$, calcula $a_t$, $a_c$ y la magnitud de la aceleración total $a$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar $\\omega$ en $t = 1\\text{ s}$",
+              "expresion": "$$\\omega = 0 + (4)(1) = 4\\text{ rad/s}$$",
+              "explicacion": "La rapidez angular crece linealmente desde $0$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $a_t$ y $a_c$",
+              "expresion": "$$a_t = \\alpha r = (4)(0.5) = 2\\text{ m/s}^2; \\qquad a_c = \\omega^2 r = (4)^2(0.5) = 8\\text{ m/s}^2$$",
+              "explicacion": "$a_t$ es constante y $a_c$ depende de $\\omega^2$ en ese instante."
+            },
+            {
+              "titulo": "Paso 3: Magnitud de la aceleración total",
+              "expresion": "$$a = \\sqrt{2^2 + 8^2} = \\sqrt{68} = 2\\sqrt{17}\\text{ m/s}^2 \\approx 8.25\\text{ m/s}^2$$",
+              "explicacion": "Aplicamos Pitágoras porque $a_t \\perp a_c$."
+            }
+          ],
+          "resultado_final": "$$a_t = 2\\text{ m/s}^2, \\; a_c = 8\\text{ m/s}^2, \\; a = \\sqrt{68}\\text{ m/s}^2$$"
+        },
+        "trampas_examen": [
+          "Sumar algebraicamente $a_t + a_c$ en vez de aplicar $\\sqrt{a_t^2 + a_c^2}$.",
+          "Olvidar convertir las revoluciones dadas ($N$ vueltas) a radianes ($\\Delta\\theta = 2\\pi N$) en las fórmulas del MCUV."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Aceleración total en movimiento curvilíneo",
+        "enunciado_latex": "En cierto instante, un punto en un volante tiene aceleración tangencial $a_t = 3\\text{ m/s}^2$ y aceleración centrípeta $a_c = 4\\text{ m/s}^2$. ¿Cuál es la magnitud de su aceleración total?",
+        "opciones": [
+          "$5\\text{ m/s}^2$",
+          "$7\\text{ m/s}^2$",
+          "$1\\text{ m/s}^2$",
+          "$12\\text{ m/s}^2$"
+        ],
+        "respuesta_correcta": "$5\\text{ m/s}^2$",
+        "explicacion": "Como $a_t \\perp a_c$, $a = \\sqrt{3^2 + 4^2} = 5\\text{ m/s}^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Desplazamiento angular en MCUV",
+        "enunciado_latex": "Una turbina parte del reposo con $\\alpha = 2\\text{ rad/s}^2$ durante $5\\text{ s}$. ¿Cuántos radianes gira en ese intervalo?",
+        "respuesta_correcta": "25",
+        "respuestas_aceptadas": [
+          "25",
+          "25 rad"
+        ],
+        "pista": "$\\Delta\\theta = 0 + \\frac{1}{2}(2)(5)^2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: MCUV hasta detenerse",
+        "enunciado_latex": "Una polea de radio $0.4\\text{ m}$ gira a $20\\text{ rad/s}$ y frena uniformemente hasta detenerse en $10\\text{ s}$. Calcula la aceleración angular $\\alpha$, el número de vueltas que da antes de detenerse y la aceleración total en $t = 5\\text{ s}$.",
+        "prerrequisito_evaluado": "MRUV y conversión radianes-revoluciones",
+        "instrucciones": "Halla $\\alpha < 0$, $\\Delta\\theta$ y divide entre $2\\pi$ para las vueltas; luego evalúa $\\omega(5)$, $a_t$, $a_c$ y $a$."
+      }
+    },
+    {
+      "id": "fis1_movimiento_relativo",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física I: Medición, Vectores y Cinemática",
+      "unidad": "Unidad 5: Movimiento Circular y Relativo",
+      "nombre": "Movimiento Relativo en 1D y 2D",
+      "area": "Movimiento Circular y Relativo",
+      "prerrequisito_id": "fis1_mcuv_aceleracion_total",
+      "xp": 115,
+      "tip_auxiliar": "Usa la regla de índices encadenados: $\\vec{v}_{A/C} = \\vec{v}_{A/B} + \\vec{v}_{B/C}$ (el subíndice intermedio $B$ se cancela) y recuerda que $\\vec{v}_{B/A} = -\\vec{v}_{A/B}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La velocidad de un objeto depende del observador (marco de referencia). La composición galileana de velocidades suma vectorialmente la velocidad del objeto respecto al medio (agua o aire) más la velocidad del medio respecto a la tierra, permitiendo resolver cruces de ríos, vuelos con viento lateral y velocidades de acercamiento.",
+        "formulas": [
+          {
+            "nombre": "Composición galileana de velocidades",
+            "latex": "$$\\vec{v}_{A/C} = \\vec{v}_{A/B} + \\vec{v}_{B/C}, \\qquad \\vec{v}_{B/A} = -\\vec{v}_{A/B}$$"
+          }
+        ],
+        "receta": [
+          "1. Etiqueta cada marco ($B$: bote/avión, $A$: agua/aire, $T$: tierra) y escribe los vectores dados en $(x, y)$.",
+          "2. Aplica $\\vec{v}_{B/T} = \\vec{v}_{B/A} + \\vec{v}_{A/T}$.",
+          "3. Para cruzar un río perpendicularmente (sin deriva aguas abajo), iguala la componente paralela al río de $\\vec{v}_{B/T}$ a cero."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un bote con rapidez $5\\text{ m/s}$ respecto al agua cruza un río de $120\\text{ m}$ de ancho cuya corriente fluye a $3\\text{ m/s}$ hacia el Este. Si la proa apunta directamente al Norte, halla la rapidez del bote respecto a tierra y cuánto lo arrastra la corriente al cruzar.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Vector velocidad respecto a tierra",
+              "expresion": "$$\\vec{v}_{B/T} = \\vec{v}_{B/A} + \\vec{v}_{A/T} = (0\\hat{i} + 5\\hat{j}) + (3\\hat{i} + 0\\hat{j}) = 3\\hat{i} + 5\\hat{j}\\text{ m/s}$$",
+              "explicacion": "La corriente suma componente Este ($+\\hat{i}$) y el motor aporta Norte ($+\\hat{j}$)."
+            },
+            {
+              "titulo": "Paso 2: Rapidez respecto a tierra",
+              "expresion": "$$|\\vec{v}_{B/T}| = \\sqrt{3^2 + 5^2} = \\sqrt{34}\\text{ m/s}$$",
+              "explicacion": "Aplicamos Pitágoras al vector resultante."
+            },
+            {
+              "titulo": "Paso 3: Tiempo de cruce y deriva aguas abajo",
+              "expresion": "$$t = \\frac{120}{5} = 24\\text{ s} \\implies x = v_x t = 3(24) = 72\\text{ m}$$",
+              "explicacion": "La componente Norte $5\\text{ m/s}$ determina el tiempo de cruce."
+            }
+          ],
+          "resultado_final": "$$|\\vec{v}_{B/T}| = \\sqrt{34}\\text{ m/s}; \\qquad \\text{arrastre} = 72\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Restar las rapideces en lugar de sumarlas cuando dos móviles viajan en sentidos opuestos uno hacia el otro.",
+          "Usar $v_{B/T}$ en vez de la componente perpendicular $v_{B/A}\\cos\\theta$ al calcular el tiempo de cruce de un río."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cruce perpendicular sin deriva",
+        "enunciado_latex": "Un nadador con rapidez $5\\text{ m/s}$ respecto al agua quiere cruzar un río recto directamente al punto opuesto (trayectoria resultante perpendicular a la orilla). Si la corriente es de $3\\text{ m/s}$, ¿con qué rapidez neta avanza hacia la otra orilla?",
+        "opciones": [
+          "$4\\text{ m/s}$",
+          "$\\sqrt{34}\\text{ m/s}$",
+          "$2\\text{ m/s}$",
+          "$5\\text{ m/s}$"
+        ],
+        "respuesta_correcta": "$4\\text{ m/s}$",
+        "explicacion": "Debe apuntar río arriba para cancelar los $3\\text{ m/s}$ de corriente; aquí $5\\text{ m/s}$ es la hipotenusa, así que $v_{\\perp} = \\sqrt{5^2 - 3^2} = 4\\text{ m/s}$."
+      },
+      "paso2_practica": {
+        "titulo": "Velocidad relativa 1D",
+        "enunciado_latex": "El automóvil A viaja hacia el Este a $25\\text{ m/s}$ y el B hacia el Oeste a $15\\text{ m/s}$. ¿Cuál es la rapidez de A medida desde B (en $\\text{m/s}$)?",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40",
+          "40 m/s"
+        ],
+        "pista": "$\\vec{v}_{A/B} = \\vec{v}_A - \\vec{v}_B = 25\\hat{i} - (-15\\hat{i}) = 40\\hat{i}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Avión con viento lateral",
+        "enunciado_latex": "Un avión vuela con rapidez respecto al aire de $200\\text{ km/h}$ apuntando al Norte, mientras sopla un viento de $50\\text{ km/h}$ hacia el Este. Halla la velocidad resultante respecto a tierra (magnitud y ángulo respecto al Norte).",
+        "prerrequisito_evaluado": "Suma analítica de vectores 2D",
+        "instrucciones": "Dibuja el diagrama vectorial $\\vec{v}_{\\text{tierra}} = \\vec{v}_{\\text{aire}} + \\vec{v}_{\\text{viento}}$, calcula el módulo y $\\theta = \\arctan(50/200)$."
+      }
     }
   ],
   "preguntas_examen": [
     {
-      "id": "exam_fac_fis_1",
-      "skill_id": "fac_fis_01_vectores",
+      "id": "exam_fis1_01",
+      "skill_id": "fis1_magnitudes_conversiones",
       "nivel_nodo": 1,
-      "tema": "Vectores y Descomposición 2D/3D",
-      "area": "Álgebra y Trig.",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Si un vector $\\vec{A}$ en el plano tiene componentes $A_x = 6\\text{ u}$ y $A_y = 8\\text{ u}$, ¿cuál es su módulo $\\|\\vec{A}\\|$?",
+      "area": "Medición y Unidades",
+      "tema": "Conversión de Unidades",
+      "enunciado_latex": "Un estudiante convirtió $108\\text{ km/h}$ a $\\text{m/s}$ así:\nPaso 1: Escribió $108\\,\\frac{\\text{km}}{\\text{h}}$\nPaso 2: Multiplicó $108 \\times 3.6$\nPaso 3: Concluyó $388.8\\text{ m/s}$\n¿En qué paso cometió el error?",
       "opciones": [
-        "$10\\text{ u}$",
-        "$14\\text{ u}$",
-        "$48\\text{ u}$",
-        "$\\sqrt{14}\\text{ u}$"
+        "En el Paso 2, porque para pasar de $\\text{km/h}$ a $\\text{m/s}$ se debe dividir entre $3.6$, no multiplicar",
+        "En el Paso 1, porque las horas van arriba",
+        "En el Paso 3, porque $108 \\times 3.6 = 30$",
+        "No hay error, $108\\text{ km/h} = 388.8\\text{ m/s}$"
       ],
-      "respuesta_correcta": "$10\\text{ u}$",
-      "explicacion_breve": "Por Pitágoras, $\\|\\vec{A}\\| = \\sqrt{6^2 + 8^2} = 10\\text{ u}$."
+      "respuesta_correcta": "En el Paso 2, porque para pasar de $\\text{km/h}$ a $\\text{m/s}$ se debe dividir entre $3.6$, no multiplicar",
+      "explicacion_breve": "$108\\text{ km/h} \\times \\frac{1000\\text{ m}}{3600\\text{ s}} = \\frac{108}{3.6} = 30\\text{ m/s}$.",
+      "tiempo_segundos": 60
     },
     {
-      "id": "exam_fac_fis_2",
-      "skill_id": "fac_fis_01b_cinematica_1d",
+      "id": "exam_fis1_02",
+      "skill_id": "fis1_analisis_dimensional",
       "nivel_nodo": 2,
-      "tema": "Cinemática 1D (MRU, MRUV y Caída Libre)",
-      "area": "Física I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Un móvil parte del reposo con aceleración rectilínea constante $a = 4\\text{ m/s}^2$. ¿Qué distancia recorre en los primeros $t = 3\\text{ s}$?",
+      "area": "Medición y Unidades",
+      "tema": "Análisis Dimensional",
+      "enunciado_latex": "En la ecuación $P = k\\,v^3$, donde $P$ es potencia ($ML^2T^{-3}$) y $v$ es rapidez ($LT^{-1}$), ¿cuál es la dimensión de $k$?",
       "opciones": [
-        "$18\\text{ m}$",
-        "$12\\text{ m}$",
-        "$36\\text{ m}$",
-        "$6\\text{ m}$"
+        "$ML^{-1}$",
+        "$MLT^{-2}$",
+        "$M$",
+        "$ML^{-1}T^{-2}$"
       ],
-      "respuesta_correcta": "$18\\text{ m}$",
-      "explicacion_breve": "Con $v_0 = 0$, $d = \\frac{1}{2} a t^2 = \\frac{1}{2}(4)(3^2) = 18\\text{ m}$."
+      "respuesta_correcta": "$ML^{-1}$",
+      "explicacion_breve": "$[k] = \\frac{ML^2T^{-3}}{(LT^{-1})^3} = \\frac{ML^2T^{-3}}{L^3T^{-3}} = ML^{-1}$.",
+      "tiempo_segundos": 60
     },
     {
-      "id": "exam_fac_fis_3",
-      "skill_id": "fac_fis_02_cinematica",
+      "id": "exam_fis1_03",
+      "skill_id": "fis1_cifras_incertidumbre",
+      "nivel_nodo": 1,
+      "area": "Medición y Unidades",
+      "tema": "Cifras Significativas",
+      "enunciado_latex": "¿Cuál es el resultado de $(3.20\\text{ m}) \\times (2.5\\text{ m})$ expresado con las cifras significativas correctas?",
+      "opciones": [
+        "$8.0\\text{ m}^2$",
+        "$8\\text{ m}^2$",
+        "$8.00\\text{ m}^2$",
+        "$8.000\\text{ m}^2$"
+      ],
+      "respuesta_correcta": "$8.0\\text{ m}^2$",
+      "explicacion_breve": "$3.20$ tiene $3$ c.s. y $2.5$ tiene $2$ c.s.; el producto conserva el menor número ($2$ c.s.): $8.0\\text{ m}^2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis1_04",
+      "skill_id": "fis1_magnitudes_conversiones",
+      "nivel_nodo": 2,
+      "area": "Medición y Unidades",
+      "tema": "Conversión de Densidad",
+      "enunciado_latex": "¿A cuántos $\\text{kg/m}^3$ equivale una densidad de $0.8\\text{ g/cm}^3$?",
+      "opciones": [
+        "$800\\text{ kg/m}^3$",
+        "$80\\text{ kg/m}^3$",
+        "$0.0008\\text{ kg/m}^3$",
+        "$8000\\text{ kg/m}^3$"
+      ],
+      "respuesta_correcta": "$800\\text{ kg/m}^3$",
+      "explicacion_breve": "Como $1\\text{ g/cm}^3 = 1000\\text{ kg/m}^3$, resulta $0.8 \\times 1000 = 800\\text{ kg/m}^3$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis1_05",
+      "skill_id": "fis1_vectores_componentes",
+      "nivel_nodo": 2,
+      "area": "Vectores",
+      "tema": "Componentes Rectangulares",
+      "enunciado_latex": "Un vector fuerza de $40\\text{ N}$ apunta en el cuarto cuadrante a $30^\\circ$ por debajo del eje $+x$. ¿Cuáles son sus componentes $(F_x, F_y)$?",
+      "opciones": [
+        "$(20\\sqrt{3}, -20)\\text{ N}$",
+        "$(-20\\sqrt{3}, 20)\\text{ N}$",
+        "$(20, -20\\sqrt{3})\\text{ N}$",
+        "$(20\\sqrt{3}, 20)\\text{ N}$"
+      ],
+      "respuesta_correcta": "$(20\\sqrt{3}, -20)\\text{ N}$",
+      "explicacion_breve": "$F_x = 40\\cos 30^\\circ = 20\\sqrt{3}\\text{ N}$ (positivo) y $F_y = -40\\sin 30^\\circ = -20\\text{ N}$ (negativo).",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis1_06",
+      "skill_id": "fis1_suma_analitica_unitarios",
+      "nivel_nodo": 2,
+      "area": "Vectores",
+      "tema": "Suma Vectorial",
+      "enunciado_latex": "Un estudiante sumó dos desplazamientos perpendiculares $\\vec{A} = 6\\hat{i}\\text{ m}$ y $\\vec{B} = 8\\hat{j}\\text{ m}$ así:\nPaso 1: Halló $|\\vec{A}| = 6\\text{ m}$ y $|\\vec{B}| = 8\\text{ m}$\nPaso 2: Sumó $|\\vec{R}| = |\\vec{A}| + |\\vec{B}|$\nPaso 3: Concluyó $|\\vec{R}| = 14\\text{ m}$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque vectores perpendiculares se suman por Pitágoras ($\\sqrt{6^2 + 8^2} = 10\\text{ m}$), no sumando sus módulos",
+        "En el Paso 1, porque los módulos son negativos",
+        "En el Paso 3, porque $6 + 8 = 12$",
+        "No hay error, la resultante mide $14\\text{ m}$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque vectores perpendiculares se suman por Pitágoras ($\\sqrt{6^2 + 8^2} = 10\\text{ m}$), no sumando sus módulos",
+      "explicacion_breve": "La magnitud de la resultante de vectores ortogonales es $|\\vec{R}| = \\sqrt{6^2 + 8^2} = 10\\text{ m}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis1_07",
+      "skill_id": "fis1_productos_vectoriales",
+      "nivel_nodo": 2,
+      "area": "Vectores",
+      "tema": "Producto Escalar",
+      "enunciado_latex": "Dados $\\vec{A} = 4\\hat{i} - 2\\hat{j} + \\hat{k}$ y $\\vec{B} = \\hat{i} + 3\\hat{j} - 2\\hat{k}$, ¿cuál es el valor de $\\vec{A}\\cdot\\vec{B}$?",
+      "opciones": [
+        "$-4$",
+        "$4$",
+        "$4\\hat{i} - 6\\hat{j} - 2\\hat{k}$",
+        "$12$"
+      ],
+      "respuesta_correcta": "$-4$",
+      "explicacion_breve": "$\\vec{A}\\cdot\\vec{B} = 4(1) + (-2)(3) + 1(-2) = 4 - 6 - 2 = -4$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis1_08",
+      "skill_id": "fis1_productos_vectoriales",
       "nivel_nodo": 3,
-      "tema": "Movimiento en 2D y Tiro Parabólico",
-      "area": "Física I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Un proyectil se lanza desde el suelo con $v_{0y} = 30\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). ¿Cuánto tiempo permanece en el aire hasta regresar al suelo?",
+      "area": "Vectores",
+      "tema": "Producto Vectorial",
+      "enunciado_latex": "¿Cuál es el resultado del producto vectorial $(2\\hat{i}) \\times (3\\hat{j})$?",
       "opciones": [
-        "$6\\text{ s}$",
-        "$3\\text{ s}$",
-        "$1.5\\text{ s}$",
-        "$9\\text{ s}$"
+        "$6\\hat{k}$",
+        "$-6\\hat{k}$",
+        "$6$",
+        "$0$"
       ],
-      "respuesta_correcta": "$6\\text{ s}$",
-      "explicacion_breve": "El tiempo de subida es $t_s = \\frac{v_{0y}}{g} = 3\\text{ s}$; el vuelo simétrico total dura $2t_s = 6\\text{ s}$."
+      "respuesta_correcta": "$6\\hat{k}$",
+      "explicacion_breve": "Por regla de la mano derecha, $\\hat{i} \\times \\hat{j} = \\hat{k}$, luego $(2\\hat{i})\\times(3\\hat{j}) = 6\\hat{k}$.",
+      "tiempo_segundos": 45
     },
     {
-      "id": "exam_fac_fis_4",
-      "skill_id": "fac_fis_03_dinamica",
-      "nivel_nodo": 4,
-      "tema": "Leyes de Newton y Plano Inclinado",
-      "area": "Física I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Sobre un bloque de masa $m = 5\\text{ kg}$ en una mesa horizontal sin fricción actúa una fuerza neta horizontal de $20\\text{ N}$. ¿Cuál es su aceleración?",
+      "id": "exam_fis1_09",
+      "skill_id": "fis1_posicion_desplazamiento_mru",
+      "nivel_nodo": 2,
+      "area": "Cinemática 1D",
+      "tema": "Rapidez Media",
+      "enunciado_latex": "Un móvil recorre $40\\text{ km}$ a $40\\text{ km/h}$ y los siguientes $40\\text{ km}$ en el mismo sentido a $20\\text{ km/h}$. ¿Cuál es su rapidez media en todo el trayecto?",
       "opciones": [
-        "$4\\text{ m/s}^2$",
-        "$100\\text{ m/s}^2$",
-        "$2.5\\text{ m/s}^2$",
-        "$9.8\\text{ m/s}^2$"
+        "$26.7\\text{ km/h}$",
+        "$30.0\\text{ km/h}$",
+        "$25.0\\text{ km/h}$",
+        "$33.3\\text{ km/h}$"
       ],
-      "respuesta_correcta": "$4\\text{ m/s}^2$",
-      "explicacion_breve": "Por la segunda ley de Newton, $a = \\frac{F_{\\text{neta}}}{m} = \\frac{20}{5} = 4\\text{ m/s}^2$."
+      "respuesta_correcta": "$26.7\\text{ km/h}$",
+      "explicacion_breve": "Tiempos $t_1 = 1\\text{ h}$ y $t_2 = 2\\text{ h}$; rapidez media $= \\frac{80\\text{ km}}{3\\text{ h}} \\approx 26.7\\text{ km/h}$.",
+      "tiempo_segundos": 60
     },
     {
-      "id": "exam_fac_fis_5",
-      "skill_id": "fac_fis_03b_poleas_circular",
-      "nivel_nodo": 5,
-      "tema": "Poleas, Tensión y Dinámica Circular",
-      "area": "Física I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Una partícula de $m = 2\\text{ kg}$ describe una circunferencia horizontal de radio $R = 4\\text{ m}$ con rapidez constante $v = 6\\text{ m/s}$. ¿Cuál es la magnitud de la fuerza centrípeta neta?",
+      "id": "exam_fis1_10",
+      "skill_id": "fis1_mruv_ecuaciones",
+      "nivel_nodo": 2,
+      "area": "Cinemática 1D",
+      "tema": "Frenado en MRUV",
+      "enunciado_latex": "Un automóvil viaja a $30\\text{ m/s}$ y frena con desaceleración constante de magnitud $5\\text{ m/s}^2$ hasta detenerse. ¿Qué distancia recorre durante el frenado?",
       "opciones": [
-        "$18\\text{ N}$",
-        "$9\\text{ N}$",
-        "$12\\text{ N}$",
-        "$36\\text{ N}$"
+        "$90\\text{ m}$",
+        "$180\\text{ m}$",
+        "$45\\text{ m}$",
+        "$150\\text{ m}$"
       ],
-      "respuesta_correcta": "$18\\text{ N}$",
-      "explicacion_breve": "$F_c = m\\frac{v^2}{R} = 2 \\cdot \\frac{6^2}{4} = 18\\text{ N}$."
+      "respuesta_correcta": "$90\\text{ m}$",
+      "explicacion_breve": "Con $v_f^2 = v_0^2 + 2a\\Delta x$: $0 = 30^2 + 2(-5)\\Delta x \\implies \\Delta x = \\frac{900}{10} = 90\\text{ m}$.",
+      "tiempo_segundos": 60
     },
     {
-      "id": "exam_fac_fis_6",
-      "skill_id": "fac_fis_04_energia",
-      "nivel_nodo": 6,
-      "tema": "Trabajo y Conservación de la Energía",
-      "area": "Física I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Calcula la energía cinética de una partícula de masa $m = 2\\text{ kg}$ cuando se mueve con rapidez $v = 5\\text{ m/s}$.",
+      "id": "exam_fis1_11",
+      "skill_id": "fis1_graficas_cinematicas",
+      "nivel_nodo": 3,
+      "area": "Cinemática 1D",
+      "tema": "Gráficas v-t",
+      "enunciado_latex": "Para hallar el desplazamiento entre $t = 0$ y $t = 4\\text{ s}$ en una gráfica $v$-$t$ que es una recta desde $(0, 2\\text{ m/s})$ hasta $(4\\text{ s}, 10\\text{ m/s})$, un estudiante hizo:\nPaso 1: Calculó la pendiente $\\frac{10 - 2}{4 - 0} = 2$\nPaso 2: Concluyó que el desplazamiento fue $\\Delta x = 2\\text{ m}$\n¿En qué paso cometió el error?",
       "opciones": [
-        "$25\\text{ J}$",
-        "$50\\text{ J}$",
-        "$10\\text{ J}$",
-        "$5\\text{ J}$"
+        "En el Paso 2, porque la pendiente de $v$-$t$ da la aceleración ($2\\text{ m/s}^2$), mientras el desplazamiento es el ÁREA bajo la gráfica ($24\\text{ m}$)",
+        "En el Paso 1, porque la pendiente es $\\frac{4 - 0}{10 - 2}$",
+        "En el Paso 1, porque debía multiplicar $10 \\times 4$",
+        "No hay error, el desplazamiento es $2\\text{ m}$"
       ],
-      "respuesta_correcta": "$25\\text{ J}$",
-      "explicacion_breve": "La energía cinética es $K = \\frac{1}{2}mv^2 = \\frac{1}{2}(2)(5^2) = 25\\text{ J}$."
+      "respuesta_correcta": "En el Paso 2, porque la pendiente de $v$-$t$ da la aceleración ($2\\text{ m/s}^2$), mientras el desplazamiento es el ÁREA bajo la gráfica ($24\\text{ m}$)",
+      "explicacion_breve": "El área del trapecio bajo $v$-$t$ es $\\frac{2 + 10}{2}\\times 4 = 24\\text{ m}$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_fis1_12",
+      "skill_id": "fis1_graficas_cinematicas",
+      "nivel_nodo": 2,
+      "area": "Cinemática 1D",
+      "tema": "Gráficas a-t",
+      "enunciado_latex": "En una gráfica $a$-$t$, la aceleración es constante igual a $4\\text{ m/s}^2$ entre $t = 0$ y $t = 5\\text{ s}$. Si $v(0) = 3\\text{ m/s}$, ¿cuál es la velocidad en $t = 5\\text{ s}$?",
+      "opciones": [
+        "$23\\text{ m/s}$",
+        "$20\\text{ m/s}$",
+        "$12\\text{ m/s}$",
+        "$7\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$23\\text{ m/s}$",
+      "explicacion_breve": "$\\Delta v = \\text{Área}(a\\text{-}t) = 4 \\times 5 = 20\\text{ m/s}$, luego $v(5) = 3 + 20 = 23\\text{ m/s}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis1_13",
+      "skill_id": "fis1_caida_libre_tiro_vertical",
+      "nivel_nodo": 2,
+      "area": "Cinemática 1D y 2D",
+      "tema": "Tiro Vertical y Signos",
+      "enunciado_latex": "Un estudiante lanzó una moneda hacia arriba desde un puente a $v_0 = 10\\text{ m/s}$ ($+y$ hacia arriba, $g = 10\\text{ m/s}^2$) para hallar su posición a $t = 3\\text{ s}$:\nPaso 1: Escribió $y = v_0 t + \\frac{1}{2}g t^2$\nPaso 2: Sustituyó $y = 10(3) + 5(3)^2$\nPaso 3: Concluyó $y = 75\\text{ m}$ sobre el puente\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque definiendo $+y$ hacia arriba la aceleración gravitacional es negativa ($-\\frac{1}{2}gt^2$)",
+        "En el Paso 2, porque $t = 3$ no se eleva al cuadrado",
+        "En el Paso 3, porque $30 + 45 = 65$",
+        "No hay error, está a $75\\text{ m}$ arriba"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque definiendo $+y$ hacia arriba la aceleración gravitacional es negativa ($-\\frac{1}{2}gt^2$)",
+      "explicacion_breve": "Con $a_y = -10\\text{ m/s}^2$, $y = 10(3) - 5(9) = -15\\text{ m}$ ($15\\text{ m}$ debajo del puente).",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_fis1_14",
+      "skill_id": "fis1_parabolico_horizontal",
+      "nivel_nodo": 2,
+      "area": "Cinemática 1D y 2D",
+      "tema": "Tiro Horizontal",
+      "enunciado_latex": "Una esfera rueda horizontalmente desde una mesa de $5\\text{ m}$ de altura a $6\\text{ m/s}$ ($g = 10\\text{ m/s}^2$). ¿A qué distancia horizontal de la base de la mesa toca el suelo?",
+      "opciones": [
+        "$6\\text{ m}$",
+        "$3\\text{ m}$",
+        "$12\\text{ m}$",
+        "$30\\text{ m}$"
+      ],
+      "respuesta_correcta": "$6\\text{ m}$",
+      "explicacion_breve": "Tiempo de caída $t = \\sqrt{\\frac{2(5)}{10}} = 1\\text{ s}$; alcance $x = 6(1) = 6\\text{ m}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis1_15",
+      "skill_id": "fis1_parabolico_oblicuo",
+      "nivel_nodo": 2,
+      "area": "Cinemática 1D y 2D",
+      "tema": "Altura Máxima Parabólica",
+      "enunciado_latex": "Un proyectil se lanza desde el suelo a $40\\text{ m/s}$ con un ángulo de $30^\\circ$ ($g = 10\\text{ m/s}^2$). ¿Cuál es su altura máxima?",
+      "opciones": [
+        "$20\\text{ m}$",
+        "$80\\text{ m}$",
+        "$60\\text{ m}$",
+        "$40\\text{ m}$"
+      ],
+      "respuesta_correcta": "$20\\text{ m}$",
+      "explicacion_breve": "$v_{0y} = 40\\sin 30^\\circ = 20\\text{ m/s}$; $H_{\\text{máx}} = \\frac{20^2}{2(10)} = 20\\text{ m}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis1_16",
+      "skill_id": "fis1_parabolico_oblicuo",
+      "nivel_nodo": 3,
+      "area": "Cinemática 1D y 2D",
+      "tema": "Alcance y Ángulos Complementarios",
+      "enunciado_latex": "Sobre terreno plano, un cañón dispara con la misma rapidez inicial $v_0$ usando primero un ángulo de $25^\\circ$. ¿Con qué otro ángulo logrará exactamente el mismo alcance horizontal?",
+      "opciones": [
+        "$65^\\circ$",
+        "$50^\\circ$",
+        "$75^\\circ$",
+        "$45^\\circ$"
+      ],
+      "respuesta_correcta": "$65^\\circ$",
+      "explicacion_breve": "Ángulos complementarios ($25^\\circ + 65^\\circ = 90^\\circ$) cumplen $\\sin(2\\cdot 25^\\circ) = \\sin(2\\cdot 65^\\circ)$ y dan igual alcance.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis1_17",
+      "skill_id": "fis1_mcu_angular",
+      "nivel_nodo": 2,
+      "area": "Movimiento Circular y Relativo",
+      "tema": "MCU y Aceleración Centrípeta",
+      "enunciado_latex": "Un disco de radio $r = 0.5\\text{ m}$ gira con rapidez angular constante $\\omega = 6\\text{ rad/s}$. ¿Cuál es su aceleración centrípeta?",
+      "opciones": [
+        "$18\\text{ m/s}^2$",
+        "$3\\text{ m/s}^2$",
+        "$36\\text{ m/s}^2$",
+        "$12\\text{ m/s}^2$"
+      ],
+      "respuesta_correcta": "$18\\text{ m/s}^2$",
+      "explicacion_breve": "$a_c = \\omega^2 r = (6)^2(0.5) = 18\\text{ m/s}^2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis1_18",
+      "skill_id": "fis1_mcuv_aceleracion_total",
+      "nivel_nodo": 3,
+      "area": "Movimiento Circular y Relativo",
+      "tema": "Aceleración Total en MCUV",
+      "enunciado_latex": "Para hallar la aceleración total de un punto con $a_t = 6\\text{ m/s}^2$ y $a_c = 8\\text{ m/s}^2$, un estudiante escribió:\nPaso 1: Verificó $a_t = 6$ y $a_c = 8$\nPaso 2: Sumó $a = a_t + a_c = 14\\text{ m/s}^2$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque $a_t$ y $a_c$ son perpendiculares y deben combinarse con $a = \\sqrt{a_t^2 + a_c^2} = 10\\text{ m/s}^2$",
+        "En el Paso 1, porque $a_c$ es siempre cero",
+        "En el Paso 2, porque debía restar $8 - 6$",
+        "No hay error, la aceleración total es $14\\text{ m/s}^2$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque $a_t$ y $a_c$ son perpendiculares y deben combinarse con $a = \\sqrt{a_t^2 + a_c^2} = 10\\text{ m/s}^2$",
+      "explicacion_breve": "Como la componente tangencial y la radial forman $90^\\circ$, $|\\vec{a}| = \\sqrt{6^2 + 8^2} = 10\\text{ m/s}^2$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_fis1_19",
+      "skill_id": "fis1_movimiento_relativo",
+      "nivel_nodo": 2,
+      "area": "Movimiento Circular y Relativo",
+      "tema": "Velocidad Relativa en 2D",
+      "enunciado_latex": "Un bote navega hacia el Norte a $8\\text{ m/s}$ respecto al agua, mientras la corriente fluye hacia el Este a $6\\text{ m/s}$. ¿Cuál es la rapidez del bote respecto a tierra?",
+      "opciones": [
+        "$10\\text{ m/s}$",
+        "$14\\text{ m/s}$",
+        "$2\\text{ m/s}$",
+        "$\\sqrt{28}\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$10\\text{ m/s}$",
+      "explicacion_breve": "$\\vec{v}_{B/T} = 6\\hat{i} + 8\\hat{j} \\implies |\\vec{v}_{B/T}| = \\sqrt{6^2 + 8^2} = 10\\text{ m/s}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_fis1_20",
+      "skill_id": "fis1_movimiento_relativo",
+      "nivel_nodo": 3,
+      "area": "Movimiento Circular y Relativo",
+      "tema": "Cruce de Río",
+      "enunciado_latex": "Un río de $90\\text{ m}$ de ancho fluye a $4\\text{ m/s}$. Un bote cuya rapidez en aguas tranquilas es $3\\text{ m/s}$ apunta perpendicularmente a la orilla para cruzar. ¿Cuánto tiempo tarda en cruzar?",
+      "opciones": [
+        "$30\\text{ s}$",
+        "$18\\text{ s}$",
+        "$22.5\\text{ s}$",
+        "$45\\text{ s}$"
+      ],
+      "respuesta_correcta": "$30\\text{ s}$",
+      "explicacion_breve": "La corriente es paralela a la orilla y no afecta el avance perpendicular: $t = \\frac{90\\text{ m}}{3\\text{ m/s}} = 30\\text{ s}$.",
+      "tiempo_segundos": 60
     }
   ]
 }
