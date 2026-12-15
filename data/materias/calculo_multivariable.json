@@ -1,0 +1,1697 @@
+{
+  "id": "calculo_multivariable",
+  "nombre": "Cálculo Multivariable",
+  "codigo": "NIV-3 · CALM",
+  "nivel": 3,
+  "etapa": "facultad",
+  "area": "matematicas",
+  "icono": "bi-box",
+  "color": "coral",
+  "descripcion": "Domina funciones de varias variables, límites, derivadas parciales, regla de la cadena, gradiente, optimización con Hessiano y Lagrange, integrales dobles y triples en coordenadas curvilíneas, y cálculo vectorial con Green, Stokes y Gauss.",
+  "unidades": [
+    {
+      "id": "calcm_u1",
+      "titulo": "Unidad 1: Funciones de Varias Variables y Parciales",
+      "descripcion": "Dominios en R^2 y R^3, curvas y superficies de nivel, cuádricas básicas, límites por trayectorias y polares, y derivadas parciales de primer y segundo orden.",
+      "bases_requeridas": [
+        {
+          "id": "algl_rectas_planos_r3",
+          "nombre": "Rectas, Planos y Distancia en R^3"
+        },
+        {
+          "id": "calcd_limites_algebraicos",
+          "nombre": "Límites Algebraicos e Indeterminaciones 0/0"
+        },
+        {
+          "id": "calcd_reglas_basicas_producto",
+          "nombre": "Reglas Básicas, Producto y Cociente"
+        }
+      ],
+      "nodos_ids": [
+        "calcm_funciones_curvas_nivel",
+        "calcm_limites_continuidad_multivar",
+        "calcm_derivadas_parciales"
+      ]
+    },
+    {
+      "id": "calcm_u2",
+      "titulo": "Unidad 2: Diferenciabilidad, Cadena y Gradiente",
+      "descripcion": "Planos tangentes y diferencial total, regla de la cadena multivariable, derivación implícita, vector gradiente y derivada direccional.",
+      "bases_requeridas": [
+        {
+          "id": "calcm_derivadas_parciales",
+          "nombre": "Derivadas Parciales y Teorema de Clairaut"
+        },
+        {
+          "id": "algl_producto_punto_ortogonalidad",
+          "nombre": "Producto Punto, Ortogonalidad y Proyección"
+        }
+      ],
+      "nodos_ids": [
+        "calcm_plano_tangente_diferencial",
+        "calcm_regla_cadena_implicita",
+        "calcm_gradiente_direccional"
+      ]
+    },
+    {
+      "id": "calcm_u3",
+      "titulo": "Unidad 3: Optimización en Varias Variables",
+      "descripcion": "Puntos críticos, criterio de la segunda derivada mediante la matriz Hessiana, extremos absolutos en regiones cerradas y multiplicadores de Lagrange.",
+      "bases_requeridas": [
+        {
+          "id": "calcm_gradiente_direccional",
+          "nombre": "Gradiente, Derivada Direccional y Normales"
+        },
+        {
+          "id": "calcd_monotonia_extremos",
+          "nombre": "TVM, Monotonía y Extremos"
+        }
+      ],
+      "nodos_ids": [
+        "calcm_extremos_locales_hessiano",
+        "calcm_extremos_absolutos_frontera",
+        "calcm_multiplicadores_lagrange"
+      ]
+    },
+    {
+      "id": "calcm_u4",
+      "titulo": "Unidad 4: Integrales Múltiples y Coordenadas",
+      "descripcion": "Integrales dobles e inversión de orden de integración, cambio a polares y centros de masa, integrales triples cartesianas, cilíndricas, esféricas y Jacobiano.",
+      "bases_requeridas": [
+        {
+          "id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "id": "calcs_coordenadas_polares",
+          "nombre": "Coordenadas Polares y Gráficas Clásicas"
+        },
+        {
+          "id": "algl_determinantes_cofactores",
+          "nombre": "Determinantes: Sarrus y Cofactores"
+        }
+      ],
+      "nodos_ids": [
+        "calcm_integrales_dobles_iteradas",
+        "calcm_dobles_polares_aplicaciones",
+        "calcm_integrales_triples_cartesianas",
+        "calcm_cilindricas_esfericas_jacobiano"
+      ]
+    },
+    {
+      "id": "calcm_u5",
+      "titulo": "Unidad 5: Campos Vectoriales, Línea y Superficie",
+      "descripcion": "Divergencia, rotacional, integrales de línea escalares y vectoriales, campos conservativos, Teorema de Green, integrales de flujo, Stokes y Gauss.",
+      "bases_requeridas": [
+        {
+          "id": "calcm_integrales_dobles_iteradas",
+          "nombre": "Integrales Dobles e Inversión de Orden"
+        },
+        {
+          "id": "calcm_cilindricas_esfericas_jacobiano",
+          "nombre": "Cilíndricas, Esféricas y Jacobiano"
+        },
+        {
+          "id": "calcs_curvas_parametricas",
+          "nombre": "Curvas Paramétricas y Orientación"
+        }
+      ],
+      "nodos_ids": [
+        "calcm_campos_linea",
+        "calcm_campos_conservativos_green",
+        "calcm_superficie_stokes_gauss"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "calcm_funciones_curvas_nivel",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 1: Funciones de Varias Variables y Parciales",
+      "nombre": "Dominios, Curvas de Nivel y Cuádricas",
+      "area": "Funciones Multivariables",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "Para identificar una superficie cuádrica, revisa los signos y potencias: si falta una variable ($x^2 + y^2 = 4$), es un **cilindro**; si una variable es lineal ($z = x^2 + y^2$), es un **paraboloide**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una función $z = f(x, y)$ asigna un número real a cada par $(x, y)$ de su dominio en $\\mathbb{R}^2$. Sus curvas de nivel $f(x, y) = k$ proyectan cortes horizontales en el plano $xy$, mientras que en $\\mathbb{R}^3$ las ecuaciones cuadráticas generan superficies cuádricas estándar.",
+        "formulas": [
+          {
+            "nombre": "Curvas y superficies de nivel",
+            "latex": "$$\\text{Curva de nivel } k: \\; f(x, y) = k, \\qquad \\text{Superficie de nivel } k: \\; F(x, y, z) = k$$"
+          },
+          {
+            "nombre": "Cuádricas clave",
+            "latex": "$$z = \\frac{x^2}{a^2} + \\frac{y^2}{b^2} \\;(\\text{paraboloide elíptico}), \\qquad z^2 = x^2 + y^2 \\;(\\text{cono}), \\qquad z = x^2 - y^2 \\;(\\text{silla})$$"
+          }
+        ],
+        "receta": [
+          "Para el dominio de $f(x, y)$, impón radicandos $\\ge 0$, argumentos de $\\ln$ estrictamente $> 0$ y denominadores $\\neq 0$.",
+          "Para curvas de nivel, iguala $f(x, y) = k$ y despeja la cónica o recta resultante para distintos valores de $k$.",
+          "Para identificar cuádricas, analiza las trazas haciendo $x = 0$, $y = 0$ y $z = k$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Describe el dominio y las curvas de nivel de $f(x, y) = \\sqrt{9 - x^2 - y^2}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Imponer la condición del radical",
+              "expresion": "$$9 - x^2 - y^2 \\ge 0 \\iff x^2 + y^2 \\le 9$$",
+              "explicacion": "El dominio es el disco cerrado centrado en el origen de radio $3$."
+            },
+            {
+              "titulo": "Paso 2: Igualar $f(x, y) = k$ (con $0 \\le k \\le 3$)",
+              "expresion": "$$\\sqrt{9 - x^2 - y^2} = k \\implies x^2 + y^2 = 9 - k^2$$",
+              "explicacion": "Las curvas de nivel son circunferencias concéntricas de radio $\\sqrt{9 - k^2}$."
+            }
+          ],
+          "resultado_final": "$$\\text{Dom}(f) = \\{(x, y) : x^2 + y^2 \\le 9\\}, \\quad \\text{curvas de nivel: circunferencias } x^2 + y^2 = 9 - k^2$$"
+        },
+        "trampas_examen": [
+          "Olvidar que el argumento de $\\ln(g(x,y))$ requiere $g(x,y) > 0$ estricto (borde excluido, línea punteada), no $\\ge 0$.",
+          "Confundir el cono $z = \\sqrt{x^2 + y^2}$ con el paraboloide $z = x^2 + y^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de superficies cuádricas",
+        "enunciado_latex": "¿Qué superficie en $\\mathbb{R}^3$ representa la ecuación $z = x^2 - y^2$?",
+        "opciones": [
+          "Paraboloide hiperbólico (silla de montar)",
+          "Paraboloide elíptico",
+          "Cono elíptico",
+          "Hiperboloide de una hoja"
+        ],
+        "respuesta_correcta": "Paraboloide hiperbólico (silla de montar)",
+        "explicacion": "Con $z$ lineal y los términos cuadráticos $x^2$ e $y^2$ de signos opuestos, las trazas verticales son parábolas opuestas y las horizontales son hipérbolas."
+      },
+      "paso2_practica": {
+        "titulo": "Radio de curva de nivel",
+        "enunciado_latex": "Dada $f(x, y) = 25 - x^2 - y^2$, ¿cuál es el radio de la curva de nivel correspondiente a $k = 9$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4"
+        ],
+        "pista": "Iguala $25 - x^2 - y^2 = 9 \\implies x^2 + y^2 = 16$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Dominio y curvas de nivel en cuaderno",
+        "enunciado_latex": "Para $f(x, y) = \\ln(x^2 + y^2 - 4)$:\n1) Determina y describe geométricamente su dominio en $\\mathbb{R}^2$.\n2) Halla la ecuación de las curvas de nivel para $k = 0$ y $k = \\ln 5$.",
+        "prerrequisito_evaluado": "Desigualdad estricta de logaritmos y despeje de circunferencias de nivel.",
+        "instrucciones": "Plantea $x^2 + y^2 - 4 > 0$, sombrea el exterior de la circunferencia de radio $2$ (borde punteado) y calcula los radios para $k = 0$ y $k = \\ln 5$."
+      }
+    },
+    {
+      "id": "calcm_limites_continuidad_multivar",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 1: Funciones de Varias Variables y Parciales",
+      "nombre": "Límites por Trayectorias y Polares",
+      "area": "Funciones Multivariables",
+      "prerrequisito_id": "calcm_funciones_curvas_nivel",
+      "xp": 100,
+      "tip_auxiliar": "Probar que el límite coincide por dos o tres rectas ($x=0$, $y=0$, $y=x$) **nunca demuestra que existe**; solo sirve para demostrar que **no existe** cuando dos trayectorias dan valores distintos. Para probar existencia, usa coordenadas polares o acotación.",
+      "guia_aprendizaje": {
+        "idea_clave": "En $\\mathbb{R}^2$ existen infinitas formas de acercarse a $(a, b)$. Si dos trayectorias arrojan límites diferentes, el límite no existe. Si sospechas que existe y es $L$, sustituye $x = r\\cos\\theta, y = r\\sin\\theta$ (para $(0,0)$) y acota $|f(r,\\theta) - L| \\le g(r) \\to 0$ independientemente de $\\theta$.",
+        "formulas": [
+          {
+            "nombre": "Criterio de trayectorias y polares en (0,0)",
+            "latex": "$$\\lim_{\\gamma_1} f \\neq \\lim_{\\gamma_2} f \\implies \\nexists \\lim; \\qquad |f(r\\cos\\theta, r\\sin\\theta) - L| \\le g(r) \\xrightarrow{r\\to 0^+} 0 \\implies \\lim = L$$"
+          }
+        ],
+        "receta": [
+          "Prueba primero rectas $y = mx$ y observa si el resultado depende de $m$.",
+          "Si todas las rectas dan lo mismo, prueba una parábola ($y = kx^2$ o $x = ky^2$) buscando igualar los grados del numerador y denominador.",
+          "Si parece existir, pasa a polares ($x = r\\cos\\theta, y = r\\sin\\theta$) y verifica que la expresión tienda a $L$ acotando $|\\cos\\theta|, |\\sin\\theta| \\le 1$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina si existe $\\lim_{(x,y)\\to(0,0)} \\frac{x^2 y}{x^4 + y^2}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Probar rectas $y = mx$",
+              "expresion": "$$\\lim_{x\\to 0} \\frac{x^2(mx)}{x^4 + m^2x^2} = \\lim_{x\\to 0} \\frac{mx}{x^2 + m^2} = 0 \\quad (m \\neq 0)$$",
+              "explicacion": "Todas las rectas dan $0$, pero eso aún no garantiza existencia."
+            },
+            {
+              "titulo": "Paso 2: Probar la trayectoria parabólica $y = x^2$",
+              "expresion": "$$\\lim_{x\\to 0} \\frac{x^2(x^2)}{x^4 + (x^2)^2} = \\lim_{x\\to 0} \\frac{x^4}{2x^4} = \\frac{1}{2} \\neq 0$$",
+              "explicacion": "Al obtener $0$ por rectas y $1/2$ por la parábola $y = x^2$, el límite no existe."
+            }
+          ],
+          "resultado_final": "$$\\text{El límite no existe}$$"
+        },
+        "trampas_examen": [
+          "Concluir que el límite existe solo porque dio $0$ a lo largo de los ejes $x = 0$ e $y = 0$.",
+          "En polares, olvidar que el factor angular no puede anular el denominador en algún ángulo $\\theta$ (si el denominador depende de $\\theta$ y puede hacerse cero, la acotación falla)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación del método de trayectorias",
+        "enunciado_latex": "Al evaluar $\\lim_{(x,y)\\to(0,0)} f(x, y)$, un estudiante obtiene $0$ por el eje $x$, $0$ por el eje $y$ y $0$ por la recta $y = x$. ¿Qué puede concluir?",
+        "opciones": [
+          "Nada definitivo: si el límite existe valdrá $0$, pero aún podría no existir por otra curva",
+          "El límite existe y es igual a $0$",
+          "El límite no existe porque probó pocas rectas",
+          "La función es continua en $(0, 0)$"
+        ],
+        "respuesta_correcta": "Nada definitivo: si el límite existe valdrá $0$, pero aún podría no existir por otra curva",
+        "explicacion": "Coincidir en varias trayectorias no prueba existencia; basta que una curva no lineal (como $y = x^2$) dé otro valor para que no exista."
+      },
+      "paso2_practica": {
+        "titulo": "Límite en polares",
+        "enunciado_latex": "Calcula $\\lim_{(x,y)\\to(0,0)} \\frac{3x^2 + 3y^2}{\\sqrt{x^2 + y^2 + 1} - 1}$ (sugerencia: pasa a polares $r^2 = x^2+y^2$ y racionaliza o aplica L'Hôpital en $r \\to 0^+$).",
+        "respuesta_correcta": "6",
+        "respuestas_aceptadas": [
+          "6"
+        ],
+        "pista": "En polares queda $\\frac{3r^2}{\\sqrt{r^2+1}-1} = \\frac{3r^2(\\sqrt{r^2+1}+1)}{r^2} = 3(\\sqrt{r^2+1}+1) \\to 6$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Demostración de no existencia vs. existencia en cuaderno",
+        "enunciado_latex": "Analiza la existencia de los dos límites:\na) $\\lim_{(x,y)\\to(0,0)} \\frac{xy}{x^2 + y^2}$\nb) $\\lim_{(x,y)\\to(0,0)} \\frac{x^3 + y^3}{x^2 + y^2}$",
+        "prerrequisito_evaluado": "Trayectorias $y = mx$ para refutar y coordenadas polares con acotación para demostrar.",
+        "instrucciones": "En (a) muestra que el límite por $y = mx$ depende de $m$; en (b) pasa a polares y acota $|r(\\cos^3\\theta + \\sin^3\\theta)| \\le 2r \\to 0$."
+      }
+    },
+    {
+      "id": "calcm_derivadas_parciales",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 1: Funciones de Varias Variables y Parciales",
+      "nombre": "Derivadas Parciales y Teorema de Clairaut",
+      "area": "Derivación Parcial",
+      "prerrequisito_id": "calcm_limites_continuidad_multivar",
+      "xp": 95,
+      "tip_auxiliar": "Al derivar parcialmente respecto a $x$, trata a $y$ (y a $z$) como **constantes absolutas**. Por el Teorema de Clairaut, si $f_{xy}$ y $f_{yx}$ son continuas, entonces $f_{xy} = f_{yx}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La derivada parcial $f_x(x, y)$ mide la razón de cambio instantánea de $f$ cuando solo varía $x$ y $y$ permanece fija; geométricamente es la pendiente de la traza en el plano $y = y_0$. Las derivadas de orden superior se obtienen derivando sucesivamente y, bajo continuidad, el orden de las mixtas no importa.",
+        "formulas": [
+          {
+            "nombre": "Notación de parciales y Clairaut",
+            "latex": "$$f_x = \\frac{\\partial f}{\\partial x}, \\qquad f_{xy} = (f_x)_y = \\frac{\\partial^2 f}{\\partial y \\partial x} = \\frac{\\partial^2 f}{\\partial x \\partial y} = f_{yx}$$"
+          }
+        ],
+        "receta": [
+          "Para $\\partial f / \\partial x$, encierra mentalmente toda $y$ como si fuera un número fijo (ej. $\\frac{\\partial}{\\partial x}(y^3 e^{2x}) = 2y^3 e^{2x}$).",
+          "Si $x$ aparece tanto en la base como en el exponente (como $x^y$), recuerda que para $x$ es potencia ($y x^{y-1}$), pero para $y$ es exponencial ($x^y \\ln x$).",
+          "Para derivadas mixtas, elige el orden más corto primero gracias al Teorema de Clairaut."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Para $f(x, y) = x^2 y^3 + e^{xy}$, calcula $f_x$, $f_y$ y comprueba que $f_{xy} = f_{yx}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $f_x$ (manteniendo $y$ fija) y $f_y$ (manteniendo $x$ fija)",
+              "expresion": "$$f_x = 2xy^3 + y e^{xy}, \\qquad f_y = 3x^2 y^2 + x e^{xy}$$",
+              "explicacion": "En $e^{xy}$, la derivada respecto a $x$ baja el factor constante $y$, y respecto a $y$ baja $x$."
+            },
+            {
+              "titulo": "Paso 2: Derivar $f_x$ respecto a $y$ y $f_y$ respecto a $x$",
+              "expresion": "$$f_{xy} = 6xy^2 + e^{xy} + xy e^{xy}, \\qquad f_{yx} = 6xy^2 + e^{xy} + xy e^{xy}$$",
+              "explicacion": "En ambos casos aplicamos la regla del producto a $y e^{xy}$ o $x e^{xy}$, coincidiendo exactamente."
+            }
+          ],
+          "resultado_final": "$$f_{xy} = f_{yx} = 6xy^2 + (1 + xy)e^{xy}$$"
+        },
+        "trampas_examen": [
+          "Derivar $y^2$ como $2y$ al calcular $\\partial/\\partial x$: cuando derivas respecto a $x$, $\\frac{\\partial}{\\partial x}(y^2) = 0$.",
+          "Confundir el orden de lectura entre $f_{xy}$ (primero $x$, luego $y$) y $\\frac{\\partial^2 f}{\\partial x \\partial y}$ (primero $y$, luego $x$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Derivación parcial de funciones con exponente variable",
+        "enunciado_latex": "Si $f(x, y) = x^y$ (con $x > 0$), ¿cuál es la derivada parcial $f_y(x, y)$?",
+        "opciones": [
+          "$x^y \\ln x$",
+          "$y x^{y-1}$",
+          "$x^y \\ln y$",
+          "$y x^{y-1} \\ln x$"
+        ],
+        "respuesta_correcta": "$x^y \\ln x$",
+        "explicacion": "Al derivar respecto a $y$, la base $x$ actúa como una constante positiva $a$, por lo que $\\frac{d}{dy}(a^y) = a^y \\ln a = x^y \\ln x$."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación de derivada parcial mixta",
+        "enunciado_latex": "Dada $f(x, y) = \\cos(2x + 3y) + x^2 y$, calcula el valor de $f_{xy}(0, 0)$.",
+        "respuesta_correcta": "-6",
+        "respuestas_aceptadas": [
+          "-6"
+        ],
+        "pista": "$f_x = -2\\sin(2x+3y) + 2xy$ y $f_{xy} = -6\\cos(2x+3y) + 2x$; evalúa en $(0, 0)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación de Laplace y Clairaut en cuaderno",
+        "enunciado_latex": "Comprueba que la función $u(x, y) = e^x \\cos y$ satisface la ecuación de Laplace $u_{xx} + u_{yy} = 0$, y verifica que $u_{xy} = u_{yx}$.",
+        "prerrequisito_evaluado": "Derivadas parciales de segundo orden puras y mixtas.",
+        "instrucciones": "Calcula explícitamente $u_x, u_{xx}, u_y, u_{yy}, u_{xy}, u_{yx}$ y muestra las sumas y la igualdad."
+      }
+    },
+    {
+      "id": "calcm_plano_tangente_diferencial",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 2: Diferenciabilidad, Cadena y Gradiente",
+      "nombre": "Plano Tangente y Diferencial Total",
+      "area": "Diferenciabilidad y Gradiente",
+      "prerrequisito_id": "calcm_derivadas_parciales",
+      "xp": 100,
+      "tip_auxiliar": "El plano tangente a $z = f(x, y)$ en $(x_0, y_0, z_0)$ usa las parciales evaluadas **en el punto**: $z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando las derivadas parciales son continuas en un entorno de $(x_0, y_0)$, la superficie $z = f(x, y)$ es diferenciable y puede aproximarse localmente mediante su plano tangente. El diferencial total $dz$ estima la variación $\\Delta z$ debida a pequeños incrementos $dx, dy$.",
+        "formulas": [
+          {
+            "nombre": "Plano tangente y aproximación lineal",
+            "latex": "$$z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)$$"
+          },
+          {
+            "nombre": "Diferencial total",
+            "latex": "$$dz = f_x(x, y)\\,dx + f_y(x, y)\\,dy \\approx \\Delta z$$"
+          }
+        ],
+        "receta": [
+          "Calcula $z_0 = f(x_0, y_0)$, $f_x(x_0, y_0)$ y $f_y(x_0, y_0)$ como números concretos.",
+          "Sustituye esos tres números en la ecuación del plano tangente sin dejar variables dentro de las pendientes.",
+          "Para estimar variaciones o errores propagados, identifica $dx = \\Delta x$, $dy = \\Delta y$ y evalúa $dz$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la ecuación del plano tangente a $z = x^2 + 3xy - y^2$ en $(1, 2)$ y úsalo para aproximar $f(1.02, 1.97)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $z_0$, $f_x$ y $f_y$ en $(1, 2)$",
+              "expresion": "$$z_0 = 1 + 6 - 4 = 3; \\quad f_x = 2x + 3y \\implies f_x(1,2) = 8; \\quad f_y = 3x - 2y \\implies f_y(1,2) = -1$$",
+              "explicacion": "Evaluamos las derivadas parciales en el punto base $(1, 2)$."
+            },
+            {
+              "titulo": "Paso 2: Escribir el plano tangente y aproximar con $dx = 0.02$, $dy = -0.03$",
+              "expresion": "$$z = 3 + 8(x - 1) - 1(y - 2); \\qquad f(1.02, 1.97) \\approx 3 + 8(0.02) - 1(-0.03) = 3.19$$",
+              "explicacion": "La variación aproximada es $dz = 0.16 + 0.03 = 0.19$."
+            }
+          ],
+          "resultado_final": "$$8x - y - z = 3, \\qquad f(1.02, 1.97) \\approx 3.19$$"
+        },
+        "trampas_examen": [
+          "Dejar las funciones $f_x(x,y)$ sin evaluar en $(x_0, y_0)$ dentro de la ecuación del plano (lo cual no da un plano sino una expresión cúbica/cuadrática).",
+          "Confundir el signo de $dy$ cuando la coordenada disminuye (ej. de $2$ a $1.97$, $dy = -0.03$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Vector normal al plano tangente de z = f(x, y)",
+        "enunciado_latex": "Si el plano tangente a $z = f(x, y)$ en $(1, 2, 5)$ tiene derivadas $f_x(1, 2) = 3$ y $f_y(1, 2) = -4$, ¿cuál es un vector normal a dicho plano?",
+        "opciones": [
+          "$(3, -4, -1)$",
+          "$(3, -4, 1)$",
+          "$(1, 2, 5)$",
+          "$(-3, 4, -5)$"
+        ],
+        "respuesta_correcta": "$(3, -4, -1)$",
+        "explicacion": "Reescribiendo $z - 5 = 3(x-1) - 4(y-2)$ como $3x - 4y - z = -10$, los coeficientes dan el vector normal $(3, -4, -1)$."
+      },
+      "paso2_practica": {
+        "titulo": "Estimación con diferencial total",
+        "enunciado_latex": "Usa el diferencial total de $f(x, y) = \\sqrt{x^2 + y^2}$ en $(3, 4)$ para aproximar $f(3.1, 3.92)$ (escribe el resultado decimal exacto).",
+        "respuesta_correcta": "4.996",
+        "respuestas_aceptadas": [
+          "4.996"
+        ],
+        "pista": "$f(3,4) = 5$, $f_x(3,4) = 3/5 = 0.6$, $f_y(3,4) = 4/5 = 0.8$; con $dx = 0.1$ y $dy = -0.08$, $dz = 0.06 - 0.064 = -0.004$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Plano tangente y aproximación lineal en cuaderno",
+        "enunciado_latex": "Halla la ecuación del plano tangente a la superficie $z = e^{x - y} + xy$ en el punto $(2, 2, 5)$ y estima $f(2.05, 1.98)$ usando el diferencial total.",
+        "prerrequisito_evaluado": "Derivadas parciales evaluadas, ecuación del plano tangente y aproximación lineal.",
+        "instrucciones": "Calcula $f_x(2, 2)$ y $f_y(2, 2)$, escribe la ecuación del plano en la forma $Ax + By + Cz = D$ y calcula $5 + dz$."
+      }
+    },
+    {
+      "id": "calcm_regla_cadena_implicita",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 2: Diferenciabilidad, Cadena y Gradiente",
+      "nombre": "Regla de la Cadena y Derivación Implícita",
+      "area": "Diferenciabilidad y Gradiente",
+      "prerrequisito_id": "calcm_plano_tangente_diferencial",
+      "xp": 110,
+      "tip_auxiliar": "Dibuja siempre el diagrama de árbol de dependencias antes de derivar. En derivación implícita de $F(x, y, z) = 0$, **no olvides el signo menos**: $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La regla de la cadena multivariable suma las contribuciones de todas las variables intermedias mediante un diagrama de árbol. Además, permite derivar funciones definidas implícitamente por $F(x, y, z) = 0$ sin despejar $z$.",
+        "formulas": [
+          {
+            "nombre": "Regla de la cadena",
+            "latex": "$$\\frac{dz}{dt} = \\frac{\\partial z}{\\partial x}\\frac{dx}{dt} + \\frac{\\partial z}{\\partial y}\\frac{dy}{dt}, \\qquad \\frac{\\partial z}{\\partial s} = \\frac{\\partial z}{\\partial x}\\frac{\\partial x}{\\partial s} + \\frac{\\partial z}{\\partial y}\\frac{\\partial y}{\\partial s}$$"
+          },
+          {
+            "nombre": "Derivación implícita",
+            "latex": "$$F(x, y, z) = 0 \\implies \\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}, \\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F_y}{F_z} \\quad (F_z \\neq 0)$$"
+          }
+        ],
+        "receta": [
+          "Traza el árbol desde la variable dependiente hasta las independientes finales y multiplica a lo largo de cada rama.",
+          "Suma todas las ramas que terminan en la variable respecto a la cual derivas.",
+          "Para derivación implícita, pasa todo a un lado para formar $F(x, y, z) = 0$ y aplica la razón con signo negativo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Si $z = x^2 y + 3xy^4$, donde $x = \\sin(2t)$ y $y = \\cos t$, calcula $\\left.\\frac{dz}{dt}\\right|_{t=0}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $x, y$ y sus derivadas en $t = 0$",
+              "expresion": "$$x(0) = 0, \\; y(0) = 1; \\qquad \\frac{dx}{dt}(0) = 2\\cos(0) = 2, \\; \\frac{dy}{dt}(0) = -\\sin(0) = 0$$",
+              "explicacion": "Evaluar en $t = 0$ antes de expandir simplifica enormemente el cálculo."
+            },
+            {
+              "titulo": "Paso 2: Aplicar la regla de la cadena en $(x, y) = (0, 1)$",
+              "expresion": "$$\\frac{\\partial z}{\\partial x}(0,1) = 2(0)(1) + 3(1)^4 = 3; \\qquad \\frac{dz}{dt}(0) = 3(2) + \\frac{\\partial z}{\\partial y}(0,1)\\cdot 0 = 6$$",
+              "explicacion": "Como $dy/dt = 0$ en $t = 0$, el segundo término se anula."
+            }
+          ],
+          "resultado_final": "$$\\left.\\frac{dz}{dt}\\right|_{t=0} = 6$$"
+        },
+        "trampas_examen": [
+          "Olvidar el signo negativo en $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
+          "Confundir $\\frac{\\partial z}{\\partial x}$ (derivada parcial de $z$ respecto a $x$) con $\\frac{dz}{dt}$ (derivada total a lo largo de una curva)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Derivación implícita de una superficie",
+        "enunciado_latex": "Si $z$ está definida implícitamente por $x^2 + y^3 + z^2 - 3xyz = 2$, ¿cuál es la expresión de $\\frac{\\partial z}{\\partial x}$?",
+        "opciones": [
+          "$-\\frac{2x - 3yz}{2z - 3xy}$",
+          "$\\frac{2x - 3yz}{2z - 3xy}$",
+          "$-\\frac{2z - 3xy}{2x - 3yz}$",
+          "$-\\frac{2x + 3y^2}{2z}$"
+        ],
+        "respuesta_correcta": "$-\\frac{2x - 3yz}{2z - 3xy}$",
+        "explicacion": "Con $F(x,y,z) = x^2 + y^3 + z^2 - 3xyz - 2 = 0$, tenemos $F_x = 2x - 3yz$ y $F_z = 2z - 3xy$, luego $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$."
+      },
+      "paso2_practica": {
+        "titulo": "Regla de la cadena evaluada en un punto",
+        "enunciado_latex": "Sea $w = x^2 - y^2$ con $x = s + 2t$ y $y = 2s - t$. Calcula $\\frac{\\partial w}{\\partial t}$ en $(s, t) = (1, 1)$.",
+        "respuesta_correcta": "14",
+        "respuestas_aceptadas": [
+          "14"
+        ],
+        "pista": "En $(s,t)=(1,1)$, $x = 3$ e $y = 1$. Luego $w_t = (2x)(2) + (-2y)(-1) = 4(3) + 2(1) = 14$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Regla de la cadena de segundo orden / árbol en cuaderno",
+        "enunciado_latex": "Sea $z = f(u, v)$ donde $u = x^2 - y^2$ y $v = 2xy$. Demuestra usando la regla de la cadena que:\n$$x\\frac{\\partial z}{\\partial x} + y\\frac{\\partial z}{\\partial y} = 2\\left(u\\frac{\\partial z}{\\partial u} + v\\frac{\\partial z}{\\partial v}\\right)$$",
+        "prerrequisito_evaluado": "Diagrama de árbol con dos variables intermedias y simplificación algebraica.",
+        "instrucciones": "Calcula $\\frac{\\partial z}{\\partial x}$ y $\\frac{\\partial z}{\\partial y}$ en términos de $f_u, f_v, x, y$, multiplica por $x$ y $y$ y suma agrupando $f_u$ y $f_v$."
+      }
+    },
+    {
+      "id": "calcm_gradiente_direccional",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 2: Diferenciabilidad, Cadena y Gradiente",
+      "nombre": "Gradiente, Derivada Direccional y Normales",
+      "area": "Diferenciabilidad y Gradiente",
+      "prerrequisito_id": "calcm_regla_cadena_implicita",
+      "xp": 115,
+      "tip_auxiliar": "La fórmula $D_{\\hat{u}}f = \\nabla f \\cdot \\hat{u}$ exige que $\\hat{u}$ sea un **vector unitario** ($\\|\\hat{u}\\| = 1$). Si el problema te da un vector dirección $\\vec{v}$ no unitario, divídelo entre $\\|\\vec{v}\\|$ primero.",
+      "guia_aprendizaje": {
+        "idea_clave": "El vector gradiente $\\nabla f = (f_x, f_y, f_z)$ apunta en la dirección de máximo crecimiento de $f$, su magnitud $\\|\\nabla f\\|$ es esa tasa máxima de cambio, y además es ortogonal a toda curva o superficie de nivel $F(x, y, z) = k$.",
+        "formulas": [
+          {
+            "nombre": "Derivada direccional",
+            "latex": "$$D_{\\hat{u}} f(P) = \\nabla f(P) \\cdot \\hat{u}, \\qquad \\hat{u} = \\frac{\\vec{v}}{\\|\\vec{v}\\|}$$"
+          },
+          {
+            "nombre": "Tasas extremas y plano tangente a superficie de nivel",
+            "latex": "$$\\max D_{\\hat{u}} f = \\|\\nabla f\\|, \\qquad \\nabla F(P_0) \\cdot (\\vec{r} - \\vec{r}_0) = 0$$"
+          }
+        ],
+        "receta": [
+          "Calcula el gradiente $\\nabla f$ y evalúalo en el punto $P_0$.",
+          "Normaliza el vector dirección $\\vec{v}$ calculando $\\hat{u} = \\vec{v}/\\|\\vec{v}\\|$.",
+          "Haz el producto punto $\\nabla f(P_0) \\cdot \\hat{u}$ para obtener la derivada direccional, o usa $\\nabla F(P_0)$ como normal del plano tangente."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la derivada direccional de $f(x, y) = x^2 e^y$ en $P(2, 0)$ en la dirección de $\\vec{v} = (3, -4)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\nabla f(2, 0)$ y normalizar $\\vec{v}$",
+              "expresion": "$$\\nabla f = (2xe^y,\\; x^2 e^y) \\implies \\nabla f(2,0) = (4, 4); \\qquad \\hat{u} = \\frac{(3, -4)}{\\sqrt{3^2+(-4)^2}} = \\left(\\frac{3}{5}, -\\frac{4}{5}\\right)$$",
+              "explicacion": "Dividimos $\\vec{v}$ entre su norma $\\|\\vec{v}\\| = 5$ antes de hacer el producto punto."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar $\\nabla f(2,0) \\cdot \\hat{u}$",
+              "expresion": "$$D_{\\hat{u}} f(2, 0) = 4\\left(\\frac{3}{5}\\right) + 4\\left(-\\frac{4}{5}\\right) = \\frac{12 - 16}{5} = -\\frac{4}{5}$$",
+              "explicacion": "La función decrece a razón de $-4/5$ en esa dirección."
+            }
+          ],
+          "resultado_final": "$$D_{\\hat{u}} f(2, 0) = -\\frac{4}{5}$$"
+        },
+        "trampas_examen": [
+          "Calcular $\\nabla f \\cdot \\vec{v}$ sin normalizar $\\vec{v}$ a longitud $1$.",
+          "Olvidar que la dirección de **máximo decrecimiento** es $-\\nabla f$, con tasa $-\\|\\nabla f\\|$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Tasa máxima de crecimiento",
+        "enunciado_latex": "Si en el punto $P_0$ el gradiente es $\\nabla f(P_0) = (6, -8, 0)$, ¿cuál es la **tasa máxima de incremento** de $f$ en $P_0$?",
+        "opciones": [
+          "$10$",
+          "$-2$",
+          "$14$",
+          "$100$"
+        ],
+        "respuesta_correcta": "$10$",
+        "explicacion": "La tasa máxima de cambio es $\\|\\nabla f(P_0)\\| = \\sqrt{6^2 + (-8)^2 + 0^2} = 10$."
+      },
+      "paso2_practica": {
+        "titulo": "Derivada direccional con vector no unitario",
+        "enunciado_latex": "Calcula la derivada direccional de $f(x, y, z) = xy + z^2$ en $P(1, 2, -1)$ en la dirección del vector $\\vec{v} = (2, 1, -2)$ (en fracción o entero).",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "9/3"
+        ],
+        "pista": "$\\nabla f(1,2,-1) = (y, x, 2z) = (2, 1, -2)$, y $\\|\\vec{v}\\| = \\sqrt{4+1+4} = 3$. Así $\\nabla f \\cdot \\hat{u} = \\frac{4+1+4}{3} = 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Plano tangente a superficie de nivel y recta normal en cuaderno",
+        "enunciado_latex": "Para la superficie $x^2 + 2y^2 + 3z^2 = 12$ en el punto $P_0(1, 2, -1)$:\n1) Halla el plano tangente usando $\\nabla F(P_0)$.\n2) Escribe las ecuaciones paramétricas de la recta normal en $P_0$.",
+        "prerrequisito_evaluado": "Gradiente de superficie de nivel $F(x,y,z)=k$ como vector normal en $\\mathbb{R}^3$.",
+        "instrucciones": "Calcula $\\nabla F(1, 2, -1)$ y úsalo tanto para el plano $\\nabla F \\cdot (P - P_0) = 0$ como para el vector director de la recta normal."
+      }
+    },
+    {
+      "id": "calcm_extremos_locales_hessiano",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 3: Optimización en Varias Variables",
+      "nombre": "Extremos Locales y Criterio del Hessiano",
+      "area": "Optimización Multivariable",
+      "prerrequisito_id": "calcm_gradiente_direccional",
+      "xp": 115,
+      "tip_auxiliar": "En el criterio del Hessiano $D = f_{xx}f_{yy} - (f_{xy})^2$: si $D < 0$ es **punto de silla** (sin importar $f_{xx}$); solo cuando $D > 0$ miras el signo de $f_{xx}$ ($> 0$ mínimo, $< 0$ máximo).",
+      "guia_aprendizaje": {
+        "idea_clave": "Para hallar extremos locales de $f(x, y)$, primero encontramos los puntos críticos donde $\\nabla f = \\vec{0}$ (ambas parciales cero) y luego los clasificamos usando el determinante de la matriz Hessiana $H$.",
+        "formulas": [
+          {
+            "nombre": "Determinante Hessiano",
+            "latex": "$$H = \\begin{pmatrix} f_{xx} & f_{xy} \\\\ f_{xy} & f_{yy} \\end{pmatrix}, \\qquad D(x, y) = f_{xx}f_{yy} - (f_{xy})^2$$"
+          },
+          {
+            "nombre": "Criterio de clasificación",
+            "latex": "$$D > 0,\\; f_{xx} > 0 \\to \\text{Mín. local}; \\quad D > 0,\\; f_{xx} < 0 \\to \\text{Máx. local}; \\quad D < 0 \\to \\text{Silla}; \\quad D = 0 \\to \\text{No concluye}$$"
+          }
+        ],
+        "receta": [
+          "Resuelve el sistema $f_x = 0$ y $f_y = 0$ para encontrar todos los puntos críticos.",
+          "Calcula $f_{xx}, f_{yy}, f_{xy}$ y evalúa $D = f_{xx}f_{yy} - f_{xy}^2$ en cada punto crítico.",
+          "Revisa primero el signo de $D$: si $D < 0$ es silla; si $D > 0$, $f_{xx} > 0$ da mínimo (concavidad arriba) y $f_{xx} < 0$ da máximo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Encuentra y clasifica los puntos críticos de $f(x, y) = x^3 + y^3 - 3xy$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Resolver $f_x = 0$ y $f_y = 0$",
+              "expresion": "$$\\begin{cases} 3x^2 - 3y = 0 \\implies y = x^2 \\\\ 3y^2 - 3x = 0 \\implies x^4 - x = 0 \\implies x(x^3 - 1) = 0 \\end{cases}$$",
+              "explicacion": "Obtenemos dos puntos críticos reales: $(0, 0)$ y $(1, 1)$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $D = f_{xx}f_{yy} - f_{xy}^2 = (6x)(6y) - (-3)^2 = 36xy - 9$",
+              "expresion": "$$D(0,0) = -9 < 0 \\;(\\text{silla}); \\qquad D(1,1) = 36 - 9 = 27 > 0, \\; f_{xx}(1,1) = 6 > 0 \\;(\\text{mínimo local})$$",
+              "explicacion": "En $(0,0)$ hay punto de silla y en $(1,1)$ un mínimo local."
+            }
+          ],
+          "resultado_final": "$$(0, 0): \\text{punto de silla}; \\qquad (1, 1): \\text{mínimo local } f(1,1) = -1$$"
+        },
+        "trampas_examen": [
+          "Creer que $D < 0$ significa máximo local (cuando $D < 0$, las curvaturas principales tienen signos opuestos y es un punto de silla).",
+          "Descartar soluciones al dividir $x^4 = x$ entre $x$ sin considerar $x = 0$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación con el determinante Hessiano",
+        "enunciado_latex": "En un punto crítico $P_0$ de $f(x, y)$ se tiene $f_{xx}(P_0) = -4$, $f_{yy}(P_0) = 2$ y $f_{xy}(P_0) = 1$. ¿Qué tipo de punto crítico es $P_0$?",
+        "opciones": [
+          "Punto de silla",
+          "Máximo local",
+          "Mínimo local",
+          "El criterio no es concluyente"
+        ],
+        "respuesta_correcta": "Punto de silla",
+        "explicacion": "$D = (-4)(2) - 1^2 = -9 < 0$, lo que indica un punto de silla."
+      },
+      "paso2_practica": {
+        "titulo": "Valor mínimo local",
+        "enunciado_latex": "Halla el **valor mínimo local** de $f(x, y) = x^2 + y^2 - 4x + 6y + 20$.",
+        "respuesta_correcta": "7",
+        "respuestas_aceptadas": [
+          "7"
+        ],
+        "pista": "$f_x = 2x - 4 = 0 \\implies x = 2$; $f_y = 2y + 6 = 0 \\implies y = -3$. Evalúa $f(2, -3)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Clasificación completa de puntos críticos en cuaderno",
+        "enunciado_latex": "Encuentra y clasifica todos los puntos críticos de $f(x, y) = x^3 - 3x + y^2 - 4y$.",
+        "prerrequisito_evaluado": "Sistema $\\nabla f = \\vec{0}$, matriz Hessiana y criterio $D$.",
+        "instrucciones": "Resuelve $f_x = 0$ y $f_y = 0$, arma la tabla con $D$ y $f_{xx}$ para cada punto crítico y concluye."
+      }
+    },
+    {
+      "id": "calcm_extremos_absolutos_frontera",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 3: Optimización en Varias Variables",
+      "nombre": "Extremos Absolutos en Regiones Cerradas",
+      "area": "Optimización Multivariable",
+      "prerrequisito_id": "calcm_extremos_locales_hessiano",
+      "xp": 115,
+      "tip_auxiliar": "No olvides evaluar los **vértices** (esquinas) de la región: los extremos absolutos muchas veces ocurren justo en las intersecciones de los bordes.",
+      "guia_aprendizaje": {
+        "idea_clave": "Por el Teorema del Valor Extremo, toda función continua sobre una región cerrada y acotada $R \\subset \\mathbb{R}^2$ alcanza un máximo y un mínimo absolutos. Estos deben encontrarse entre los puntos críticos interiores de $R$ o sobre la frontera $\\partial R$.",
+        "formulas": [
+          {
+            "nombre": "Lista de candidatos",
+            "latex": "$$\\text{Extremos absolutos} \\in \\{\\text{críticos interiores}\\} \\cup \\{\\text{críticos sobre cada borde}\\} \\cup \\{\\text{vértices de } R\\}$$"
+          }
+        ],
+        "receta": [
+          "Halla los puntos donde $\\nabla f = \\vec{0}$ y conserva solo los que estén estrictamente dentro de $R$.",
+          "Parametriza o restringe $f(x, y)$ en cada segmento/curva de la frontera para obtener una función de una variable y halla sus puntos críticos en el intervalo.",
+          "Incluye todos los vértices/esquinas de $R$, evalúa $f$ en todos los candidatos y compara los valores numéricos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla los extremos absolutos de $f(x, y) = x^2 - 2xy + 2y$ en el rectángulo $R = [0, 3] \\times [0, 2]$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Puntos críticos interiores",
+              "expresion": "$$f_x = 2x - 2y = 0 \\implies x = y; \\qquad f_y = -2x + 2 = 0 \\implies x = 1, y = 1$$",
+              "explicacion": "$(1, 1)$ está en el interior de $R$ y $f(1, 1) = 1 - 2 + 2 = 1$."
+            },
+            {
+              "titulo": "Paso 2: Analizar los $4$ bordes y vértices",
+              "expresion": "$$y=0: x^2 \\;(\\text{mín } 0, \\text{ máx } 9); \\quad y=2: x^2-4x+4 \\;(\\text{mín } 0 \\text{ en } x=2); \\quad x=3: 9-4y \\;(\\text{mín } 1, \\text{ máx } 9)$$",
+              "explicacion": "En $x=0$ queda $2y \\in [0, 4]$. El menor valor es $0$ (en $(0,0)$ y $(2,2)$) y el mayor es $9$ (en $(3,0)$)."
+            }
+          ],
+          "resultado_final": "$$\\text{Máximo absoluto } = 9 \\text{ en } (3, 0); \\qquad \\text{Mínimo absoluto } = 0 \\text{ en } (0, 0) \\text{ y } (2, 2)$$"
+        },
+        "trampas_examen": [
+          "Evaluar un punto crítico que cayó **fuera** de la región $R$ como si fuera válido.",
+          "Olvidar los extremos de cada borde (vértices del polígono) al reducir a una variable."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Garantía de existencia de extremos absolutos",
+        "enunciado_latex": "¿Cuál de las siguientes regiones garantiza que toda función continua $f(x, y)$ alcance máximo y mínimo absolutos en ella?",
+        "opciones": [
+          "El disco cerrado $x^2 + y^2 \\le 4$",
+          "El disco abierto $x^2 + y^2 < 4$",
+          "Todo el plano $\\mathbb{R}^2$",
+          "El semiplano cerrado $y \\ge 0$"
+        ],
+        "respuesta_correcta": "El disco cerrado $x^2 + y^2 \\le 4$",
+        "explicacion": "El Teorema del Valor Extremo requiere que la región sea **cerrada** (incluye su frontera) y **acotada** (no se extiende al infinito)."
+      },
+      "paso2_practica": {
+        "titulo": "Máximo absoluto en un triángulo",
+        "enunciado_latex": "Calcula el **valor máximo absoluto** de $f(x, y) = 2x + 3y - x^2$ sobre el rectángulo $R = [0, 2] \\times [0, 1]$.",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4"
+        ],
+        "pista": "Como $f$ es separable en $x$ e $y$, maximiza $2x - x^2$ en $[0,2]$ (máximo $1$ en $x=1$) y $3y$ en $[0,1]$ (máximo $3$ en $y=1$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Extremos absolutos en triángulo cerrado en cuaderno",
+        "enunciado_latex": "Encuentra el máximo y mínimo absolutos de $f(x, y) = x^2 + y^2 - 2x$ en el triángulo cerrado con vértices $(0, 0)$, $(2, 0)$ y $(0, 2)$.",
+        "prerrequisito_evaluado": "Análisis de punto crítico interior, reducción sobre los 3 lados (incluyendo la hipotenusa $x+y=2$) y comparación.",
+        "instrucciones": "Revisa el punto crítico $(1, 0)$ (en el borde $y=0$), analiza $x=0$, $y=0$ y $y = 2 - x$ para $x \\in [0, 2]$, y compara con los vértices."
+      }
+    },
+    {
+      "id": "calcm_multiplicadores_lagrange",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 3: Optimización en Varias Variables",
+      "nombre": "Multiplicadores de Lagrange",
+      "area": "Optimización Multivariable",
+      "prerrequisito_id": "calcm_extremos_absolutos_frontera",
+      "xp": 120,
+      "tip_auxiliar": "Al resolver $\\nabla f = \\lambda \\nabla g$, **no dividas** entre una variable ($x, y, z$) sin antes analizar el caso en que esa variable valga $0$, o perderás soluciones.",
+      "guia_aprendizaje": {
+        "idea_clave": "Para optimizar $f(x, y, z)$ sujeta a una restricción $g(x, y, z) = c$, los extremos ocurren donde las curvas o superficies de nivel de $f$ y $g$ son tangentes, es decir, donde sus gradientes son paralelos: $\\nabla f = \\lambda \\nabla g$.",
+        "formulas": [
+          {
+            "nombre": "Sistema de Lagrange",
+            "latex": "$$\\nabla f(x, y, z) = \\lambda \\nabla g(x, y, z), \\qquad g(x, y, z) = c$$"
+          }
+        ],
+        "receta": [
+          "Identifica la función objetivo $f$ y la restricción $g(x, y, z) = c$.",
+          "Plantea $f_x = \\lambda g_x$, $f_y = \\lambda g_y$, $f_z = \\lambda g_z$ junto con $g(x, y, z) = c$.",
+          "Despeja $\\lambda$ (o iguala razones cuidando los ceros) y sustituye en $g = c$ para hallar todos los puntos candidatos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla los valores máximo y mínimo de $f(x, y) = xy$ sobre la circunferencia $x^2 + y^2 = 8$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear $\\nabla f = \\lambda \\nabla g$ con $g(x,y) = x^2 + y^2 = 8$",
+              "expresion": "$$y = 2\\lambda x, \\qquad x = 2\\lambda y, \\qquad x^2 + y^2 = 8$$",
+              "explicacion": "Multiplicando la primera por $x$ y la segunda por $y$ (o sustituyendo $y = 2\\lambda x$): $x = 4\\lambda^2 x$."
+            },
+            {
+              "titulo": "Paso 2: Resolver para $\\lambda$ y sustituir en la restricción",
+              "expresion": "$$4\\lambda^2 = 1 \\implies \\lambda = \\pm\\frac{1}{2} \\implies y = \\pm x \\implies 2x^2 = 8 \\implies x = \\pm 2$$",
+              "explicacion": "Obtenemos los cuatro puntos $(\\pm 2, \\pm 2)$ (y $x = 0$ da $y = 0$, que no cumple $0 = 8$)."
+            }
+          ],
+          "resultado_final": "$$\\text{Máximo } = 4 \\text{ en } (2, 2) \\text{ y } (-2, -2); \\qquad \\text{Mínimo } = -4 \\text{ en } (2, -2) \\text{ y } (-2, 2)$$"
+        },
+        "trampas_examen": [
+          "Dividir entre $x$ en ecuaciones como $y = 2\\lambda x$ sin considerar si $x = 0$ es solución válida de la restricción.",
+          "Olvidar la ecuación de restricción $g(x, y) = c$ al contar incógnitas y ecuaciones."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Significado geométrico de Lagrange",
+        "enunciado_latex": "En el método de multiplicadores de Lagrange para optimizar $f(x, y)$ sujeta a $g(x, y) = c$, ¿qué relación geométrica cumplen $\\nabla f$ y $\\nabla g$ en un extremo?",
+        "opciones": [
+          "Son vectores paralelos ($\\nabla f = \\lambda \\nabla g$)",
+          "Son vectores ortogonales ($\\nabla f \\cdot \\nabla g = 0$)",
+          "Tienen siempre la misma magnitud ($\\|\\nabla f\\| = \\|\\nabla g\\|$)",
+          "Ambos son iguales al vector nulo"
+        ],
+        "respuesta_correcta": "Son vectores paralelos ($\\nabla f = \\lambda \\nabla g$)",
+        "explicacion": "En el punto de tangencia entre la curva de nivel de $f$ y la restricción $g = c$, sus vectores normales $\\nabla f$ y $\\nabla g$ son colineales (paralelos)."
+      },
+      "paso2_practica": {
+        "titulo": "Valor máximo con restricción lineal",
+        "enunciado_latex": "Halla el **valor máximo** de $f(x, y) = 4x + 3y$ sujeto a $x^2 + y^2 = 25$.",
+        "respuesta_correcta": "25",
+        "respuestas_aceptadas": [
+          "25"
+        ],
+        "pista": "$4 = 2\\lambda x$ y $3 = 2\\lambda y$ implican $x/4 = y/3$. Sustituye $y = \\frac{3}{4}x$ en $x^2 + y^2 = 25$ para hallar $(4, 3)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Optimización 3D con Lagrange en cuaderno",
+        "enunciado_latex": "Usa multiplicadores de Lagrange para encontrar las dimensiones $(x, y, z)$ con $x, y, z > 0$ de la caja rectangular de **volumen máximo** $V = xyz$ inscrita en el elipsoide $x^2 + 4y^2 + 9z^2 = 108$.",
+        "prerrequisito_evaluado": "Sistema de $4$ ecuaciones con Lagrange en $\\mathbb{R}^3$ y eliminación de $\\lambda$.",
+        "instrucciones": "Plantea $\\nabla V = \\lambda \\nabla g$, multiplica cada ecuación por $x, y, z$ respectivamente para igualar $2\\lambda x^2 = 8\\lambda y^2 = 18\\lambda z^2 = V$ y halla $(x, y, z)$."
+      }
+    },
+    {
+      "id": "calcm_integrales_dobles_iteradas",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 4: Integrales Múltiples y Coordenadas",
+      "nombre": "Integrales Dobles e Inversión de Orden",
+      "area": "Integrales Múltiples",
+      "prerrequisito_id": "calcm_multiplicadores_lagrange",
+      "xp": 110,
+      "tip_auxiliar": "Para invertir el orden de integración ($dy\\,dx \\leftrightarrow dx\\,dy$), **nunca** intercambies simplemente los límites: dibuja primero la región $R$ a partir de las desigualdades y vuelve a barrerla en la nueva dirección.",
+      "guia_aprendizaje": {
+        "idea_clave": "La integral doble $\\iint_R f(x, y)\\,dA$ calcula el volumen neto bajo $z = f(x, y)$ sobre la región $R$. Por el Teorema de Fubini se evalúa como integral iterada: Tipo I ($dy\\,dx$, de curva inferior a superior) o Tipo II ($dx\\,dy$, de curva izquierda a derecha).",
+        "formulas": [
+          {
+            "nombre": "Regiones Tipo I y Tipo II",
+            "latex": "$$\\int_a^b \\int_{g_1(x)}^{g_2(x)} f(x,y)\\,dy\\,dx = \\int_c^d \\int_{h_1(y)}^{h_2(y)} f(x,y)\\,dx\\,dy$$"
+          }
+        ],
+        "receta": [
+          "Lee los límites de la integral dada y escribe las desigualdades que definen $R$ (ej. $x \\le y \\le 1$, $0 \\le x \\le 1$).",
+          "Dibuja $R$ en el plano $xy$ marcando las intersecciones de las curvas frontera.",
+          "Para invertir el orden, barre $R$ horizontalmente (izquierda $\\to$ derecha para $dx$) o verticalmente (abajo $\\to$ arriba para $dy$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Invierte el orden de integración y evalúa $\\int_0^1 \\int_x^1 e^{y^2}\\,dy\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar la región $R$ y reescribirla como Tipo II ($dx\\,dy$)",
+              "expresion": "$$0 \\le x \\le 1, \\; x \\le y \\le 1 \\iff 0 \\le y \\le 1, \\; 0 \\le x \\le y$$",
+              "explicacion": "La región es el triángulo sobre $y = x$, limitado arriba por $y = 1$ y a la izquierda por $x = 0$."
+            },
+            {
+              "titulo": "Paso 2: Integrar primero respecto a $x$ y luego respecto a $y$",
+              "expresion": "$$\\int_0^1 \\int_0^y e^{y^2}\\,dx\\,dy = \\int_0^1 y e^{y^2}\\,dy = \\left[\\frac{1}{2}e^{y^2}\\right]_0^1 = \\frac{e - 1}{2}$$",
+              "explicacion": "Al invertir el orden aparece el factor $y$ necesario para sustituir $u = y^2$."
+            }
+          ],
+          "resultado_final": "$$\\frac{e - 1}{2}$$"
+        },
+        "trampas_examen": [
+          "Intercambiar los límites numéricos y funcionales sin redibujar la región (por ejemplo escribir $\\int_x^1 \\int_0^1$, dejando variables libres en los límites exteriores).",
+          "Olvidar que los límites de la integral **exterior** siempre deben ser constantes numéricas."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Inversión de límites en región triangular",
+        "enunciado_latex": "Al invertir el orden de integración en $\\int_0^2 \\int_{x^2}^{4} f(x, y)\\,dy\\,dx$ (con $x \\ge 0$), ¿qué integral iterada equivalente se obtiene?",
+        "opciones": [
+          "$\\int_0^4 \\int_0^{\\sqrt{y}} f(x, y)\\,dx\\,dy$",
+          "$\\int_0^4 \\int_{\\sqrt{y}}^2 f(x, y)\\,dx\\,dy$",
+          "$\\int_{x^2}^4 \\int_0^2 f(x, y)\\,dx\\,dy$",
+          "$\\int_0^2 \\int_0^{y^2} f(x, y)\\,dx\\,dy$"
+        ],
+        "respuesta_correcta": "$\\int_0^4 \\int_0^{\\sqrt{y}} f(x, y)\\,dx\\,dy$",
+        "explicacion": "La región tiene $0 \\le y \\le 4$ y, para cada $y$, $x$ va desde el eje $x = 0$ hasta la parábola $x = \\sqrt{y}$."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación de integral doble iterada",
+        "enunciado_latex": "Calcula el valor exacto de $\\int_0^3 \\int_0^x (x + 2y)\\,dy\\,dx$.",
+        "respuesta_correcta": "18",
+        "respuestas_aceptadas": [
+          "18"
+        ],
+        "pista": "La integral interior respecto a $y$ es $[xy + y^2]_0^x = 2x^2$. Luego $\\int_0^3 2x^2\\,dx = \\left[\\frac{2}{3}x^3\\right]_0^3 = 18$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Inversión de orden y evaluación en cuaderno",
+        "enunciado_latex": "Dibuja la región de integración, invierte el orden y calcula el valor exacto de:\n$$\\int_0^2 \\int_{y/2}^1 \\cos(x^2)\\,dx\\,dy$$",
+        "prerrequisito_evaluado": "Despeje de fronteras triangulares, inversión a $dy\\,dx$ e integración por sustitución.",
+        "instrucciones": "Traza el triángulo limitado por $x = y/2$, $x = 1$ y $y = 0$, reescribe los límites en el orden $dy\\,dx$ y evalúa."
+      }
+    },
+    {
+      "id": "calcm_dobles_polares_aplicaciones",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 4: Integrales Múltiples y Coordenadas",
+      "nombre": "Integrales Dobles en Polares y Centro de Masa",
+      "area": "Integrales Múltiples",
+      "prerrequisito_id": "calcm_integrales_dobles_iteradas",
+      "xp": 115,
+      "tip_auxiliar": "Al pasar una integral doble a polares, sustituye $x = r\\cos\\theta$, $y = r\\sin\\theta$, $x^2+y^2 = r^2$, **y nunca olvides el Jacobiano**: $dA = r\\,dr\\,d\\theta$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando la región $R$ es circular, anular o sectorial, o el integrando contiene $x^2 + y^2$, el cambio a coordenadas polares simplifica los límites y la integral. Además, las integrales dobles calculan la masa $M$ y el centro de masa $(\\bar{x}, \\bar{y})$ de láminas planas con densidad variable $\\rho(x, y)$.",
+        "formulas": [
+          {
+            "nombre": "Cambio a polares",
+            "latex": "$$\\iint_R f(x, y)\\,dA = \\int_{\\alpha}^{\\beta} \\int_{r_1(\\theta)}^{r_2(\\theta)} f(r\\cos\\theta, r\\sin\\theta)\\,r\\,dr\\,d\\theta$$"
+          },
+          {
+            "nombre": "Masa y centro de masa",
+            "latex": "$$M = \\iint_R \\rho(x, y)\\,dA, \\qquad \\bar{x} = \\frac{1}{M}\\iint_R x\\rho(x, y)\\,dA, \\qquad \\bar{y} = \\frac{1}{M}\\iint_R y\\rho(x, y)\\,dA$$"
+          }
+        ],
+        "receta": [
+          "Identifica el ángulo $\\theta \\in [\\alpha, \\beta]$ del sector y los radios mínimo y máximo $r_1(\\theta) \\le r \\le r_2(\\theta)$.",
+          "Multiplica el integrando por el factor $r$ del diferencial $dA = r\\,dr\\,d\\theta$.",
+          "Para centro de masa, aprovecha la simetría de la región y de $\\rho(x,y)$ antes de calcular $\\bar{x}$ o $\\bar{y}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\iint_R (x^2 + y^2)\\,dA$ donde $R$ es la región en el primer cuadrante entre $x^2 + y^2 = 1$ y $x^2 + y^2 = 4$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Expresar la región y el integrando en polares",
+              "expresion": "$$0 \\le \\theta \\le \\frac{\\pi}{2}, \\quad 1 \\le r \\le 2; \\qquad (x^2 + y^2)\\,dA = r^2 \\cdot r\\,dr\\,d\\theta = r^3\\,dr\\,d\\theta$$",
+              "explicacion": "El integrando $r^2$ se multiplica por la $r$ del Jacobiano dando $r^3$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar la integral separable",
+              "expresion": "$$\\left(\\int_0^{\\pi/2} d\\theta\\right)\\left(\\int_1^2 r^3\\,dr\\right) = \\frac{\\pi}{2} \\cdot \\left[\\frac{r^4}{4}\\right]_1^2 = \\frac{\\pi}{2}\\cdot\\frac{15}{4} = \\frac{15\\pi}{8}$$",
+              "explicacion": "Como los límites son constantes y el integrando depende solo de $r$, factorizamos ambas integrales."
+            }
+          ],
+          "resultado_final": "$$\\frac{15\\pi}{8}$$"
+        },
+        "trampas_examen": [
+          "Olvidar el factor $r$ en $dA = r\\,dr\\,d\\theta$.",
+          "Confundir el intervalo angular de un semicírculo superior ($0 \\le \\theta \\le \\pi$) con el de un círculo completo ($0 \\le \\theta \\le 2\\pi$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Límites polares de un cuarto de disco",
+        "enunciado_latex": "¿Cuál integral en polares equivale a $\\int_0^3 \\int_0^{\\sqrt{9 - x^2}} e^{x^2 + y^2}\\,dy\\,dx$?",
+        "opciones": [
+          "$\\int_0^{\\pi/2} \\int_0^3 r e^{r^2}\\,dr\\,d\\theta$",
+          "$\\int_0^{\\pi/2} \\int_0^3 e^{r^2}\\,dr\\,d\\theta$",
+          "$\\int_0^{\\pi} \\int_0^3 r e^{r^2}\\,dr\\,d\\theta$",
+          "$\\int_0^{2\\pi} \\int_0^9 r e^{r^2}\\,dr\\,d\\theta$"
+        ],
+        "respuesta_correcta": "$\\int_0^{\\pi/2} \\int_0^3 r e^{r^2}\\,dr\\,d\\theta$",
+        "explicacion": "Con $0 \\le x \\le 3$ y $0 \\le y \\le \\sqrt{9-x^2}$ se cubre el primer cuadrante ($0 \\le \\theta \\le \\pi/2$, $0 \\le r \\le 3$) y $dA = r\\,dr\\,d\\theta$."
+      },
+      "paso2_practica": {
+        "titulo": "Masa de una lámina semicircular en polares",
+        "enunciado_latex": "Calcula la masa de una lámina semicircular $x^2 + y^2 \\le 4$, $y \\ge 0$, cuya densidad es $\\rho(x, y) = \\sqrt{x^2 + y^2}$ en términos de $\\pi$ (escribe por ejemplo `8pi/3`).",
+        "respuesta_correcta": "8pi/3",
+        "respuestas_aceptadas": [
+          "8pi/3",
+          "8*pi/3"
+        ],
+        "pista": "$M = \\int_0^\\pi \\int_0^2 r \\cdot r\\,dr\\,d\\theta = \\pi \\cdot \\left[\\frac{r^3}{3}\\right]_0^2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Volumen bajo paraboloide y centro de masa en cuaderno",
+        "enunciado_latex": "Calcula el volumen del sólido acotado arriba por el paraboloide $z = 8 - x^2 - y^2$ y abajo por el plano $z = 0$ usando coordenadas polares.",
+        "prerrequisito_evaluado": "Identificación de proyección circular en el plano $xy$ e integración polar con $r\\,dr\\,d\\theta$.",
+        "instrucciones": "Iguala $z = 0$ para hallar el radio $R = \\sqrt{8}$, plantea $V = \\int_0^{2\\pi} \\int_0^{\\sqrt{8}} (8 - r^2)r\\,dr\\,d\\theta$ y resuelve paso a paso."
+      }
+    },
+    {
+      "id": "calcm_integrales_triples_cartesianas",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 4: Integrales Múltiples y Coordenadas",
+      "nombre": "Integrales Triples en Cartesianas",
+      "area": "Integrales Múltiples",
+      "prerrequisito_id": "calcm_dobles_polares_aplicaciones",
+      "xp": 115,
+      "tip_auxiliar": "Para plantear una integral triple en orden $dz\\,dy\\,dx$: (1) encuentra el piso $z_1(x,y)$ y el techo $z_2(x,y)$, y (2) proyecta el sólido sobre el plano $xy$ para fijar los límites de $y$ y $x$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La integral triple $\\iiint_E f(x, y, z)\\,dV$ extiende la integración a regiones tridimensionales $E \\subset \\mathbb{R}^3$. Cuando $f(x, y, z) = 1$, la integral calcula directamente el volumen de $E$; en general calcula masa, carga o momentos.",
+        "formulas": [
+          {
+            "nombre": "Orden estándar dz dy dx",
+            "latex": "$$\\iiint_E f(x, y, z)\\,dV = \\int_a^b \\int_{g_1(x)}^{g_2(x)} \\int_{u_1(x,y)}^{u_2(x,y)} f(x, y, z)\\,dz\\,dy\\,dx$$"
+          }
+        ],
+        "receta": [
+          "Traza una flecha vertical paralela al eje $z$: donde entra es el límite inferior $u_1(x,y)$ y donde sale es $u_2(x,y)$.",
+          "Elimina $z$ igualando techo y piso para hallar la sombra (proyección $D$) del sólido sobre el plano $xy$.",
+          "Plantea la integral doble sobre $D$ cuidando que la integral exterior tenga únicamente límites constantes."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Plantea y evalúa el volumen del tetraedro limitado por $x + 2y + z = 4$ y los tres planos coordenados ($x=0, y=0, z=0$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Fijar los límites de $z$ y proyectar en $z = 0$",
+              "expresion": "$$0 \\le z \\le 4 - x - 2y; \\qquad \\text{proyección } (z=0): \\; x + 2y \\le 4 \\implies 0 \\le y \\le 2 - \\frac{x}{2}, \\; 0 \\le x \\le 4$$",
+              "explicacion": "El piso es $z = 0$ y el techo es $z = 4 - x - 2y$."
+            },
+            {
+              "titulo": "Paso 2: Integrar en orden $dz\\,dy\\,dx$",
+              "expresion": "$$V = \\int_0^4 \\int_0^{2 - x/2} (4 - x - 2y)\\,dy\\,dx = \\int_0^4 \\frac{(4 - x)^2}{4}\\,dx = \\left[-\\frac{(4-x)^3}{12}\\right]_0^4 = \\frac{64}{12} = \\frac{16}{3}$$",
+              "explicacion": "Integrando respecto a $y$ se forma un cuadrado perfecto que facilita la última integral."
+            }
+          ],
+          "resultado_final": "$$V = \\frac{16}{3}$$"
+        },
+        "trampas_examen": [
+          "Dejar la variable $z$ en los límites de $y$ o de $x$ al proyectar.",
+          "Confundir el orden de las variables en la integral: el diferencial más interno corresponde a los límites más internos."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Proyección sobre un plano coordenado",
+        "enunciado_latex": "Si un sólido $E$ en el primer octante está limitado por $z = 4 - x^2$ y $y = 3$, ¿qué ecuación describe su proyección sobre el plano $xy$?",
+        "opciones": [
+          "El rectángulo $0 \\le x \\le 2$, $0 \\le y \\le 3$",
+          "La parábola $y = 4 - x^2$",
+          "El disco $x^2 + y^2 \\le 4$",
+          "El triángulo $x + y \\le 4$"
+        ],
+        "respuesta_correcta": "El rectángulo $0 \\le x \\le 2$, $0 \\le y \\le 3$",
+        "explicacion": "Cuando $z = 0$ en $z = 4 - x^2$, se obtiene $x = 2$ (con $x \\ge 0$), independiente de $y \\in [0, 3]$."
+      },
+      "paso2_practica": {
+        "titulo": "Integral triple sobre caja o prisma",
+        "enunciado_latex": "Calcula el volumen del tetraedro limitado por $x + y + z = 3$ y los tres planos coordenados $x=0, y=0, z=0$ (en fracción irreducible).",
+        "respuesta_correcta": "9/2",
+        "respuestas_aceptadas": [
+          "9/2",
+          "4.5"
+        ],
+        "pista": "Puedes usar $\\int_0^3 \\int_0^{3-x} (3 - x - y)\\,dy\\,dx$ o la fórmula del tetraedro $\\frac{1}{6}abc$ con $a=b=c=3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Integral triple con proyección en el plano xz en cuaderno",
+        "enunciado_latex": "Calcula $\\iiint_E 6y\\,dV$, donde $E$ es el sólido acotado por $y = 0$, $y = 4 - x^2 - z^2$ (con $y \\ge 0$). Sugerencia: proyecta sobre el plano $xz$.",
+        "prerrequisito_evaluado": "Cambio de plano de proyección ($dy$ primero, luego $dz\\,dx$ o polares en $xz$).",
+        "instrucciones": "Fija $0 \\le y \\le 4 - x^2 - z^2$, integra respecto a $y$ obteniendo $3(4 - x^2 - z^2)^2$ y resuelve la integral doble sobre $x^2 + z^2 \\le 4$ en polares."
+      }
+    },
+    {
+      "id": "calcm_cilindricas_esfericas_jacobiano",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 4: Integrales Múltiples y Coordenadas",
+      "nombre": "Cilíndricas, Esféricas y Jacobiano",
+      "area": "Integrales Múltiples",
+      "prerrequisito_id": "calcm_integrales_triples_cartesianas",
+      "xp": 125,
+      "tip_auxiliar": "Memoriza los factores de volumen: en cilíndricas $dV = r\\,dz\\,dr\\,d\\theta$; en esféricas $dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ (donde $\\phi \\in [0, \\pi]$ es el ángulo desde el eje $+z$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Las coordenadas cilíndricas combinan polares en $xy$ con la altura $z$; las esféricas usan la distancia al origen $\\rho$, el ángulo polar $\\theta$ y el ángulo cenital $\\phi$. Para cualquier transformación general $(u,v) \\mapsto (x,y)$, el factor de escala es el valor absoluto del determinante Jacobiano.",
+        "formulas": [
+          {
+            "nombre": "Cilíndricas y Esféricas",
+            "latex": "$$dV_{\\text{cil}} = r\\,dz\\,dr\\,d\\theta; \\qquad x = \\rho\\sin\\phi\\cos\\theta,\\; y = \\rho\\sin\\phi\\sin\\theta,\\; z = \\rho\\cos\\phi,\\; dV_{\\text{esf}} = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$$"
+          },
+          {
+            "nombre": "Jacobiano 2D",
+            "latex": "$$\\frac{\\partial(x, y)}{\\partial(u, v)} = \\det\\begin{pmatrix} x_u & x_v \\\\ y_u & y_v \\end{pmatrix}, \\qquad dx\\,dy = \\left|\\frac{\\partial(x, y)}{\\partial(u, v)}\\right| du\\,dv$$"
+          }
+        ],
+        "receta": [
+          "Usa cilíndricas cuando aparezcan cilindros, paraboloides ($z = x^2+y^2$) o conos.",
+          "Usa esféricas cuando aparezcan esferas ($x^2+y^2+z^2 = a^2$) y conos desde el origen ($\\phi = \\text{cte}$).",
+          "En un cambio general $(u, v)$, calcula el determinante Jacobiano y toma siempre su **valor absoluto**."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el volumen del 'cono de helado' sólido dentro de la esfera $\\rho = 2$ y sobre el cono $\\phi = \\frac{\\pi}{4}$ en coordenadas esféricas.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Fijar los límites en esféricas",
+              "expresion": "$$0 \\le \\rho \\le 2, \\qquad 0 \\le \\phi \\le \\frac{\\pi}{4}, \\qquad 0 \\le \\theta \\le 2\\pi$$",
+              "explicacion": "El eje $+z$ corresponde a $\\phi = 0$ y la pared del cono a $\\phi = \\pi/4$."
+            },
+            {
+              "titulo": "Paso 2: Integrar con $dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+              "expresion": "$$V = \\left(\\int_0^{2\\pi} d\\theta\\right)\\left(\\int_0^{\\pi/4} \\sin\\phi\\,d\\phi\\right)\\left(\\int_0^2 \\rho^2\\,d\\rho\\right) = 2\\pi \\left(1 - \\frac{\\sqrt{2}}{2}\\right)\\frac{8}{3} = \\frac{8\\pi}{3}(2 - \\sqrt{2})$$",
+              "explicacion": "Las tres integrales son independientes y se multiplican directamente."
+            }
+          ],
+          "resultado_final": "$$V = \\frac{8\\pi}{3}(2 - \\sqrt{2})$$"
+        },
+        "trampas_examen": [
+          "Olvidar el factor $\\rho^2\\sin\\phi$ en esféricas o usar $\\phi \\in [0, 2\\pi]$ (el ángulo $\\phi$ solo va de $0$ a $\\pi$).",
+          "Olvidar tomar el valor absoluto $|J|$ cuando el determinante Jacobiano da negativo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Ecuación de cono en coordenadas esféricas",
+        "enunciado_latex": "¿Qué ecuación en coordenadas esféricas representa el semicono superior $z = \\sqrt{x^2 + y^2}$?",
+        "opciones": [
+          "$\\phi = \\frac{\\pi}{4}$",
+          "$\\theta = \\frac{\\pi}{4}$",
+          "$\\rho = \\frac{\\pi}{4}$",
+          "$\\phi = \\frac{\\pi}{2}$"
+        ],
+        "respuesta_correcta": "$\\phi = \\frac{\\pi}{4}$",
+        "explicacion": "Como $z = \\rho\\cos\\phi$ y $\\sqrt{x^2+y^2} = \\rho\\sin\\phi$, igualarlos da $\\tan\\phi = 1 \\implies \\phi = \\frac{\\pi}{4}$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de Jacobiano 2D",
+        "enunciado_latex": "Para el cambio de variables $x = 2u + v$, $y = u - 3v$, calcula el factor Jacobiano $\\left|\\frac{\\partial(x, y)}{\\partial(u, v)}\\right|$ que multiplica a $du\\,dv$.",
+        "respuesta_correcta": "7",
+        "respuestas_aceptadas": [
+          "7"
+        ],
+        "pista": "$\\det\\begin{pmatrix} 2 & 1 \\\\ 1 & -3 \\end{pmatrix} = -6 - 1 = -7$, y su valor absoluto es $7$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Integral triple en cilíndricas en cuaderno",
+        "enunciado_latex": "Calcula el volumen del sólido acotado abajo por el paraboloide $z = x^2 + y^2$ y arriba por el plano $z = 4$ usando coordenadas cilíndricas.",
+        "prerrequisito_evaluado": "Conversión $x^2+y^2=r^2$, proyección circular y diferencial cilíndrico $r\\,dz\\,dr\\,d\\theta$.",
+        "instrucciones": "Fija $r^2 \\le z \\le 4$ con $0 \\le r \\le 2$ y $0 \\le \\theta \\le 2\\pi$, integra con $r\\,dz\\,dr\\,d\\theta$ y simplifica."
+      }
+    },
+    {
+      "id": "calcm_campos_linea",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 5: Campos Vectoriales, Línea y Superficie",
+      "nombre": "Campos Vectoriales e Integrales de Línea",
+      "area": "Cálculo Vectorial",
+      "prerrequisito_id": "calcm_cilindricas_esfericas_jacobiano",
+      "xp": 115,
+      "tip_auxiliar": "Distingue los dos tipos de integral de línea: la **escalar** $\\int_C f\\,ds$ usa la rapidez $\\|\\vec{r}'(t)\\|\\,dt$, mientras que la de **trabajo** $\\int_C \\vec{F} \\cdot d\\vec{r}$ usa $\\vec{F}(\\vec{r}(t)) \\cdot \\vec{r}'(t)\\,dt$ (sin dividir por la norma).",
+      "guia_aprendizaje": {
+        "idea_clave": "Un campo vectorial $\\vec{F}$ asigna un vector a cada punto del espacio; su divergencia mide la expansión local y su rotacional mide la tendencia al giro. Las integrales de línea acumulan una función escalar o el trabajo de un campo a lo largo de una curva parametrizada $C$.",
+        "formulas": [
+          {
+            "nombre": "Divergencia y rotacional",
+            "latex": "$$\\text{div}\\,\\vec{F} = \\nabla \\cdot \\vec{F} = \\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}, \\qquad \\text{rot}\\,\\vec{F} = \\nabla \\times \\vec{F}$$"
+          },
+          {
+            "nombre": "Integral de línea de trabajo",
+            "latex": "$$\\int_C \\vec{F} \\cdot d\\vec{r} = \\int_a^b \\vec{F}(\\vec{r}(t)) \\cdot \\vec{r}'(t)\\,dt$$"
+          }
+        ],
+        "receta": [
+          "Parametriza la curva $C$ como $\\vec{r}(t)$ para $a \\le t \\le b$ respetando su orientación.",
+          "Sustituye $x(t), y(t), z(t)$ dentro de $\\vec{F}$ y calcula $\\vec{r}'(t)$.",
+          "Haz el producto punto $\\vec{F}(\\vec{r}(t)) \\cdot \\vec{r}'(t)$ e integra respecto a $t$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el trabajo realizado por $\\vec{F}(x, y) = (y, x^2)$ a lo largo del segmento $\\vec{r}(t) = (t, 2t)$ para $0 \\le t \\le 1$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $\\vec{F}(\\vec{r}(t))$ y $\\vec{r}'(t)$",
+              "expresion": "$$\\vec{F}(\\vec{r}(t)) = (2t,\\; t^2), \\qquad \\vec{r}'(t) = (1, 2)$$",
+              "explicacion": "Reemplazamos $x = t$ e $y = 2t$ en las componentes de $\\vec{F}$."
+            },
+            {
+              "titulo": "Paso 2: Integrar el producto punto",
+              "expresion": "$$\\int_0^1 (2t(1) + t^2(2))\\,dt = \\int_0^1 (2t + 2t^2)\\,dt = \\left[t^2 + \\frac{2}{3}t^3\\right]_0^1 = \\frac{5}{3}$$",
+              "explicacion": "El trabajo total es $5/3$."
+            }
+          ],
+          "resultado_final": "$$\\int_C \\vec{F} \\cdot d\\vec{r} = \\frac{5}{3}$$"
+        },
+        "trampas_examen": [
+          "Confundir la divergencia (que devuelve un **escalar**) con el rotacional (que devuelve un **vector**).",
+          "Incluir $\\|\\vec{r}'(t)\\|$ dentro de la integral de trabajo $\\int_C \\vec{F} \\cdot d\\vec{r}$ (el $\\|\\vec{r}'(t)\\|$ de $\\hat{T}$ cancela el de $ds$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Divergencia de un campo vectorial",
+        "enunciado_latex": "Dado el campo $\\vec{F}(x, y, z) = (x^2 y,\\; 3yz,\\; -z^2)$, ¿cuál es su divergencia $\\nabla \\cdot \\vec{F}$?",
+        "opciones": [
+          "$2xy + 3z - 2z = 2xy + z$",
+          "$(2xy,\\; 3z,\\; -2z)$",
+          "$x^2 + 3y - 2z$",
+          "$0$"
+        ],
+        "respuesta_correcta": "$2xy + 3z - 2z = 2xy + z$",
+        "explicacion": "La divergencia es el escalar $\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z} = 2xy + 3z - 2z = 2xy + z$."
+      },
+      "paso2_practica": {
+        "titulo": "Integral de línea escalar",
+        "enunciado_latex": "Calcula la integral de línea escalar $\\int_C (x + y)\\,ds$ a lo largo del segmento $\\vec{r}(t) = (3t, 4t)$ para $0 \\le t \\le 2$.",
+        "respuesta_correcta": "70",
+        "respuestas_aceptadas": [
+          "70"
+        ],
+        "pista": "$\\vec{r}'(t) = (3, 4)$, luego $\\|\\vec{r}'(t)\\| = 5$. Integra $\\int_0^2 7t \\cdot 5\\,dt = 35\\left[\\frac{t^2}{2}\\right]_0^2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Rotacional e integral de trabajo sobre arco en cuaderno",
+        "enunciado_latex": "Para $\\vec{F}(x, y) = (-y, x)$, calcula el trabajo $\\int_C \\vec{F} \\cdot d\\vec{r}$ sobre el cuarto de circunferencia $\\vec{r}(t) = (2\\cos t, 2\\sin t)$ para $0 \\le t \\le \\frac{\\pi}{2}$.",
+        "prerrequisito_evaluado": "Evaluación vectorial sobre curva trigonométrica e integración de $\\vec{F}(\\vec{r}(t)) \\cdot \\vec{r}'(t)$.",
+        "instrucciones": "Escribe $\\vec{F}(\\vec{r}(t)) = (-2\\sin t, 2\\cos t)$ y $\\vec{r}'(t) = (-2\\sin t, 2\\cos t)$, simplifica el producto punto con $\\sin^2 t + \\cos^2 t = 1$ e integra."
+      }
+    },
+    {
+      "id": "calcm_campos_conservativos_green",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 5: Campos Vectoriales, Línea y Superficie",
+      "nombre": "Campos Conservativos y Teorema de Green",
+      "area": "Cálculo Vectorial",
+      "prerrequisito_id": "calcm_campos_linea",
+      "xp": 125,
+      "tip_auxiliar": "Si un campo es conservativo ($\\vec{F} = \\nabla f$), no parametrices la curva: halla la función potencial $f$ y evalúa $f(B) - f(A)$! Si no es conservativo y la curva $C$ es cerrada en el plano, usa el **Teorema de Green**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un campo $\\vec{F}$ es conservativo si proviene de un potencial escalar ($\\vec{F} = \\nabla f$), en cuyo caso el trabajo solo depende de los extremos (y vale $0$ en curvas cerradas). Para campos planos no conservativos sobre fronteras cerradas simples, el Teorema de Green convierte la integral de línea en una integral doble.",
+        "formulas": [
+          {
+            "nombre": "Criterio conservativo y Teorema Fundamental",
+            "latex": "$$\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y} \\;(\\text{en dominio simplemente conexo}) \\implies \\int_C \\nabla f \\cdot d\\vec{r} = f(\\vec{r}(b)) - f(\\vec{r}(a))$$"
+          },
+          {
+            "nombre": "Teorema de Green (orientación antihoraria)",
+            "latex": "$$\\oint_C (P\\,dx + Q\\,dy) = \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right) dA$$"
+          }
+        ],
+        "receta": [
+          "Comprueba primero si $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$ (en 3D, $\\nabla \\times \\vec{F} = \\vec{0}$).",
+          "Si es conservativo, integra $P$ respecto a $x$ (agregando $g(y)$) y deriva respecto a $y$ para igualar a $Q$ y hallar $f$.",
+          "Si no es conservativo y $C$ es cerrada orientada antihorariamente, aplica Green integrando $Q_x - P_y$ sobre el interior $D$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Usa el Teorema de Green para calcular $\\oint_C (-y^2\\,dx + x^2\\,dy)$ donde $C$ es el cuadrado $[0, 1] \\times [0, 1]$ recorrido en sentido antihorario.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$",
+              "expresion": "$$P = -y^2 \\implies P_y = -2y; \\qquad Q = x^2 \\implies Q_x = 2x; \\qquad Q_x - P_y = 2x + 2y$$",
+              "explicacion": "Cuidamos el doble signo negativo: $-(-2y) = +2y$."
+            },
+            {
+              "titulo": "Paso 2: Integrar sobre el cuadrado $D = [0,1]\\times[0,1]$",
+              "expresion": "$$\\int_0^1 \\int_0^1 (2x + 2y)\\,dx\\,dy = \\int_0^1 (1 + 2y)\\,dy = [y + y^2]_0^1 = 2$$",
+              "explicacion": "Green evita parametrizar los $4$ lados del cuadrado por separado."
+            }
+          ],
+          "resultado_final": "$$2$$"
+        },
+        "trampas_examen": [
+          "Invertir la resta en Green escribiendo $P_y - Q_x$ en lugar de $Q_x - P_y$.",
+          "Olvidar cambiar el signo si la curva cerrada $C$ está orientada en sentido **horario** (orientación negativa)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Criterio de campo conservativo en el plano",
+        "enunciado_latex": "¿Para qué valor de $k$ el campo $\\vec{F}(x, y) = (3x^2 y + 2,\\; x^3 + ky)$ es conservativo en todo $\\mathbb{R}^2$?",
+        "opciones": [
+          "Para cualquier $k \\in \\mathbb{R}$, porque $\\frac{\\partial Q}{\\partial x} = 3x^2 = \\frac{\\partial P}{\\partial y}$ independientemente de $k$",
+          "Únicamente para $k = 0$",
+          "Únicamente para $k = 3$",
+          "Para ningún valor de $k$"
+        ],
+        "respuesta_correcta": "Para cualquier $k \\in \\mathbb{R}$, porque $\\frac{\\partial Q}{\\partial x} = 3x^2 = \\frac{\\partial P}{\\partial y}$ independientemente de $k$",
+        "explicacion": "Como $ky$ no depende de $x$, su derivada $\\frac{\\partial}{\\partial x}(ky) = 0$, así que $Q_x = 3x^2 = P_y$ para todo $k$."
+      },
+      "paso2_practica": {
+        "titulo": "Trabajo con función potencial",
+        "enunciado_latex": "El campo $\\vec{F}(x, y) = (2xy + 3,\\; x^2 - 4y)$ es conservativo. Calcula $\\int_C \\vec{F} \\cdot d\\vec{r}$ desde $A(0, 1)$ hasta $B(2, 3)$.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2"
+        ],
+        "pista": "Una función potencial es $f(x, y) = x^2 y + 3x - 2y^2$. Evalúa $f(2, 3) - f(0, 1) = (12 + 6 - 18) - (-2) = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Teorema de Green sobre disco en cuaderno",
+        "enunciado_latex": "Aplica el Teorema de Green para evaluar $\\oint_C \\big((e^x - 3y)\\,dx + (2x + \\cos y^2)\\,dy\\big)$, donde $C$ es la circunferencia $x^2 + y^2 = 4$ orientada positivamente.",
+        "prerrequisito_evaluado": "Cálculo de $Q_x - P_y$ y área del disco mediante integral doble.",
+        "instrucciones": "Calcula $Q_x - P_y = 2 - (-3) = 5$ y evalúa $\\iint_D 5\\,dA$ multiplicando por el área del círculo de radio $2$."
+      }
+    },
+    {
+      "id": "calcm_superficie_stokes_gauss",
+      "ranking_criticidad": 16,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Multivariable",
+      "unidad": "Unidad 5: Campos Vectoriales, Línea y Superficie",
+      "nombre": "Superficie, Flujo, Stokes y Gauss",
+      "area": "Cálculo Vectorial",
+      "prerrequisito_id": "calcm_campos_conservativos_green",
+      "xp": 135,
+      "tip_auxiliar": "Ante una integral de flujo $\\iint_S \\vec{F} \\cdot d\\vec{S}$ sobre una **superficie cerrada** (esfera, cubo, cilindro con tapas), verifica siempre si el **Teorema de la Divergencia (Gauss)** la convierte en una integral triple trivial $\\iiint_E (\\nabla \\cdot \\vec{F})\\,dV$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las integrales de superficie extienden las integrales dobles a superficies curvas $S$ en $\\mathbb{R}^3$. El Teorema de Stokes relaciona la circulación en el borde $\\partial S$ con el flujo del rotacional sobre $S$, mientras que el Teorema de Gauss (Divergencia) relaciona el flujo saliente por una superficie cerrada $S = \\partial E$ con la integral triple de la divergencia en el volumen $E$.",
+        "formulas": [
+          {
+            "nombre": "Teorema de Stokes",
+            "latex": "$$\\oint_{\\partial S} \\vec{F} \\cdot d\\vec{r} = \\iint_S (\\nabla \\times \\vec{F}) \\cdot d\\vec{S}$$"
+          },
+          {
+            "nombre": "Teorema de la Divergencia (Gauss)",
+            "latex": "$$\\iint_{\\partial E} \\vec{F} \\cdot d\\vec{S} = \\iiint_E (\\nabla \\cdot \\vec{F})\\,dV \\quad (\\text{normal hacia afuera})$$"
+          }
+        ],
+        "receta": [
+          "Para flujo sobre una superficie **cerrada** orientada hacia afuera, calcula $\\nabla \\cdot \\vec{F}$ y aplica Gauss sobre el volumen $E$.",
+          "Para circulación en una curva cerrada en $\\mathbb{R}^3$, elige la superficie más simple con ese borde (ej. un disco plano) y aplica Stokes.",
+          "Si calculas flujo directo sobre $z = g(x, y)$ orientada hacia arriba, usa $d\\vec{S} = (-g_x, -g_y, 1)\\,dA$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el flujo saliente de $\\vec{F}(x, y, z) = (3x + y^2,\\; 2y - z,\\; 4z + x^3)$ a través de la esfera cerrada $x^2 + y^2 + z^2 = 9$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la divergencia $\\nabla \\cdot \\vec{F}$",
+              "expresion": "$$\\nabla \\cdot \\vec{F} = \\frac{\\partial}{\\partial x}(3x + y^2) + \\frac{\\partial}{\\partial y}(2y - z) + \\frac{\\partial}{\\partial z}(4z + x^3) = 3 + 2 + 4 = 9$$",
+              "explicacion": "Los términos cruzados desaparecen al derivar parcialmente, dejando una constante."
+            },
+            {
+              "titulo": "Paso 2: Aplicar el Teorema de Gauss sobre la esfera de radio $3$",
+              "expresion": "$$\\iint_S \\vec{F} \\cdot d\\vec{S} = \\iiint_E 9\\,dV = 9 \\cdot \\left(\\frac{4}{3}\\pi (3)^3\\right) = 9 \\cdot 36\\pi = 324\\pi$$",
+              "explicacion": "Multiplicamos la divergencia constante $9$ por el volumen de la esfera de radio $3$."
+            }
+          ],
+          "resultado_final": "$$324\\pi$$"
+        },
+        "trampas_examen": [
+          "Aplicar el Teorema de Gauss a una superficie **abierta** (como un paraboloide sin tapa) sin cerrar primero la región y restar la tapa.",
+          "En Stokes, olvidar la regla de la mano derecha para alinear la orientación del borde $\\partial S$ con el vector normal $\\hat{n}$ de $S$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Condición de aplicabilidad del Teorema de Gauss",
+        "enunciado_latex": "¿Cuál de las siguientes condiciones es **indispensable** para aplicar directamente el Teorema de la Divergencia $\\iint_S \\vec{F}\\cdot d\\vec{S} = \\iiint_E (\\nabla\\cdot\\vec{F})\\,dV$?",
+        "opciones": [
+          "Que $S$ sea una superficie cerrada que encierra al sólido $E$ (orientada hacia afuera)",
+          "Que el campo vectorial $\\vec{F}$ sea conservativo",
+          "Que $\\nabla \\times \\vec{F} = \\vec{0}$ en todo el espacio",
+          "Que $S$ sea una superficie plana en $z = 0$"
+        ],
+        "respuesta_correcta": "Que $S$ sea una superficie cerrada que encierra al sólido $E$ (orientada hacia afuera)",
+        "explicacion": "El Teorema de Gauss exige que $S = \\partial E$ sea la frontera cerrada de una región tridimensional $E$."
+      },
+      "paso2_practica": {
+        "titulo": "Flujo con Teorema de Gauss sobre un cubo",
+        "enunciado_latex": "Calcula el flujo saliente de $\\vec{F}(x, y, z) = (2x + z,\\; 3y - x^2,\\; z + y)$ a través de la frontera cerrada del cubo $[0, 2] \\times [0, 2] \\times [0, 2]$.",
+        "respuesta_correcta": "48",
+        "respuestas_aceptadas": [
+          "48"
+        ],
+        "pista": "$\\nabla \\cdot \\vec{F} = 2 + 3 + 1 = 6$, y el volumen del cubo de lado $2$ es $2^3 = 8$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Teorema de Stokes sobre circunferencia en el espacio",
+        "enunciado_latex": "Usa el Teorema de Stokes para calcular $\\oint_C \\vec{F} \\cdot d\\vec{r}$, donde $\\vec{F}(x, y, z) = (-y, x, z^2)$ y $C$ es la circunferencia $x^2 + y^2 = 9$ en el plano $z = 2$ orientada en sentido antihorario vista desde arriba.",
+        "prerrequisito_evaluado": "Cálculo de $\\nabla \\times \\vec{F}$ y flujo sobre el disco plano $S$ en $z = 2$ con $\\hat{n} = (0,0,1)$.",
+        "instrucciones": "Calcula el rotacional $\\nabla \\times \\vec{F} = (0, 0, 2)$ mediante determinante $3 \\times 3$, toma $S$ como el disco $x^2+y^2 \\le 9$ en $z=2$ con normal $(0,0,1)$ e integra."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_calcm_1",
+      "skill_id": "calcm_funciones_curvas_nivel",
+      "nivel_nodo": 1,
+      "area": "Funciones Multivariables",
+      "tema": "Dominio de Función Multivariable",
+      "enunciado_latex": "¿Cuál es el dominio de $f(x, y) = \\frac{1}{\\sqrt{16 - x^2 - y^2}}$ en $\\mathbb{R}^2$?",
+      "opciones": [
+        "$x^2 + y^2 < 16$ (disco abierto de radio $4$)",
+        "$x^2 + y^2 \\le 16$ (disco cerrado de radio $4$)",
+        "$x^2 + y^2 > 16$",
+        "Todo $\\mathbb{R}^2$ excepto $(0, 0)$"
+      ],
+      "respuesta_correcta": "$x^2 + y^2 < 16$ (disco abierto de radio $4$)",
+      "explicacion_breve": "Por estar en el denominador y bajo raíz cuadrada, se exige $16 - x^2 - y^2 > 0 \\iff x^2 + y^2 < 16$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcm_2",
+      "skill_id": "calcm_limites_continuidad_multivar",
+      "nivel_nodo": 2,
+      "area": "Funciones Multivariables",
+      "tema": "No Existencia por Trayectorias",
+      "enunciado_latex": "¿Cuál es el valor de $\\lim_{(x,y)\\to(0,0)} \\frac{x^2 - y^2}{x^2 + y^2}$?",
+      "opciones": [
+        "El límite no existe",
+        "$0$",
+        "$1$",
+        "$-1$"
+      ],
+      "respuesta_correcta": "El límite no existe",
+      "explicacion_breve": "Por $y = 0$ da $\\frac{x^2}{x^2} = 1$, mientras que por $x = 0$ da $\\frac{-y^2}{y^2} = -1$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcm_3",
+      "skill_id": "calcm_derivadas_parciales",
+      "nivel_nodo": 3,
+      "area": "Derivación Parcial",
+      "tema": "Derivadas Parciales Mixtas",
+      "enunciado_latex": "Si $f(x, y) = x^3 y^2 - 4y$, ¿cuál es el valor de $f_{xy}(1, 2)$?",
+      "opciones": [
+        "$12$",
+        "$6$",
+        "$24$",
+        "$8$"
+      ],
+      "respuesta_correcta": "$12$",
+      "explicacion_breve": "$f_x = 3x^2 y^2$, luego $f_{xy} = 6x^2 y$; evaluando en $(1, 2)$ se obtiene $6(1)^2(2) = 12$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_calcm_4",
+      "skill_id": "calcm_limites_continuidad_multivar",
+      "nivel_nodo": 2,
+      "area": "Funciones Multivariables",
+      "tema": "Error en Límite Multivariable",
+      "enunciado_latex": "Para evaluar $L = \\lim_{(x,y)\\to(0,0)} \\frac{2xy}{x^2 + y^2}$, un estudiante escribe:\nPaso 1: Por el eje $x$ ($y = 0$), el límite es $\\lim_{x\\to 0} \\frac{0}{x^2} = 0$.\nPaso 2: Por el eje $y$ ($x = 0$), el límite es $\\lim_{y\\to 0} \\frac{0}{y^2} = 0$.\nPaso 3: Concluye que como ambos ejes dan $0$, entonces $L = 0$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3: coincidir en los dos ejes no demuestra existencia; por $y = x$ el límite vale $1 \\neq 0$, así que no existe",
+        "En el Paso 1: $\\frac{0}{x^2}$ es indeterminado y vale $1$",
+        "En el Paso 2: por el eje $y$ el límite vale $2$",
+        "No hay ningún error; el límite vale $0$"
+      ],
+      "respuesta_correcta": "En el Paso 3: coincidir en los dos ejes no demuestra existencia; por $y = x$ el límite vale $1 \\neq 0$, así que no existe",
+      "explicacion_breve": "Sobre la recta $y = x$ se obtiene $\\frac{2x^2}{2x^2} = 1 \\neq 0$, por lo que el límite no existe.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcm_5",
+      "skill_id": "calcm_plano_tangente_diferencial",
+      "nivel_nodo": 4,
+      "area": "Diferenciabilidad y Gradiente",
+      "tema": "Plano Tangente",
+      "enunciado_latex": "¿Cuál es la ecuación del plano tangente a $z = x^2 + y^2$ en el punto $(1, -2, 5)$?",
+      "opciones": [
+        "$2x - 4y - z = 5$",
+        "$2x + 4y - z = -11$",
+        "$x - 2y - z = 0$",
+        "$2x - 4y + z = 15$"
+      ],
+      "respuesta_correcta": "$2x - 4y - z = 5$",
+      "explicacion_breve": "$f_x(1,-2) = 2$ y $f_y(1,-2) = -4$, luego $z - 5 = 2(x - 1) - 4(y + 2) \\implies 2x - 4y - z = 5$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcm_6",
+      "skill_id": "calcm_regla_cadena_implicita",
+      "nivel_nodo": 5,
+      "area": "Diferenciabilidad y Gradiente",
+      "tema": "Error en Derivación Implícita",
+      "enunciado_latex": "Dada $x^2 + y^2 + z^3 = 6$, un estudiante calcula $\\frac{\\partial z}{\\partial x}$ así:\nPaso 1: Define $F(x, y, z) = x^2 + y^2 + z^3 - 6 = 0$.\nPaso 2: Calcula $F_x = 2x$ y $F_z = 3z^2$.\nPaso 3: Concluye que $\\frac{\\partial z}{\\partial x} = \\frac{F_x}{F_z} = \\frac{2x}{3z^2}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3: olvidó el signo negativo de la fórmula implícita, debe ser $-\\frac{2x}{3z^2}$",
+        "En el Paso 1: debía dejar $6$ del lado derecho para que $F_z$ cambie de signo",
+        "En el Paso 2: $F_x$ debe incluir $2y$",
+        "No hay ningún error; $\\frac{\\partial z}{\\partial x} = \\frac{2x}{3z^2}$"
+      ],
+      "respuesta_correcta": "En el Paso 3: olvidó el signo negativo de la fórmula implícita, debe ser $-\\frac{2x}{3z^2}$",
+      "explicacion_breve": "Al derivar $F(x,y,z)=0$ respecto a $x$ resulta $F_x + F_z\\frac{\\partial z}{\\partial x} = 0 \\implies \\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcm_7",
+      "skill_id": "calcm_gradiente_direccional",
+      "nivel_nodo": 6,
+      "area": "Diferenciabilidad y Gradiente",
+      "tema": "Error en Derivada Direccional",
+      "enunciado_latex": "Para hallar $D_{\\hat{u}}f(1, 1)$ con $f(x, y) = x^2 + y^3$ en dirección de $\\vec{v} = (3, 4)$, un estudiante hace:\nPaso 1: Calcula $\\nabla f(x, y) = (2x, 3y^2)$ y evalúa $\\nabla f(1, 1) = (2, 3)$.\nPaso 2: Toma $\\hat{u} = (3, 4)$ directamente.\nPaso 3: Calcula $\\nabla f(1, 1) \\cdot \\hat{u} = 2(3) + 3(4) = 18$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: olvidó normalizar $\\vec{v}$ dividiendo entre $\\|\\vec{v}\\| = 5$, por lo que la respuesta correcta es $\\frac{18}{5}$",
+        "En el Paso 1: la parcial respecto a $y$ de $y^3$ es $3y$",
+        "En el Paso 3: debía hacer producto cruz en lugar de producto punto",
+        "No hay ningún error; la derivada direccional es $18$"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó normalizar $\\vec{v}$ dividiendo entre $\\|\\vec{v}\\| = 5$, por lo que la respuesta correcta es $\\frac{18}{5}$",
+      "explicacion_breve": "La derivada direccional requiere un vector unitario $\\hat{u} = \\frac{(3,4)}{5}$, dando $\\frac{18}{5}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcm_8",
+      "skill_id": "calcm_regla_cadena_implicita",
+      "nivel_nodo": 5,
+      "area": "Diferenciabilidad y Gradiente",
+      "tema": "Regla de la Cadena",
+      "enunciado_latex": "Si $z = x^2 y$, con $x = e^t$ e $y = 2t + 1$, ¿cuánto vale $\\frac{dz}{dt}$ en $t = 0$?",
+      "opciones": [
+        "$4$",
+        "$2$",
+        "$1$",
+        "$0$"
+      ],
+      "respuesta_correcta": "$4$",
+      "explicacion_breve": "En $t = 0$, $x = 1, y = 1, x' = 1, y' = 2$. Luego $z'(0) = (2xy)x' + (x^2)y' = 2(1) + 1(2) = 4$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcm_9",
+      "skill_id": "calcm_extremos_locales_hessiano",
+      "nivel_nodo": 7,
+      "area": "Optimización Multivariable",
+      "tema": "Criterio de la Segunda Derivada (Hessiano)",
+      "enunciado_latex": "Si en un punto crítico $(a, b)$ de $f(x, y)$ se cumple $f_{xx}(a,b) = -6$, $f_{yy}(a,b) = -3$ y $f_{xy}(a,b) = 2$, ¿qué tiene $f$ en $(a, b)$?",
+      "opciones": [
+        "Un máximo local",
+        "Un mínimo local",
+        "Un punto de silla",
+        "No se puede decidir"
+      ],
+      "respuesta_correcta": "Un máximo local",
+      "explicacion_breve": "$D = (-6)(-3) - 2^2 = 14 > 0$ y $f_{xx} = -6 < 0$, lo que corresponde a un máximo local.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_calcm_10",
+      "skill_id": "calcm_extremos_locales_hessiano",
+      "nivel_nodo": 7,
+      "area": "Optimización Multivariable",
+      "tema": "Error en Criterio del Hessiano",
+      "enunciado_latex": "Al clasificar el punto crítico $(0, 0)$ donde $f_{xx}(0,0) = -2$, $f_{yy}(0,0) = 3$ y $f_{xy}(0,0) = 0$, un estudiante razona:\nPaso 1: Calcula $D = (-2)(3) - 0^2 = -6$.\nPaso 2: Observa que $f_{xx}(0,0) = -2 < 0$.\nPaso 3: Concluye que hay un máximo local porque $f_{xx} < 0$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3: como $D = -6 < 0$, es un punto de silla sin importar el signo de $f_{xx}$",
+        "En el Paso 1: $D$ vale $(-2) + 3 = 1$",
+        "En el Paso 2: debía mirar el signo de $f_{yy}$ en vez de $f_{xx}$",
+        "No hay ningún error; es máximo local"
+      ],
+      "respuesta_correcta": "En el Paso 3: como $D = -6 < 0$, es un punto de silla sin importar el signo de $f_{xx}$",
+      "explicacion_breve": "El signo de $f_{xx}$ solo decide entre máximo o mínimo cuando $D > 0$; si $D < 0$ siempre es punto de silla.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcm_11",
+      "skill_id": "calcm_extremos_absolutos_frontera",
+      "nivel_nodo": 8,
+      "area": "Optimización Multivariable",
+      "tema": "Extremos Absolutos en Región Cerrada",
+      "enunciado_latex": "¿Cuál es el **mínimo absoluto** de $f(x, y) = x^2 + y^2 - 2x$ en el cuadrado $[0, 3] \\times [0, 3]$?",
+      "opciones": [
+        "$-1$",
+        "$0$",
+        "$3$",
+        "$-2$"
+      ],
+      "respuesta_correcta": "$-1$",
+      "explicacion_breve": "Completando cuadrados, $f(x, y) = (x - 1)^2 - 1 + y^2$, cuyo mínimo es $-1$ en $(1, 0) \\in [0, 3] \\times [0, 3]$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_calcm_12",
+      "skill_id": "calcm_multiplicadores_lagrange",
+      "nivel_nodo": 9,
+      "area": "Optimización Multivariable",
+      "tema": "Multiplicadores de Lagrange",
+      "enunciado_latex": "¿Cuál es el valor mínimo de $f(x, y) = x^2 + y^2$ sujeto a la recta $x + 2y = 10$?",
+      "opciones": [
+        "$20$",
+        "$10$",
+        "$25$",
+        "$5$"
+      ],
+      "respuesta_correcta": "$20$",
+      "explicacion_breve": "$2x = \\lambda$, $2y = 2\\lambda \\implies y = 2x$. En $x + 4x = 10 \\implies x = 2, y = 4$, dando $2^2 + 4^2 = 20$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcm_13",
+      "skill_id": "calcm_integrales_dobles_iteradas",
+      "nivel_nodo": 10,
+      "area": "Integrales Múltiples",
+      "tema": "Inversión del Orden de Integración",
+      "enunciado_latex": "Al invertir el orden de integración en $\\int_0^1 \\int_y^1 f(x, y)\\,dx\\,dy$, ¿cuál es la expresión equivalente?",
+      "opciones": [
+        "$\\int_0^1 \\int_0^x f(x, y)\\,dy\\,dx$",
+        "$\\int_0^1 \\int_x^1 f(x, y)\\,dy\\,dx$",
+        "$\\int_y^1 \\int_0^1 f(x, y)\\,dy\\,dx$",
+        "$\\int_0^1 \\int_0^1 f(x, y)\\,dy\\,dx$"
+      ],
+      "respuesta_correcta": "$\\int_0^1 \\int_0^x f(x, y)\\,dy\\,dx$",
+      "explicacion_breve": "La región $0 \\le y \\le x \\le 1$ se barre en $y$ desde $0$ hasta la diagonal $y = x$, con $0 \\le x \\le 1$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_calcm_14",
+      "skill_id": "calcm_dobles_polares_aplicaciones",
+      "nivel_nodo": 11,
+      "area": "Integrales Múltiples",
+      "tema": "Error de Jacobiano en Polares",
+      "enunciado_latex": "Para evaluar $\\iint_D (x^2 + y^2)\\,dA$ sobre el disco $x^2 + y^2 \\le 9$, un estudiante escribe:\nPaso 1: Pasa a polares con $0 \\le r \\le 3$ y $0 \\le \\theta \\le 2\\pi$.\nPaso 2: Sustituye $x^2 + y^2 = r^2$ y plantea $\\int_0^{2\\pi} \\int_0^3 r^2\\,dr\\,d\\theta$.\nPaso 3: Integra obteniendo $2\\pi \\cdot 9 = 18\\pi$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: olvidó el factor Jacobiano $r$ de $dA = r\\,dr\\,d\\theta$; debía integrar $r^3$ dando $\\frac{81\\pi}{2}$",
+        "En el Paso 1: para el disco de radio $3$, $r$ varía de $0$ a $9$",
+        "En el Paso 1: $\\theta$ solo varía de $0$ a $\\pi$",
+        "No hay ningún error; el resultado es $18\\pi$"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó el factor Jacobiano $r$ de $dA = r\\,dr\\,d\\theta$; debía integrar $r^3$ dando $\\frac{81\\pi}{2}$",
+      "explicacion_breve": "En polares $dA = r\\,dr\\,d\\theta$, por lo que el integrando es $r^2 \\cdot r = r^3$ y $\\int_0^{2\\pi}\\int_0^3 r^3\\,dr\\,d\\theta = 2\\pi \\cdot \\frac{81}{4} = \\frac{81\\pi}{2}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcm_15",
+      "skill_id": "calcm_integrales_triples_cartesianas",
+      "nivel_nodo": 12,
+      "area": "Integrales Múltiples",
+      "tema": "Integral Triple Iterada",
+      "enunciado_latex": "¿Cuál es el valor de la integral triple $\\int_0^1 \\int_0^2 \\int_0^3 (x + y)\\,dz\\,dy\\,dx$?",
+      "opciones": [
+        "$9$",
+        "$6$",
+        "$18$",
+        "$3$"
+      ],
+      "respuesta_correcta": "$9$",
+      "explicacion_breve": "$\\int_0^3 dz = 3$; luego $3 \\int_0^1 \\int_0^2 (x + y)\\,dy\\,dx = 3 \\int_0^1 (2x + 2)\\,dx = 3(1 + 2) = 9$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcm_16",
+      "skill_id": "calcm_cilindricas_esfericas_jacobiano",
+      "nivel_nodo": 13,
+      "area": "Integrales Múltiples",
+      "tema": "Diferencial de Volumen en Esféricas",
+      "enunciado_latex": "¿Qué integral en coordenadas esféricas calcula el volumen de una esfera sólida de radio $R = 3$?",
+      "opciones": [
+        "$\\int_0^{2\\pi} \\int_0^{\\pi} \\int_0^3 \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+        "$\\int_0^{2\\pi} \\int_0^{\\pi} \\int_0^3 \\rho\\,d\\rho\\,d\\phi\\,d\\theta$",
+        "$\\int_0^{2\\pi} \\int_0^{2\\pi} \\int_0^3 \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+        "$\\int_0^{2\\pi} \\int_0^{\\pi/2} \\int_0^3 \\rho^2\\cos\\phi\\,d\\rho\\,d\\phi\\,d\\theta$"
+      ],
+      "respuesta_correcta": "$\\int_0^{2\\pi} \\int_0^{\\pi} \\int_0^3 \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+      "explicacion_breve": "Una esfera completa recorre $0 \\le \\rho \\le 3$, $0 \\le \\phi \\le \\pi$ y $0 \\le \\theta \\le 2\\pi$ con $dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcm_17",
+      "skill_id": "calcm_campos_linea",
+      "nivel_nodo": 14,
+      "area": "Cálculo Vectorial",
+      "tema": "Integral de Trabajo",
+      "enunciado_latex": "Calcula $\\int_C \\vec{F} \\cdot d\\vec{r}$ para $\\vec{F}(x, y) = (x, y^2)$ a lo largo de $\\vec{r}(t) = (t^2, t)$ con $0 \\le t \\le 1$.",
+      "opciones": [
+        "$\\frac{5}{6}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{4}{3}$",
+        "$1$"
+      ],
+      "respuesta_correcta": "$\\frac{5}{6}$",
+      "explicacion_breve": "$\\vec{F}(\\vec{r}(t)) = (t^2, t^2)$ y $\\vec{r}'(t) = (2t, 1)$; integrando $2t^3 + t^2$ de $0$ a $1$ da $\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcm_18",
+      "skill_id": "calcm_campos_conservativos_green",
+      "nivel_nodo": 15,
+      "area": "Cálculo Vectorial",
+      "tema": "Teorema de Green",
+      "enunciado_latex": "Si $C$ es la frontera del disco $x^2 + y^2 \\le 9$ orientada positivamente, ¿cuál es el valor de $\\oint_C (-y\\,dx + 3x\\,dy)$?",
+      "opciones": [
+        "$36\\pi$",
+        "$18\\pi$",
+        "$9\\pi$",
+        "$0$"
+      ],
+      "respuesta_correcta": "$36\\pi$",
+      "explicacion_breve": "Por Green, $Q_x - P_y = 3 - (-1) = 4$, y $\\iint_D 4\\,dA = 4 \\cdot \\pi(3)^2 = 36\\pi$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcm_19",
+      "skill_id": "calcm_superficie_stokes_gauss",
+      "nivel_nodo": 16,
+      "area": "Cálculo Vectorial",
+      "tema": "Teorema de la Divergencia (Gauss)",
+      "enunciado_latex": "Calcula el flujo saliente de $\\vec{F}(x, y, z) = (x, 2y, 3z)$ a través de la superficie cerrada de una caja de volumen $V = 5$.",
+      "opciones": [
+        "$30$",
+        "$6$",
+        "$15$",
+        "$5$"
+      ],
+      "respuesta_correcta": "$30$",
+      "explicacion_breve": "Por el Teorema de Gauss, $\\nabla \\cdot \\vec{F} = 1 + 2 + 3 = 6$, luego el flujo es $\\iiint_E 6\\,dV = 6 \\cdot 5 = 30$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcm_20",
+      "skill_id": "calcm_superficie_stokes_gauss",
+      "nivel_nodo": 16,
+      "area": "Cálculo Vectorial",
+      "tema": "Error al Aplicar Gauss en Superficie Abierta",
+      "enunciado_latex": "Un estudiante quiere calcular el flujo de $\\vec{F} = (x, y, z)$ hacia arriba a través del paraboloide **abierto** $S: z = 4 - x^2 - y^2$ ($z \\ge 0$):\nPaso 1: Calcula $\\nabla \\cdot \\vec{F} = 3$.\nPaso 2: Aplica el Teorema de Gauss integrando $3$ sobre el sólido $E$ entre $z = 0$ y $z = 4 - x^2 - y^2$.\nPaso 3: Reporta ese valor como el flujo únicamente a través de $S$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3: $S$ no es cerrada; debe restar el flujo por la tapa inferior $z = 0$ (que en este caso vale $0$, pero en general cambia el resultado)",
+        "En el Paso 1: la divergencia de $(x, y, z)$ vale $1$",
+        "En el Paso 2: el Teorema de Gauss usa $\\nabla \\times \\vec{F}$",
+        "No hay ningún error conceptual: Gauss aplica directo a cualquier superficie"
+      ],
+      "respuesta_correcta": "En el Paso 3: $S$ no es cerrada; debe restar el flujo por la tapa inferior $z = 0$ (que en este caso vale $0$, pero en general cambia el resultado)",
+      "explicacion_breve": "Gauss solo aplica a superficies cerradas $S \\cup S_{\\text{tapa}}$; para obtener el flujo por $S$ hay que restar el flujo por la tapa de cierre.",
+      "tiempo_segundos": 65
+    }
+  ]
+}
