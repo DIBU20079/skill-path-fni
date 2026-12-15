@@ -99,6 +99,18 @@
       "descripcion": "Ecuaciones lineales y despejes, cuadráticas con discriminante y complejos, ecuaciones especiales, inecuaciones con tabla de signos y sistemas."
     },
     {
+      "id": "algebra_lineal",
+      "nombre": "Álgebra Lineal",
+      "codigo": "NIV-2 · ALGL",
+      "nivel": 2,
+      "etapa": "facultad",
+      "area": "matematicas",
+      "grupo_id": "algebra",
+      "orden_en_grupo": 3,
+      "archivo": "algebra_lineal.json",
+      "descripcion": "Vectores en R^n, rectas y planos en el espacio, matrices, eliminación de Gauss-Jordan, determinantes, espacios vectoriales, transformaciones lineales y valores propios."
+    },
+    {
       "id": "geometria_plana",
       "nombre": "Geometría Plana, 3D y Medida",
       "codigo": "NIV-0 · GEOP",
@@ -748,6 +760,56 @@
           "materia_id": "fisica_1",
           "nodo_id": "fis1_mcu_angular",
           "nombre": "Movimiento Circular Uniforme (MCU)"
+        }
+      ]
+    },
+    {
+      "id": "conn_alg2_algl",
+      "origen": "algebra_ecuaciones",
+      "destino": "algebra_lineal",
+      "tipo": "prerrequisito",
+      "etiqueta": "Sistemas lineales, ecuaciones y factorización para álgebra matricial",
+      "descripcion": "La eliminación de Gauss-Jordan, el cálculo de eigenvalores mediante polinomios y la resolución de sistemas homogéneos extienden directamente los sistemas 2x2, 3x3 y ecuaciones algebraicas.",
+      "temas_clave": [
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_ecuaciones_lineales",
+          "nombre": "Ecuaciones Lineales y Tipos de Solución"
+        },
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_sistemas_2x2_metodos",
+          "nombre": "Sistemas Lineales 2x2: Métodos Algebraicos"
+        },
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_sistemas_3x3",
+          "nombre": "Sistemas Lineales 3x3 y Clasificación"
+        }
+      ]
+    },
+    {
+      "id": "conn_geo_algl",
+      "origen": "geometria_analitica",
+      "destino": "algebra_lineal",
+      "tipo": "prerrequisito",
+      "etiqueta": "Distancia, rectas, perpendicularidad y normales hacia R^3 y R^n",
+      "descripcion": "Los vectores en R^n, la ortogonalidad, las ecuaciones de rectas y planos en R^3 y la distancia punto-plano generalizan la geometría analítica del plano.",
+      "temas_clave": [
+        {
+          "materia_id": "geometria_analitica",
+          "nodo_id": "geoa_plano_distancia",
+          "nombre": "Plano Cartesiano y Distancia entre Puntos"
+        },
+        {
+          "materia_id": "geometria_analitica",
+          "nodo_id": "geoa_paralelas_perpendiculares",
+          "nombre": "Paralelismo, Perpendicularidad y Normales"
+        },
+        {
+          "materia_id": "geometria_analitica",
+          "nodo_id": "geoa_distancia_punto_recta",
+          "nombre": "Distancia Punto-Recta y Ángulo entre Rectas"
         }
       ]
     }

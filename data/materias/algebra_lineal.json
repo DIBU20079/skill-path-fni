@@ -1,0 +1,1651 @@
+{
+  "id": "algebra_lineal",
+  "nombre": "Álgebra Lineal",
+  "codigo": "NIV-2 · ALGL",
+  "nivel": 2,
+  "etapa": "facultad",
+  "area": "matematicas",
+  "icono": "bi-grid-3x3-gap-fill",
+  "color": "teal",
+  "descripcion": "Domina vectores en R^n, rectas y planos en el espacio, álgebra matricial, eliminación de Gauss-Jordan, determinantes, espacios vectoriales, transformaciones lineales y valores y vectores propios.",
+  "unidades": [
+    {
+      "id": "algl_u1",
+      "titulo": "Unidad 1: Vectores en R^n y Geometría en el Espacio",
+      "descripcion": "Operaciones con vectores en R^2, R^3 y R^n, norma euclidiana, producto punto, ortogonalidad, proyección y ecuaciones de rectas y planos en R^3.",
+      "bases_requeridas": [
+        {
+          "id": "geoa_plano_distancia",
+          "nombre": "Plano Cartesiano y Distancia entre Puntos"
+        },
+        {
+          "id": "geoa_paralelas_perpendiculares",
+          "nombre": "Paralelismo, Perpendicularidad y Normales"
+        },
+        {
+          "id": "alg2_ecuaciones_lineales",
+          "nombre": "Ecuaciones Lineales y Tipos de Solución"
+        }
+      ],
+      "nodos_ids": [
+        "algl_vectores_rn_operaciones",
+        "algl_producto_punto_ortogonalidad",
+        "algl_rectas_planos_r3"
+      ]
+    },
+    {
+      "id": "algl_u2",
+      "titulo": "Unidad 2: Matrices y Eliminación de Gauss-Jordan",
+      "descripcion": "Operaciones matriciales, compatibilidad de dimensiones, eliminación gaussiana y Gauss-Jordan, clasificación de sistemas e inversa de una matriz.",
+      "bases_requeridas": [
+        {
+          "id": "algl_vectores_rn_operaciones",
+          "nombre": "Vectores en R^n, Norma y Vector Unitario"
+        },
+        {
+          "id": "alg2_sistemas_2x2_metodos",
+          "nombre": "Sistemas Lineales 2x2: Métodos Algebraicos"
+        },
+        {
+          "id": "alg2_sistemas_3x3",
+          "nombre": "Sistemas Lineales 3x3 y Clasificación"
+        }
+      ],
+      "nodos_ids": [
+        "algl_matrices_operaciones",
+        "algl_gauss_jordan_sistemas",
+        "algl_matriz_inversa"
+      ]
+    },
+    {
+      "id": "algl_u3",
+      "titulo": "Unidad 3: Determinantes y Sistemas por Cramer",
+      "descripcion": "Cálculo de determinantes por Sarrus y cofactores, propiedades operativas con operaciones de fila, matriz adjunta y regla de Cramer.",
+      "bases_requeridas": [
+        {
+          "id": "algl_matrices_operaciones",
+          "nombre": "Álgebra de Matrices y Producto Matricial"
+        },
+        {
+          "id": "algl_gauss_jordan_sistemas",
+          "nombre": "Eliminación de Gauss-Jordan y Sistemas"
+        },
+        {
+          "id": "algl_matriz_inversa",
+          "nombre": "Matriz Inversa y Resolución Matricial"
+        }
+      ],
+      "nodos_ids": [
+        "algl_determinantes_cofactores",
+        "algl_propiedades_determinantes",
+        "algl_adjunta_cramer"
+      ]
+    },
+    {
+      "id": "algl_u4",
+      "titulo": "Unidad 4: Espacios Vectoriales, Base y Rango",
+      "descripcion": "Espacios y subespacios vectoriales, combinaciones lineales, independencia lineal, bases, dimensión, rango, nulidad y teorema rango-nulidad.",
+      "bases_requeridas": [
+        {
+          "id": "algl_gauss_jordan_sistemas",
+          "nombre": "Eliminación de Gauss-Jordan y Sistemas"
+        },
+        {
+          "id": "algl_propiedades_determinantes",
+          "nombre": "Propiedades de los Determinantes"
+        }
+      ],
+      "nodos_ids": [
+        "algl_espacios_subespacios",
+        "algl_combinacion_independencia",
+        "algl_base_dimension_rango"
+      ]
+    },
+    {
+      "id": "algl_u5",
+      "titulo": "Unidad 5: Transformaciones Lineales y Valores Propios",
+      "descripcion": "Transformaciones lineales, núcleo e imagen, representación matricial estándar, composición, polinomio característico, valores/vectores propios y diagonalización.",
+      "bases_requeridas": [
+        {
+          "id": "algl_base_dimension_rango",
+          "nombre": "Base, Dimensión, Rango y Nulidad"
+        },
+        {
+          "id": "algl_propiedades_determinantes",
+          "nombre": "Propiedades de los Determinantes"
+        },
+        {
+          "id": "alg2_cuadraticas_factor",
+          "nombre": "Ecuaciones Cuadráticas por Factorización"
+        }
+      ],
+      "nodos_ids": [
+        "algl_transformaciones_nucleo_imagen",
+        "algl_matriz_transformacion",
+        "algl_valores_vectores_propios"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "algl_vectores_rn_operaciones",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 1: Vectores en R^n y Geometría en el Espacio",
+      "nombre": "Vectores en R^n, Norma y Vector Unitario",
+      "area": "Vectores y Geometría en R^n",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "Al normalizar un vector $\\vec{v}$, divide **cada componente** entre $\\|\\vec{v}\\|$; nunca dejes de verificar que el resultado tenga norma igual a $1$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un vector en $\\mathbb{R}^n$ es una $n$-tupla ordenada $\\vec{v} = (v_1, v_2, \\dots, v_n)$ que representa magnitud y dirección. Las operaciones de suma y producto por escalar se realizan componente a componente, mientras que la norma euclidiana mide su longitud geométrica.",
+        "formulas": [
+          {
+            "nombre": "Suma y producto por escalar",
+            "latex": "$$\\vec{u} + \\vec{v} = (u_1 + v_1, \\dots, u_n + v_n), \\qquad c\\vec{v} = (cv_1, \\dots, cv_n)$$"
+          },
+          {
+            "nombre": "Norma y vector unitario",
+            "latex": "$$\\|\\vec{v}\\| = \\sqrt{v_1^2 + v_2^2 + \\dots + v_n^2}, \\qquad \\hat{u} = \\frac{\\vec{v}}{\\|\\vec{v}\\|} \\;(\\vec{v} \\neq \\vec{0})$$"
+          }
+        ],
+        "receta": [
+          "Opera primero los escalares multiplicando cada componente del vector correspondiente.",
+          "Suma o resta las componentes que ocupan exactamente la misma posición.",
+          "Para hallar el vector unitario, calcula la norma $\\|\\vec{v}\\|$ y divide cada componente entre ese escalar."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dados $\\vec{u} = (2, -1, 2)$ y $\\vec{v} = (1, 3, -4)$, calcula $\\vec{w} = 2\\vec{u} - \\vec{v}$ y su vector unitario.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la combinación lineal $2\\vec{u} - \\vec{v}$",
+              "expresion": "$$\\vec{w} = 2(2, -1, 2) - (1, 3, -4) = (4 - 1, -2 - 3, 4 - (-4)) = (3, -5, 8)$$",
+              "explicacion": "Multiplicamos $\\vec{u}$ por $2$ y restamos componente a componente cuidando $-(-4) = +4$."
+            },
+            {
+              "titulo": "Paso 2: Calcular la norma de $\\vec{w}$ y normalizar",
+              "expresion": "$$\\|\\vec{w}\\| = \\sqrt{3^2 + (-5)^2 + 8^2} = \\sqrt{9 + 25 + 64} = \\sqrt{98} = 7\\sqrt{2}$$",
+              "explicacion": "Dividiendo $\\vec{w}$ entre $7\\sqrt{2}$ se obtiene el vector unitario en la misma dirección."
+            }
+          ],
+          "resultado_final": "$$\\hat{w} = \\left(\\frac{3}{7\\sqrt{2}},\\, -\\frac{5}{7\\sqrt{2}},\\, \\frac{8}{7\\sqrt{2}}\\right)$$"
+        },
+        "trampas_examen": [
+          "Olvidar elevar al cuadrado con paréntesis las componentes negativas: $(-5)^2 = 25$, no $-25$.",
+          "Calcular $\\|\\vec{u} + \\vec{v}\\|$ sumando $\\|\\vec{u}\\| + \\|\\vec{v}\\|$ (en general $\\|\\vec{u} + \\vec{v}\\| \\le \\|\\vec{u}\\| + \\|\\vec{v}\\|$, desigualdad triangular)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Propiedad de escalamiento de la norma",
+        "enunciado_latex": "Si $\\vec{v} \\in \\mathbb{R}^4$ tiene norma $\\|\\vec{v}\\| = 5$, ¿cuál es la norma del vector $-3\\vec{v}$?",
+        "opciones": [
+          "$15$",
+          "$-15$",
+          "$45$",
+          "$\\sqrt{15}$"
+        ],
+        "respuesta_correcta": "$15$",
+        "explicacion": "Por homogeneidad de la norma, $\\|c\\vec{v}\\| = |c|\\,\\|\\vec{v}\\|$, así que $\\|-3\\vec{v}\\| = |-3| \\cdot 5 = 15$."
+      },
+      "paso2_practica": {
+        "titulo": "Norma de combinación en R^3",
+        "enunciado_latex": "Dados $\\vec{u} = (1, 2, -1)$ y $\\vec{v} = (2, -1, 2)$, calcula la norma $\\|2\\vec{u} + \\vec{v}\\|$.",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5",
+          "5.0",
+          "sqrt(25)"
+        ],
+        "pista": "Calcula primero $2\\vec{u} + \\vec{v} = (2+2,\\; 4-1,\\; -2+2) = (4, 3, 0)$ y luego aplica $\\sqrt{4^2 + 3^2 + 0^2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Vector unitario y verificación en cuaderno",
+        "enunciado_latex": "Dados $\\vec{a} = (2, -1, 4, 0)$ y $\\vec{b} = (-1, 3, 2, -2)$ en $\\mathbb{R}^4$, calcula $\\vec{w} = 2\\vec{a} - \\vec{b}$ y encuentra el vector unitario $\\hat{w}$ en la misma dirección que $\\vec{w}$.",
+        "prerrequisito_evaluado": "Operaciones componente a componente en R^n, norma euclidiana y normalización.",
+        "instrucciones": "Muestra explícitamente cada componente de $2\\vec{a} - \\vec{b}$, el cálculo de $\\|\\vec{w}\\|$ y comprueba al final que $\\|\\hat{w}\\| = 1$."
+      }
+    },
+    {
+      "id": "algl_producto_punto_ortogonalidad",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 1: Vectores en R^n y Geometría en el Espacio",
+      "nombre": "Producto Punto, Ortogonalidad y Proyección",
+      "area": "Vectores y Geometría en R^n",
+      "prerrequisito_id": "algl_vectores_rn_operaciones",
+      "xp": 95,
+      "tip_auxiliar": "El producto punto $\\vec{u} \\cdot \\vec{v}$ devuelve un **escalar**, no un vector. En la proyección $\\text{proy}_{\\vec{v}}\\vec{u}$, el denominador siempre es $\\vec{v} \\cdot \\vec{v} = \\|\\vec{v}\\|^2$ (el vector base sobre el que proyectas).",
+      "guia_aprendizaje": {
+        "idea_clave": "El producto interno (o punto) en $\\mathbb{R}^n$ mide la alineación entre dos vectores y permite definir ángulo, perpendicularidad (ortogonalidad) y descomposición ortogonal mediante proyecciones.",
+        "formulas": [
+          {
+            "nombre": "Producto punto y ángulo",
+            "latex": "$$\\vec{u} \\cdot \\vec{v} = \\sum_{i=1}^{n} u_i v_i = \\|\\vec{u}\\|\\,\\|\\vec{v}\\|\\cos\\theta$$"
+          },
+          {
+            "nombre": "Cauchy-Schwarz, ortogonalidad y proyección",
+            "latex": "$$|\\vec{u} \\cdot \\vec{v}| \\le \\|\\vec{u}\\|\\,\\|\\vec{v}\\|, \\qquad \\vec{u} \\perp \\vec{v} \\iff \\vec{u} \\cdot \\vec{v} = 0, \\qquad \\text{proy}_{\\vec{v}}\\vec{u} = \\frac{\\vec{u} \\cdot \\vec{v}}{\\vec{v} \\cdot \\vec{v}}\\,\\vec{v}$$"
+          }
+        ],
+        "receta": [
+          "Multiplica las componentes correspondientes y suma todos los productos para obtener $\\vec{u} \\cdot \\vec{v}$.",
+          "Para verificar ortogonalidad, iguala $\\vec{u} \\cdot \\vec{v} = 0$ y despeja el parámetro desconocido si lo hay.",
+          "Para proyectar $\\vec{u}$ sobre $\\vec{v}$, calcula el escalar $\\frac{\\vec{u} \\cdot \\vec{v}}{\\vec{v} \\cdot \\vec{v}}$ y multiplícalo por $\\vec{v}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla el valor de $k$ para que $\\vec{u} = (3, k, -2)$ y $\\vec{v} = (2, -1, 4)$ sean ortogonales; luego calcula $\\text{proy}_{\\vec{v}}\\vec{a}$ para $\\vec{a} = (4, 1, 1)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Imponer condición de ortogonalidad $\\vec{u} \\cdot \\vec{v} = 0$",
+              "expresion": "$$3(2) + k(-1) + (-2)(4) = 0 \\implies 6 - k - 8 = 0 \\implies k = -2$$",
+              "explicacion": "Dos vectores no nulos son ortogonales si y solo si su producto punto es cero."
+            },
+            {
+              "titulo": "Paso 2: Calcular la proyección de $\\vec{a}$ sobre $\\vec{v}$",
+              "expresion": "$$\\vec{a} \\cdot \\vec{v} = 4(2) + 1(-1) + 1(4) = 11, \\quad \\vec{v} \\cdot \\vec{v} = 2^2 + (-1)^2 + 4^2 = 21$$",
+              "explicacion": "Calculamos el numerador $\\vec{a} \\cdot \\vec{v}$ y el cuadrado de la norma de $\\vec{v}$."
+            }
+          ],
+          "resultado_final": "$$k = -2, \\qquad \\text{proy}_{\\vec{v}}\\vec{a} = \\frac{11}{21}(2, -1, 4) = \\left(\\frac{22}{21}, -\\frac{11}{21}, \\frac{44}{21}\\right)$$"
+        },
+        "trampas_examen": [
+          "Dividir entre $\\|\\vec{v}\\|$ en lugar de $\\|\\vec{v}\\|^2$ al calcular el vector proyección.",
+          "Invertir el orden y multiplicar el escalar por $\\vec{u}$ en lugar de por el vector base $\\vec{v}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Desigualdad de Cauchy-Schwarz y ortogonalidad",
+        "enunciado_latex": "Si $\\|\\vec{u}\\| = 4$ y $\\|\\vec{v}\\| = 3$, ¿cuál de los siguientes valores es **imposible** para $\\vec{u} \\cdot \\vec{v}$?",
+        "opciones": [
+          "$14$",
+          "$-12$",
+          "$0$",
+          "$7$"
+        ],
+        "respuesta_correcta": "$14$",
+        "explicacion": "Por la desigualdad de Cauchy-Schwarz, $|\\vec{u} \\cdot \\vec{v}| \\le \\|\\vec{u}\\|\\,\\|\\vec{v}\\| = 4 \\cdot 3 = 12$, por lo que $14$ supera la cota máxima."
+      },
+      "paso2_practica": {
+        "titulo": "Parámetro para ortogonalidad",
+        "enunciado_latex": "Determina el valor de $k$ para que los vectores $\\vec{u} = (k, -3, 2)$ y $\\vec{v} = (2, k, -1)$ sean ortogonales.",
+        "respuesta_correcta": "-2",
+        "respuestas_aceptadas": [
+          "-2",
+          "k=-2",
+          "k = -2"
+        ],
+        "pista": "Plantea $\\vec{u} \\cdot \\vec{v} = 2k - 3k - 2 = 0$ y despeja $k$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Proyección y componente ortogonal en cuaderno",
+        "enunciado_latex": "Dados $\\vec{u} = (5, -2, 3)$ y $\\vec{v} = (1, 2, -2)$:\n1) Calcula $\\text{proy}_{\\vec{v}}\\vec{u}$.\n2) Halla la componente ortogonal $\\vec{u}_{\\perp} = \\vec{u} - \\text{proy}_{\\vec{v}}\\vec{u}$ y verifica que $\\vec{u}_{\\perp} \\cdot \\vec{v} = 0$.",
+        "prerrequisito_evaluado": "Producto punto, fórmula de proyección ortogonal y verificación de perpendicularidad.",
+        "instrucciones": "Escribe el producto punto, $\\|\\vec{v}\\|^2$, el vector proyección y la comprobación explícita de $\\vec{u}_{\\perp} \\cdot \\vec{v} = 0$."
+      }
+    },
+    {
+      "id": "algl_rectas_planos_r3",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 1: Vectores en R^n y Geometría en el Espacio",
+      "nombre": "Rectas, Planos y Distancia en R^3",
+      "area": "Vectores y Geometría en R^n",
+      "prerrequisito_id": "algl_producto_punto_ortogonalidad",
+      "xp": 100,
+      "tip_auxiliar": "En una recta en $\\mathbb{R}^3$, el vector que acompaña al parámetro $t$ es el **vector director** $\\vec{d}$; en un plano $ax + by + cz = d$, los coeficientes $(a, b, c)$ forman el **vector normal** $\\vec{n}$ perpendicular al plano.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una recta en $\\mathbb{R}^3$ queda determinada por un punto de paso $P_0$ y un vector director $\\vec{d}$, mientras que un plano queda definido por un punto $P_0$ y un vector normal $\\vec{n}$ ortogonal a todo vector contenido en él.",
+        "formulas": [
+          {
+            "nombre": "Recta vectorial y paramétrica",
+            "latex": "$$\\vec{r}(t) = \\vec{r}_0 + t\\vec{d} \\iff \\begin{cases} x = x_0 + td_1 \\\\ y = y_0 + td_2 \\\\ z = z_0 + td_3 \\end{cases}$$"
+          },
+          {
+            "nombre": "Ecuación del plano y distancia punto-plano",
+            "latex": "$$\\vec{n} \\cdot (\\vec{r} - \\vec{r}_0) = 0 \\iff ax + by + cz = d, \\qquad D(Q, \\Pi) = \\frac{|ax_Q + by_Q + cz_Q - d|}{\\sqrt{a^2 + b^2 + c^2}}$$"
+          }
+        ],
+        "receta": [
+          "Para una recta que pasa por $A$ y $B$, toma $\\vec{d} = \\vec{AB} = B - A$ y usa $A$ como punto base.",
+          "Para un plano, identifica el vector normal $\\vec{n} = (a, b, c)$ y sustituye el punto de paso $P_0$ para hallar $d = \\vec{n} \\cdot P_0$.",
+          "Para la distancia de $Q$ al plano $ax + by + cz - d = 0$, evalúa el valor absoluto del lado izquierdo en $Q$ y divide entre $\\|\\vec{n}\\|$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la ecuación cartesiana del plano $\\Pi$ que pasa por $P_0(1, -2, 3)$ con vector normal $\\vec{n} = (2, 1, -2)$ y calcula la distancia del punto $Q(4, 0, 1)$ a $\\Pi$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear la ecuación del plano $\\vec{n} \\cdot (P - P_0) = 0$",
+              "expresion": "$$2(x - 1) + 1(y + 2) - 2(z - 3) = 0 \\implies 2x + y - 2z + 6 = 0$$",
+              "explicacion": "Expandimos $2x - 2 + y + 2 - 2z + 6 = 0$, obteniendo $2x + y - 2z = -6$."
+            },
+            {
+              "titulo": "Paso 2: Aplicar la fórmula de distancia punto-plano",
+              "expresion": "$$D(Q, \\Pi) = \\frac{|2(4) + 1(0) - 2(1) + 6|}{\\sqrt{2^2 + 1^2 + (-2)^2}} = \\frac{|8 - 2 + 6|}{\\sqrt{9}} = \\frac{12}{3} = 4$$",
+              "explicacion": "Sustituimos $Q(4, 0, 1)$ en la forma $ax + by + cz + D_0 = 0$ y dividimos entre $\\|\\vec{n}\\| = 3$."
+            }
+          ],
+          "resultado_final": "$$\\Pi: 2x + y - 2z + 6 = 0, \\qquad D = 4$$"
+        },
+        "trampas_examen": [
+          "Confundir el vector director de una recta con el vector normal de un plano: si una recta es perpendicular a un plano, su vector director es paralelo a $\\vec{n}$.",
+          "En la distancia punto-plano, olvidar pasar el término independiente $d$ al mismo lado antes de evaluar el numerador."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de vector normal y director",
+        "enunciado_latex": "¿Cuál de las siguientes rectas es **perpendicular** al plano $\\Pi: 3x - 2y + 6z = 11$?",
+        "opciones": [
+          "$\\vec{r}(t) = (1, 0, -2) + t(3, -2, 6)$",
+          "$\\vec{r}(t) = (3, -2, 6) + t(2, 3, 0)$",
+          "$\\vec{r}(t) = (0, 0, 0) + t(2, 3, 0)$",
+          "$\\vec{r}(t) = (1, 1, 1) + t(6, 2, -3)$"
+        ],
+        "respuesta_correcta": "$\\vec{r}(t) = (1, 0, -2) + t(3, -2, 6)$",
+        "explicacion": "Una recta perpendicular al plano debe tener un vector director paralelo al vector normal $\\vec{n} = (3, -2, 6)$."
+      },
+      "paso2_practica": {
+        "titulo": "Distancia de un punto a un plano",
+        "enunciado_latex": "Calcula la distancia del punto $Q(2, -1, 3)$ al plano $\\Pi: 2x - 2y + z - 3 = 0$.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2.0",
+          "6/3"
+        ],
+        "pista": "Evalúa $|2(2) - 2(-1) + 3 - 3| = |4 + 2 + 3 - 3| = 6$ y divide entre $\\sqrt{2^2 + (-2)^2 + 1^2} = 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación del plano y recta normal en cuaderno",
+        "enunciado_latex": "Encuentra la ecuación cartesiana del plano $\\Pi$ que pasa por $P_0(2, 1, -1)$ y es perpendicular a la recta $\\vec{r}(t) = (1 - 3t,\\; 4 + t,\\; 2 + 2t)$. Luego calcula la distancia del origen $O(0, 0, 0)$ a $\\Pi$.",
+        "prerrequisito_evaluado": "Extracción de vector director, construcción de plano con normal y distancia punto-plano.",
+        "instrucciones": "Extrae el vector normal desde los coeficientes de $t$, plantea la ecuación del plano simplificada y muestra el cálculo completo de la distancia al origen."
+      }
+    },
+    {
+      "id": "algl_matrices_operaciones",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 2: Matrices y Eliminación de Gauss-Jordan",
+      "nombre": "Álgebra de Matrices y Producto Matricial",
+      "area": "Matrices y Sistemas",
+      "prerrequisito_id": "algl_rectas_planos_r3",
+      "xp": 95,
+      "tip_auxiliar": "Antes de multiplicar $A_{m\\times n} B_{p\\times q}$, verifica siempre que $n = p$; el resultado tendrá tamaño $m \\times q$. Además, recuerda que en general $AB \\neq BA$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una matriz de tamaño $m \\times n$ organiza datos en $m$ filas y $n$ columnas. La suma y el producto por escalar operan entrada por entrada, mientras que el producto matricial $AB$ combina cada fila de $A$ mediante producto punto con cada columna de $B$.",
+        "formulas": [
+          {
+            "nombre": "Compatibilidad y entrada del producto",
+            "latex": "$$A_{m\\times n} B_{n\\times q} = C_{m\\times q}, \\qquad c_{ij} = \\sum_{k=1}^{n} a_{ik} b_{kj}$$"
+          },
+          {
+            "nombre": "Transpuesta y traza",
+            "latex": "$$(AB)^T = B^T A^T, \\qquad \\text{tr}(A) = \\sum_{i=1}^{n} a_{ii} \\;(\\text{para } A_{n\\times n})$$"
+          }
+        ],
+        "receta": [
+          "Comprueba que el número de columnas de la matriz izquierda coincida con el número de filas de la derecha.",
+          "Para calcular la entrada $(i, j)$ de $AB$, toma la fila $i$ de $A$ y la columna $j$ de $B$, multiplica par a par y suma.",
+          "Nunca intercambies el orden de un producto matricial sin verificar si conmutan."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dadas $A = \\begin{pmatrix} 1 & -2 \\\\ 3 & 0 \\end{pmatrix}$ y $B = \\begin{pmatrix} 2 & 1 \\\\ -1 & 4 \\end{pmatrix}$, calcula $AB$ y $\\text{tr}(AB)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular cada entrada $c_{ij}$ como fila $i$ de $A$ por columna $j$ de $B$",
+              "expresion": "$$AB = \\begin{pmatrix} 1(2)+(-2)(-1) & 1(1)+(-2)(4) \\\\ 3(2)+0(-1) & 3(1)+0(4) \\end{pmatrix} = \\begin{pmatrix} 4 & -7 \\\\ 6 & 3 \\end{pmatrix}$$",
+              "explicacion": "Por ejemplo, $c_{12} = 1(1) + (-2)(4) = -7$ y $c_{21} = 3(2) + 0(-1) = 6$."
+            },
+            {
+              "titulo": "Paso 2: Sumar los elementos de la diagonal principal para la traza",
+              "expresion": "$$\\text{tr}(AB) = 4 + 3 = 7$$",
+              "explicacion": "La traza es la suma de las entradas diagonales $c_{11} + c_{22}$."
+            }
+          ],
+          "resultado_final": "$$AB = \\begin{pmatrix} 4 & -7 \\\\ 6 & 3 \\end{pmatrix}, \\qquad \\text{tr}(AB) = 7$$"
+        },
+        "trampas_examen": [
+          "Multiplicar matrices entrada por entrada ($a_{ij}b_{ij}$) en lugar de usar filas por columnas.",
+          "Aplicar $(AB)^T = A^T B^T$ olvidando que la transpuesta invierte el orden: $(AB)^T = B^T A^T$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Compatibilidad de dimensiones en productos",
+        "enunciado_latex": "Si $A$ es de tamaño $2 \\times 3$, $B$ es de $3 \\times 4$ y $C$ es de $4 \\times 2$, ¿cuál es el tamaño de la matriz $(AB)^T C$?",
+        "opciones": [
+          "No está definido porque $(AB)^T$ es $4 \\times 2$ y $C$ es $4 \\times 2$",
+          "$2 \\times 2$",
+          "$4 \\times 2$",
+          "$2 \\times 4$"
+        ],
+        "respuesta_correcta": "No está definido porque $(AB)^T$ es $4 \\times 2$ y $C$ es $4 \\times 2$",
+        "explicacion": "$AB$ tiene tamaño $2 \\times 4$, luego $(AB)^T$ es $4 \\times 2$. Para multiplicar $(4 \\times 2)$ por $C$ ($4 \\times 2$), se requeriría $2 = 4$, lo cual es falso."
+      },
+      "paso2_practica": {
+        "titulo": "Traza de producto matricial",
+        "enunciado_latex": "Si $A = \\begin{pmatrix} 2 & -1 \\\\ 0 & 3 \\end{pmatrix}$ y $B = \\begin{pmatrix} 1 & 4 \\\\ -2 & 5 \\end{pmatrix}$, calcula $\\text{tr}(AB)$.",
+        "respuesta_correcta": "19",
+        "respuestas_aceptadas": [
+          "19"
+        ],
+        "pista": "Solo necesitas las entradas diagonales de $AB$: $c_{11} = 2(1) + (-1)(-2) = 4$ y $c_{22} = 0(4) + 3(5) = 15$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Verificación de no conmutatividad y transpuesta",
+        "enunciado_latex": "Dadas $A = \\begin{pmatrix} 1 & 2 \\\\ -1 & 3 \\end{pmatrix}$ y $B = \\begin{pmatrix} 0 & 1 \\\\ 2 & -1 \\end{pmatrix}$, calcula $AB$, $BA$ y comprueba que $(AB)^T = B^T A^T$.",
+        "prerrequisito_evaluado": "Producto matricial fila por columna y propiedades de la matriz transpuesta.",
+        "instrucciones": "Escribe los productos intermedios de cada entrada en $AB$ y $BA$, muestra que $AB \\neq BA$ y verifica la igualdad con las transpuestas."
+      }
+    },
+    {
+      "id": "algl_gauss_jordan_sistemas",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 2: Matrices y Eliminación de Gauss-Jordan",
+      "nombre": "Eliminación de Gauss-Jordan y Sistemas",
+      "area": "Matrices y Sistemas",
+      "prerrequisito_id": "algl_matrices_operaciones",
+      "xp": 110,
+      "tip_auxiliar": "En la forma escalonada reducida, cada pivote vale $1$ y tiene ceros **arriba y abajo**. Si aparece una fila $[0\\; 0\\; \\cdots\\; 0 \\mid b]$ con $b \\neq 0$, el sistema es inmediatamente inconsistente.",
+      "guia_aprendizaje": {
+        "idea_clave": "El método de Gauss-Jordan transforma la matriz aumentada $[A \\mid \\vec{b}]$ mediante operaciones elementales de fila (intercambiar filas, multiplicar una fila por un escalar no nulo y sumar a una fila un múltiplo de otra) hasta alcanzar su forma escalonada reducida por filas (RREF), revelando directamente si el sistema tiene solución única, infinitas soluciones o ninguna.",
+        "formulas": [
+          {
+            "nombre": "Operaciones elementales de fila",
+            "latex": "$$F_i \\leftrightarrow F_j, \\qquad F_i \\leftarrow cF_i \\;(c \\neq 0), \\qquad F_i \\leftarrow F_i + kF_j$$"
+          },
+          {
+            "nombre": "Criterio de clasificación en RREF",
+            "latex": "$$[0 \\;\\cdots\\; 0 \\mid b] \\;(b\\neq 0) \\implies \\text{Inconsistente}; \\qquad \\text{pivotes} < n \\implies \\infty \\text{ soluciones}$$"
+          }
+        ],
+        "receta": [
+          "Construye la matriz aumentada $[A \\mid \\vec{b}]$ alineando cada variable en su columna.",
+          "Trabaja columna por columna de izquierda a derecha: coloca un pivote $1$ y haz ceros debajo y arriba de él.",
+          "Lee las filas finales: identifica si hay contradicción ($0 = b \\neq 0$), variables libres o solución única."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve por Gauss-Jordan el sistema: $$\\begin{cases} x + 2y - z = 3 \\\\ 2x + 4y + z = 9 \\\\ -x - 2y + 4z = 0 \\end{cases}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hacer ceros debajo del primer pivote ($F_2 \\leftarrow F_2 - 2F_1$, $F_3 \\leftarrow F_3 + F_1$)",
+              "expresion": "$$\\left(\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 2 & 4 & 1 & 9 \\\\ -1 & -2 & 4 & 0 \\end{array}\\right) \\sim \\left(\\begin{array}{ccc|c} 1 & 2 & -1 & 3 \\\\ 0 & 0 & 3 & 3 \\\\ 0 & 0 & 3 & 3 \\end{array}\\right)$$",
+              "explicacion": "Eliminamos la columna 1 en las filas 2 y 3 usando el pivote de la fila 1."
+            },
+            {
+              "titulo": "Paso 2: Normalizar el segundo pivote ($F_2 \\leftarrow \\frac{1}{3}F_2$) y eliminar arriba y abajo",
+              "expresion": "$$\\sim \\left(\\begin{array}{ccc|c} 1 & 2 & 0 & 4 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)$$",
+              "explicacion": "La columna 2 no tiene pivote, así que $y = t \\in \\mathbb{R}$ es variable libre."
+            }
+          ],
+          "resultado_final": "$$x = 4 - 2t, \\quad y = t, \\quad z = 1 \\quad (t \\in \\mathbb{R}, \\; \\infty \\text{ soluciones})$$"
+        },
+        "trampas_examen": [
+          "Operar solo la parte de coeficientes $A$ y olvidar aplicar la operación de fila a la columna aumentada $\\vec{b}$.",
+          "Declarar inconsistente un sistema que termina con una fila de ceros $[0\\; 0\\; 0 \\mid 0]$: esa fila significa $0=0$ (compatible, posible variable libre)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de la forma escalonada reducida",
+        "enunciado_latex": "Al aplicar Gauss-Jordan a un sistema de $3$ ecuaciones y $3$ incógnitas $(x, y, z)$, se obtiene $\\left(\\begin{array}{ccc|c} 1 & 0 & -2 & 5 \\\\ 0 & 1 & 3 & -1 \\\\ 0 & 0 & 0 & 0 \\end{array}\\right)$. ¿Cuál es el conjunto solución?",
+        "opciones": [
+          "Infinitas soluciones: $(5 + 2t,\\; -1 - 3t,\\; t)$ con $t \\in \\mathbb{R}$",
+          "El sistema es inconsistente (no tiene solución)",
+          "Solución única: $(5, -1, 0)$",
+          "Infinitas soluciones: $(5 - 2t,\\; -1 + 3t,\\; t)$ con $t \\in \\mathbb{R}$"
+        ],
+        "respuesta_correcta": "Infinitas soluciones: $(5 + 2t,\\; -1 - 3t,\\; t)$ con $t \\in \\mathbb{R}$",
+        "explicacion": "De $x - 2z = 5$ y $y + 3z = -1$, haciendo $z = t$ se despeja $x = 5 + 2t$ y $y = -1 - 3t$."
+      },
+      "paso2_practica": {
+        "titulo": "Parámetro para inconsistencia",
+        "enunciado_latex": "¿Para qué valor de $k$ el sistema $\\begin{cases} x + 2y = 3 \\\\ 2x + 4y = k \\end{cases}$ tiene **infinitas soluciones**?",
+        "respuesta_correcta": "6",
+        "respuestas_aceptadas": [
+          "6",
+          "k=6",
+          "k = 6"
+        ],
+        "pista": "Al hacer $F_2 \\leftarrow F_2 - 2F_1$ queda $[0\\; 0 \\mid k - 6]$. Para infinitas soluciones debe cumplirse $k - 6 = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Gauss-Jordan completo en cuaderno",
+        "enunciado_latex": "Resuelve el sistema mediante eliminación de Gauss-Jordan indicando cada operación de fila:\n$$\\begin{cases} x - y + 2z = 5 \\\\ 2x + y - z = 1 \\\\ 3x - 2y + 3z = 8 \\end{cases}$$",
+        "prerrequisito_evaluado": "Matriz aumentada, operaciones elementales por fila y forma escalonada reducida.",
+        "instrucciones": "Anota explícitamente cada operación elemental (por ejemplo $F_2 \\leftarrow F_2 - 2F_1$) hasta llegar a la matriz identidad en el bloque izquierdo."
+      }
+    },
+    {
+      "id": "algl_matriz_inversa",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 2: Matrices y Eliminación de Gauss-Jordan",
+      "nombre": "Matriz Inversa y Resolución Matricial",
+      "area": "Matrices y Sistemas",
+      "prerrequisito_id": "algl_gauss_jordan_sistemas",
+      "xp": 105,
+      "tip_auxiliar": "Al despejar una ecuación matricial, respeta el lado de multiplicación: en $AX = B$ multiplicas por $A^{-1}$ a la **izquierda** ($X = A^{-1}B$), pero en $XA = B$ multiplicas a la **derecha** ($X = BA^{-1}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una matriz cuadrada $A$ de tamaño $n \\times n$ es invertible si existe $A^{-1}$ tal que $AA^{-1} = A^{-1}A = I_n$. Se puede calcular reduciendo la matriz ampliada $[A \\mid I_n]$ hasta $[I_n \\mid A^{-1}]$ mediante Gauss-Jordan; si el bloque izquierdo no llega a $I_n$, entonces $A$ es singular (no invertible).",
+        "formulas": [
+          {
+            "nombre": "Fórmula directa 2x2",
+            "latex": "$$A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\implies A^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} \\;(ad - bc \\neq 0)$$"
+          },
+          {
+            "nombre": "Inversa del producto y sistema",
+            "latex": "$$(AB)^{-1} = B^{-1}A^{-1}, \\qquad (A^{-1})^T = (A^T)^{-1}, \\qquad AX = B \\implies X = A^{-1}B$$"
+          }
+        ],
+        "receta": [
+          "Para $2 \\times 2$, calcula $\\Delta = ad - bc$; si $\\Delta = 0$, no existe inversa.",
+          "Para $3 \\times 3$ o mayor, arma $[A \\mid I_n]$ y aplica Gauss-Jordan hasta obtener $[I_n \\mid A^{-1}]$.",
+          "Para resolver $AX = B$, multiplica ambos lados por $A^{-1}$ por la izquierda sin alterar el orden."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la inversa de $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 5 \\end{pmatrix}$ y úsala para resolver $A\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 11 \\end{pmatrix}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $A^{-1}$ con la fórmula $2 \\times 2$",
+              "expresion": "$$ad - bc = 1(5) - 2(3) = -1 \\implies A^{-1} = \\frac{1}{-1}\\begin{pmatrix} 5 & -2 \\\\ -3 & 1 \\end{pmatrix} = \\begin{pmatrix} -5 & 2 \\\\ 3 & -1 \\end{pmatrix}$$",
+              "explicacion": "Intercambiamos la diagonal principal, cambiamos de signo la secundaria y dividimos entre $-1$."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar $X = A^{-1}B$",
+              "expresion": "$$\\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} -5 & 2 \\\\ 3 & -1 \\end{pmatrix}\\begin{pmatrix} 4 \\\\ 11 \\end{pmatrix} = \\begin{pmatrix} -20 + 22 \\\\ 12 - 11 \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$$",
+              "explicacion": "Comprobamos en el sistema: $1(2)+2(1)=4$ y $3(2)+5(1)=11$."
+            }
+          ],
+          "resultado_final": "$$A^{-1} = \\begin{pmatrix} -5 & 2 \\\\ 3 & -1 \\end{pmatrix}, \\qquad \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}$$"
+        },
+        "trampas_examen": [
+          "Escribir $(AB)^{-1} = A^{-1}B^{-1}$ sin invertir el orden de los factores.",
+          "En la fórmula $2 \\times 2$, cambiar de signo la diagonal principal o intercambiar la diagonal secundaria."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Despeje de ecuaciones matriciales",
+        "enunciado_latex": "Si $A, B, C$ son matrices cuadradas invertibles del mismo orden, ¿cuál es el despeje correcto de $X$ en la ecuación $AXB = C$?",
+        "opciones": [
+          "$X = A^{-1}CB^{-1}$",
+          "$X = B^{-1}CA^{-1}$",
+          "$X = CA^{-1}B^{-1}$",
+          "$X = A^{-1}B^{-1}C$"
+        ],
+        "respuesta_correcta": "$X = A^{-1}CB^{-1}$",
+        "explicacion": "Multiplicando por $A^{-1}$ a la izquierda queda $XB = A^{-1}C$; multiplicando luego por $B^{-1}$ a la derecha se obtiene $X = A^{-1}CB^{-1}$."
+      },
+      "paso2_practica": {
+        "titulo": "Inversa 2x2 y traza",
+        "enunciado_latex": "Sea $A = \\begin{pmatrix} 4 & 3 \\\\ 5 & 4 \\end{pmatrix}$. Calcula la traza de $A^{-1}$, es decir, $\\text{tr}(A^{-1})$.",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8"
+        ],
+        "pista": "El determinante es $4(4) - 3(5) = 1$, luego $A^{-1} = \\begin{pmatrix} 4 & -3 \\\\ -5 & 4 \\end{pmatrix}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Inversa 3x3 por Gauss-Jordan en cuaderno",
+        "enunciado_latex": "Calcula la matriz inversa $A^{-1}$ usando el método $[A \\mid I_3] \\to [I_3 \\mid A^{-1}]$ para:\n$$A = \\begin{pmatrix} 1 & 0 & 2 \\\\ 2 & 1 & 3 \\\\ 0 & 1 & 1 \\end{pmatrix}$$",
+        "prerrequisito_evaluado": "Reducción Gauss-Jordan aplicada a la matriz ampliada con la identidad.",
+        "instrucciones": "Anota cada operación elemental de fila sobre las $6$ columnas y verifica finalmente una fila por columna de $AA^{-1} = I_3$."
+      }
+    },
+    {
+      "id": "algl_determinantes_cofactores",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 3: Determinantes y Sistemas por Cramer",
+      "nombre": "Determinantes: Sarrus y Cofactores",
+      "area": "Determinantes",
+      "prerrequisito_id": "algl_matriz_inversa",
+      "xp": 100,
+      "tip_auxiliar": "Al expandir por cofactores, elige siempre la fila o columna con **más ceros** y dibuja mentalmente el tablero de signos $(-1)^{i+j}$ antes de multiplicar.",
+      "guia_aprendizaje": {
+        "idea_clave": "El determinante asocia a cada matriz cuadrada un escalar que mide el factor de escala orientado del volumen y decide si la matriz es invertible. En $2 \\times 2$ y $3 \\times 3$ existen reglas directas, pero la expansión por cofactores funciona para cualquier tamaño $n \\times n$.",
+        "formulas": [
+          {
+            "nombre": "Determinante 2x2 y expansión por cofactores",
+            "latex": "$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc, \\qquad \\det(A) = \\sum_{j=1}^{n} a_{ij} C_{ij}, \\quad C_{ij} = (-1)^{i+j} M_{ij}$$"
+          },
+          {
+            "nombre": "Matriz triangular",
+            "latex": "$$\\text{Si } A \\text{ es triangular (superior o inferior), } \\det(A) = a_{11}a_{22}\\cdots a_{nn}$$"
+          }
+        ],
+        "receta": [
+          "Para $3 \\times 3$ sin ceros, puedes usar Sarrus; si hay ceros o $n \\ge 4$, usa cofactores.",
+          "Selecciona la fila o columna con mayor cantidad de ceros para ahorrar cálculos.",
+          "Aplica el signo $(-1)^{i+j}$ a cada entrada seleccionada y multiplícala por el determinante menor $M_{ij}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\det(A)$ expandiendo por la fila o columna más conveniente:\n$$A = \\begin{pmatrix} 2 & 0 & -1 \\\\ 3 & 4 & 2 \\\\ -1 & 0 & 5 \\end{pmatrix}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir la columna 2 (tiene dos ceros)",
+              "expresion": "$$\\det(A) = -a_{12}M_{12} + a_{22}M_{22} - a_{32}M_{32} = 0 + 4(-1)^{2+2}\\det\\begin{pmatrix} 2 & -1 \\\\ -1 & 5 \\end{pmatrix} + 0$$",
+              "explicacion": "La posición $(2,2)$ tiene signo $(-1)^{2+2} = +1$, y los términos con $0$ desaparecen."
+            },
+            {
+              "titulo": "Paso 2: Evaluar el menor $2 \\times 2$",
+              "expresion": "$$\\det(A) = 4\\big(2(5) - (-1)(-1)\\big) = 4(10 - 1) = 36$$",
+              "explicacion": "Calculamos $ad - bc = 10 - 1 = 9$ y multiplicamos por $4$."
+            }
+          ],
+          "resultado_final": "$$\\det(A) = 36$$"
+        },
+        "trampas_examen": [
+          "Olvidar el signo negativo de $(-1)^{i+j}$ en posiciones impares como $(1,2)$, $(2,1)$ o $(2,3)$.",
+          "Aplicar la regla de Sarrus a matrices $4 \\times 4$ (Sarrus solo es válida para $3 \\times 3$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Signo del cofactor en una posición",
+        "enunciado_latex": "Al expandir el determinante de una matriz $4 \\times 4$ por la segunda fila, ¿qué signo acompaña al menor $M_{23}$ de la entrada $a_{23}$?",
+        "opciones": [
+          "Negativo, porque $(-1)^{2+3} = -1$",
+          "Positivo, porque $2 \\cdot 3 = 6$ es par",
+          "Positivo, porque la fila $2$ comienza con $+$",
+          "Negativo solo si $a_{23} < 0$"
+        ],
+        "respuesta_correcta": "Negativo, porque $(-1)^{2+3} = -1$",
+        "explicacion": "El signo del cofactor $C_{ij} = (-1)^{i+j} M_{ij}$ depende únicamente de la paridad de $i + j$; como $2 + 3 = 5$ es impar, el signo es negativo."
+      },
+      "paso2_practica": {
+        "titulo": "Determinante 3x3 por cofactores",
+        "enunciado_latex": "Calcula el determinante de $A = \\begin{pmatrix} 3 & 0 & 2 \\\\ -1 & 5 & 0 \\\\ 4 & 0 & 1 \\end{pmatrix}$.",
+        "respuesta_correcta": "-25",
+        "respuestas_aceptadas": [
+          "-25"
+        ],
+        "pista": "Expande por la columna 2: el único término no nulo es $5 \\cdot (+1) \\cdot \\det\\begin{pmatrix} 3 & 2 \\\\ 4 & 1 \\end{pmatrix} = 5(3 - 8)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Determinante 4x4 por cofactores en cuaderno",
+        "enunciado_latex": "Calcula el determinante mediante expansión por cofactores eligiendo la fila o columna óptima:\n$$B = \\begin{pmatrix} 1 & 2 & 0 & -1 \\\\ 0 & 3 & 0 & 2 \\\\ 4 & -1 & 5 & 0 \\\\ 0 & 1 & 0 & 4 \\end{pmatrix}$$",
+        "prerrequisito_evaluado": "Selección de línea con más ceros y aplicación de cofactores con signos alternantes.",
+        "instrucciones": "Indica qué columna o fila seleccionaste primero, escribe el signo $(-1)^{i+j}$ de cada cofactor no nulo y resuelve paso a paso el menor $3 \\times 3$ resultante."
+      }
+    },
+    {
+      "id": "algl_propiedades_determinantes",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 3: Determinantes y Sistemas por Cramer",
+      "nombre": "Propiedades de los Determinantes",
+      "area": "Determinantes",
+      "prerrequisito_id": "algl_determinantes_cofactores",
+      "xp": 105,
+      "tip_auxiliar": "Cuando una matriz $n \\times n$ se multiplica por un escalar $k$, cada una de sus $n$ filas queda multiplicada por $k$, por eso $\\det(kA) = k^n \\det(A)$ y **no** $k\\det(A)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las propiedades de los determinantes permiten calcular $\\det(A)$ mediante reducción por filas hasta una forma triangular y evaluar combinaciones como $\\det(AB)$, $\\det(A^{-1})$ o $\\det(kA)$ sin construir las matrices resultantes.",
+        "formulas": [
+          {
+            "nombre": "Operaciones elementales sobre el determinante",
+            "latex": "$$F_i \\leftrightarrow F_j \\implies \\times(-1), \\qquad F_i \\leftarrow cF_i \\implies \\times c, \\qquad F_i \\leftarrow F_i + kF_j \\implies \\text{no cambia}$$"
+          },
+          {
+            "nombre": "Producto, escalar, transpuesta e inversa",
+            "latex": "$$\\det(AB) = \\det(A)\\det(B), \\quad \\det(kA_{n\\times n}) = k^n\\det(A), \\quad \\det(A^T) = \\det(A), \\quad \\det(A^{-1}) = \\frac{1}{\\det(A)}$$"
+          }
+        ],
+        "receta": [
+          "Identifica el orden $n$ de la matriz antes de aplicar $\\det(kA) = k^n\\det(A)$.",
+          "Recuerda que sumar un múltiplo de una fila a otra ($F_i + kF_j$) deja el determinante intacto.",
+          "Usa $\\det(A) \\neq 0$ como criterio inmediato de invertibilidad."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Si $A$ y $B$ son matrices $3 \\times 3$ con $\\det(A) = 4$ y $\\det(B) = -2$, calcula $\\det(2 A^T B^{-1})$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Sacar el escalar $2$ usando la dimensión $n = 3$",
+              "expresion": "$$\\det(2 A^T B^{-1}) = 2^3 \\det(A^T B^{-1}) = 8\\det(A^T)\\det(B^{-1})$$",
+              "explicacion": "Como la matriz es $3 \\times 3$, el factor $2$ sale elevado al cubo: $2^3 = 8$."
+            },
+            {
+              "titulo": "Paso 2: Aplicar transpuesta e inversa",
+              "expresion": "$$8 \\cdot \\det(A) \\cdot \\frac{1}{\\det(B)} = 8 \\cdot 4 \\cdot \\left(-\\frac{1}{2}\\right) = -16$$",
+              "explicacion": "Usamos $\\det(A^T) = \\det(A) = 4$ y $\\det(B^{-1}) = 1/(-2)$."
+            }
+          ],
+          "resultado_final": "$$\\det(2 A^T B^{-1}) = -16$$"
+        },
+        "trampas_examen": [
+          "Escribir $\\det(kA) = k\\det(A)$ olvidando el exponente $n$.",
+          "Suponer que $\\det(A + B) = \\det(A) + \\det(B)$ (en general es falso)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Efecto de escalar sobre una matriz n x n",
+        "enunciado_latex": "Sea $A$ una matriz cuadrada de orden $4 \\times 4$ con $\\det(A) = 3$. ¿Cuál es el valor de $\\det(-2A)$?",
+        "opciones": [
+          "$48$",
+          "$-6$",
+          "$-48$",
+          "$24$"
+        ],
+        "respuesta_correcta": "$48$",
+        "explicacion": "$\\det(-2A) = (-2)^4 \\det(A) = 16 \\cdot 3 = 48$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo simbólico con propiedades",
+        "enunciado_latex": "Si $A$ y $B$ son matrices $3 \\times 3$ tales que $\\det(A) = -3$ y $\\det(B) = 2$, calcula $\\det(3 A^{-1} B^2)$.",
+        "respuesta_correcta": "-36",
+        "respuestas_aceptadas": [
+          "-36"
+        ],
+        "pista": "$\\det(3 A^{-1} B^2) = 3^3 \\cdot \\frac{1}{\\det(A)} \\cdot (\\det(B))^2 = 27 \\cdot \\left(-\\frac{1}{3}\\right) \\cdot 4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Determinante por reducción a forma triangular",
+        "enunciado_latex": "Calcula el determinante de $M$ llevando la matriz a forma triangular superior mediante operaciones elementales de fila (registrando el efecto de cada cambio):\n$$M = \\begin{pmatrix} 0 & 2 & -4 \\\\ 1 & -1 & 3 \\\\ 2 & 4 & 1 \\end{pmatrix}$$",
+        "prerrequisito_evaluado": "Control de signos al intercambiar filas, factor común por fila y producto diagonal.",
+        "instrucciones": "Anota el signo $-1$ cuando intercambies $F_1 \\leftrightarrow F_2$, haz ceros debajo del pivote y multiplica la diagonal final ajustada por el signo acumulado."
+      }
+    },
+    {
+      "id": "algl_adjunta_cramer",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 3: Determinantes y Sistemas por Cramer",
+      "nombre": "Matriz Adjunta y Regla de Cramer",
+      "area": "Determinantes",
+      "prerrequisito_id": "algl_propiedades_determinantes",
+      "xp": 105,
+      "tip_auxiliar": "La matriz adjunta $\\text{adj}(A)$ es la **transpuesta** de la matriz de cofactores: $\\text{adj}(A) = C^T$. No olvides transponer antes de dividir entre $\\det(A)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La matriz adjunta ofrece una fórmula cerrada para la inversa de cualquier matriz invertible mediante determinantes menores, mientras que la regla de Cramer permite hallar directamente una incógnita aislada $x_i$ de un sistema cuadrado compatible determinado sin resolver todo el sistema.",
+        "formulas": [
+          {
+            "nombre": "Inversa por matriz adjunta",
+            "latex": "$$\\text{adj}(A) = C^T, \\qquad A^{-1} = \\frac{1}{\\det(A)}\\text{adj}(A) \\;(\\det(A) \\neq 0)$$"
+          },
+          {
+            "nombre": "Regla de Cramer",
+            "latex": "$$x_i = \\frac{\\det(A_i)}{\\det(A)} \\quad (\\text{donde } A_i \\text{ reemplaza la columna } i \\text{ de } A \\text{ por } \\vec{b})$$"
+          }
+        ],
+        "receta": [
+          "Calcula primero $\\det(A)$ para confirmar que $\\det(A) \\neq 0$ (si es $0$, Cramer y la inversa no aplican).",
+          "Para $\\text{adj}(A)$, halla cada cofactor $C_{ij} = (-1)^{i+j}M_{ij}$ y luego transpones la matriz resultante.",
+          "Para Cramer en $x_i$, sustituye la columna $i$ de $A$ por el vector independiente $\\vec{b}$ y divide $\\det(A_i)/\\det(A)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Usa la regla de Cramer para hallar únicamente $y$ en el sistema:\n$$\\begin{cases} 2x + y - z = 1 \\\\ x - y + 2z = 5 \\\\ 3x + 2y + z = 4 \\end{cases}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el determinante del sistema $\\det(A)$",
+              "expresion": "$$\\det(A) = \\det\\begin{pmatrix} 2 & 1 & -1 \\\\ 1 & -1 & 2 \\\\ 3 & 2 & 1 \\end{pmatrix} = 2(-1-4) - 1(1-6) - 1(2+3) = -10 + 5 - 5 = -10$$",
+              "explicacion": "Como $\\det(A) = -10 \\neq 0$, el sistema tiene solución única."
+            },
+            {
+              "titulo": "Paso 2: Reemplazar la columna 2 (de $y$) por $\\vec{b} = (1, 5, 4)^T$ y calcular $\\det(A_y)$",
+              "expresion": "$$\\det(A_y) = \\det\\begin{pmatrix} 2 & 1 & -1 \\\\ 1 & 5 & 2 \\\\ 3 & 4 & 1 \\end{pmatrix} = 2(5-8) - 1(1-6) - 1(4-15) = -6 + 5 + 11 = 10$$",
+              "explicacion": "Dividimos $\\det(A_y)$ entre $\\det(A)$ para obtener $y$."
+            }
+          ],
+          "resultado_final": "$$y = \\frac{10}{-10} = -1$$"
+        },
+        "trampas_examen": [
+          "Olvidar transponer la matriz de cofactores al construir $\\text{adj}(A)$.",
+          "Intentar aplicar la regla de Cramer cuando $\\det(A) = 0$ o cuando el sistema no es cuadrado."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Condición de validez de la regla de Cramer",
+        "enunciado_latex": "Si en un sistema lineal cuadrado $A\\vec{x} = \\vec{b}$ se obtiene $\\det(A) = 0$ y $\\det(A_1) = 4$, ¿qué puede concluirse?",
+        "opciones": [
+          "La regla de Cramer no aplica porque $\\det(A) = 0$; el sistema no tiene solución única (en este caso es inconsistente)",
+          "La variable $x_1$ vale $0$",
+          "La variable $x_1$ vale $4$",
+          "El sistema tiene infinitas soluciones necesariamente"
+        ],
+        "respuesta_correcta": "La regla de Cramer no aplica porque $\\det(A) = 0$; el sistema no tiene solución única (en este caso es inconsistente)",
+        "explicacion": "Cramer exige $\\det(A) \\neq 0$. Cuando $\\det(A) = 0$ y algún $\\det(A_i) \\neq 0$, la ecuación $x_i \\det(A) = \\det(A_i)$ es $0 = 4$, por lo que el sistema es inconsistente."
+      },
+      "paso2_practica": {
+        "titulo": "Entrada de la matriz adjunta",
+        "enunciado_latex": "Sea $A = \\begin{pmatrix} 1 & 2 & 0 \\\\ -1 & 3 & 1 \\\\ 2 & 0 & 4 \\end{pmatrix}$. Calcula la entrada en la fila $1$, columna $2$ de $\\text{adj}(A)$, es decir, $(\\text{adj}(A))_{12}$.",
+        "respuesta_correcta": "-8",
+        "respuestas_aceptadas": [
+          "-8"
+        ],
+        "pista": "Por definición $\\text{adj}(A) = C^T$, luego $(\\text{adj}(A))_{12} = C_{21} = (-1)^{2+1}\\det\\begin{pmatrix} 2 & 0 \\\\ 0 & 4 \\end{pmatrix}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Incógnita por Cramer y elemento de inversa por adjunta",
+        "enunciado_latex": "Para el sistema $\\begin{cases} x + 2y + z = 4 \\\\ 2x - y + 3z = 7 \\\\ -x + y + 2z = 3 \\end{cases}$, calcula $\\det(A)$ y determina el valor de $z$ aplicando la regla de Cramer.",
+        "prerrequisito_evaluado": "Cálculo de determinante $3 \\times 3$, sustitución de columna y cociente de Cramer.",
+        "instrucciones": "Muestra la matriz $A$, la matriz $A_z$ con la tercera columna reemplazada por $(4, 7, 3)^T$, ambos determinantes desarrollados y la división final."
+      }
+    },
+    {
+      "id": "algl_espacios_subespacios",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 4: Espacios Vectoriales, Base y Rango",
+      "nombre": "Espacios y Subespacios Vectoriales",
+      "area": "Espacios Vectoriales",
+      "prerrequisito_id": "algl_adjunta_cramer",
+      "xp": 100,
+      "tip_auxiliar": "La prueba más rápida para descartar un candidato a subespacio es verificar si contiene al **vector nulo** $\\vec{0}$: si $\\vec{0} \\notin W$, **no** es subespacio vectorial.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un espacio vectorial es un conjunto dotado de suma y producto por escalar que cumple $10$ axiomas algebraicos. Un subconjunto no vacío $W \\subseteq V$ es un subespacio vectorial si hereda esa estructura, para lo cual basta comprobar tres condiciones simples.",
+        "formulas": [
+          {
+            "nombre": "Criterio de subespacio vectorial",
+            "latex": "$$1.\\; \\vec{0} \\in W, \\qquad 2.\\; \\vec{u}, \\vec{v} \\in W \\implies \\vec{u} + \\vec{v} \\in W, \\qquad 3.\\; c \\in \\mathbb{R},\\; \\vec{u} \\in W \\implies c\\vec{u} \\in W$$"
+          }
+        ],
+        "receta": [
+          "Verifica primero si el vector cero $\\vec{0}$ satisface la condición que define a $W$.",
+          "Toma dos vectores genéricos $\\vec{u}, \\vec{v} \\in W$ y comprueba si su suma sigue cumpliendo la condición.",
+          "Toma un escalar genérico $c \\in \\mathbb{R}$ (incluso negativo) y verifica si $c\\vec{u} \\in W$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina si $W = \\{(x, y, z) \\in \\mathbb{R}^3 : 2x - y + 4z = 0\\}$ es un subespacio vectorial de $\\mathbb{R}^3$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Verificar el vector nulo $(0,0,0)$",
+              "expresion": "$$2(0) - 0 + 4(0) = 0 \\implies \\vec{0} \\in W$$",
+              "explicacion": "La ecuación es homogénea (término independiente $0$), por lo que contiene al origen."
+            },
+            {
+              "titulo": "Paso 2: Comprobar cerradura bajo suma y producto escalar",
+              "expresion": "$$2(x_1+x_2) - (y_1+y_2) + 4(z_1+z_2) = (2x_1-y_1+4z_1) + (2x_2-y_2+4z_2) = 0 + 0 = 0$$",
+              "explicacion": "Y para $c\\vec{u}$: $2(cx_1) - cy_1 + 4(cz_1) = c(2x_1 - y_1 + 4z_1) = c(0) = 0$."
+            }
+          ],
+          "resultado_final": "$$W \\text{ sí es un subespacio vectorial de } \\mathbb{R}^3$$"
+        },
+        "trampas_examen": [
+          "Creer que si $\\vec{0} \\in W$, entonces $W$ ya es automáticamente subespacio (contraejemplo: $x^2 + y^2 = 0$ o $xy = 0$ contienen al origen pero fallan en cerradura bajo suma).",
+          "Olvidar probar escalares negativos en conjuntos con desigualdades como $x \\ge 0$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de subespacios en R^2 y R^3",
+        "enunciado_latex": "¿Cuál de los siguientes subconjuntos de $\\mathbb{R}^2$ **sí** es un subespacio vectorial?",
+        "opciones": [
+          "$W_1 = \\{(x, y) \\in \\mathbb{R}^2 : 3x - 5y = 0\\}$",
+          "$W_2 = \\{(x, y) \\in \\mathbb{R}^2 : x + y = 2\\}$",
+          "$W_3 = \\{(x, y) \\in \\mathbb{R}^2 : x \\ge 0,\\; y \\ge 0\\}$",
+          "$W_4 = \\{(x, y) \\in \\mathbb{R}^2 : y = x^2\\}$"
+        ],
+        "respuesta_correcta": "$W_1 = \\{(x, y) \\in \\mathbb{R}^2 : 3x - 5y = 0\\}$",
+        "explicacion": "$W_1$ es una recta que pasa por el origen (ecuación lineal homogénea); $W_2$ no contiene a $(0,0)$, $W_3$ falla con $c = -1$ y $W_4$ no es cerrado bajo suma ni escalar."
+      },
+      "paso2_practica": {
+        "titulo": "Parámetro para que un conjunto sea subespacio",
+        "enunciado_latex": "¿Para qué valor de $k$ el conjunto $W = \\{(x, y, z) \\in \\mathbb{R}^3 : x - 3y + 2z = k - 4\\}$ es un subespacio vectorial de $\\mathbb{R}^3$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "k=4",
+          "k = 4"
+        ],
+        "pista": "El vector nulo $(0, 0, 0)$ debe pertenecer a $W$, así que $0 = k - 4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Demostración o contraejemplo de subespacio en cuaderno",
+        "enunciado_latex": "Analiza si el conjunto $W = \\{(x, y, z) \\in \\mathbb{R}^3 : x^2 - y^2 = 0\\}$ es un subespacio vectorial de $\\mathbb{R}^3$. Demuestra las $3$ condiciones o exhibe un contraejemplo numérico concreto.",
+        "prerrequisito_evaluado": "Criterio de subespacio vectorial: vector nulo, cerradura bajo suma y cerradura bajo escalar.",
+        "instrucciones": "Verifica primero $\\vec{0} \\in W$ y cerradura escalar; luego prueba con dos vectores específicos de $W$ (por ejemplo $(1,1,0)$ y $(1,-1,0)$) si su suma permanece en $W$."
+      }
+    },
+    {
+      "id": "algl_combinacion_independencia",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 4: Espacios Vectoriales, Base y Rango",
+      "nombre": "Combinación e Independencia Lineal",
+      "area": "Espacios Vectoriales",
+      "prerrequisito_id": "algl_espacios_subespacios",
+      "xp": 110,
+      "tip_auxiliar": "Para saber si $n$ vectores de $\\mathbb{R}^n$ son linealmente independientes, forma una matriz cuadrada con ellos y calcula su determinante: son L.I. si y solo si $\\det(A) \\neq 0$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un vector $\\vec{w}$ es combinación lineal de $\\{\\vec{v}_1, \\dots, \\vec{v}_k\\}$ si existen escalares $c_1, \\dots, c_k$ tales que $c_1\\vec{v}_1 + \\dots + c_k\\vec{v}_k = \\vec{w}$. El conjunto es linealmente independiente (L.I.) cuando la única combinación que produce $\\vec{0}$ es la trivial ($c_1 = \\dots = c_k = 0$).",
+        "formulas": [
+          {
+            "nombre": "Ecuación de independencia lineal",
+            "latex": "$$c_1\\vec{v}_1 + c_2\\vec{v}_2 + \\dots + c_k\\vec{v}_k = \\vec{0} \\implies c_1 = c_2 = \\dots = c_k = 0 \\;(\\text{L.I.})$$"
+          },
+          {
+            "nombre": "Criterio por determinante (mismo número de vectores que dimensión)",
+            "latex": "$$\\{\\vec{v}_1, \\dots, \\vec{v}_n\\} \\subset \\mathbb{R}^n \\text{ es L.I.} \\iff \\det([\\vec{v}_1 \\;\\cdots\\; \\vec{v}_n]) \\neq 0$$"
+          }
+        ],
+        "receta": [
+          "Para independencia lineal, plantea la matriz con los vectores como columnas y reduce por Gauss-Jordan (o usa $\\det$ si es cuadrada).",
+          "Si cada columna tiene un pivote (sin variables libres), el sistema homogéneo solo tiene la solución trivial y los vectores son L.I.",
+          "Si hay más vectores que la dimensión del espacio ($k > n$ en $\\mathbb{R}^n$), son automáticamente linealmente dependientes (L.D.)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina para qué valor de $k$ los vectores $\\vec{v}_1 = (1, 2, 1)$, $\\vec{v}_2 = (2, 1, 0)$ y $\\vec{v}_3 = (1, -1, k)$ son linealmente dependientes.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Formar la matriz con los $3$ vectores y calcular su determinante",
+              "expresion": "$$\\det\\begin{pmatrix} 1 & 2 & 1 \\\\ 2 & 1 & -1 \\\\ 1 & 0 & k \\end{pmatrix} = 1(k - 0) - 2(2k + 1) + 1(0 - 1) = k - 4k - 2 - 1 = -3k - 3$$",
+              "explicacion": "Los $3$ vectores en $\\mathbb{R}^3$ son L.D. si y solo si el determinante es cero."
+            },
+            {
+              "titulo": "Paso 2: Igualar a cero y despejar $k$",
+              "expresion": "$$-3k - 3 = 0 \\implies k = -1$$",
+              "explicacion": "Para $k = -1$, $\\vec{v}_3 = \\vec{v}_2 - \\vec{v}_1$ es combinación lineal de los dos primeros."
+            }
+          ],
+          "resultado_final": "$$k = -1$$"
+        },
+        "trampas_examen": [
+          "Confundir solución trivial ($c_1 = c_2 = c_3 = 0$) con dependencia lineal: la solución única cero significa L.I.; infinitas soluciones significa L.D.",
+          "Olvidar que cualquier conjunto que contenga al vector nulo $\\vec{0}$ es siempre linealmente dependiente."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Conjuntos con exceso de vectores",
+        "enunciado_latex": "¿Cuál de las siguientes afirmaciones sobre $4$ vectores en $\\mathbb{R}^3$ es siempre verdadera?",
+        "opciones": [
+          "Son necesariamente linealmente dependientes",
+          "Generan necesariamente todo $\\mathbb{R}^3$",
+          "Son linealmente independientes si ninguno es el vector nulo",
+          "Forman una base de $\\mathbb{R}^3$"
+        ],
+        "respuesta_correcta": "Son necesariamente linealmente dependientes",
+        "explicacion": "En $\\mathbb{R}^n$, cualquier conjunto con más de $n$ vectores tiene más incógnitas que ecuaciones en el sistema homogéneo, por lo que posee variables libres y es L.D."
+      },
+      "paso2_practica": {
+        "titulo": "Independencia lineal con parámetro",
+        "enunciado_latex": "Determina el valor de $k$ para que el conjunto $\\{(1, 2, -1),\\; (2, 5, 0),\\; (0, 1, k)\\}$ sea linealmente dependiente.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "k=2",
+          "k = 2"
+        ],
+        "pista": "Calcula el determinante $\\det\\begin{pmatrix} 1 & 2 & 0 \\\\ 2 & 5 & 1 \\\\ -1 & 0 & k \\end{pmatrix} = k - 2 = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Combinación lineal en cuaderno",
+        "enunciado_latex": "Verifica si el vector $\\vec{w} = (5, 1, 7)$ pertenece a $\\text{gen}\\{\\vec{v}_1, \\vec{v}_2\\}$, donde $\\vec{v}_1 = (1, 2, 1)$ y $\\vec{v}_2 = (2, -1, 3)$. Si pertenece, halla los escalares $c_1, c_2$.",
+        "prerrequisito_evaluado": "Planteamiento de combinación lineal como sistema aumentado y resolución por Gauss-Jordan.",
+        "instrucciones": "Plantea $c_1\\vec{v}_1 + c_2\\vec{v}_2 = \\vec{w}$, reduce la matriz aumentada $3 \\times 3$ y comprueba la tercera ecuación."
+      }
+    },
+    {
+      "id": "algl_base_dimension_rango",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 4: Espacios Vectoriales, Base y Rango",
+      "nombre": "Base, Dimensión, Rango y Nulidad",
+      "area": "Espacios Vectoriales",
+      "prerrequisito_id": "algl_combinacion_independencia",
+      "xp": 115,
+      "tip_auxiliar": "Al reducir una matriz $A_{m\\times n}$ a forma escalonada: el número de **columnas con pivote** es el rango $\\text{rg}(A)$ y el número de **columnas sin pivote** (variables libres) es la nulidad $\\text{nul}(A)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una base de un espacio vectorial es un conjunto linealmente independiente que lo genera por completo; todas las bases tienen el mismo número de vectores, llamado dimensión. Para una matriz $A$, el rango mide la dimensión del espacio fila/columna y el Teorema Rango-Nulidad los vincula con el espacio nulo.",
+        "formulas": [
+          {
+            "nombre": "Teorema Rango-Nulidad",
+            "latex": "$$\\text{rg}(A) + \\text{nul}(A) = n \\quad (\\text{donde } n \\text{ es el número de columnas de } A_{m\\times n})$$"
+          },
+          {
+            "nombre": "Vector de coordenadas",
+            "latex": "$$\\vec{v} = c_1\\vec{b}_1 + \\dots + c_k\\vec{b}_k \\implies [\\vec{v}]_B = \\begin{pmatrix} c_1 \\\\ \\vdots \\\\ c_k \\end{pmatrix}$$"
+          }
+        ],
+        "receta": [
+          "Para hallar una base del espacio nulo $\\text{Nul}(A)$, resuelve $A\\vec{x} = \\vec{0}$ por Gauss-Jordan y separa las variables libres.",
+          "Para el rango $\\text{rg}(A)$, cuenta las filas no nulas (pivotes) tras escalonar $A$.",
+          "Comprueba siempre que $\\text{rg}(A) + \\dim(\\text{Nul}(A)) = n$ (número total de columnas)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla el rango, la nulidad y una base del espacio nulo de $A = \\begin{pmatrix} 1 & 2 & -1 & 3 \\\\ 2 & 4 & 1 & 0 \\end{pmatrix}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Reducir $A$ a forma escalonada reducida",
+              "expresion": "$$\\begin{pmatrix} 1 & 2 & -1 & 3 \\\\ 2 & 4 & 1 & 0 \\end{pmatrix} \\xrightarrow{F_2 \\leftarrow F_2 - 2F_1} \\begin{pmatrix} 1 & 2 & -1 & 3 \\\\ 0 & 0 & 3 & -6 \\end{pmatrix} \\sim \\begin{pmatrix} 1 & 2 & 0 & 1 \\\\ 0 & 0 & 1 & -2 \\end{pmatrix}$$",
+              "explicacion": "Hay $2$ pivotes (columnas $1$ y $3$), luego $\\text{rg}(A) = 2$ y las variables libres son $x_2 = s, x_4 = t$."
+            },
+            {
+              "titulo": "Paso 2: Expresar $\\vec{x}$ en función de $s$ y $t$",
+              "expresion": "$$\\begin{pmatrix} x_1 \\\\ x_2 \\\\ x_3 \\\\ x_4 \\end{pmatrix} = \\begin{pmatrix} -2s - t \\\\ s \\\\ 2t \\\\ t \\end{pmatrix} = s\\begin{pmatrix} -2 \\\\ 1 \\\\ 0 \\\\ 0 \\end{pmatrix} + t\\begin{pmatrix} -1 \\\\ 0 \\\\ 2 \\\\ 1 \\end{pmatrix}$$",
+              "explicacion": "Como $n = 4$ columnas y $\\text{rg}(A) = 2$, la nulidad es $4 - 2 = 2$."
+            }
+          ],
+          "resultado_final": "$$\\text{rg}(A) = 2, \\quad \\text{nul}(A) = 2, \\quad \\text{Base}(\\text{Nul}(A)) = \\left\\{ (-2,1,0,0)^T,\\; (-1,0,2,1)^T \\right\\}$$"
+        },
+        "trampas_examen": [
+          "Sumar $\\text{rg}(A) + \\text{nul}(A) = m$ (número de filas) en lugar de $n$ (número de columnas).",
+          "Tomar las columnas de la matriz ya reducida en lugar de las columnas originales de $A$ cuando se pide una base del espacio columna $\\text{Col}(A)$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Aplicación del teorema rango-nulidad",
+        "enunciado_latex": "Si $A$ es una matriz de tamaño $4 \\times 7$ cuyo rango es $\\text{rg}(A) = 3$, ¿cuál es la dimensión del espacio nulo $\\text{Nul}(A)$?",
+        "opciones": [
+          "$4$",
+          "$1$",
+          "$3$",
+          "$0$"
+        ],
+        "respuesta_correcta": "$4$",
+        "explicacion": "Por el Teorema Rango-Nulidad, $\\text{rg}(A) + \\text{nul}(A) = n = 7$, luego $\\text{nul}(A) = 7 - 3 = 4$."
+      },
+      "paso2_practica": {
+        "titulo": "Dimensión de un subespacio homogéneo",
+        "enunciado_latex": "Calcula la dimensión del subespacio $W = \\{(x, y, z, w) \\in \\mathbb{R}^4 : x - 2y + z - w = 0\\}$.",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3"
+        ],
+        "pista": "La matriz de coeficientes es $1 \\times 4$ con $1$ pivote, así que hay $4 - 1 = 3$ variables libres."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Base del núcleo y coordenadas en cuaderno",
+        "enunciado_latex": "Dada la matriz $A = \\begin{pmatrix} 1 & -1 & 2 & 1 \\\\ 2 & -2 & 4 & 2 \\\\ -1 & 1 & 0 & 3 \\end{pmatrix}$, determina $\\text{rg}(A)$, $\\text{nul}(A)$ y una base para el espacio nulo $\\text{Nul}(A)$.",
+        "prerrequisito_evaluado": "Reducción Gauss-Jordan, identificación de pivotes/variables libres y teorema rango-nulidad.",
+        "instrucciones": "Reduce $A$ a RREF, escribe la solución paramétrica de $A\\vec{x} = \\vec{0}$ y separa los vectores generadores de la base."
+      }
+    },
+    {
+      "id": "algl_transformaciones_nucleo_imagen",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 5: Transformaciones Lineales y Valores Propios",
+      "nombre": "Transformaciones Lineales, Núcleo e Imagen",
+      "area": "Transformaciones Lineales",
+      "prerrequisito_id": "algl_base_dimension_rango",
+      "xp": 110,
+      "tip_auxiliar": "Toda transformación lineal cumple obligatoriamente $T(\\vec{0}) = \\vec{0}$. Si ves una constante sumada (como $T(x,y) = (x+1, y)$), **no** es lineal.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una transformación lineal $T: V \\to W$ es una función entre espacios vectoriales que preserva la suma y el producto por escalar. Su núcleo $\\ker(T)$ reúne los vectores que se anulan bajo $T$, y su imagen $\\text{Im}(T)$ reúne todas las salidas posibles.",
+        "formulas": [
+          {
+            "nombre": "Axiomas de linealidad",
+            "latex": "$$T(\\vec{u} + \\vec{v}) = T(\\vec{u}) + T(\\vec{v}), \\qquad T(c\\vec{u}) = cT(\\vec{u})$$"
+          },
+          {
+            "nombre": "Núcleo, imagen y teorema de la dimensión",
+            "latex": "$$\\ker(T) = \\{\\vec{v} \\in V : T(\\vec{v}) = \\vec{0}\\}, \\qquad \\dim(\\ker(T)) + \\dim(\\text{Im}(T)) = \\dim(V)$$"
+          }
+        ],
+        "receta": [
+          "Para verificar linealidad, comprueba $T(\\vec{0}) = \\vec{0}$ y luego demuestra $T(c\\vec{u} + \\vec{v}) = cT(\\vec{u}) + T(\\vec{v})$.",
+          "Para hallar $\\ker(T)$, iguala la expresión de $T(\\vec{v})$ a $\\vec{0}$ y resuelve el sistema homogéneo.",
+          "Recuerda que $T$ es inyectiva si y solo si $\\ker(T) = \\{\\vec{0}\\}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Sea $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$ definida por $T(x, y, z) = (x - y,\\; 2x - 2y + z)$. Halla una base de $\\ker(T)$ y la dimensión de $\\text{Im}(T)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Igualar $T(x, y, z) = (0, 0)$ para hallar $\\ker(T)$",
+              "expresion": "$$\\begin{cases} x - y = 0 \\implies x = y \\\\ 2x - 2y + z = 0 \\implies z = 0 \\end{cases}$$",
+              "explicacion": "Todo vector del núcleo tiene la forma $(t, t, 0) = t(1, 1, 0)$."
+            },
+            {
+              "titulo": "Paso 2: Aplicar el teorema de la dimensión",
+              "expresion": "$$\\dim(\\ker(T)) = 1 \\implies \\dim(\\text{Im}(T)) = \\dim(\\mathbb{R}^3) - 1 = 3 - 1 = 2$$",
+              "explicacion": "Como $\\dim(\\text{Im}(T)) = 2 = \\dim(\\mathbb{R}^2)$, la transformación es sobreyectiva."
+            }
+          ],
+          "resultado_final": "$$\\text{Base}(\\ker(T)) = \\{(1, 1, 0)\\}, \\qquad \\dim(\\text{Im}(T)) = 2$$"
+        },
+        "trampas_examen": [
+          "Confundir la dimensión del dominio $\\dim(V)$ con la del codominio $\\dim(W)$ en $\\dim(\\ker(T)) + \\dim(\\text{Im}(T)) = \\dim(V)$.",
+          "Aceptar transformaciones con términos constantes o no lineales ($x^2$, $|x|$, $x+1$) como lineales."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Verificación de linealidad",
+        "enunciado_latex": "¿Cuál de las siguientes funciones $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ es una **transformación lineal**?",
+        "opciones": [
+          "$T(x, y) = (2x - y,\\; 0)$",
+          "$T(x, y) = (x + 1,\\; y)$",
+          "$T(x, y) = (x^2,\\; y)$",
+          "$T(x, y) = (|x|,\\; y)$"
+        ],
+        "respuesta_correcta": "$T(x, y) = (2x - y,\\; 0)$",
+        "explicacion": "Solo $T(x, y) = (2x - y, 0)$ combina las variables linealmente sin constantes sumadas, potencias distintas de $1$ ni valores absolutos."
+      },
+      "paso2_practica": {
+        "titulo": "Dimensión de la imagen",
+        "enunciado_latex": "Sea $T: \\mathbb{R}^4 \\to \\mathbb{R}^3$ una transformación lineal cuya nulidad es $\\dim(\\ker(T)) = 2$. ¿Cuál es la dimensión de su imagen $\\dim(\\text{Im}(T))$?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2"
+        ],
+        "pista": "Usa $\\dim(\\ker(T)) + \\dim(\\text{Im}(T)) = \\dim(\\mathbb{R}^4) = 4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Núcleo, imagen y verificación en cuaderno",
+        "enunciado_latex": "Para $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ dada por $T(x, y, z) = (x + y,\\; y - z,\\; x + z)$:\n1) Demuestra que $T$ es lineal.\n2) Halla una base para $\\ker(T)$ y $\\dim(\\text{Im}(T))$.",
+        "prerrequisito_evaluado": "Axiomas de transformación lineal, resolución de $T(\\vec{v}) = \\vec{0}$ y teorema de la dimensión.",
+        "instrucciones": "Comprueba $T(\\vec{u}+\\vec{v})=T(\\vec{u})+T(\\vec{v})$ y $T(c\\vec{u})=cT(\\vec{u})$, resuelve el sistema homogéneo para $\\ker(T)$ y concluye $\\dim(\\text{Im}(T))$."
+      }
+    },
+    {
+      "id": "algl_matriz_transformacion",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 5: Transformaciones Lineales y Valores Propios",
+      "nombre": "Matriz Estándar y Composición en R^n",
+      "area": "Transformaciones Lineales",
+      "prerrequisito_id": "algl_transformaciones_nucleo_imagen",
+      "xp": 115,
+      "tip_auxiliar": "Las columnas de la matriz estándar $A$ de $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ son simplemente las imágenes de los vectores canónicos: $A = [T(\\vec{e}_1)\\; T(\\vec{e}_2)\\; \\cdots\\; T(\\vec{e}_n)]$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Toda transformación lineal $T: \\mathbb{R}^n \\to \\mathbb{R}^m$ puede representarse de forma única como una multiplicación matricial $T(\\vec{x}) = A\\vec{x}$. Esto permite modelar rotaciones, reflexiones y proyecciones geométricas, así como componer transformaciones mediante el producto de sus matrices.",
+        "formulas": [
+          {
+            "nombre": "Matriz estándar y composición",
+            "latex": "$$A = [T(\\vec{e}_1) \\;\\cdots\\; T(\\vec{e}_n)], \\qquad (S \\circ T)(\\vec{x}) = S(T(\\vec{x})) = (BA)\\vec{x}$$"
+          },
+          {
+            "nombre": "Matriz de rotación antihoraria en R^2",
+            "latex": "$$R_\\theta = \\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$$"
+          }
+        ],
+        "receta": [
+          "Evalúa $T$ en cada vector de la base canónica $\\vec{e}_1, \\dots, \\vec{e}_n$ y colócalos como columnas de $A$.",
+          "Para componer $S(T(\\vec{x}))$ (primero $T$, luego $S$), multiplica $B \\cdot A$ en ese orden.",
+          "Comprueba aplicando $A\\vec{x}$ a un vector concreto."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la matriz estándar de $T: \\mathbb{R}^2 \\to \\mathbb{R}^2$ que primero refleja respecto al eje $x$ y luego rota $90^\\circ$ en sentido antihorario.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Escribir las matrices de reflexión $F_x$ y rotación $R_{90^\\circ}$",
+              "expresion": "$$F_x = \\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix}, \\qquad R_{90^\\circ} = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$$",
+              "explicacion": "La reflexión cambia el signo de $y$, y la rotación de $90^\\circ$ usa $\\cos 90^\\circ = 0, \\sin 90^\\circ = 1$."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar en el orden correcto ($R_{90^\\circ} F_x$)",
+              "expresion": "$$A = R_{90^\\circ} F_x = \\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 0 & -1 \\end{pmatrix} = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$$",
+              "explicacion": "La matriz que actúa primero ($F_x$) va a la derecha, junto al vector $\\vec{x}$."
+            }
+          ],
+          "resultado_final": "$$A = \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}$$"
+        },
+        "trampas_examen": [
+          "Invertir el orden de composición y calcular $F_x R_{90^\\circ}$ cuando $F_x$ se aplicó primero.",
+          "Colocar $T(\\vec{e}_i)$ como filas de $A$ en lugar de columnas."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de la matriz estándar",
+        "enunciado_latex": "Si $T: \\mathbb{R}^2 \\to \\mathbb{R}^3$ cumple $T(1, 0) = (2, -1, 3)$ y $T(0, 1) = (0, 4, -5)$, ¿cuál es su matriz estándar $A$?",
+        "opciones": [
+          "$\\begin{pmatrix} 2 & 0 \\\\ -1 & 4 \\\\ 3 & -5 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 2 & -1 & 3 \\\\ 0 & 4 & -5 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 0 & 2 \\\\ 4 & -1 \\\\ -5 & 3 \\end{pmatrix}$",
+          "$\\begin{pmatrix} 2 & 4 \\\\ -1 & -5 \\\\ 3 & 0 \\end{pmatrix}$"
+        ],
+        "respuesta_correcta": "$\\begin{pmatrix} 2 & 0 \\\\ -1 & 4 \\\\ 3 & -5 \\end{pmatrix}$",
+        "explicacion": "La matriz tiene tamaño $3 \\times 2$, siendo la columna 1 igual a $T(\\vec{e}_1)$ y la columna 2 igual a $T(\\vec{e}_2)$."
+      },
+      "paso2_practica": {
+        "titulo": "Composición de transformaciones en R^2",
+        "enunciado_latex": "Sean $T(x, y) = (2x + y,\\; x - y)$ y $S(x, y) = (x - 3y,\\; 2y)$. Si $(S \\circ T)(1, 2) = (a, b)$, calcula $a + b$.",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "Primero evalúa $T(1, 2) = (4, -1)$ y luego aplica $S(4, -1) = (4 - 3(-1),\\; 2(-1)) = (7, -2)$, así que $a + b = 7 + (-2)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Matriz estándar y composición en cuaderno",
+        "enunciado_latex": "Halla la matriz estándar $A$ de $T: \\mathbb{R}^3 \\to \\mathbb{R}^2$, $T(x, y, z) = (3x - y + 2z,\\; x + 4z)$, y la matriz $B$ de $S: \\mathbb{R}^2 \\to \\mathbb{R}^2$, $S(u, v) = (u - v,\\; 2u + v)$. Calcula la matriz de $S \\circ T$ y evalúa $(S \\circ T)(1, 2, -1)$.",
+        "prerrequisito_evaluado": "Construcción de matrices estándar $m \\times n$ y composición por producto matricial.",
+        "instrucciones": "Escribe $A = [T(\\vec{e}_1)\\; T(\\vec{e}_2)\\; T(\\vec{e}_3)]$, luego $B$, realiza el producto $BA$ y multiplica por $(1, 2, -1)^T$."
+      }
+    },
+    {
+      "id": "algl_valores_vectores_propios",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Álgebra Lineal",
+      "unidad": "Unidad 5: Transformaciones Lineales y Valores Propios",
+      "nombre": "Valores, Vectores Propios y Diagonalización",
+      "area": "Valores y Vectores Propios",
+      "prerrequisito_id": "algl_matriz_transformacion",
+      "xp": 130,
+      "tip_auxiliar": "Un vector propio nunca puede ser el vector nulo $\\vec{0}$. Para verificar tus valores propios en $2 \\times 2$, recuerda siempre que $\\lambda_1 + \\lambda_2 = \\text{tr}(A)$ y $\\lambda_1 \\lambda_2 = \\det(A)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un vector no nulo $\\vec{v}$ es un vector propio (eigenvector) de $A$ asociado al valor propio (eigenvalor) $\\lambda$ si $A\\vec{v} = \\lambda\\vec{v}$, es decir, $A$ solo estira o invierte a $\\vec{v}$ sin cambiar su dirección. Cuando existen $n$ vectores propios linealmente independientes, $A$ puede diagonalizarse como $A = PDP^{-1}$.",
+        "formulas": [
+          {
+            "nombre": "Polinomio característico y ecuación propia",
+            "latex": "$$p(\\lambda) = \\det(A - \\lambda I) = 0, \\qquad (A - \\lambda I)\\vec{v} = \\vec{0} \\;(\\vec{v} \\neq \\vec{0})$$"
+          },
+          {
+            "nombre": "Diagonalización",
+            "latex": "$$A = PDP^{-1}, \\quad D = \\text{diag}(\\lambda_1, \\dots, \\lambda_n), \\quad P = [\\vec{v}_1 \\;\\cdots\\; \\vec{v}_n]$$"
+          }
+        ],
+        "receta": [
+          "Forma $A - \\lambda I$ restando $\\lambda$ solo en la diagonal principal de $A$.",
+          "Calcula $\\det(A - \\lambda I) = 0$ y factoriza el polinomio característico para hallar los valores propios $\\lambda$.",
+          "Para cada $\\lambda$, resuelve el sistema homogéneo $(A - \\lambda I)\\vec{v} = \\vec{0}$ y extrae una base del espacio propio."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla los valores propios y vectores propios de $A = \\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$ y escríbela como $A = PDP^{-1}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Resolver la ecuación característica $\\det(A - \\lambda I) = 0$",
+              "expresion": "$$\\det\\begin{pmatrix} 4-\\lambda & 1 \\\\ 2 & 3-\\lambda \\end{pmatrix} = (4-\\lambda)(3-\\lambda) - 2 = \\lambda^2 - 7\\lambda + 10 = (\\lambda - 5)(\\lambda - 2) = 0$$",
+              "explicacion": "Obtenemos $\\lambda_1 = 5$ y $\\lambda_2 = 2$ (verificamos: $5+2 = 7 = \\text{tr}(A)$ y $5\\cdot 2 = 10 = \\det(A)$)."
+            },
+            {
+              "titulo": "Paso 2: Resolver $(A - \\lambda I)\\vec{v} = \\vec{0}$ para cada $\\lambda$",
+              "expresion": "$$\\lambda_1 = 5: \\begin{pmatrix} -1 & 1 \\\\ 2 & -2 \\end{pmatrix}\\vec{v} = \\vec{0} \\implies \\vec{v}_1 = \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}; \\qquad \\lambda_2 = 2: \\begin{pmatrix} 2 & 1 \\\\ 2 & 1 \\end{pmatrix}\\vec{v} = \\vec{0} \\implies \\vec{v}_2 = \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$$",
+              "explicacion": "Como $\\vec{v}_1$ y $\\vec{v}_2$ son L.I., forman las columnas de $P$ en el mismo orden que $D$."
+            }
+          ],
+          "resultado_final": "$$D = \\begin{pmatrix} 5 & 0 \\\\ 0 & 2 \\end{pmatrix}, \\qquad P = \\begin{pmatrix} 1 & 1 \\\\ 1 & -2 \\end{pmatrix}$$"
+        },
+        "trampas_examen": [
+          "Aceptar $\\vec{v} = \\vec{0}$ como vector propio (por definición $\\vec{v} \\neq \\vec{0}$).",
+          "No respetar el mismo orden de los valores propios en $D$ y de sus vectores propios correspondientes en las columnas de $P$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Verificación directa de vector propio",
+        "enunciado_latex": "Si $\\vec{v} = \\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$ es un vector propio de $A = \\begin{pmatrix} 5 & 1 \\\\ 2 & 4 \\end{pmatrix}$, ¿cuál es su valor propio $\\lambda$ asociado?",
+        "opciones": [
+          "$3$",
+          "$-3$",
+          "$6$",
+          "$2$"
+        ],
+        "respuesta_correcta": "$3$",
+        "explicacion": "Multiplicando: $A\\vec{v} = \\begin{pmatrix} 5(1) + 1(-2) \\\\ 2(1) + 4(-2) \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ -6 \\end{pmatrix} = 3\\begin{pmatrix} 1 \\\\ -2 \\end{pmatrix}$, por lo que $\\lambda = 3$."
+      },
+      "paso2_practica": {
+        "titulo": "Mayor valor propio de una matriz 2x2",
+        "enunciado_latex": "Calcula el **mayor** valor propio de la matriz $A = \\begin{pmatrix} 2 & 3 \\\\ 2 & 1 \\end{pmatrix}$.",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4"
+        ],
+        "pista": "El polinomio característico es $(2-\\lambda)(1-\\lambda) - 6 = \\lambda^2 - 3\\lambda - 4 = (\\lambda - 4)(\\lambda + 1) = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Valores, vectores propios y diagonalización en cuaderno",
+        "enunciado_latex": "Para la matriz $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 2 \\end{pmatrix}$:\n1) Calcula el polinomio característico y sus valores propios.\n2) Halla un vector propio para cada $\\lambda$.\n3) Escribe las matrices $P$ y $D$ tales que $A = PDP^{-1}$.",
+        "prerrequisito_evaluado": "Polinomio característico, sistemas homogéneos $(A - \\lambda I)\\vec{v} = \\vec{0}$ y diagonalización.",
+        "instrucciones": "Muestra $\\det(A - \\lambda I) = 0$, los dos sistemas homogéneos resueltos y verifica $AP = PD$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_algl_1",
+      "skill_id": "algl_vectores_rn_operaciones",
+      "nivel_nodo": 1,
+      "area": "Vectores y Geometría en R^n",
+      "tema": "Norma y Vector Unitario",
+      "enunciado_latex": "¿Cuál es el vector unitario $\\hat{u}$ en la dirección de $\\vec{v} = (3, -4, 0)$?",
+      "opciones": [
+        "$\\left(\\frac{3}{5},\\; -\\frac{4}{5},\\; 0\\right)$",
+        "$\\left(\\frac{3}{7},\\; -\\frac{4}{7},\\; 0\\right)$",
+        "$\\left(\\frac{3}{25},\\; -\\frac{4}{25},\\; 0\\right)$",
+        "$\\left(-\\frac{3}{5},\\; \\frac{4}{5},\\; 0\\right)$"
+      ],
+      "respuesta_correcta": "$\\left(\\frac{3}{5},\\; -\\frac{4}{5},\\; 0\\right)$",
+      "explicacion_breve": "La norma es $\\|\\vec{v}\\| = \\sqrt{3^2 + (-4)^2 + 0^2} = 5$, luego $\\hat{u} = \\frac{1}{5}(3, -4, 0)$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_algl_2",
+      "skill_id": "algl_producto_punto_ortogonalidad",
+      "nivel_nodo": 2,
+      "area": "Vectores y Geometría en R^n",
+      "tema": "Proyección Ortogonal",
+      "enunciado_latex": "Dados $\\vec{u} = (6, -2)$ y $\\vec{v} = (1, 1)$, ¿cuál es $\\text{proy}_{\\vec{v}}\\vec{u}$?",
+      "opciones": [
+        "$(2, 2)$",
+        "$(4, 4)$",
+        "$\\left(\\frac{6}{5},\\; -\\frac{2}{5}\\right)$",
+        "$(\\sqrt{2},\\; \\sqrt{2})$"
+      ],
+      "respuesta_correcta": "$(2, 2)$",
+      "explicacion_breve": "$\\text{proy}_{\\vec{v}}\\vec{u} = \\frac{\\vec{u}\\cdot\\vec{v}}{\\vec{v}\\cdot\\vec{v}}\\vec{v} = \\frac{6(1)+(-2)(1)}{1^2+1^2}(1, 1) = \\frac{4}{2}(1, 1) = (2, 2)$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_algl_3",
+      "skill_id": "algl_producto_punto_ortogonalidad",
+      "nivel_nodo": 2,
+      "area": "Vectores y Geometría en R^n",
+      "tema": "Error en Proyección Ortogonal",
+      "enunciado_latex": "Un estudiante calcula $\\text{proy}_{\\vec{v}}\\vec{u}$ para $\\vec{u} = (2, 3, -1)$ y $\\vec{v} = (1, 0, 2)$:\nPaso 1: $\\vec{u} \\cdot \\vec{v} = 2(1) + 3(0) + (-1)(2) = 0$.\nPaso 2: $\\|\\vec{v}\\| = \\sqrt{1^2 + 0^2 + 2^2} = \\sqrt{5}$.\nPaso 3: $\\text{proy}_{\\vec{v}}\\vec{u} = \\frac{0}{\\sqrt{5}}(2, 3, -1) = (0, 0, 0)$.\n¿En qué paso cometió un error conceptual de fórmula (aunque el resultado numérico coincidiera)?",
+      "opciones": [
+        "En el Paso 3: dividió entre $\\|\\vec{v}\\|$ y multiplicó por $\\vec{u}$ en vez de usar $\\|\\vec{v}\\|^2$ y multiplicar por $\\vec{v}$",
+        "En el Paso 1: el producto punto debe ser un vector y no un escalar",
+        "En el Paso 2: la norma de $\\vec{v}$ es $5$ sin raíz cuadrada",
+        "No cometió ningún error en ningún paso"
+      ],
+      "respuesta_correcta": "En el Paso 3: dividió entre $\\|\\vec{v}\\|$ y multiplicó por $\\vec{u}$ en vez de usar $\\|\\vec{v}\\|^2$ y multiplicar por $\\vec{v}$",
+      "explicacion_breve": "La fórmula correcta es $\\frac{\\vec{u}\\cdot\\vec{v}}{\\|\\vec{v}\\|^2}\\vec{v}$; aquí se usó $\\|\\vec{v}\\|$ en el denominador y el vector $\\vec{u}$ en lugar del vector base $\\vec{v}$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_algl_4",
+      "skill_id": "algl_rectas_planos_r3",
+      "nivel_nodo": 3,
+      "area": "Vectores y Geometría en R^n",
+      "tema": "Planos y Distancia Punto-Plano",
+      "enunciado_latex": "¿Cuál es la distancia del punto $P(1, -2, 2)$ al plano $2x - y + 2z = 11$?",
+      "opciones": [
+        "$1$",
+        "$3$",
+        "$\\frac{19}{3}$",
+        "$\\frac{1}{9}$"
+      ],
+      "respuesta_correcta": "$1$",
+      "explicacion_breve": "$D = \\frac{|2(1) - (-2) + 2(2) - 11|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{|2 + 2 + 4 - 11|}{\\sqrt{9}} = \\frac{|-3|}{3} = 1$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_algl_5",
+      "skill_id": "algl_matrices_operaciones",
+      "nivel_nodo": 4,
+      "area": "Matrices y Sistemas",
+      "tema": "Producto Matricial",
+      "enunciado_latex": "Si $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & -1 \\end{pmatrix}$ y $B = \\begin{pmatrix} 3 & -1 \\\\ 2 & 4 \\end{pmatrix}$, ¿cuál es el producto $AB$?",
+      "opciones": [
+        "$\\begin{pmatrix} 7 & 7 \\\\ -2 & -4 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 3 & -2 \\\\ 0 & -4 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 3 & 7 \\\\ 2 & -4 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 7 & -2 \\\\ 7 & -4 \\end{pmatrix}$"
+      ],
+      "respuesta_correcta": "$\\begin{pmatrix} 7 & 7 \\\\ -2 & -4 \\end{pmatrix}$",
+      "explicacion_breve": "Fila 1 por columnas: $(1\\cdot 3 + 2\\cdot 2,\\; 1(-1) + 2\\cdot 4) = (7, 7)$; fila 2 por columnas: $(0\\cdot 3 - 1\\cdot 2,\\; 0(-1) - 1\\cdot 4) = (-2, -4)$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_algl_6",
+      "skill_id": "algl_gauss_jordan_sistemas",
+      "nivel_nodo": 5,
+      "area": "Matrices y Sistemas",
+      "tema": "Clasificación en Gauss-Jordan",
+      "enunciado_latex": "Al reducir la matriz aumentada de un sistema lineal se obtiene $\\left(\\begin{array}{ccc|c} 1 & 0 & 2 & 3 \\\\ 0 & 1 & -1 & 4 \\\\ 0 & 0 & 0 & -5 \\end{array}\\right)$. ¿Qué se concluye?",
+      "opciones": [
+        "El sistema es inconsistente (sin solución)",
+        "Tiene infinitas soluciones con $z$ libre",
+        "Tiene solución única $(3, 4, -5)$",
+        "Tiene solución única $(3, 4, 0)$"
+      ],
+      "respuesta_correcta": "El sistema es inconsistente (sin solución)",
+      "explicacion_breve": "La última fila representa $0x + 0y + 0z = -5$, una contradicción imposible.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_algl_7",
+      "skill_id": "algl_matriz_inversa",
+      "nivel_nodo": 6,
+      "area": "Matrices y Sistemas",
+      "tema": "Propiedades de la Matriz Inversa",
+      "enunciado_latex": "Si $A$ y $B$ son matrices invertibles $n \\times n$, ¿cuál expresión equivale siempre a $(2AB)^{-1}$?",
+      "opciones": [
+        "$\\frac{1}{2} B^{-1} A^{-1}$",
+        "$\\frac{1}{2} A^{-1} B^{-1}$",
+        "$2 B^{-1} A^{-1}$",
+        "$\\frac{1}{2^n} B^{-1} A^{-1}$"
+      ],
+      "respuesta_correcta": "$\\frac{1}{2} B^{-1} A^{-1}$",
+      "explicacion_breve": "La inversa del producto invierte el orden y $(cM)^{-1} = \\frac{1}{c}M^{-1}$, así que $(2AB)^{-1} = \\frac{1}{2}B^{-1}A^{-1}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_algl_8",
+      "skill_id": "algl_gauss_jordan_sistemas",
+      "nivel_nodo": 5,
+      "area": "Matrices y Sistemas",
+      "tema": "Error en Reducción por Filas",
+      "enunciado_latex": "Al calcular la inversa de $A = \\begin{pmatrix} 1 & 2 \\\\ 2 & 5 \\end{pmatrix}$ mediante $[A \\mid I_2]$:\nPaso 1: $\\left(\\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\\\ 2 & 5 & 0 & 1 \\end{array}\\right)$.\nPaso 2 ($F_2 \\leftarrow F_2 - 2F_1$): $\\left(\\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\\\ 0 & 1 & 0 & 1 \\end{array}\\right)$.\nPaso 3 ($F_1 \\leftarrow F_1 - 2F_2$): $\\left(\\begin{array}{cc|cc} 1 & 0 & 1 & -2 \\\\ 0 & 1 & 0 & 1 \\end{array}\\right)$.\n¿En qué paso se cometió el error?",
+      "opciones": [
+        "En el Paso 2: olvidó restar $2(1)$ en la tercera columna; debía quedar $-2$ en lugar de $0$",
+        "En el Paso 1: la matriz identidad debe ir a la izquierda",
+        "En el Paso 3: debía sumar $2F_2$ en lugar de restar $2F_2$",
+        "No hay ningún error; la matriz obtenida es $A^{-1}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó restar $2(1)$ en la tercera columna; debía quedar $-2$ en lugar de $0$",
+      "explicacion_breve": "Toda operación elemental se aplica a toda la fila aumentada: $0 - 2(1) = -2$, por lo que la fila 2 en el Paso 2 debe ser $(0\\; 1 \\mid -2\\; 1)$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_algl_9",
+      "skill_id": "algl_determinantes_cofactores",
+      "nivel_nodo": 7,
+      "area": "Determinantes",
+      "tema": "Expansión por Cofactores",
+      "enunciado_latex": "¿Cuál es el determinante de $A = \\begin{pmatrix} 0 & 2 & 1 \\\\ 3 & -1 & 4 \\\\ 0 & 5 & 2 \\end{pmatrix}$?",
+      "opciones": [
+        "$3$",
+        "$-3$",
+        "$27$",
+        "$-27$"
+      ],
+      "respuesta_correcta": "$3$",
+      "explicacion_breve": "Expandiendo por la columna 1, la única entrada no nula es $a_{21} = 3$ con signo $(-1)^{2+1} = -1$: $\\det(A) = -3\\det\\begin{pmatrix} 2 & 1 \\\\ 5 & 2 \\end{pmatrix} = -3(4 - 5) = 3$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_algl_10",
+      "skill_id": "algl_propiedades_determinantes",
+      "nivel_nodo": 8,
+      "area": "Determinantes",
+      "tema": "Determinante con Escalar y Transpuesta",
+      "enunciado_latex": "Si $A$ es una matriz $3 \\times 3$ con $\\det(A) = 2$, ¿cuánto vale $\\det(3A^T)$?",
+      "opciones": [
+        "$54$",
+        "$6$",
+        "$18$",
+        "$24$"
+      ],
+      "respuesta_correcta": "$54$",
+      "explicacion_breve": "Para una matriz $3 \\times 3$, $\\det(3A^T) = 3^3 \\det(A^T) = 27 \\cdot 2 = 54$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_algl_11",
+      "skill_id": "algl_adjunta_cramer",
+      "nivel_nodo": 9,
+      "area": "Determinantes",
+      "tema": "Regla de Cramer",
+      "enunciado_latex": "Al aplicar la regla de Cramer al sistema $\\begin{cases} 3x - y = 7 \\\\ 2x + 4y = 14 \\end{cases}$, ¿cuál es el valor de $x$?",
+      "opciones": [
+        "$3$",
+        "$2$",
+        "$14$",
+        "$1$"
+      ],
+      "respuesta_correcta": "$3$",
+      "explicacion_breve": "$\\det(A) = 3(4) - (-1)(2) = 14$ y $\\det(A_x) = \\det\\begin{pmatrix} 7 & -1 \\\\ 14 & 4 \\end{pmatrix} = 28 + 14 = 42$, luego $x = 42/14 = 3$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_algl_12",
+      "skill_id": "algl_propiedades_determinantes",
+      "nivel_nodo": 8,
+      "area": "Determinantes",
+      "tema": "Error en Operaciones sobre Determinante",
+      "enunciado_latex": "Para calcular $\\det(A)$ con $A = \\begin{pmatrix} 0 & 2 & 1 \\\\ 1 & 3 & -1 \\\\ 2 & 6 & 5 \\end{pmatrix}$, un estudiante escribe:\nPaso 1: Intercambia $F_1 \\leftrightarrow F_2$, manteniendo el mismo signo del determinante.\nPaso 2: Aplica $F_3 \\leftarrow F_3 - 2F_1$, obteniendo $\\begin{pmatrix} 1 & 3 & -1 \\\\ 0 & 2 & 1 \\\\ 0 & 0 & 7 \\end{pmatrix}$.\nPaso 3: Multiplica la diagonal: $1 \\cdot 2 \\cdot 7 = 14$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: intercambiar dos filas multiplica el determinante por $-1$, por lo que $\\det(A) = -14$",
+        "En el Paso 2: restar $2F_1$ a $F_3$ divide el determinante entre $2$",
+        "En el Paso 3: el determinante de una matriz triangular es la suma de su diagonal",
+        "No hay ningún error; $\\det(A) = 14$"
+      ],
+      "respuesta_correcta": "En el Paso 1: intercambiar dos filas multiplica el determinante por $-1$, por lo que $\\det(A) = -14$",
+      "explicacion_breve": "Cada intercambio de filas cambia el signo del determinante; la operación $F_3 - 2F_1$ sí lo deja invariante, así que $\\det(A) = -(1\\cdot 2\\cdot 7) = -14$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_algl_13",
+      "skill_id": "algl_espacios_subespacios",
+      "nivel_nodo": 10,
+      "area": "Espacios Vectoriales",
+      "tema": "Criterio de Subespacio Vectorial",
+      "enunciado_latex": "¿Cuál de los siguientes conjuntos **no** es un subespacio vectorial de $\\mathbb{R}^3$?",
+      "opciones": [
+        "$\\{(x, y, z) \\in \\mathbb{R}^3 : x + y + z = 1\\}$",
+        "$\\{(x, y, z) \\in \\mathbb{R}^3 : x = 2y,\\; z = 0\\}$",
+        "$\\{(0, 0, 0)\\}$",
+        "$\\{(x, y, z) \\in \\mathbb{R}^3 : 4x - z = 0\\}$"
+      ],
+      "respuesta_correcta": "$\\{(x, y, z) \\in \\mathbb{R}^3 : x + y + z = 1\\}$",
+      "explicacion_breve": "El vector nulo $(0, 0, 0)$ no cumple $0 + 0 + 0 = 1$, por lo que ese plano no pasa por el origen y no es subespacio.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_algl_14",
+      "skill_id": "algl_combinacion_independencia",
+      "nivel_nodo": 11,
+      "area": "Espacios Vectoriales",
+      "tema": "Independencia Lineal con Parámetro",
+      "enunciado_latex": "¿Para qué valor de $k$ los vectores $\\vec{u} = (1, 3, -1)$, $\\vec{v} = (2, 1, 0)$ y $\\vec{w} = (0, 5, k)$ son **linealmente dependientes**?",
+      "opciones": [
+        "$k = -2$",
+        "$k = 2$",
+        "$k = 0$",
+        "$k = 5$"
+      ],
+      "respuesta_correcta": "$k = -2$",
+      "explicacion_breve": "Igualando a cero el determinante: $1(k - 0) - 2(3k + 5) = -5k - 10 = 0 \\implies k = -2$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_algl_15",
+      "skill_id": "algl_base_dimension_rango",
+      "nivel_nodo": 12,
+      "area": "Espacios Vectoriales",
+      "tema": "Rango y Nulidad",
+      "enunciado_latex": "Sea $A$ una matriz $3 \\times 5$ con $2$ filas no nulas en su forma escalonada. ¿Cuáles son el rango $\\text{rg}(A)$ y la nulidad $\\text{nul}(A)$?",
+      "opciones": [
+        "$\\text{rg}(A) = 2$ y $\\text{nul}(A) = 3$",
+        "$\\text{rg}(A) = 3$ y $\\text{nul}(A) = 2$",
+        "$\\text{rg}(A) = 2$ y $\\text{nul}(A) = 1$",
+        "$\\text{rg}(A) = 3$ y $\\text{nul}(A) = 0$"
+      ],
+      "respuesta_correcta": "$\\text{rg}(A) = 2$ y $\\text{nul}(A) = 3$",
+      "explicacion_breve": "El rango es el número de pivotes ($2$) y por el Teorema Rango-Nulidad, $\\text{nul}(A) = n - \\text{rg}(A) = 5 - 2 = 3$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_algl_16",
+      "skill_id": "algl_base_dimension_rango",
+      "nivel_nodo": 12,
+      "area": "Espacios Vectoriales",
+      "tema": "Error en Rango-Nulidad",
+      "enunciado_latex": "Para una matriz $A$ de tamaño $5 \\times 3$ con $\\text{rg}(A) = 2$, un estudiante razona:\nPaso 1: Identifica que $m = 5$ filas y $n = 3$ columnas.\nPaso 2: Aplica $\\text{rg}(A) + \\text{nul}(A) = m = 5$.\nPaso 3: Concluye que $\\dim(\\text{Nul}(A)) = 5 - 2 = 3$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: el teorema usa el número de columnas $n = 3$, por lo que $\\text{nul}(A) = 3 - 2 = 1$",
+        "En el Paso 1: una matriz $5 \\times 3$ tiene $3$ filas y $5$ columnas",
+        "En el Paso 3: la nulidad siempre es igual al rango",
+        "No cometió ningún error; la nulidad es $3$"
+      ],
+      "respuesta_correcta": "En el Paso 2: el teorema usa el número de columnas $n = 3$, por lo que $\\text{nul}(A) = 3 - 2 = 1$",
+      "explicacion_breve": "El espacio nulo vive en $\\mathbb{R}^n$ ($n$ = número de columnas/incógnitas). Por tanto $\\text{rg}(A) + \\text{nul}(A) = n = 3$, dando $\\text{nul}(A) = 1$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_algl_17",
+      "skill_id": "algl_transformaciones_nucleo_imagen",
+      "nivel_nodo": 13,
+      "area": "Transformaciones Lineales",
+      "tema": "Núcleo e Imagen",
+      "enunciado_latex": "Si $T: \\mathbb{R}^5 \\to \\mathbb{R}^3$ es una transformación lineal sobreyectiva ($\\dim(\\text{Im}(T)) = 3$), ¿cuál es la dimensión de su núcleo $\\ker(T)$?",
+      "opciones": [
+        "$2$",
+        "$3$",
+        "$0$",
+        "$5$"
+      ],
+      "respuesta_correcta": "$2$",
+      "explicacion_breve": "Por el teorema de la dimensión, $\\dim(\\ker(T)) + \\dim(\\text{Im}(T)) = \\dim(\\mathbb{R}^5) = 5$, luego $\\dim(\\ker(T)) = 5 - 3 = 2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_algl_18",
+      "skill_id": "algl_matriz_transformacion",
+      "nivel_nodo": 14,
+      "area": "Transformaciones Lineales",
+      "tema": "Composición de Matrices",
+      "enunciado_latex": "Sean $T(\\vec{x}) = A\\vec{x}$ y $S(\\vec{x}) = B\\vec{x}$ con $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ y $B = \\begin{pmatrix} 2 & 0 \\\\ -1 & 3 \\end{pmatrix}$. ¿Cuál es la matriz estándar de $(S \\circ T)(\\vec{x}) = S(T(\\vec{x}))$?",
+      "opciones": [
+        "$\\begin{pmatrix} 2 & 4 \\\\ -1 & 1 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 0 & 6 \\\\ -1 & 3 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 2 & 4 \\\\ 1 & 1 \\end{pmatrix}$",
+        "$\\begin{pmatrix} 2 & 0 \\\\ -1 & 3 \\end{pmatrix}$"
+      ],
+      "respuesta_correcta": "$\\begin{pmatrix} 2 & 4 \\\\ -1 & 1 \\end{pmatrix}$",
+      "explicacion_breve": "Como $T$ actúa primero, la matriz de $S \\circ T$ es $BA = \\begin{pmatrix} 2 & 0 \\\\ -1 & 3 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 4 \\\\ -1 & 1 \\end{pmatrix}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_algl_19",
+      "skill_id": "algl_valores_vectores_propios",
+      "nivel_nodo": 15,
+      "area": "Valores y Vectores Propios",
+      "tema": "Definición de Vector Propio",
+      "enunciado_latex": "Respecto a los vectores propios de una matriz cuadrada $A$, ¿cuál afirmación es **correcta**?",
+      "opciones": [
+        "El vector nulo $\\vec{0}$ nunca es vector propio, aunque $\\lambda = 0$ sí puede ser valor propio",
+        "El vector nulo $\\vec{0}$ es vector propio de toda matriz para cualquier $\\lambda$",
+        "Si $\\lambda = 0$ es valor propio, la matriz $A$ es invertible",
+        "Dos vectores propios de un mismo $\\lambda$ no pueden sumarse para dar otro vector propio"
+      ],
+      "respuesta_correcta": "El vector nulo $\\vec{0}$ nunca es vector propio, aunque $\\lambda = 0$ sí puede ser valor propio",
+      "explicacion_breve": "Por definición, un vector propio debe ser $\\vec{v} \\neq \\vec{0}$; si $\\lambda = 0$ es valor propio, existen vectores no nulos en $\\ker(A)$ y $A$ es singular.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_algl_20",
+      "skill_id": "algl_valores_vectores_propios",
+      "nivel_nodo": 15,
+      "area": "Valores y Vectores Propios",
+      "tema": "Error en Polinomio Característico",
+      "enunciado_latex": "Para hallar los valores propios de $A = \\begin{pmatrix} 3 & 1 \\\\ 4 & 3 \\end{pmatrix}$, un estudiante escribe:\nPaso 1: $A - \\lambda I = \\begin{pmatrix} 3-\\lambda & 1 \\\\ 4 & 3-\\lambda \\end{pmatrix}$.\nPaso 2: $\\det(A - \\lambda I) = (3-\\lambda)^2 + 4 = \\lambda^2 - 6\\lambda + 13 = 0$.\nPaso 3: Concluye que no tiene valores propios reales.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: en el determinante $2 \\times 2$ se resta el producto secundario ($-4$), dando $(3-\\lambda)^2 - 4 = 0$ y raíces $\\lambda = 5, 1$",
+        "En el Paso 1: debe restar $\\lambda$ en todas las entradas de la matriz",
+        "En el Paso 3: $\\lambda^2 - 6\\lambda + 13 = 0$ tiene dos raíces reales distintas",
+        "No hay ningún error en el procedimiento"
+      ],
+      "respuesta_correcta": "En el Paso 2: en el determinante $2 \\times 2$ se resta el producto secundario ($-4$), dando $(3-\\lambda)^2 - 4 = 0$ y raíces $\\lambda = 5, 1$",
+      "explicacion_breve": "El determinante es $(3-\\lambda)^2 - 1(4) = \\lambda^2 - 6\\lambda + 5 = (\\lambda - 5)(\\lambda - 1) = 0$, luego $\\lambda_1 = 5$ y $\\lambda_2 = 1$.",
+      "tiempo_segundos": 65
+    }
+  ]
+}

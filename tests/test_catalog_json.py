@@ -404,6 +404,7 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         "aritmetica": ("aritmetica", 2),
         "algebra_base": ("algebra", 1),
         "algebra_ecuaciones": ("algebra", 2),
+        "algebra_lineal": ("algebra", 3),
         "geometria_plana": ("geometria_trigonometria", 1),
         "trigonometria": ("geometria_trigonometria", 2),
         "geometria_analitica": ("geometria_trigonometria", 3),
