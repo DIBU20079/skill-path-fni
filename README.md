@@ -91,7 +91,7 @@ pytest -v
 │   └── db_cloud.py               # Adaptador Supabase REST / respaldo local JSON
 ├── data/
 │   ├── red_conocimientos.json    # Grafo de prerrequisitos, correquisitos y temas clave
-│   └── materias/                 # Catálogo modular por materia (5 materias activas)
+│   └── materias/                 # Catálogo modular por materia (7 materias activas)
 ├── templates/
 │   ├── index.html                # Plantilla principal
 │   └── partials/                 # Parciales Jinja2 por sección y modal
