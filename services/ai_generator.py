@@ -217,20 +217,20 @@ def generar_ejercicio_dinamico(
         )
 
     raw_diff = str(dificultad or "base").strip().lower()
-    dificultad_limpia = "parcial_fni" if raw_diff == "parcial_fni" else "base"
+    dificultad_limpia = "desafio" if raw_diff in ("desafio", "parcial_fni") else "base"
 
     bloque_dificultad = (
-        "NIVEL DE DIFICULTAD: EXAMEN PARCIAL UNIVERSITARIO DE INGENIERÍA. "
+        "NIVEL DE DIFICULTAD: NIVEL DESAFÍO (desafio). "
         "Eleva la exigencia técnica respecto al nivel base: combina propiedades o pasos intermedios "
-        "(por ejemplo, racionalización + factorización, regla de la cadena + producto, plano inclinado con fricción + descomposición o casos límite con trampa típica de parcial universitario), "
+        "(por ejemplo, racionalización + factorización, regla de la cadena + producto, plano inclinado con fricción + descomposición o casos límite con trampas conceptuales exigentes), "
         "manteniendo un enunciado perfectamente resoluble a mano en una hoja."
-        if dificultad_limpia == "parcial_fni"
+        if dificultad_limpia == "desafio"
         else "NIVEL DE DIFICULTAD: NIVEL BASE (base). Refuerza el fundamento operativo directo del tema."
     )
 
     historial_texto = _formatear_historial(historial_errores)
     prompt_generacion = (
-        "Genera un ejercicio universitario completamente nuevo y original de 3 sub-pasos.\n\n"
+        "Genera un ejercicio completamente nuevo y original de 3 sub-pasos.\n\n"
         f"MATERIA: {materia_limpia}\n"
         f"TEMA: {tema_limpio}\n"
         f"{bloque_dificultad}\n"
@@ -243,7 +243,7 @@ def generar_ejercicio_dinamico(
         system_instruction=EXERCISE_GEN_SYSTEM_INSTRUCTION,
         response_mime_type="application/json",
         response_schema=DYNAMIC_EXERCISE_SCHEMA,
-        temperature=0.82 if dificultad_limpia == "parcial_fni" else 0.78,
+        temperature=0.82 if dificultad_limpia == "desafio" else 0.78,
     )
     payload = _invocar_gemini_json([prompt_generacion], config)
     resultado = _normalizar_ejercicio_dinamico(payload)

@@ -264,7 +264,8 @@ def api_generar_ejercicio():
 
         materia = _texto_acotado(datos, "materia", MAX_CHARS_ETIQUETA)
         tema = _texto_acotado(datos, "tema", MAX_CHARS_ETIQUETA)
-        dificultad = _texto_acotado(datos, "dificultad", 50) or "base"
+        raw_dificultad = (_texto_acotado(datos, "dificultad", 50) or "base").strip().lower()
+        dificultad = "desafio" if raw_dificultad in ("desafio", "parcial_fni") else "base"
         historial_errores = _validar_historial(
             _decodificar_lista_json(datos.get("historial_errores"))
         )

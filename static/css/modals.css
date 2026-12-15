@@ -544,7 +544,7 @@
 }
 
 /* ==========================================================================
-   Modal de 2 Pestañas (Aprender / Practicar), Ejemplo Guiado y Nivel Parcial
+   Modal de 2 Pestañas (Aprender / Practicar), Ejemplo Guiado y Nivel Desafío
    ========================================================================== */
 
 .modal-mode-tabs {
@@ -855,7 +855,7 @@
   color: var(--duo-green-text);
 }
 
-.difficulty-pill.active[data-diff="parcial_fni"] {
+.difficulty-pill.active[data-diff="desafio"] {
   background-color: var(--duo-red-soft);
   border-color: var(--duo-red);
   color: var(--duo-red-text);

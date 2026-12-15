@@ -300,3 +300,21 @@ def test_nombres_materias_sin_codigos_universitarios_ni_fni() -> None:
             assert not patron_codigo_curso.search(valor), (
                 f"red_conocimientos.json ({entry.get('id')}) contiene código académico en '{campo}': {valor}"
             )
+
+
+def test_prioridades_catalogo_agnosticas() -> None:
+    """Verifica que las prioridades del catálogo usen '🔥 Tema Esencial' sin referencias a 'Parcial'."""
+    esenciales_encontrados = 0
+    for ruta in sorted(MATERIAS_DIR.glob("*.json")):
+        mat = _cargar_json(ruta)
+        for skill in mat.get("skills", []):
+            prioridad = str(skill.get("prioridad") or "")
+            assert "parcial" not in prioridad.lower(), (
+                f"{ruta.name} ({skill.get('id')}) mantiene 'parcial' en prioridad: {prioridad}"
+            )
+            if prioridad == "🔥 Tema Esencial":
+                esenciales_encontrados += 1
+
+    assert esenciales_encontrados > 0, (
+        "Se esperaba al menos un skill con prioridad '🔥 Tema Esencial' en el catálogo."
+    )

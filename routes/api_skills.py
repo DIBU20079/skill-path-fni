@@ -119,7 +119,7 @@ def _normalizar_materia(mat: dict[str, Any]) -> dict[str, Any]:
             )
             freq_num = int(freq_digits) if freq_digits else 85
             skill_copy["prioridad"] = (
-                "🔥 Fijo en Parcial"
+                "🔥 Tema Esencial"
                 if freq_num >= 94
                 else "⭐ Muy frecuente"
                 if freq_num >= 90

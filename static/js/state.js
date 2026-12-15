@@ -483,7 +483,7 @@ export function obtenerPrioridadTema(skill) {
   const rawFreq = parseInt(String(skill?.frecuencia_examen || "85"), 10);
   const freq = Number.isFinite(rawFreq) ? rawFreq : 85;
   if (freq >= 94) {
-    return { label: "🔥 Fijo en Parcial", badgeClass: "priority-fijo" };
+    return { label: "🔥 Tema Esencial", badgeClass: "priority-fijo" };
   }
   if (freq >= 90) {
     return { label: "⭐ Muy frecuente", badgeClass: "priority-frecuente" };
@@ -1433,7 +1433,7 @@ export function cacheDom() {
     "btn-toggle-step3-formulas",
     "step3-difficulty-wrap",
     "btn-diff-base",
-    "btn-diff-parcial",
+    "btn-diff-desafio",
     "btn-step3-generate-ai",
     "btn-step3-gen-label",
     "btn-step3-gen-spinner",

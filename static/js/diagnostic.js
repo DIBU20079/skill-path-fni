@@ -2,7 +2,7 @@
  * Motor de Examen Reutilizable:
  * - Modo 1 ("placement"): Examen de Ubicación por materia (4-6 preguntas de básico a avanzado).
  * - Modo 2 ("skip"): Examen de Salto de Nivel ("⚡ Saltar aquí", 3-4 preguntas de nodos anteriores, aprueba con >= 75%).
- * - Modo 3 ("simulacro"): Simulacro de Parcial con temporizador global (05:00) y nota sobre 100 (>= 51 aprueba).
+ * - Modo 3 ("simulacro"): Evaluación Final con temporizador global (05:00) y nota sobre 100 (>= 51 aprueba).
  */
 
 import { fetchSkillsDB } from "./api.js";
@@ -532,10 +532,10 @@ export async function startSimulacroExam(materiaId = state.materia_activa) {
   });
 
   if (dom["diag-mode-kicker"]) {
-    dom["diag-mode-kicker"].textContent = `🏆 SIMULACRO DE PARCIAL · ${materia.codigo || materia.nombre.toUpperCase()}`;
+    dom["diag-mode-kicker"].textContent = `🏆 EVALUACIÓN FINAL · ${materia.codigo || materia.nombre.toUpperCase()}`;
   }
   if (dom["diag-exam-title"]) {
-    dom["diag-exam-title"].textContent = `Simulacro de Parcial: ${materia.nombre}`;
+    dom["diag-exam-title"].textContent = `Evaluación Final: ${materia.nombre}`;
   }
   if (dom["diag-footer-hint"]) {
     dom["diag-footer-hint"].innerHTML =
@@ -1150,7 +1150,7 @@ function renderSimulacroResults({
   if (dom["diag-result-title"]) {
     dom["diag-result-title"].textContent = passed
       ? "¡Simulacro Aprobado!"
-      : "Sigue reforzando para tu parcial";
+      : "Sigue reforzando estos temas";
   }
   if (dom["diag-overall-score"]) {
     const timeNote = timedOutGlobal ? " (entrega automática por tiempo)" : "";
@@ -1201,7 +1201,7 @@ function renderSimulacroResults({
 
     if (passed) {
       dom["diag-recommendation-text"].innerHTML =
-        `<strong>¡Listo para el parcial!</strong> Acertaste: <strong>${escapeHtml(acertadosTxt)}</strong>.${
+        `<strong>¡Dominio alcanzado!</strong> Acertaste: <strong>${escapeHtml(acertadosTxt)}</strong>.${
           failedTopics.length > 0
             ? ` Repasa brevemente: <strong>${escapeHtml(repasarTxt)}</strong>.`
             : " Dominio sólido en todos los temas evaluados."
