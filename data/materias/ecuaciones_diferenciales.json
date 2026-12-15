@@ -1,0 +1,1626 @@
+{
+  "id": "ecuaciones_diferenciales",
+  "nombre": "Ecuaciones Diferenciales",
+  "codigo": "NIV-3 · EDO",
+  "nivel": 3,
+  "etapa": "facultad",
+  "area": "matematicas",
+  "icono": "bi-activity",
+  "color": "green",
+  "descripcion": "Domina ecuaciones diferenciales ordinarias de primer orden, modelado dinámico, EDO lineales de segundo orden, transformada de Laplace, sistemas lineales en el plano de fase y soluciones en series de potencias.",
+  "unidades": [
+    {
+      "id": "edo_u1",
+      "titulo": "Unidad 1: Fundamentos y EDO de Primer Orden",
+      "descripcion": "Clasificación por orden y linealidad, problemas de valor inicial, campos de direcciones, variables separables y EDO lineales con factor integrante.",
+      "bases_requeridas": [
+        {
+          "id": "calcd_derivadas_trascendentes",
+          "nombre": "Derivadas Trigonométricas, Exponenciales y Logarítmicas"
+        },
+        {
+          "id": "calci_antiderivadas_inmediatas",
+          "nombre": "Antiderivadas Inmediatas y Condición Inicial"
+        },
+        {
+          "id": "calci_sustitucion_u",
+          "nombre": "Método de Sustitución (u-sustitución)"
+        }
+      ],
+      "nodos_ids": [
+        "edo_clasificacion_soluciones",
+        "edo_variables_separables",
+        "edo_lineales_factor_integrante"
+      ]
+    },
+    {
+      "id": "edo_u2",
+      "titulo": "Unidad 2: EDO Exactas, Sustituciones y Modelado",
+      "descripcion": "Ecuaciones exactas y factores integrantes especiales, sustituciones homogéneas y de Bernoulli, y modelado de crecimiento, mezclas, enfriamiento y ortogonalidad.",
+      "bases_requeridas": [
+        {
+          "id": "edo_lineales_factor_integrante",
+          "nombre": "EDO Lineales y Factor Integrante"
+        },
+        {
+          "id": "calcm_derivadas_parciales",
+          "nombre": "Derivadas Parciales y Teorema de Clairaut"
+        },
+        {
+          "id": "calci_fracciones_parciales_lineales",
+          "nombre": "Fracciones Parciales: Factores Lineales"
+        }
+      ],
+      "nodos_ids": [
+        "edo_exactas_factor_integrante",
+        "edo_homogeneas_bernoulli",
+        "edo_modelado_primer_orden"
+      ]
+    },
+    {
+      "id": "edo_u3",
+      "titulo": "Unidad 3: EDO Lineales de Segundo Orden",
+      "descripcion": "Superposición y Wronskiano, EDO homogéneas con coeficientes constantes, coeficientes indeterminados, variación de parámetros y Cauchy-Euler.",
+      "bases_requeridas": [
+        {
+          "id": "edo_lineales_factor_integrante",
+          "nombre": "EDO Lineales y Factor Integrante"
+        },
+        {
+          "id": "calci_integracion_partes",
+          "nombre": "Integración por Partes (ILATE y Tabular)"
+        },
+        {
+          "id": "algl_determinantes_cofactores",
+          "nombre": "Determinantes: Sarrus y Cofactores"
+        }
+      ],
+      "nodos_ids": [
+        "edo_segundo_orden_homogeneas",
+        "edo_coeficientes_indeterminados",
+        "edo_variacion_parametros_cauchy"
+      ]
+    },
+    {
+      "id": "edo_u4",
+      "titulo": "Unidad 4: Transformada de Laplace",
+      "descripcion": "Definición y propiedades operativas, primer teorema de traslación, transformada inversa, resolución de PVI, escalón unitario, delta de Dirac y convolución.",
+      "bases_requeridas": [
+        {
+          "id": "edo_coeficientes_indeterminados",
+          "nombre": "Coeficientes Indeterminados"
+        },
+        {
+          "id": "calci_integrales_impropias",
+          "nombre": "Integrales Impropias (Tipo I y Tipo II)"
+        },
+        {
+          "id": "calci_fracciones_parciales_cuadraticas",
+          "nombre": "Fracciones Parciales: Cuadráticos Irreducibles"
+        }
+      ],
+      "nodos_ids": [
+        "edo_laplace_definicion_propiedades",
+        "edo_laplace_inversa_pvi",
+        "edo_escalon_dirac_convolucion"
+      ]
+    },
+    {
+      "id": "edo_u5",
+      "titulo": "Unidad 5: Sistemas de EDO y Series de Potencias",
+      "descripcion": "Sistemas lineales x' = Ax con eigenvalores reales, complejos y repetidos en el plano de fase, y soluciones en series de potencias alrededor de puntos ordinarios.",
+      "bases_requeridas": [
+        {
+          "id": "algl_valores_vectores_propios",
+          "nombre": "Valores, Vectores Propios y Diagonalización"
+        },
+        {
+          "id": "calcs_series_potencias_radio",
+          "nombre": "Series de Potencias: Radio e Intervalo"
+        },
+        {
+          "id": "edo_segundo_orden_homogeneas",
+          "nombre": "EDO Homogéneas de Segundo Orden"
+        }
+      ],
+      "nodos_ids": [
+        "edo_sistemas_eigenvalores_reales",
+        "edo_sistemas_complejos_repetidos",
+        "edo_series_potencias_intro"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "edo_clasificacion_soluciones",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 1: Fundamentos y EDO de Primer Orden",
+      "nombre": "Clasificación, PVI y Campos de Direcciones",
+      "area": "EDO Primer Orden",
+      "prerrequisito_id": null,
+      "xp": 85,
+      "tip_auxiliar": "El **orden** lo define la derivada más alta que aparece en la ecuación (no su exponente). Para que sea **lineal**, ni $y$ ni sus derivadas pueden estar elevadas a potencias distintas de $1$, multiplicadas entre sí o dentro de funciones no lineales como $\\sin y$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una ecuación diferencial ordinaria (EDO) relaciona una función desconocida $y(x)$ con sus derivadas respecto a una sola variable independiente. Un Problema de Valor Inicial (PVI) fija condiciones en un mismo punto $x_0$ para determinar una única trayectoria en el campo de direcciones cuando $f$ y $\\partial f / \\partial y$ son continuas.",
+        "formulas": [
+          {
+            "nombre": "Forma estándar de EDO lineal de orden n",
+            "latex": "$$a_n(x)y^{(n)} + \\dots + a_1(x)y' + a_0(x)y = g(x)$$"
+          },
+          {
+            "nombre": "Existencia y unicidad (y' = f(x, y), y(x_0) = y_0)",
+            "latex": "$$f(x, y) \\text{ y } \\frac{\\partial f}{\\partial y} \\text{ continuas cerca de } (x_0, y_0) \\implies \\exists ! \\text{ solución local}$$"
+          }
+        ],
+        "receta": [
+          "Identifica la derivada de mayor orden para fijar el orden de la EDO.",
+          "Verifica linealidad comprobando que $y, y', y'', \\dots$ aparezcan solo en grado $1$ y con coeficientes que dependan únicamente de $x$.",
+          "Para verificar una solución candidata, calcula sus derivadas, sustituye en ambos lados y comprueba la identidad."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Clasifica la ecuación $x^2 y'' - 3(y')^2 + y = \\cos x$ y verifica si $y = e^{2x}$ es solución de $y'' - 4y = 0$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Clasificar orden y linealidad",
+              "expresion": "$$\\text{Orden } = 2 \\;(\\text{por } y''), \\qquad \\text{No lineal } (\\text{por el término } (y')^2)$$",
+              "explicacion": "Aunque $y''$ es lineal, la presencia de $(y')^2$ rompe la linealidad de la ecuación."
+            },
+            {
+              "titulo": "Paso 2: Sustituir $y = e^{2x}$ en $y'' - 4y = 0$",
+              "expresion": "$$y' = 2e^{2x}, \\; y'' = 4e^{2x} \\implies 4e^{2x} - 4e^{2x} = 0$$",
+              "explicacion": "La identidad $0 = 0$ confirma que $y = e^{2x}$ sí es solución."
+            }
+          ],
+          "resultado_final": "$$\\text{Orden } 2, \\text{ no lineal, no homogénea}; \\quad y = e^{2x} \\text{ es solución}$$"
+        },
+        "trampas_examen": [
+          "Confundir el exponente $(y')^3$ con una EDO de tercer orden (es de primer orden, grado $3$, no lineal).",
+          "Garantizar unicidad en $y' = y^{1/3}$ con $y(0) = 0$: allí $\\frac{\\partial f}{\\partial y} = \\frac{1}{3}y^{-2/3}$ no es continua en $y = 0$, por lo que existen múltiples soluciones."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de orden y linealidad",
+        "enunciado_latex": "¿Cómo se clasifica la ecuación diferencial $t^3 y'' + (\\sin t) y' - y = e^t$?",
+        "opciones": [
+          "Orden $2$, lineal, no homogénea",
+          "Orden $3$, lineal, no homogénea",
+          "Orden $2$, no lineal, no homogénea",
+          "Orden $2$, lineal, homogénea"
+        ],
+        "respuesta_correcta": "Orden $2$, lineal, no homogénea",
+        "explicacion": "La derivada más alta es $y''$ (orden $2$), todos los coeficientes ($t^3$, $\\sin t$, $-1$) dependen solo de $t$, y el término independiente $e^t \\neq 0$ la hace no homogénea."
+      },
+      "paso2_practica": {
+        "titulo": "Ajuste de parámetro en solución candidata",
+        "enunciado_latex": "Si $y = e^{kx}$ es solución de la ecuación diferencial $y'' - 5y' + 6y = 0$ con $k > 2$, ¿cuál es el valor de $k$?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "k=3",
+          "k = 3"
+        ],
+        "pista": "Sustituye $y' = ke^{kx}$ y $y'' = k^2e^{kx}$: $(k^2 - 5k + 6)e^{kx} = 0 \\implies (k - 2)(k - 3) = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Verificación de PVI y existencia en cuaderno",
+        "enunciado_latex": "Dada la familia $y(x) = \\frac{1}{x^2 + C}$:\n1) Verifica que satisface la EDO $y' + 2xy^2 = 0$.\n2) Halla la solución particular para el PVI $y(1) = \\frac{1}{3}$ y su intervalo máximo de definición.",
+        "prerrequisito_evaluado": "Derivación con regla de la cadena, sustitución en EDO y determinación de constante por PVI.",
+        "instrucciones": "Deriva $y(x)$, sustituye en $y' + 2xy^2$ hasta obtener $0$, halla $C$ con $y(1) = 1/3$ e indica dónde el denominador es distinto de $0$."
+      }
+    },
+    {
+      "id": "edo_variables_separables",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 1: Fundamentos y EDO de Primer Orden",
+      "nombre": "Variables Separables y Soluciones Singulares",
+      "area": "EDO Primer Orden",
+      "prerrequisito_id": "edo_clasificacion_soluciones",
+      "xp": 95,
+      "tip_auxiliar": "Al dividir ambos lados por $g(y)$ para separar variables, **anota siempre** la condición $g(y) = 0$ y verifica si esas raíces constantes son **soluciones singulares** (de equilibrio) que la familia general pudo perder.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una EDO de primer orden es separable si puede escribirse como $\\frac{dy}{dx} = f(x)g(y)$. Agrupando las $y$ con $dy$ y las $x$ con $dx$, se resuelve integrando ambos miembros $\\int \\frac{dy}{g(y)} = \\int f(x)\\,dx + C$.",
+        "formulas": [
+          {
+            "nombre": "Separación e integración",
+            "latex": "$$\\frac{dy}{dx} = f(x)g(y) \\implies \\int \\frac{1}{g(y)}\\,dy = \\int f(x)\\,dx + C \\quad (g(y) \\neq 0)$$"
+          }
+        ],
+        "receta": [
+          "Factoriza el lado derecho en un producto de una función de $x$ por una función de $y$.",
+          "Revisa primero qué valores constantes $y = c$ anulan $g(y) = 0$ (soluciones de equilibrio).",
+          "Separa las variables, integra ambos lados añadiendo $+C$ una sola vez, y evalúa la condición inicial si es un PVI."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve el PVI $\\frac{dy}{dx} = \\frac{x}{y(1 + x^2)}$ con $y(0) = -2$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Separar variables e integrar",
+              "expresion": "$$\\int y\\,dy = \\int \\frac{x}{1 + x^2}\\,dx \\implies \\frac{y^2}{2} = \\frac{1}{2}\\ln(1 + x^2) + C_1$$",
+              "explicacion": "Multiplicando por $2$ y llamando $C = 2C_1$, queda $y^2 = \\ln(1 + x^2) + C$."
+            },
+            {
+              "titulo": "Paso 2: Aplicar $y(0) = -2$ y elegir la rama con signo correcto",
+              "expresion": "$$(-2)^2 = \\ln(1) + C \\implies C = 4; \\qquad y(x) = -\\sqrt{\\ln(1 + x^2) + 4}$$",
+              "explicacion": "Como $y(0) = -2 < 0$, debemos elegir la raíz cuadrada **negativa**."
+            }
+          ],
+          "resultado_final": "$$y(x) = -\\sqrt{\\ln(1 + x^2) + 4}$$"
+        },
+        "trampas_examen": [
+          "Perder la solución constante $y = 0$ al dividir $\\frac{dy}{dx} = xy^2$ entre $y^2$.",
+          "Elegir la raíz positiva $+\\sqrt{\\dots}$ cuando la condición inicial tiene $y(x_0) < 0$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Conservación de soluciones singulares",
+        "enunciado_latex": "Al resolver $\\frac{dy}{dx} = (y - 3)\\cos x$ separando variables, se divide entre $(y - 3)$ y se obtiene $y = 3 + Ce^{\\sin x}$. ¿Qué sucede con la función constante $y = 3$?",
+        "opciones": [
+          "Es una solución de equilibrio válida (corresponde a $C = 0$ en la familia)",
+          "No es solución porque anula el denominador al separar",
+          "Solo es solución si $x = 0$",
+          "Es solución únicamente de la ecuación con signo opuesto"
+        ],
+        "respuesta_correcta": "Es una solución de equilibrio válida (corresponde a $C = 0$ en la familia)",
+        "explicacion": "Sustituyendo $y = 3$ en la EDO original se tiene $0 = 0 \\cdot \\cos x = 0$; siempre hay que verificar las raíces del divisor."
+      },
+      "paso2_practica": {
+        "titulo": "PVI separable",
+        "enunciado_latex": "Resuelve el PVI $\\frac{dy}{dx} = 2xy$ con $y(0) = 3$, y calcula el valor de $y(1)$ en términos de $e$ (escribe por ejemplo `3e`).",
+        "respuesta_correcta": "3e",
+        "respuestas_aceptadas": [
+          "3e",
+          "3*e"
+        ],
+        "pista": "$\\int \\frac{dy}{y} = \\int 2x\\,dx \\implies y = Ce^{x^2}$. Con $y(0) = 3$, $C = 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "EDO separable con fracciones parciales en cuaderno",
+        "enunciado_latex": "Resuelve la ecuación separable $\\frac{dy}{dx} = y^2 - 1$ indicando las soluciones constantes (singulares) y la solución explícita con la condición inicial $y(0) = 2$.",
+        "prerrequisito_evaluado": "Separación de variables, descomposición en fracciones parciales y despeje de $y(x)$.",
+        "instrucciones": "Señala primero $y = 1$ y $y = -1$ como soluciones de equilibrio; luego integra $\\frac{1}{y^2-1} = \\frac{1}{2}\\left(\\frac{1}{y-1} - \\frac{1}{y+1}\\right)$ y despeja $y(x)$ para $y(0) = 2$."
+      }
+    },
+    {
+      "id": "edo_lineales_factor_integrante",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 1: Fundamentos y EDO de Primer Orden",
+      "nombre": "EDO Lineales y Factor Integrante",
+      "area": "EDO Primer Orden",
+      "prerrequisito_id": "edo_variables_separables",
+      "xp": 105,
+      "tip_auxiliar": "**Primer paso obligatorio**: lleva la ecuación a la forma estándar $y' + P(x)y = Q(x)$ dividiendo toda la ecuación entre el coeficiente que acompaña a $y'$ **antes** de calcular $\\mu(x) = e^{\\int P(x)\\,dx}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Toda EDO lineal de primer orden en forma estándar $y' + P(x)y = Q(x)$ se resuelve multiplicando ambos lados por el factor integrante $\\mu(x) = e^{\\int P(x)\\,dx}$, lo que colapsa el lado izquierdo en la derivada exacta de un producto: $\\frac{d}{dx}[\\mu(x)y] = \\mu(x)Q(x)$.",
+        "formulas": [
+          {
+            "nombre": "Forma estándar y factor integrante",
+            "latex": "$$y' + P(x)y = Q(x), \\qquad \\mu(x) = e^{\\int P(x)\\,dx}, \\qquad \\mu(x)y = \\int \\mu(x)Q(x)\\,dx + C$$"
+          }
+        ],
+        "receta": [
+          "Si $y'$ tiene un coeficiente $a_1(x) \\neq 1$, divide toda la ecuación entre $a_1(x)$ para obtener $P(x)$ y $Q(x)$.",
+          "Calcula $\\mu(x) = e^{\\int P(x)\\,dx}$ (sin constante de integración) simplificando $e^{k\\ln x} = x^k$.",
+          "Multiplica la forma estándar por $\\mu(x)$, integra el lado derecho y despeja $y$ dividiendo entre $\\mu(x)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve el PVI $x y' + 2y = 4x^2$ para $x > 0$ con $y(1) = 2$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Llevar a forma estándar dividiendo entre $x$",
+              "expresion": "$$y' + \\frac{2}{x}y = 4x \\implies P(x) = \\frac{2}{x}, \\quad Q(x) = 4x$$",
+              "explicacion": "Dividir por $x$ primero es indispensable para identificar correctamente $P(x) = 2/x$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $\\mu(x)$, integrar y aplicar $y(1) = 2$",
+              "expresion": "$$\\mu(x) = e^{\\int \\frac{2}{x}\\,dx} = e^{2\\ln x} = x^2; \\qquad \\frac{d}{dx}(x^2 y) = 4x^3 \\implies x^2 y = x^4 + C$$",
+              "explicacion": "Con $y(1) = 2$: $1^2(2) = 1^4 + C \\implies C = 1$."
+            }
+          ],
+          "resultado_final": "$$y(x) = x^2 + \\frac{1}{x^2}$$"
+        },
+        "trampas_examen": [
+          "Tomar $P(x) = 2$ sin dividir por el coeficiente $x$ de $y'$ en $xy' + 2y = 4x^2$.",
+          "Olvidar dividir la constante $+C$ entre $\\mu(x)$ al despejar $y$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cálculo correcto del factor integrante",
+        "enunciado_latex": "¿Cuál es el factor integrante $\\mu(x)$ para la ecuación lineal $(x + 1)y' - 3y = (x + 1)^4$ ($x > -1$)?",
+        "opciones": [
+          "$\\mu(x) = (x + 1)^{-3}$",
+          "$\\mu(x) = e^{-3x}$",
+          "$\\mu(x) = (x + 1)^3$",
+          "$\\mu(x) = e^{3x}$"
+        ],
+        "respuesta_correcta": "$\\mu(x) = (x + 1)^{-3}$",
+        "explicacion": "Dividiendo entre $(x+1)$ resulta $y' - \\frac{3}{x+1}y = (x+1)^3$, luego $\\mu(x) = e^{-3\\ln(x+1)} = (x+1)^{-3}$."
+      },
+      "paso2_practica": {
+        "titulo": "PVI lineal de primer orden",
+        "enunciado_latex": "Resuelve el PVI $y' + 2y = 6e^x$ con $y(0) = 5$, y calcula el valor exacto de $y(\\ln 2)$ (en fracción irreducible).",
+        "respuesta_correcta": "19/4",
+        "respuestas_aceptadas": [
+          "19/4",
+          "4.75"
+        ],
+        "pista": "$\\mu(x) = e^{2x} \\implies e^{2x}y = \\int 6e^{3x}\\,dx = 2e^{3x} + C$. Con $y(0)=5$, $C=3$, luego $y(x) = 2e^x + 3e^{-2x}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "EDO lineal con integración por partes en cuaderno",
+        "enunciado_latex": "Resuelve la ecuación lineal $y' + y = x e^{-x}$ sujeta a $y(0) = 1$.",
+        "prerrequisito_evaluado": "Factor integrante $\\mu(x) = e^x$, cancelación exponencial e integración.",
+        "instrucciones": "Calcula $\\mu(x) = e^x$, escribe $\\frac{d}{dx}(e^x y) = x$, integra ambos lados y halla $C$ con $y(0) = 1$."
+      }
+    },
+    {
+      "id": "edo_exactas_factor_integrante",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 2: EDO Exactas, Sustituciones y Modelado",
+      "nombre": "EDO Exactas y Factor Integrante Especial",
+      "area": "EDO Primer Orden",
+      "prerrequisito_id": "edo_lineales_factor_integrante",
+      "xp": 110,
+      "tip_auxiliar": "En $M(x, y)\\,dx + N(x, y)\\,dy = 0$, la condición de exactitud es **$M_y = N_x$** (derivadas cruzadas, nunca $M_x = N_y$). Y al final la solución se escribe implícitamente como $F(x, y) = C$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La ecuación $M\\,dx + N\\,dy = 0$ es exacta si existe una función potencial $F(x, y)$ tal que $F_x = M$ y $F_y = N$, lo que equivale a $M_y = N_x$. Si no es exacta, a veces puede volverse exacta multiplicándola por un factor integrante $\\mu(x)$ o $\\mu(y)$.",
+        "formulas": [
+          {
+            "nombre": "Criterio de exactitud y factores integrantes",
+            "latex": "$$M_y = N_x; \\qquad \\text{si } \\frac{M_y - N_x}{N} = p(x) \\implies \\mu(x) = e^{\\int p(x)\\,dx}; \\qquad \\text{si } \\frac{N_x - M_y}{M} = q(y) \\implies \\mu(y) = e^{\\int q(y)\\,dy}$$"
+          }
+        ],
+        "receta": [
+          "Identifica $M$ (junto a $dx$) y $N$ (junto a $dy$) cuidando los signos si pasas términos de lado.",
+          "Comprueba si $M_y = N_x$. Si falla, evalúa $(M_y - N_x)/N$ para ver si depende solo de $x$, o $(N_x - M_y)/M$ solo de $y$.",
+          "Integra $M$ respecto a $x$ añadiendo $g(y)$, deriva respecto a $y$ e iguala a $N$ para hallar $g'(y)$ y $g(y)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve la EDO $(2xy + 3)\\,dx + (x^2 - 4y)\\,dy = 0$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Verificar exactitud $M_y = N_x$",
+              "expresion": "$$M_y = \\frac{\\partial}{\\partial y}(2xy + 3) = 2x, \\qquad N_x = \\frac{\\partial}{\\partial x}(x^2 - 4y) = 2x \\implies \\text{¡Es exacta!}$$",
+              "explicacion": "Las derivadas cruzadas coinciden."
+            },
+            {
+              "titulo": "Paso 2: Integrar $M$ respecto a $x$ y ajustar $g(y)$ con $N$",
+              "expresion": "$$F(x,y) = \\int (2xy + 3)\\,dx = x^2 y + 3x + g(y); \\qquad F_y = x^2 + g'(y) = x^2 - 4y \\implies g'(y) = -4y \\implies g(y) = -2y^2$$",
+              "explicacion": "Igualamos $F_y = N$ y cancelamos $x^2$ para despejar $g'(y)$."
+            }
+          ],
+          "resultado_final": "$$x^2 y + 3x - 2y^2 = C$$"
+        },
+        "trampas_examen": [
+          "Dejar el lado derecho igualado a $0$ en vez de a la constante arbitraria $C$: $F(x, y) = C$.",
+          "Calcular $M_x$ y $N_y$ en lugar de las parciales cruzadas $M_y$ y $N_x$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Condición de exactitud con parámetro",
+        "enunciado_latex": "¿Para qué valor de $k$ la ecuación $(kx y^2 + 2x)\\,dx + (3x^2 y - 5)\\,dy = 0$ es exacta?",
+        "opciones": [
+          "$k = 3$",
+          "$k = 6$",
+          "$k = \\frac{3}{2}$",
+          "$k = 2$"
+        ],
+        "respuesta_correcta": "$k = 3$",
+        "explicacion": "$M_y = 2kxy$ y $N_x = 6xy$; igualando $2kxy = 6xy$ se obtiene $k = 3$."
+      },
+      "paso2_practica": {
+        "titulo": "Factor integrante dependiente de x",
+        "enunciado_latex": "Dada la EDO no exacta $(3xy + y^2)\\,dx + (x^2 + xy)\\,dy = 0$, su factor integrante es $\\mu(x) = x^n$. ¿Cuál es el valor del exponente $n$?",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "$M_y = 3x + 2y$, $N_x = 2x + y$. Calcula $\\frac{M_y - N_x}{N} = \\frac{x + y}{x(x + y)} = \\frac{1}{x}$, luego $\\mu(x) = e^{\\int \\frac{1}{x}\\,dx} = x$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "EDO exacta con exponencial en cuaderno",
+        "enunciado_latex": "Verifica que la ecuación $(e^x \\sin y - 2y \\sin x)\\,dx + (e^x \\cos y + 2\\cos x)\\,dy = 0$ es exacta y halla su solución general implícita.",
+        "prerrequisito_evaluado": "Criterio $M_y = N_x$, integración parcial respecto a $x$ y determinación de $g(y)$.",
+        "instrucciones": "Calcula $M_y$ y $N_x$ explícitamente, halla $F(x, y)$ integrando $M$ y verifica que $F_y = N$."
+      }
+    },
+    {
+      "id": "edo_homogeneas_bernoulli",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 2: EDO Exactas, Sustituciones y Modelado",
+      "nombre": "Sustituciones: Homogéneas y Bernoulli",
+      "area": "EDO Primer Orden",
+      "prerrequisito_id": "edo_exactas_factor_integrante",
+      "xp": 110,
+      "tip_auxiliar": "En una ecuación de Bernoulli $y' + P(x)y = Q(x)y^n$, la sustitución es **$v = y^{1-n}$** (no $y^n$). Y en una homogénea con $y = ux$, recuerda usar la regla del producto: $y' = u + x u'$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando una EDO de primer orden no es separable ni lineal directamente, una sustitución adecuada la reduce a un caso conocido: $y = ux$ transforma ecuaciones homogéneas en separables, y $v = y^{1-n}$ transforma ecuaciones de Bernoulli en EDO lineales.",
+        "formulas": [
+          {
+            "nombre": "Sustitución homogénea",
+            "latex": "$$\\frac{dy}{dx} = f\\left(\\frac{y}{x}\\right) \\implies y = ux, \\quad \\frac{dy}{dx} = u + x\\frac{du}{dx}$$"
+          },
+          {
+            "nombre": "Ecuación de Bernoulli",
+            "latex": "$$y' + P(x)y = Q(x)y^n \\xrightarrow{v = y^{1-n}} \\frac{1}{1-n}v' + P(x)v = Q(x)$$"
+          }
+        ],
+        "receta": [
+          "Si todos los términos tienen el mismo grado en $x$ e $y$ (o dependen de $y/x$), usa $y = ux$ y $dy/dx = u + xu'$.",
+          "Si tiene la forma $y' + P(x)y = Q(x)y^n$ ($n \\neq 0, 1$), divide por $y^n$, sustituye $v = y^{1-n}$ y resuelve la lineal resultante.",
+          "Al final, regresa siempre a la variable original $y$ (sustituyendo $u = y/x$ o $v = y^{1-n}$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Reduce a lineal y resuelve la ecuación de Bernoulli $y' + \\frac{1}{x}y = x y^2$ ($x > 0$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Dividir entre $y^2$ y sustituir $v = y^{1-2} = y^{-1}$",
+              "expresion": "$$y^{-2}y' + \\frac{1}{x}y^{-1} = x; \\qquad v' = -y^{-2}y' \\implies -v' + \\frac{1}{x}v = x \\implies v' - \\frac{1}{x}v = -x$$",
+              "explicacion": "La sustitución $v = y^{-1}$ elimina la no linealidad $y^2$."
+            },
+            {
+              "titulo": "Paso 2: Resolver la lineal en $v$ con $\\mu(x) = x^{-1}$",
+              "expresion": "$$\\frac{d}{dx}\\left(\\frac{v}{x}\\right) = -1 \\implies \\frac{v}{x} = -x + C \\implies v = -x^2 + Cx \\implies y = \\frac{1}{Cx - x^2}$$",
+              "explicacion": "Devolvemos $v = 1/y$ para despejar $y(x)$ (notando que $y = 0$ también es solución)."
+            }
+          ],
+          "resultado_final": "$$y(x) = \\frac{1}{Cx - x^2} \\quad (\\text{y } y = 0)$$"
+        },
+        "trampas_examen": [
+          "Escribir $y' = u'$ en vez de $y' = u + xu'$ al sustituir $y = ux$.",
+          "Olvidar multiplicar por $(1 - n)$ al expresar $y^{-n}y' = \\frac{1}{1-n}v'$ en Bernoulli."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Sustitución en ecuación de Bernoulli",
+        "enunciado_latex": "Para linealizar la ecuación de Bernoulli $y' - 3y = e^{2x} y^4$, ¿qué sustitución debes aplicar?",
+        "opciones": [
+          "$v = y^{-3}$",
+          "$v = y^4$",
+          "$v = y^3$",
+          "$v = y^{-4}$"
+        ],
+        "respuesta_correcta": "$v = y^{-3}$",
+        "explicacion": "Como $n = 4$, la sustitución estándar es $v = y^{1-n} = y^{1-4} = y^{-3}$."
+      },
+      "paso2_practica": {
+        "titulo": "PVI homogéneo",
+        "enunciado_latex": "Resuelve el PVI homogéneo $x\\frac{dy}{dx} = y + x$ ($x > 0$) con $y(1) = 0$, y calcula el valor de $y(e)$ en términos de $e$.",
+        "respuesta_correcta": "e",
+        "respuestas_aceptadas": [
+          "e"
+        ],
+        "pista": "Con $y = ux$, queda $u + xu' = u + 1 \\implies u' = \\frac{1}{x} \\implies u = \\ln x + C$. Con $y(1)=0$, $C = 0$, luego $y = x\\ln x$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación homogénea en cuaderno",
+        "enunciado_latex": "Resuelve la ecuación diferencial homogénea $\\frac{dy}{dx} = \\frac{x^2 + y^2}{xy}$ ($x > 0$) usando la sustitución $y = ux$, con la condición inicial $y(1) = 2$.",
+        "prerrequisito_evaluado": "Sustitución $y = ux$, separación de variables en $u$ y $x$, y regreso a $y/x$.",
+        "instrucciones": "Divide numerador y denominador por $x^2$, sustituye $y' = u + xu'$, separa variables e integra para despejar $y^2$."
+      }
+    },
+    {
+      "id": "edo_modelado_primer_orden",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 2: EDO Exactas, Sustituciones y Modelado",
+      "nombre": "Modelado: Mezclas, Newton y Trayectorias",
+      "area": "Modelado con EDO",
+      "prerrequisito_id": "edo_homogeneas_bernoulli",
+      "xp": 115,
+      "tip_auxiliar": "En problemas de mezclas de un tanque con volumen variable, recuerda que la tasa de salida de soluto es $\\text{flujo de salida} \\times \\frac{A(t)}{V(t)}$, donde $V(t) = V_0 + (r_{\\text{ent}} - r_{\\text{sal}})t$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las EDO de primer orden modelan tasas de variación continua: enfriamiento de Newton (tasa proporcional a la diferencia de temperatura con el ambiente), mezclas (tasa de entrada menos tasa de salida) y familias de curvas ortogonales ($y'_{\\perp} = -1/y'$).",
+        "formulas": [
+          {
+            "nombre": "Enfriamiento de Newton y mezclas",
+            "latex": "$$\\frac{dT}{dt} = k(T - T_{\\text{amb}}), \\qquad \\frac{dA}{dt} = r_{\\text{ent}} c_{\\text{ent}} - r_{\\text{sal}}\\frac{A(t)}{V(t)}$$"
+          },
+          {
+            "nombre": "Trayectorias ortogonales",
+            "latex": "$$\\text{Si la familia cumple } \\frac{dy}{dx} = f(x, y) \\implies \\text{familia ortogonal: } \\frac{dy}{dx} = -\\frac{1}{f(x, y)}$$"
+          }
+        ],
+        "receta": [
+          "En Newton, plantea $T(t) = T_{\\text{amb}} + (T_0 - T_{\\text{amb}})e^{kt}$ y usa el segundo dato para hallar $k$.",
+          "En mezclas, escribe la EDO lineal para la cantidad de soluto $A(t)$ (no para la concentración).",
+          "En trayectorias ortogonales, elimina primero el parámetro $C$ de la familia dada derivando implícitamente antes de invertir con signo menos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla las trayectorias ortogonales de la familia de parábolas $y = C x^2$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Eliminar la constante $C$ derivando",
+              "expresion": "$$y' = 2Cx \\;\\text{ y }\\; C = \\frac{y}{x^2} \\implies \\frac{dy}{dx} = \\frac{2y}{x}$$",
+              "explicacion": "Obtenemos la EDO de la familia original sin el parámetro $C$."
+            },
+            {
+              "titulo": "Paso 2: Invertir la pendiente con signo negativo y separar",
+              "expresion": "$$\\frac{dy}{dx} = -\\frac{x}{2y} \\implies \\int 2y\\,dy = -\\int x\\,dx \\implies y^2 + \\frac{x^2}{2} = K$$",
+              "explicacion": "La familia ortogonal son elipses centradas en el origen."
+            }
+          ],
+          "resultado_final": "$$x^2 + 2y^2 = K \\quad (\\text{elipses})$$"
+        },
+        "trampas_examen": [
+          "En trayectorias ortogonales, invertir la pendiente dejando el parámetro $C$ sin eliminar.",
+          "En mezclas, escribir la concentración en lugar de la masa total $A(t)$ en el lado izquierdo $\\frac{dA}{dt}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Planteamiento de trayectorias ortogonales",
+        "enunciado_latex": "Si una familia de curvas satisface la ecuación diferencial $\\frac{dy}{dx} = \\frac{y}{3x}$, ¿qué EDO define a sus **trayectorias ortogonales**?",
+        "opciones": [
+          "$\\frac{dy}{dx} = -\\frac{3x}{y}$",
+          "$\\frac{dy}{dx} = \\frac{3x}{y}$",
+          "$\\frac{dy}{dx} = -\\frac{y}{3x}$",
+          "$\\frac{dy}{dx} = -\\frac{x}{3y}$"
+        ],
+        "respuesta_correcta": "$\\frac{dy}{dx} = -\\frac{3x}{y}$",
+        "explicacion": "Dos curvas son ortogonales cuando el producto de sus pendientes es $-1$, por lo que $m_{\\perp} = -\\frac{1}{y/(3x)} = -\\frac{3x}{y}$."
+      },
+      "paso2_practica": {
+        "titulo": "Ley de enfriamiento de Newton",
+        "enunciado_latex": "Un objeto a $100^\\circ\\text{C}$ se coloca en una sala a $20^\\circ\\text{C}$. Si tras $10$ minutos su temperatura baja a $60^\\circ\\text{C}$, ¿qué temperatura (en ${}^\\circ\\text{C}$) tendrá a los $20$ minutos?",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40"
+        ],
+        "pista": "La diferencia con el ambiente $T - 20$ parte de $80$ y en $10$ min cae a la mitad ($40$); en otros $10$ min vuelve a caer a la mitad ($20$), así que $T = 20 + 20$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Problema de mezclas con tanque en cuaderno",
+        "enunciado_latex": "Un tanque contiene inicialmente $100\\text{ L}$ de agua pura. Entra salmuera con $0.5\\text{ kg/L}$ a razón de $4\\text{ L/min}$ y la mezcla uniforme sale al mismo ritmo ($4\\text{ L/min}$). Plantea y resuelve la EDO para la cantidad de sal $A(t)$ en kilogramos.",
+        "prerrequisito_evaluado": "Planteamiento $\\frac{dA}{dt} = r_{\\text{ent}}c_{\\text{ent}} - r_{\\text{sal}}\\frac{A}{V}$ y resolución lineal con $A(0) = 0$.",
+        "instrucciones": "Escribe $\\frac{dA}{dt} = 2 - \\frac{4}{100}A$, resuelve con factor integrante $e^{0.04t}$ y aplica $A(0) = 0$."
+      }
+    },
+    {
+      "id": "edo_segundo_orden_homogeneas",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 3: EDO Lineales de Segundo Orden",
+      "nombre": "EDO Homogéneas de Segundo Orden",
+      "area": "EDO Orden Superior",
+      "prerrequisito_id": "edo_modelado_primer_orden",
+      "xp": 110,
+      "tip_auxiliar": "En $ay'' + by' + cy = 0$: raíces reales distintas $\\to C_1 e^{r_1 x} + C_2 e^{r_2 x}$; raíz repetida $\\to (C_1 + C_2 x)e^{rx}$; complejas $\\alpha \\pm \\beta i \\to e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La solución general de una EDO lineal homogénea de segundo orden es $y = C_1 y_1 + C_2 y_2$, donde $y_1, y_2$ son linealmente independientes (su Wronskiano $W(y_1, y_2) \\neq 0$). Para coeficientes constantes, probar $y = e^{rx}$ convierte la EDO en una ecuación algebraica cuadrática.",
+        "formulas": [
+          {
+            "nombre": "Wronskiano y ecuación característica",
+            "latex": "$$W(y_1, y_2) = \\begin{vmatrix} y_1 & y_2 \\\\ y_1' & y_2' \\end{vmatrix} \\neq 0, \\qquad ar^2 + br + c = 0$$"
+          }
+        ],
+        "receta": [
+          "Escribe la ecuación característica $ar^2 + br + c = 0$ y halla sus raíces.",
+          "Construye $y_h(x)$ según el tipo de raíces (reales distintas, repetida multiplicando por $x$, o complejas con $\\alpha \\pm \\beta i$).",
+          "Si es un PVI, deriva $y_h(x)$ para usar tanto $y(x_0)$ como $y'(x_0)$ y hallar $C_1, C_2$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve el PVI $y'' - 4y' + 13y = 0$ con $y(0) = 1$, $y'(0) = 5$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar raíces características",
+              "expresion": "$$r^2 - 4r + 13 = 0 \\implies r = \\frac{4 \\pm \\sqrt{16 - 52}}{2} = 2 \\pm 3i$$",
+              "explicacion": "Tenemos $\\alpha = 2$ y $\\beta = 3$, dando $y = e^{2x}(C_1\\cos 3x + C_2\\sin 3x)$."
+            },
+            {
+              "titulo": "Paso 2: Aplicar $y(0) = 1$ y $y'(0) = 5$",
+              "expresion": "$$y(0) = C_1 = 1; \\qquad y'(0) = 2C_1 + 3C_2 = 5 \\implies 2(1) + 3C_2 = 5 \\implies C_2 = 1$$",
+              "explicacion": "Derivamos usando regla del producto antes de evaluar en $x = 0$."
+            }
+          ],
+          "resultado_final": "$$y(x) = e^{2x}(\\cos 3x + \\sin 3x)$$"
+        },
+        "trampas_examen": [
+          "Cuando la raíz se repite ($r_1 = r_2 = r$), escribir $C_1 e^{rx} + C_2 e^{rx}$ en lugar de $(C_1 + C_2 x)e^{rx}$.",
+          "Olvidar la regla del producto al derivar $e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$ para evaluar $y'(0)$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Solución para raíz característica repetida",
+        "enunciado_latex": "¿Cuál es la solución general de la ecuación diferencial $y'' - 6y' + 9y = 0$?",
+        "opciones": [
+          "$y = (C_1 + C_2 x)e^{3x}$",
+          "$y = C_1 e^{3x} + C_2 e^{-3x}$",
+          "$y = e^{3x}(C_1\\cos 3x + C_2\\sin 3x)$",
+          "$y = C_1 e^{3x}$"
+        ],
+        "respuesta_correcta": "$y = (C_1 + C_2 x)e^{3x}$",
+        "explicacion": "La ecuación característica $(r - 3)^2 = 0$ tiene raíz doble $r = 3$, por lo que la segunda solución independiente es $xe^{3x}$."
+      },
+      "paso2_practica": {
+        "titulo": "PVI homogéneo con raíces reales",
+        "enunciado_latex": "Dada la solución del PVI $y'' - y' - 6y = 0$ con $y(0) = 5$, $y'(0) = 0$, calcula el valor de $C_1$ si $y(x) = C_1 e^{3x} + C_2 e^{-2x}$.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2"
+        ],
+        "pista": "$C_1 + C_2 = 5$ y $3C_1 - 2C_2 = 0 \\implies 5C_1 = 10$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Wronskiano y PVI oscilatorio en cuaderno",
+        "enunciado_latex": "Resuelve el PVI $y'' + 4y' + 8y = 0$ con $y(0) = 2$, $y'(0) = 0$, y calcula el Wronskiano de las dos soluciones fundamentales en $x = 0$.",
+        "prerrequisito_evaluado": "Raíces complejas conjugadas, regla del producto para $y'(0)$ y determinante Wronskiano.",
+        "instrucciones": "Encuentra $r = -2 \\pm 2i$, forma $y_1 = e^{-2x}\\cos(2x)$ y $y_2 = e^{-2x}\\sin(2x)$, calcula $W(y_1, y_2)(0)$ y halla $C_1, C_2$."
+      }
+    },
+    {
+      "id": "edo_coeficientes_indeterminados",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 3: EDO Lineales de Segundo Orden",
+      "nombre": "Coeficientes Indeterminados",
+      "area": "EDO Orden Superior",
+      "prerrequisito_id": "edo_segundo_orden_homogeneas",
+      "xp": 115,
+      "tip_auxiliar": "**Regla de duplicación**: antes de derivar tu propuesta $y_p$, compárala con $y_h$. Si algún término de $y_p$ ya aparece en $y_h$, multiplica toda esa familia de $y_p$ por $x$ (o por $x^2$ si $r$ es raíz doble).",
+      "guia_aprendizaje": {
+        "idea_clave": "La solución general de $ay'' + by' + cy = g(x)$ es $y = y_h + y_p$. Cuando $g(x)$ es una combinación de polinomios, exponenciales o senos/cosenos, proponemos una solución particular $y_p$ de la misma forma con coeficientes por determinar.",
+        "formulas": [
+          {
+            "nombre": "Superposición no homogénea y formas de prueba",
+            "latex": "$$y = y_h + y_p; \\qquad g(x) = e^{ax} \\to A e^{ax}, \\quad g(x) = \\sin(bx) \\to A\\cos(bx) + B\\sin(bx)$$"
+          }
+        ],
+        "receta": [
+          "Resuelve primero la homogénea asociada para conocer $y_h(x)$.",
+          "Propón $y_p$ según $g(x)$ (incluyendo siempre **ambos** $\\cos$ y $\\sin$ si aparece cualquiera de los dos).",
+          "Si $y_p$ duplica términos de $y_h$, multiplica por $x^s$ ($s = 1$ o $2$) hasta eliminar toda coincidencia, deriva y sustituye en la EDO."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve $y'' - 3y' + 2y = 4e^{x}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar $y_h$ y detectar duplicación en $y_p$",
+              "expresion": "$$r^2 - 3r + 2 = 0 \\implies y_h = C_1 e^x + C_2 e^{2x}; \\qquad y_p = A x e^x \\;(\\text{multiplicado por } x)$$",
+              "explicacion": "Como $e^x$ ya está en $y_h$ (raíz simple $r = 1$), la propuesta $Ae^x$ se multiplica por $x$."
+            },
+            {
+              "titulo": "Paso 2: Derivar $y_p = Axe^x$ y sustituir en la EDO",
+              "expresion": "$$y_p' = A(1+x)e^x, \\; y_p'' = A(2+x)e^x \\implies A(2+x - 3 - 3x + 2x)e^x = -A e^x = 4e^x \\implies A = -4$$",
+              "explicacion": "Todos los términos con $xe^x$ se cancelan y queda $-A = 4$."
+            }
+          ],
+          "resultado_final": "$$y(x) = C_1 e^x + C_2 e^{2x} - 4xe^x$$"
+        },
+        "trampas_examen": [
+          "Proponer solo $A\\sin(2x)$ cuando $g(x) = \\sin(2x)$ y hay término $y'$ en la EDO (la derivada genera $\\cos(2x)$).",
+          "Aplicar las condiciones iniciales $y(0), y'(0)$ sobre $y_h$ antes de sumar $y_p$ (las condiciones iniciales se aplican a $y = y_h + y_p$ completa)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Forma correcta de y_p con duplicación",
+        "enunciado_latex": "Para $y'' - 4y' + 4y = 5e^{2x}$, donde $y_h = (C_1 + C_2 x)e^{2x}$, ¿cuál es la forma adecuada de la solución particular $y_p$?",
+        "opciones": [
+          "$y_p = A x^2 e^{2x}$",
+          "$y_p = A e^{2x}$",
+          "$y_p = A x e^{2x}$",
+          "$y_p = (Ax^2 + Bx)e^{2x}$"
+        ],
+        "respuesta_correcta": "$y_p = A x^2 e^{2x}$",
+        "explicacion": "Tanto $e^{2x}$ como $xe^{2x}$ están en $y_h$ (raíz doble $r = 2$), por lo que hay que multiplicar $Ae^{2x}$ por $x^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Coeficiente de solución particular trigonométrica",
+        "enunciado_latex": "Para la EDO $y'' + 4y = 6\\cos x$, la solución particular tiene la forma $y_p = A\\cos x$. ¿Cuál es el valor de $A$?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "A=2",
+          "A = 2"
+        ],
+        "pista": "Como no hay término $y'$, $y_p'' + 4y_p = -A\\cos x + 4A\\cos x = 3A\\cos x = 6\\cos x$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "PVI no homogéneo completo en cuaderno",
+        "enunciado_latex": "Resuelve el PVI $y'' + y = 3e^{2x}$ con $y(0) = 0$ y $y'(0) = 0$.",
+        "prerrequisito_evaluado": "Solución homogénea trigonométrica, cálculo de $y_p$ y ajuste de $C_1, C_2$ sobre $y = y_h + y_p$.",
+        "instrucciones": "Halla $y_h = C_1\\cos x + C_2\\sin x$, encuentra $y_p = Ae^{2x}$, y solo al final evalúa $y(0) = 0$ e $y'(0) = 0$ en la suma $y_h + y_p$."
+      }
+    },
+    {
+      "id": "edo_variacion_parametros_cauchy",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 3: EDO Lineales de Segundo Orden",
+      "nombre": "Variación de Parámetros y Cauchy-Euler",
+      "area": "EDO Orden Superior",
+      "prerrequisito_id": "edo_coeficientes_indeterminados",
+      "xp": 120,
+      "tip_auxiliar": "En variación de parámetros, **divide primero** la EDO por el coeficiente líder $a_2(x)$ para identificar $g(x)$ en la forma $y'' + p(x)y' + q(x)y = g(x)$. Y en Cauchy-Euler $ax^2y'' + bxy' + cy = 0$, la ecuación auxiliar es $ar(r-1) + br + c = 0$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando el término forzado $g(x)$ no es exponencial/senoidal/polinómico (como $\\sec x$ o $e^x/x$), usamos variación de parámetros reemplazando las constantes de $y_h$ por funciones $u_1(x), u_2(x)$. Por su parte, la ecuación equidimensional de Cauchy-Euler se resuelve probando $y = x^r$.",
+        "formulas": [
+          {
+            "nombre": "Variación de parámetros (forma estándar y'' + py' + qy = g(x))",
+            "latex": "$$y_p = u_1 y_1 + u_2 y_2, \\qquad u_1' = -\\frac{y_2 g(x)}{W}, \\qquad u_2' = \\frac{y_1 g(x)}{W}$$"
+          },
+          {
+            "nombre": "Cauchy-Euler (ax^2 y'' + bx y' + cy = 0, x > 0)",
+            "latex": "$$y = x^r \\implies ar(r - 1) + br + c = 0$$"
+          }
+        ],
+        "receta": [
+          "Para variación de parámetros: normaliza la EDO a $y'' + \\dots = g(x)$, calcula el Wronskiano $W = y_1 y_2' - y_2 y_1'$, integra $u_1', u_2'$ y forma $u_1 y_1 + u_2 y_2$.",
+          "Para Cauchy-Euler: plantea $ar(r - 1) + br + c = 0$; si $r$ se repite, multiplica por $\\ln x$ ($x^r \\ln x$), y si es compleja $\\alpha \\pm \\beta i$, usa $x^\\alpha(C_1\\cos(\\beta\\ln x) + C_2\\sin(\\beta\\ln x))$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve la ecuación de Cauchy-Euler $x^2 y'' - 3x y' + 4y = 0$ ($x > 0$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Formar la ecuación auxiliar $ar(r-1) + br + c = 0$",
+              "expresion": "$$r(r - 1) - 3r + 4 = r^2 - 4r + 4 = (r - 2)^2 = 0$$",
+              "explicacion": "Obtenemos la raíz repetida $r = 2$."
+            },
+            {
+              "titulo": "Paso 2: Escribir la solución con factor $\\ln x$",
+              "expresion": "$$y(x) = C_1 x^2 + C_2 x^2 \\ln x$$",
+              "explicacion": "En Cauchy-Euler, la multiplicidad se rompe multiplicando por $\\ln x$ (no por $x$)."
+            }
+          ],
+          "resultado_final": "$$y(x) = x^2(C_1 + C_2 \\ln x)$$"
+        },
+        "trampas_examen": [
+          "Escribir $ar^2 + br + c = 0$ en Cauchy-Euler olvidando el $-ar$ de $r(r - 1)$.",
+          "En variación de parámetros, usar el término derecho original sin dividir antes por el coeficiente de $y''$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Ecuación auxiliar de Cauchy-Euler",
+        "enunciado_latex": "¿Cuál es la ecuación auxiliar de la ecuación de Cauchy-Euler $x^2 y'' + 5xy' + 4y = 0$ ($x > 0$)?",
+        "opciones": [
+          "$r^2 + 4r + 4 = 0$",
+          "$r^2 + 5r + 4 = 0$",
+          "$r^2 + 6r + 4 = 0$",
+          "$r^2 - 4r + 4 = 0$"
+        ],
+        "respuesta_correcta": "$r^2 + 4r + 4 = 0$",
+        "explicacion": "$r(r - 1) + 5r + 4 = r^2 - r + 5r + 4 = r^2 + 4r + 4 = 0$ (raíz doble $r = -2$, solución $(C_1 + C_2\\ln x)x^{-2}$)."
+      },
+      "paso2_practica": {
+        "titulo": "Wronskiano en variación de parámetros",
+        "enunciado_latex": "Para $y'' + y = \\sec x$, las soluciones homogéneas son $y_1 = \\cos x$ e $y_2 = \\sin x$. ¿Cuál es el valor constante de su Wronskiano $W(y_1, y_2)$?",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "$W = (\\cos x)(\\cos x) - (\\sin x)(-\\sin x) = \\cos^2 x + \\sin^2 x$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Variación de parámetros completa en cuaderno",
+        "enunciado_latex": "Usa el método de variación de parámetros para hallar una solución particular $y_p$ de $y'' + y = \\tan x$ ($-\\frac{\\pi}{2} < x < \\frac{\\pi}{2}$).",
+        "prerrequisito_evaluado": "Cálculo de $u_1', u_2'$ con Wronskiano e integración de $\\frac{\\sin^2 x}{\\cos x} = \\sec x - \\cos x$.",
+        "instrucciones": "Calcula $W = 1$, integra $u_1' = -\\sin x\\tan x = \\cos x - \\sec x$ y $u_2' = \\cos x\\tan x = \\sin x$, y simplifica $u_1\\cos x + u_2\\sin x$."
+      }
+    },
+    {
+      "id": "edo_laplace_definicion_propiedades",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 4: Transformada de Laplace",
+      "nombre": "Transformada de Laplace y Traslación en s",
+      "area": "Transformada de Laplace",
+      "prerrequisito_id": "edo_variacion_parametros_cauchy",
+      "xp": 110,
+      "tip_auxiliar": "Por el Primer Teorema de Traslación, multiplicar $f(t)$ por $e^{at}$ en el dominio del tiempo simplemente **desplaza** $s \\to s - a$ en su transformada: $\\mathcal{L}\\{e^{at}f(t)\\} = F(s - a)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La Transformada de Laplace $\\mathcal{L}\\{f(t)\\} = F(s)$ convierte funciones del tiempo $t \\ge 0$ (y ecuaciones diferenciales) en expresiones algebraicas en la variable $s$. Es un operador lineal cuyas tablas básicas y teoremas de traslación permiten transformar rápidamente productos con exponenciales.",
+        "formulas": [
+          {
+            "nombre": "Definición y transformadas básicas",
+            "latex": "$$\\mathcal{L}\\{t^n\\} = \\frac{n!}{s^{n+1}}, \\quad \\mathcal{L}\\{e^{at}\\} = \\frac{1}{s - a}, \\quad \\mathcal{L}\\{\\sin(kt)\\} = \\frac{k}{s^2+k^2}, \\quad \\mathcal{L}\\{\\cos(kt)\\} = \\frac{s}{s^2+k^2}$$"
+          },
+          {
+            "nombre": "Primer teorema de traslación",
+            "latex": "$$\\mathcal{L}\\{e^{at}f(t)\\} = F(s - a)$$"
+          }
+        ],
+        "receta": [
+          "Usa la linealidad para separar sumas y sacar constantes fuera de $\\mathcal{L}$.",
+          "Si aparece $e^{at}$ multiplicando a $t^n$, $\\sin(kt)$ o $\\cos(kt)$, calcula primero la transformada sin $e^{at}$ y luego reemplaza cada $s$ por $(s - a)$.",
+          "En senos y cosenos desplazados, recuerda que el numerador del coseno lleva $s - a$ (no $s$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\mathcal{L}\\{e^{-3t}\\cos(2t) + 4t^2\\}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Transformar $\\cos(2t)$ y aplicar traslación $s \\to s - (-3) = s + 3$",
+              "expresion": "$$\\mathcal{L}\\{\\cos(2t)\\} = \\frac{s}{s^2 + 4} \\implies \\mathcal{L}\\{e^{-3t}\\cos(2t)\\} = \\frac{s + 3}{(s + 3)^2 + 4}$$",
+              "explicacion": "Reemplazamos todas las ocurrencias de $s$ por $(s + 3)$."
+            },
+            {
+              "titulo": "Paso 2: Sumar la transformada de $4t^2$",
+              "expresion": "$$\\mathcal{L}\\{4t^2\\} = 4\\cdot\\frac{2!}{s^3} = \\frac{8}{s^3}$$",
+              "explicacion": "Aplicamos $\\mathcal{L}\\{t^n\\} = n!/s^{n+1}$ con $n = 2$."
+            }
+          ],
+          "resultado_final": "$$\\frac{s + 3}{(s + 3)^2 + 4} + \\frac{8}{s^3}$$"
+        },
+        "trampas_examen": [
+          "Trasladar el denominador $(s - a)^2 + k^2$ pero dejar $s$ sin trasladar en el numerador de $\\mathcal{L}\\{e^{at}\\cos(kt)\\}$.",
+          "Escribir $\\mathcal{L}\\{t^n\\} = \\frac{n!}{s^n}$ olvidando que el exponente del denominador es $n + 1$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Primer teorema de traslación",
+        "enunciado_latex": "¿Cuál es la Transformada de Laplace de $f(t) = e^{2t}\\sin(5t)$?",
+        "opciones": [
+          "$\\frac{5}{(s - 2)^2 + 25}$",
+          "$\\frac{s - 2}{(s - 2)^2 + 25}$",
+          "$\\frac{5}{(s + 2)^2 + 25}$",
+          "$\\frac{5}{s^2 + 25} + \\frac{1}{s - 2}$"
+        ],
+        "respuesta_correcta": "$\\frac{5}{(s - 2)^2 + 25}$",
+        "explicacion": "Como $\\mathcal{L}\\{\\sin(5t)\\} = \\frac{5}{s^2 + 25}$, al multiplicar por $e^{2t}$ se sustituye $s \\to s - 2$."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación de transformada en un valor de s",
+        "enunciado_latex": "Si $F(s) = \\mathcal{L}\\{t^3 e^{-t}\\}$, calcula el valor de $F(1)$ (en fracción irreducible).",
+        "respuesta_correcta": "3/8",
+        "respuestas_aceptadas": [
+          "3/8",
+          "0.375"
+        ],
+        "pista": "$F(s) = \\frac{3!}{(s + 1)^4} = \\frac{6}{(s + 1)^4}$. Evalúa en $s = 1$: $\\frac{6}{2^4} = \\frac{6}{16}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Transformada por definición integral en cuaderno",
+        "enunciado_latex": "Calcula $\\mathcal{L}\\{t e^{-2t}\\}$ directamente usando la definición integral $\\int_0^\\infty e^{-st} (t e^{-2t})\\,dt$ (para $s > -2$).",
+        "prerrequisito_evaluado": "Integral impropia con integración por partes y límite en el infinito.",
+        "instrucciones": "Agrupa $e^{-(s+2)t}$, integra por partes con $u = t$, $dv = e^{-(s+2)t}dt$ y verifica el límite cuando $b \\to \\infty$."
+      }
+    },
+    {
+      "id": "edo_laplace_inversa_pvi",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 4: Transformada de Laplace",
+      "nombre": "Laplace Inversa y Resolución de PVI",
+      "area": "Transformada de Laplace",
+      "prerrequisito_id": "edo_laplace_definicion_propiedades",
+      "xp": 120,
+      "tip_auxiliar": "Al transformar derivadas: $\\mathcal{L}\\{y'\\} = sY(s) - y(0)$ y $\\mathcal{L}\\{y''\\} = s^2 Y(s) - sy(0) - y'(0)$. ¡Las condiciones iniciales entran **desde el primer paso** y ya no necesitas hallar constantes al final!",
+      "guia_aprendizaje": {
+        "idea_clave": "La Transformada de Laplace convierte un PVI con coeficientes constantes en una ecuación algebraica lineal para $Y(s) = \\mathcal{L}\\{y(t)\\}$. Despejando $Y(s)$, descomponiendo en fracciones parciales o completando cuadrados, y aplicando $\\mathcal{L}^{-1}$, obtenemos directamente la solución particular $y(t)$.",
+        "formulas": [
+          {
+            "nombre": "Transformada de derivadas",
+            "latex": "$$\\mathcal{L}\\{y'\\} = sY(s) - y(0), \\qquad \\mathcal{L}\\{y''\\} = s^2 Y(s) - s\\,y(0) - y'(0)$$"
+          }
+        ],
+        "receta": [
+          "Aplica $\\mathcal{L}$ a toda la EDO sustituyendo $y(0)$ e $y'(0)$ inmediatamente.",
+          "Agrupa todos los términos con $Y(s)$ a la izquierda y despeja $Y(s)$ como función racional.",
+          "Descompón en fracciones parciales (o completa el cuadrado en denominadores cuadráticos irreducibles) y aplica $\\mathcal{L}^{-1}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve por Laplace el PVI $y'' + 4y = 0$ con $y(0) = 2$ y $y'(0) = -6$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Transformar y despejar $Y(s)$",
+              "expresion": "$$\\big(s^2 Y(s) - 2s - (-6)\\big) + 4Y(s) = 0 \\implies (s^2 + 4)Y(s) = 2s - 6 \\implies Y(s) = \\frac{2s}{s^2+4} - 3\\cdot\\frac{2}{s^2+4}$$",
+              "explicacion": "Separamos el numerador para empatar con $\\cos(2t)$ y $\\sin(2t)$ (ajustando el factor $2$)."
+            },
+            {
+              "titulo": "Paso 2: Aplicar $\\mathcal{L}^{-1}$",
+              "expresion": "$$y(t) = 2\\cos(2t) - 3\\sin(2t)$$",
+              "explicacion": "La solución ya cumple $y(0)=2$ y $y'(0)=-6$ automáticamente."
+            }
+          ],
+          "resultado_final": "$$y(t) = 2\\cos(2t) - 3\\sin(2t)$$"
+        },
+        "trampas_examen": [
+          "Escribir $+y(0)$ o $+y'(0)$ en vez de $-sy(0) - y'(0)$ en $\\mathcal{L}\\{y''\\}$.",
+          "Olvidar ajustar la constante $k$ en el numerador al invertir $\\frac{1}{s^2 + k^2} = \\frac{1}{k}\\cdot\\frac{k}{s^2 + k^2}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Transformada de la segunda derivada",
+        "enunciado_latex": "Al aplicar la Transformada de Laplace a $y'' - 3y' + 2y = 0$ con $y(0) = 1$ e $y'(0) = 4$, ¿qué ecuación algebraica se obtiene para $Y(s)$?",
+        "opciones": [
+          "$(s^2 - 3s + 2)Y(s) = s + 1$",
+          "$(s^2 - 3s + 2)Y(s) = s + 7$",
+          "$(s^2 - 3s + 2)Y(s) = s - 1$",
+          "$(s^2 - 3s + 2)Y(s) = 4s + 1$"
+        ],
+        "respuesta_correcta": "$(s^2 - 3s + 2)Y(s) = s + 1$",
+        "explicacion": "$(s^2 Y - s(1) - 4) - 3(sY - 1) + 2Y = 0 \\implies (s^2 - 3s + 2)Y = s + 4 - 3 = s + 1$."
+      },
+      "paso2_practica": {
+        "titulo": "Inversa con completación de cuadrados",
+        "enunciado_latex": "Si $\\mathcal{L}^{-1}\\left\\{\\frac{s + 5}{s^2 + 4s + 13}\\right\\} = e^{-2t}(\\cos(3t) + k\\sin(3t))$, ¿cuál es el valor de $k$?",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "$s^2 + 4s + 13 = (s+2)^2 + 9$, y $s + 5 = (s + 2) + 3$, luego $k = 3/3 = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "PVI completo por Laplace en cuaderno",
+        "enunciado_latex": "Resuelve el PVI mediante la Transformada de Laplace y fracciones parciales:\n$$y'' - y = 2e^t, \\qquad y(0) = 0, \\quad y'(0) = 1$$",
+        "prerrequisito_evaluado": "Transformada de $y''$, despeje de $Y(s)$, fracciones parciales con polo repetido $(s-1)^2$ e inversa.",
+        "instrucciones": "Muestra que $Y(s) = \\frac{1}{s^2-1} + \\frac{2}{(s-1)^2(s+1)}$, descompón en fracciones parciales e invierte cada término."
+      }
+    },
+    {
+      "id": "edo_escalon_dirac_convolucion",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 4: Transformada de Laplace",
+      "nombre": "Escalón Unitario, Dirac y Convolución",
+      "area": "Transformada de Laplace",
+      "prerrequisito_id": "edo_laplace_inversa_pvi",
+      "xp": 125,
+      "tip_auxiliar": "Al invertir $e^{-cs}F(s)$ con el Segundo Teorema de Traslación, recuerda desplazar **ambas** partes: el escalón $u_c(t)$ y el argumento de la función $f(t - c)$, es decir, $\\mathcal{L}^{-1}\\{e^{-cs}F(s)\\} = u_c(t)f(t - c)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La función escalón unitario $u_c(t)$ activa señales a partir de $t = c$, la delta de Dirac $\\delta(t - a)$ modela impulsos instantáneos y el Teorema de Convolución permite invertir productos $F(s)G(s)$ sin fracciones parciales mediante una integral.",
+        "formulas": [
+          {
+            "nombre": "Segundo teorema de traslación y delta de Dirac",
+            "latex": "$$\\mathcal{L}\\{u_c(t)f(t - c)\\} = e^{-cs}F(s), \\qquad \\mathcal{L}\\{\\delta(t - a)\\} = e^{-as} \\;(a \\ge 0)$$"
+          },
+          {
+            "nombre": "Teorema de convolución",
+            "latex": "$$(f * g)(t) = \\int_0^t f(\\tau)g(t - \\tau)\\,d\\tau, \\qquad \\mathcal{L}\\{f * g\\} = F(s)G(s)$$"
+          }
+        ],
+        "receta": [
+          "Para transformar $u_c(t)g(t)$, reescribe $g(t)$ en términos de $(t - c)$ antes de aplicar $e^{-cs}\\mathcal{L}\\{g(t+c)\\}$.",
+          "Para invertir $e^{-cs}F(s)$, halla $f(t) = \\mathcal{L}^{-1}\\{F(s)\\}$ y escribe $u_c(t)f(t - c)$.",
+          "Para un impulso $\\delta(t - a)$, su transformada directa es simplemente $e^{-as}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve el PVI con impulso $y'' + 9y = \\delta(t - \\pi)$, $y(0) = 0$, $y'(0) = 0$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Transformar y despejar $Y(s)$",
+              "expresion": "$$(s^2 + 9)Y(s) = e^{-\\pi s} \\implies Y(s) = e^{-\\pi s}\\cdot \\frac{1}{3}\\cdot\\frac{3}{s^2 + 9}$$",
+              "explicacion": "La transformada de $\\delta(t - \\pi)$ es $e^{-\\pi s}$."
+            },
+            {
+              "titulo": "Paso 2: Invertir con el segundo teorema de traslación",
+              "expresion": "$$y(t) = \\frac{1}{3}u_\\pi(t)\\sin\\big(3(t - \\pi)\\big) = -\\frac{1}{3}u_\\pi(t)\\sin(3t)$$",
+              "explicacion": "Desplazamos $t \\to t - \\pi$ en $\\sin(3t)$ y multiplicamos por $u_\\pi(t)$."
+            }
+          ],
+          "resultado_final": "$$y(t) = \\frac{1}{3}u_\\pi(t)\\sin(3(t - \\pi))$$"
+        },
+        "trampas_examen": [
+          "Escribir $u_c(t)f(t)$ en vez de $u_c(t)f(t - c)$ al invertir $e^{-cs}F(s)$.",
+          "Invertir un producto $F(s)G(s)$ como $f(t)g(t)$ en lugar de usar la convolución $f * g$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Transformada inversa con escalón unitario",
+        "enunciado_latex": "¿Cuál es la transformada inversa de Laplace de $\\frac{e^{-4s}}{s - 2}$?",
+        "opciones": [
+          "$u_4(t) e^{2(t - 4)}$",
+          "$u_4(t) e^{2t}$",
+          "$u_2(t) e^{4(t - 2)}$",
+          "$e^{-4t} e^{2t}$"
+        ],
+        "respuesta_correcta": "$u_4(t) e^{2(t - 4)}$",
+        "explicacion": "Como $\\mathcal{L}^{-1}\\{\\frac{1}{s-2}\\} = e^{2t}$ y el factor es $e^{-4s}$, se desplaza $t \\to t - 4$ multiplicado por $u_4(t)$."
+      },
+      "paso2_practica": {
+        "titulo": "Convolución de funciones simples",
+        "enunciado_latex": "Si $f(t) = t$ y $g(t) = 1$, calcula el valor de la convolución $(f * g)(2)$ en $t = 2$.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2"
+        ],
+        "pista": "$(t * 1) = \\int_0^t \\tau \\cdot 1\\,d\\tau = \\frac{t^2}{2}$, evaluado en $t = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Función por tramos con Heaviside en cuaderno",
+        "enunciado_latex": "Expresa en términos de la función escalón unitario $u_2(t)$ la función por tramos:\n$$f(t) = \\begin{cases} 0, & 0 \\le t < 2 \\\\ t^2, & t \\ge 2 \\end{cases}$$\ny calcula su Transformada de Laplace $\\mathcal{L}\\{f(t)\\}$.",
+        "prerrequisito_evaluado": "Reescritura de $t^2$ en potencias de $(t - 2)$ y segundo teorema de traslación.",
+        "instrucciones": "Escribe $t^2 = ((t-2) + 2)^2 = (t-2)^2 + 4(t-2) + 4$ antes de aplicar $\\mathcal{L}\\{u_2(t)g(t-2)\\} = e^{-2s}G(s)$."
+      }
+    },
+    {
+      "id": "edo_sistemas_eigenvalores_reales",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 5: Sistemas de EDO y Series de Potencias",
+      "nombre": "Sistemas Lineales: Eigenvalores Reales",
+      "area": "Sistemas de EDO",
+      "prerrequisito_id": "edo_escalon_dirac_convolucion",
+      "xp": 120,
+      "tip_auxiliar": "En el plano de fase de $\\vec{x}' = A\\vec{x}$: dos eigenvalores reales negativos ($\\lambda_1, \\lambda_2 < 0$) forman un **nodo estable** (sumidero); si tienen signos opuestos ($\\lambda_1 < 0 < \\lambda_2$), forman un **punto silla** (inestable).",
+      "guia_aprendizaje": {
+        "idea_clave": "Un sistema lineal homogéneo de primer orden $\\vec{x}' = A\\vec{x}$ tiene soluciones de la forma $\\vec{x}(t) = \\vec{v}e^{\\lambda t}$, donde $\\lambda$ es un valor propio de $A$ y $\\vec{v}$ su vector propio asociado. Cuando los eigenvalores son reales y distintos, la combinación lineal de estos modos describe toda trayectoria en el plano de fase.",
+        "formulas": [
+          {
+            "nombre": "Solución general con eigenvalores reales distintos",
+            "latex": "$$\\vec{x}(t) = C_1 \\vec{v}_1 e^{\\lambda_1 t} + C_2 \\vec{v}_2 e^{\\lambda_2 t}$$"
+          }
+        ],
+        "receta": [
+          "Calcula los valores propios resolviendo $\\det(A - \\lambda I) = 0$.",
+          "Para cada $\\lambda_i$, resuelve $(A - \\lambda_i I)\\vec{v}_i = \\vec{0}$ para hallar un eigenvector no nulo.",
+          "Arma $\\vec{x}(t) = C_1\\vec{v}_1 e^{\\lambda_1 t} + C_2\\vec{v}_2 e^{\\lambda_2 t}$ y clasifica el origen según los signos de $\\lambda_1, \\lambda_2$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve el sistema $\\vec{x}' = \\begin{pmatrix} 1 & 2 \\\\ 3 & 2 \\end{pmatrix}\\vec{x}$ y clasifica el punto crítico $(0, 0)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar eigenvalores y eigenvectores",
+              "expresion": "$$(1-\\lambda)(2-\\lambda) - 6 = \\lambda^2 - 3\\lambda - 4 = 0 \\implies \\lambda_1 = 4, \\; \\lambda_2 = -1$$",
+              "explicacion": "Para $\\lambda_1 = 4$: $\\vec{v}_1 = (2, 3)^T$; para $\\lambda_2 = -1$: $\\vec{v}_2 = (1, -1)^T$."
+            },
+            {
+              "titulo": "Paso 2: Escribir la solución general y clasificar",
+              "expresion": "$$\\vec{x}(t) = C_1\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}e^{4t} + C_2\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}e^{-t}$$",
+              "explicacion": "Como $\\lambda_1 > 0$ y $\\lambda_2 < 0$ (signos opuestos), el origen es un punto silla."
+            }
+          ],
+          "resultado_final": "$$\\vec{x}(t) = C_1\\begin{pmatrix} 2 \\\\ 3 \\end{pmatrix}e^{4t} + C_2\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}e^{-t} \\quad (\\text{punto silla})$$"
+        },
+        "trampas_examen": [
+          "Invertir el orden y asignar el eigenvector de $\\lambda_1$ a $e^{\\lambda_2 t}$.",
+          "Clasificar dos eigenvalores negativos como nodo inestable (cuando $\\lambda_i < 0$, $e^{\\lambda_i t} \\to 0$ y las trayectorias entran al origen: es estable)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Estabilidad en el plano de fase",
+        "enunciado_latex": "Si la matriz $A$ de un sistema $\\vec{x}' = A\\vec{x}$ tiene valores propios $\\lambda_1 = -2$ y $\\lambda_2 = -5$, ¿qué tipo de punto de equilibrio es el origen $(0, 0)$?",
+        "opciones": [
+          "Nodo asintóticamente estable (sumidero)",
+          "Punto de silla (inestable)",
+          "Nodo inestable (fuente)",
+          "Centro estable"
+        ],
+        "respuesta_correcta": "Nodo asintóticamente estable (sumidero)",
+        "explicacion": "Ambos valores propios son reales y estrictamente negativos, por lo que toda trayectoria tiende a $(0, 0)$ cuando $t \\to \\infty$."
+      },
+      "paso2_practica": {
+        "titulo": "PVI de sistema 2x2",
+        "enunciado_latex": "Para el sistema $\\vec{x}' = \\begin{pmatrix} 2 & 0 \\\\ 0 & -3 \\end{pmatrix}\\vec{x}$ con $\\vec{x}(0) = \\begin{pmatrix} 4 \\\\ 5 \\end{pmatrix}$, calcula el valor de $x_1(\\ln 2)$.",
+        "respuesta_correcta": "16",
+        "respuestas_aceptadas": [
+          "16"
+        ],
+        "pista": "El sistema está desacoplado: $x_1(t) = 4e^{2t}$, así que $x_1(\\ln 2) = 4(e^{\\ln 2})^2 = 4(4) = 16$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Solución de sistema 2x2 con PVI en cuaderno",
+        "enunciado_latex": "Resuelve el PVI $\\vec{x}' = \\begin{pmatrix} 3 & -1 \\\\ -1 & 3 \\end{pmatrix}\\vec{x}$ con $\\vec{x}(0) = \\begin{pmatrix} 4 \\\\ 0 \\end{pmatrix}$.",
+        "prerrequisito_evaluado": "Eigenvalores, eigenvectores y sistema $2 \\times 2$ para $C_1, C_2$.",
+        "instrucciones": "Halla $\\lambda_1 = 4, \\lambda_2 = 2$ y sus vectores propios, escribe $\\vec{x}(t)$ y despeja $C_1, C_2$ usando $\\vec{x}(0)$."
+      }
+    },
+    {
+      "id": "edo_sistemas_complejos_repetidos",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 5: Sistemas de EDO y Series de Potencias",
+      "nombre": "Sistemas: Complejos y Defectuosos",
+      "area": "Sistemas de EDO",
+      "prerrequisito_id": "edo_sistemas_eigenvalores_reales",
+      "xp": 125,
+      "tip_auxiliar": "Con un eigenvalor complejo $\\lambda = \\alpha + i\\beta$ y su eigenvector $\\vec{v} = \\vec{a} + i\\vec{b}$, **una sola** pareja $(\\lambda, \\vec{v})$ genera las **dos** soluciones reales independientes al tomar la parte real y la parte imaginaria de $\\vec{v}e^{\\lambda t}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando $A$ tiene eigenvalores complejos $\\alpha \\pm i\\beta$, las trayectorias en el plano de fase giran: forman un centro si $\\alpha = 0$, espiral estable si $\\alpha < 0$ o espiral inestable si $\\alpha > 0$. Si $A$ tiene un eigenvalor repetido con un solo eigenvector, se completa la base con un vector propio generalizado $\\vec{w}$ tal que $(A - \\lambda I)\\vec{w} = \\vec{v}$.",
+        "formulas": [
+          {
+            "nombre": "Soluciones reales desde eigenvalor complejo",
+            "latex": "$$\\vec{x}_1(t) = e^{\\alpha t}(\\vec{a}\\cos\\beta t - \\vec{b}\\sin\\beta t), \\qquad \\vec{x}_2(t) = e^{\\alpha t}(\\vec{a}\\sin\\beta t + \\vec{b}\\cos\\beta t)$$"
+          },
+          {
+            "nombre": "Eigenvalor repetido defectuoso",
+            "latex": "$$(A - \\lambda I)\\vec{v} = \\vec{0}, \\quad (A - \\lambda I)\\vec{w} = \\vec{v} \\implies \\vec{x}_2(t) = (\\vec{v}t + \\vec{w})e^{\\lambda t}$$"
+          }
+        ],
+        "receta": [
+          "Para complejos, halla $\\vec{v}$ de un solo $\\lambda = \\alpha + i\\beta$, sepáralo en $\\vec{a} + i\\vec{b}$ y aplica la fórmula de Euler a $(\\vec{a} + i\\vec{b})(\\cos\\beta t + i\\sin\\beta t)$.",
+          "Para repetidos defectuosos, resuelve $(A - \\lambda I)\\vec{v} = \\vec{0}$ y luego $(A - \\lambda I)\\vec{w} = \\vec{v}$ usando el **mismo** $\\vec{v}$.",
+          "Clasifica la fase compleja según $\\alpha = \\text{Re}(\\lambda)$: $\\alpha = 0$ (centro), $\\alpha < 0$ (espiral estable), $\\alpha > 0$ (espiral inestable)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Clasifica el origen y escribe la solución general de $\\vec{x}' = \\begin{pmatrix} -1 & 2 \\\\ -2 & -1 \\end{pmatrix}\\vec{x}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar $\\lambda = \\alpha + i\\beta$ y un eigenvector complejo $\\vec{v}$",
+              "expresion": "$$(-1-\\lambda)^2 + 4 = 0 \\implies \\lambda = -1 \\pm 2i; \\qquad (A - (-1+2i)I)\\vec{v} = \\begin{pmatrix} -2i & 2 \\\\ -2 & -2i \\end{pmatrix}\\vec{v} = \\vec{0} \\implies \\vec{v} = \\begin{pmatrix} 1 \\\\ i \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix} + i\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$$",
+              "explicacion": "Aquí $\\alpha = -1 < 0$ (espiral estable), $\\beta = 2$, $\\vec{a} = (1,0)^T$ y $\\vec{b} = (0,1)^T$."
+            },
+            {
+              "titulo": "Paso 2: Extraer parte real e imaginaria de $\\vec{v}e^{(-1+2i)t}$",
+              "expresion": "$$\\vec{x}(t) = C_1 e^{-t}\\begin{pmatrix} \\cos 2t \\\\ -\\sin 2t \\end{pmatrix} + C_2 e^{-t}\\begin{pmatrix} \\sin 2t \\\\ \\cos 2t \\end{pmatrix}$$",
+              "explicacion": "Multiplicamos $(1, i)^T (\\cos 2t + i\\sin 2t)$ y separamos parte real e imaginaria."
+            }
+          ],
+          "resultado_final": "$$\\vec{x}(t) = e^{-t}\\left[C_1\\begin{pmatrix} \\cos 2t \\\\ -\\sin 2t \\end{pmatrix} + C_2\\begin{pmatrix} \\sin 2t \\\\ \\cos 2t \\end{pmatrix}\\right] \\quad (\\text{espiral estable})$$"
+        },
+        "trampas_examen": [
+          "Olvidar el término $\\vec{w}$ al escribir $\\vec{x}_2(t) = t\\vec{v}e^{\\lambda t}$ para un eigenvalor defectuoso (en sistemas, multiplicar por $t$ sin $+\\,\\vec{w}$ no es solución).",
+          "Confundir $\\alpha = 0$ con una espiral: cuando $\\alpha = 0$, no hay decaimiento ni crecimiento, formando órbitas cerradas (centro)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación de fase con eigenvalores complejos",
+        "enunciado_latex": "Si un sistema $\\vec{x}' = A\\vec{x}$ tiene valores propios $\\lambda = 3 \\pm 4i$, ¿cómo es el plano de fase en torno al origen?",
+        "opciones": [
+          "Espiral inestable (las trayectorias giran alejándose del origen)",
+          "Espiral asintóticamente estable",
+          "Centro (órbitas elípticas cerradas)",
+          "Punto de silla"
+        ],
+        "respuesta_correcta": "Espiral inestable (las trayectorias giran alejándose del origen)",
+        "explicacion": "La parte imaginaria $\\beta = 4 \\neq 0$ produce giro, y la parte real $\\alpha = 3 > 0$ hace crecer el factor $e^{3t} \\to \\infty$."
+      },
+      "paso2_practica": {
+        "titulo": "Vector propio generalizado",
+        "enunciado_latex": "La matriz $A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 2 \\end{pmatrix}$ tiene valor propio repetido $\\lambda = 2$ y vector propio $\\vec{v} = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$. Si $\\vec{w} = \\begin{pmatrix} 0 \\\\ w_2 \\end{pmatrix}$ satisface $(A - 2I)\\vec{w} = \\vec{v}$, ¿cuánto vale $w_2$?",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "$A - 2I = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, así que $\\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}\\begin{pmatrix} 0 \\\\ w_2 \\end{pmatrix} = \\begin{pmatrix} w_2 \\\\ 0 \\end{pmatrix} = \\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Sistema con eigenvalor repetido defectuoso en cuaderno",
+        "enunciado_latex": "Resuelve el sistema defectuoso $\\vec{x}' = \\begin{pmatrix} 3 & -1 \\\\ 1 & 1 \\end{pmatrix}\\vec{x}$ hallando $\\lambda$, $\\vec{v}$ y el vector propio generalizado $\\vec{w}$.",
+        "prerrequisito_evaluado": "Cálculo de raíz repetida, eigenvector $\\vec{v}$, sistema $(A-\\lambda I)\\vec{w} = \\vec{v}$ y forma $(\\vec{v}t + \\vec{w})e^{\\lambda t}$.",
+        "instrucciones": "Demuestra que $\\lambda = 2$ es doble, halla $\\vec{v} = (1, 1)^T$, resuelve $(A - 2I)\\vec{w} = \\vec{v}$ (eligiendo $w_2 = 0$) y arma $\\vec{x}(t)$."
+      }
+    },
+    {
+      "id": "edo_series_potencias_intro",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Ecuaciones Diferenciales",
+      "unidad": "Unidad 5: Sistemas de EDO y Series de Potencias",
+      "nombre": "Soluciones en Series y Puntos Singulares",
+      "area": "Series en EDO",
+      "prerrequisito_id": "edo_sistemas_complejos_repetidos",
+      "xp": 130,
+      "tip_auxiliar": "Al sustituir $y = \\sum c_n x^n$ en la EDO, ajusta los índices de todas las sumatorias para que tengan **la misma potencia** $x^k$ y el **mismo índice inicial** antes de igualar coeficientes a cero.",
+      "guia_aprendizaje": {
+        "idea_clave": "Muchas EDO con coeficientes variables (como Airy o Legendre) no tienen solución elemental. Alrededor de un punto ordinario $x_0$, proponemos $y = \\sum_{n=0}^\\infty c_n(x - x_0)^n$ y hallamos una relación de recurrencia para los coeficientes $c_n$. Si $x_0$ es singular regular, se aplica el método de Frobenius.",
+        "formulas": [
+          {
+            "nombre": "Puntos ordinarios vs. singulares en y'' + P(x)y' + Q(x)y = 0",
+            "latex": "$$x_0 \\text{ ordinario} \\iff P(x), Q(x) \\text{ analíticas en } x_0; \\qquad x_0 \\text{ singular regular} \\iff (x-x_0)P(x) \\text{ y } (x-x_0)^2 Q(x) \\text{ analíticas en } x_0$$"
+          },
+          {
+            "nombre": "Derivación de serie de potencias",
+            "latex": "$$y' = \\sum_{n=1}^{\\infty} n c_n x^{n-1}, \\qquad y'' = \\sum_{n=2}^{\\infty} n(n-1)c_n x^{n-2}$$"
+          }
+        ],
+        "receta": [
+          "Lleva la EDO a la forma $y'' + P(x)y' + Q(x)y = 0$ para clasificar $x_0$ (ordinario vs. singular regular/irregular).",
+          "Sustituye $y, y', y''$ en la EDO y desplaza los índices de cada sumatoria para unificarlas bajo $x^k$.",
+          "Iguala el coeficiente total de $x^k$ a $0$ para obtener la relación de recurrencia y expresar todos los $c_n$ en función de $c_0$ y $c_1$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la relación de recurrencia alrededor de $x_0 = 0$ para la ecuación de Airy $y'' - xy = 0$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Sustituir $y = \\sum c_n x^n$ y $y''$ y alinear potencias a $x^k$",
+              "expresion": "$$\\sum_{n=2}^{\\infty} n(n-1)c_n x^{n-2} - \\sum_{n=0}^{\\infty} c_n x^{n+1} = 0 \\implies 2c_2 + \\sum_{k=1}^{\\infty} \\big[(k+2)(k+1)c_{k+2} - c_{k-1}\\big]x^k = 0$$",
+              "explicacion": "Separamos el término constante ($k=0$: $2c_2 x^0$) para que ambas series comiencen en $k = 1$."
+            },
+            {
+              "titulo": "Paso 2: Igualar coeficientes a $0$",
+              "expresion": "$$c_2 = 0, \\qquad c_{k+2} = \\frac{c_{k-1}}{(k+2)(k+1)} \\quad (k \\ge 1)$$",
+              "explicacion": "La recurrencia salta de $3$ en $3$: $c_2 = c_5 = c_8 = \\dots = 0$, mientras $c_3, c_6$ dependen de $c_0$ y $c_4, c_7$ de $c_1$."
+            }
+          ],
+          "resultado_final": "$$c_2 = 0, \\qquad c_{k+2} = \\frac{c_{k-1}}{(k+2)(k+1)} \\;(k \\ge 1)$$"
+        },
+        "trampas_examen": [
+          "Olvidar dividir por el coeficiente líder $a_2(x)$ antes de clasificar si $x_0$ es singular regular.",
+          "Sumar dos series con potencias distintas ($x^{n-2}$ y $x^n$) sin hacer el cambio de índice $k = n - 2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación de puntos singulares",
+        "enunciado_latex": "Para la ecuación $x^2(x - 1)y'' + 3x y' + 2y = 0$, ¿cómo se clasifica el punto $x_0 = 0$?",
+        "opciones": [
+          "Punto singular regular",
+          "Punto ordinario",
+          "Punto singular irregular",
+          "No pertenece al dominio de la ecuación"
+        ],
+        "respuesta_correcta": "Punto singular regular",
+        "explicacion": "$P(x) = \\frac{3}{x(x-1)}$ y $Q(x) = \\frac{2}{x^2(x-1)}$; ambos fallan en $x = 0$, pero $xP(x) = \\frac{3}{x-1}$ y $x^2Q(x) = \\frac{2}{x-1}$ son analíticas en $x = 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Coeficiente por relación de recurrencia",
+        "enunciado_latex": "Al resolver $y' - 2xy = 0$ con $y = \\sum_{n=0}^{\\infty} c_n x^n$ y $c_0 = 3$, ¿cuál es el valor del coeficiente $c_4$ (en fracción irreducible)?",
+        "respuesta_correcta": "3/2",
+        "respuestas_aceptadas": [
+          "3/2",
+          "1.5"
+        ],
+        "pista": "De $\\sum_{n=1}^\\infty n c_n x^{n-1} = \\sum_{n=0}^\\infty 2c_n x^{n+1}$ resulta $c_1 = 0$ y $(k+1)c_{k+1} = 2c_{k-1}$. Así $c_2 = c_0 = 3$ y $c_4 = \\frac{2}{4}c_2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Relación de recurrencia alrededor de x = 0 en cuaderno",
+        "enunciado_latex": "Encuentra la relación de recurrencia y los primeros $4$ términos no nulos (en función de $c_0$ y $c_1$) de la solución en series de potencias centrada en $x_0 = 0$ para:\n$$y'' + xy' + y = 0$$",
+        "prerrequisito_evaluado": "Desplazamiento de índices en series de potencias y agrupación bajo $x^k$.",
+        "instrucciones": "Sustituye $y, y', y''$, unifica todas las sumatorias en $x^k$ desde $k = 0$ y despeja $c_{k+2}$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_edo_1",
+      "skill_id": "edo_clasificacion_soluciones",
+      "nivel_nodo": 1,
+      "area": "EDO Primer Orden",
+      "tema": "Orden y Linealidad",
+      "enunciado_latex": "¿Cuál de las siguientes ecuaciones diferenciales es **lineal de primer orden**?",
+      "opciones": [
+        "$(\\cos x)y' + x^2 y = e^x$",
+        "$y' + y^2 = x$",
+        "$y\\,y' + x = 0$",
+        "$y'' + xy = 0$"
+      ],
+      "respuesta_correcta": "$(\\cos x)y' + x^2 y = e^x$",
+      "explicacion_breve": "Es de orden $1$ y tanto $y'$ como $y$ aparecen de forma lineal con coeficientes dependientes solo de $x$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_edo_2",
+      "skill_id": "edo_variables_separables",
+      "nivel_nodo": 2,
+      "area": "EDO Primer Orden",
+      "tema": "EDO Separable con PVI",
+      "enunciado_latex": "Si $y(x)$ es la solución del PVI $\\frac{dy}{dx} = \\frac{2x}{y}$ con $y(0) = -3$, ¿cuánto vale $y(2)$?",
+      "opciones": [
+        "$-\\sqrt{17}$",
+        "$\\sqrt{17}$",
+        "$-\\sqrt{13}$",
+        "$-17$"
+      ],
+      "respuesta_correcta": "$-\\sqrt{17}$",
+      "explicacion_breve": "$\\frac{y^2}{2} = x^2 + C \\implies y^2 = 2x^2 + 9$ (por $y(0)=-3$). Como $y(0) < 0$, $y(2) = -\\sqrt{2(4) + 9} = -\\sqrt{17}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_edo_3",
+      "skill_id": "edo_lineales_factor_integrante",
+      "nivel_nodo": 3,
+      "area": "EDO Primer Orden",
+      "tema": "Error en Factor Integrante",
+      "enunciado_latex": "Para resolver $x^2 y' + 3xy = 1$ ($x > 0$), un estudiante procede así:\nPaso 1: Identifica $P(x) = 3x$.\nPaso 2: Calcula $\\mu(x) = e^{\\int 3x\\,dx} = e^{3x^2/2}$.\nPaso 3: Multiplica la ecuación por $\\mu(x)$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: no dividió entre $x^2$ para llevarla a forma estándar ($P(x) = \\frac{3}{x}$ y $\\mu(x) = x^3$)",
+        "En el Paso 2: la integral de $3x$ es $3x^2$",
+        "En el Paso 2: debe incluir $+C$ en el exponente de $\\mu(x)$",
+        "No hay ningún error en el procedimiento"
+      ],
+      "respuesta_correcta": "En el Paso 1: no dividió entre $x^2$ para llevarla a forma estándar ($P(x) = \\frac{3}{x}$ y $\\mu(x) = x^3$)",
+      "explicacion_breve": "La forma estándar exige coeficiente $1$ en $y'$: $y' + \\frac{3}{x}y = \\frac{1}{x^2}$, dando $\\mu(x) = e^{3\\ln x} = x^3$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_edo_4",
+      "skill_id": "edo_variables_separables",
+      "nivel_nodo": 2,
+      "area": "EDO Primer Orden",
+      "tema": "Soluciones de Equilibrio",
+      "enunciado_latex": "¿Cuántas **soluciones constantes** (de equilibrio) tiene la ecuación autónoma $\\frac{dy}{dt} = y(y^2 - 4)$?",
+      "opciones": [
+        "$3$ soluciones: $y = -2, 0, 2$",
+        "$2$ soluciones: $y = -2, 2$",
+        "$1$ solución: $y = 0$",
+        "Ninguna solución constante"
+      ],
+      "respuesta_correcta": "$3$ soluciones: $y = -2, 0, 2$",
+      "explicacion_breve": "Las soluciones constantes anulan $\\frac{dy}{dt} = 0$, es decir, $y(y-2)(y+2) = 0$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_edo_5",
+      "skill_id": "edo_exactas_factor_integrante",
+      "nivel_nodo": 4,
+      "area": "EDO Primer Orden",
+      "tema": "Solución de EDO Exacta",
+      "enunciado_latex": "¿Cuál es la solución general de la EDO exacta $(2x + y)\\,dx + (x - 6y^2)\\,dy = 0$?",
+      "opciones": [
+        "$x^2 + xy - 2y^3 = C$",
+        "$x^2 + xy - 6y^3 = C$",
+        "$2 + y - 12y = C$",
+        "$x^2 - xy + 2y^3 = C$"
+      ],
+      "respuesta_correcta": "$x^2 + xy - 2y^3 = C$",
+      "explicacion_breve": "$M_y = 1 = N_x$; integrando $M$ respecto a $x$ da $x^2 + xy + g(y)$, y $g'(y) = -6y^2 \\implies g(y) = -2y^3$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_edo_6",
+      "skill_id": "edo_homogeneas_bernoulli",
+      "nivel_nodo": 5,
+      "area": "EDO Primer Orden",
+      "tema": "Ecuación de Bernoulli",
+      "enunciado_latex": "Al aplicar $v = y^{1-n}$ a la ecuación de Bernoulli $y' + P(x)y = Q(x)y^{-2}$, ¿qué ecuación lineal en $v$ se obtiene?",
+      "opciones": [
+        "$v' + 3P(x)v = 3Q(x)$",
+        "$v' + P(x)v = Q(x)$",
+        "$v' - 2P(x)v = -2Q(x)$",
+        "$v' + 3P(x)v = Q(x)$"
+      ],
+      "respuesta_correcta": "$v' + 3P(x)v = 3Q(x)$",
+      "explicacion_breve": "Con $n = -2$, $v = y^3$ y $v' = 3y^2 y'$; multiplicando la EDO por $3y^2$ resulta $v' + 3P(x)v = 3Q(x)$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_edo_7",
+      "skill_id": "edo_modelado_primer_orden",
+      "nivel_nodo": 6,
+      "area": "Modelado con EDO",
+      "tema": "Trayectorias Ortogonales",
+      "enunciado_latex": "¿Cuál es la familia de trayectorias ortogonales a la familia de rectas $y = C x$ ($x \\neq 0$)?",
+      "opciones": [
+        "$x^2 + y^2 = K$ (circunferencias concéntricas)",
+        "$y = K x^{-1}$ (hipérbolas)",
+        "$x^2 - y^2 = K$",
+        "$y = x + K$"
+      ],
+      "respuesta_correcta": "$x^2 + y^2 = K$ (circunferencias concéntricas)",
+      "explicacion_breve": "Para $y = Cx$, $y' = C = y/x$; la pendiente ortogonal es $y' = -x/y$, cuya integral es $x^2 + y^2 = K$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_edo_8",
+      "skill_id": "edo_exactas_factor_integrante",
+      "nivel_nodo": 4,
+      "area": "EDO Primer Orden",
+      "tema": "Error al Verificar Exactitud",
+      "enunciado_latex": "Dada $(x^2 + y)\\,dx + (x + y^2)\\,dy = 0$, un estudiante escribe:\nPaso 1: Identifica $M = x^2 + y$ y $N = x + y^2$.\nPaso 2: Calcula $M_x = 2x$ y $N_y = 2y$.\nPaso 3: Como $M_x \\neq N_y$, concluye que la ecuación **no es exacta**.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: debía verificar $M_y = N_x$ ($1 = 1$), por lo que la ecuación sí es exacta",
+        "En el Paso 1: $N$ es $x^2 + y$ y $M$ es $x + y^2$",
+        "En el Paso 3: aunque $M_x \\neq N_y$, es separable",
+        "No hay ningún error; no es exacta"
+      ],
+      "respuesta_correcta": "En el Paso 2: debía verificar $M_y = N_x$ ($1 = 1$), por lo que la ecuación sí es exacta",
+      "explicacion_breve": "La condición de exactitud compara las derivadas parciales cruzadas $M_y = 1$ y $N_x = 1$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_edo_9",
+      "skill_id": "edo_segundo_orden_homogeneas",
+      "nivel_nodo": 7,
+      "area": "EDO Orden Superior",
+      "tema": "Raíces Complejas Conjugadas",
+      "enunciado_latex": "¿Cuál es la solución general de $y'' + 2y' + 5y = 0$?",
+      "opciones": [
+        "$y = e^{-x}(C_1\\cos 2x + C_2\\sin 2x)$",
+        "$y = e^{x}(C_1\\cos 2x + C_2\\sin 2x)$",
+        "$y = e^{-2x}(C_1\\cos x + C_2\\sin x)$",
+        "$y = C_1 e^{-x} + C_2 x e^{-x}$"
+      ],
+      "respuesta_correcta": "$y = e^{-x}(C_1\\cos 2x + C_2\\sin 2x)$",
+      "explicacion_breve": "Las raíces de $r^2 + 2r + 5 = 0$ son $r = -1 \\pm 2i$ ($\\alpha = -1, \\beta = 2$).",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_edo_10",
+      "skill_id": "edo_coeficientes_indeterminados",
+      "nivel_nodo": 8,
+      "area": "EDO Orden Superior",
+      "tema": "Error en Coeficientes Indeterminados",
+      "enunciado_latex": "Para resolver $y'' - y = 3e^{x}$, un estudiante plantea:\nPaso 1: Halla $y_h = C_1 e^x + C_2 e^{-x}$.\nPaso 2: Propone $y_p = A e^x$.\nPaso 3: Sustituye $y_p$ en la EDO obteniendo $0 = 3e^x$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: como $e^x$ ya forma parte de $y_h$, debía multiplicar la propuesta por $x$ ($y_p = Axe^x$)",
+        "En el Paso 1: la raíz $r = 1$ es compleja",
+        "En el Paso 3: $y_p'' - y_p$ vale $2Ae^x$",
+        "No hay ningún error; la ecuación no tiene solución"
+      ],
+      "respuesta_correcta": "En el Paso 2: como $e^x$ ya forma parte de $y_h$, debía multiplicar la propuesta por $x$ ($y_p = Axe^x$)",
+      "explicacion_breve": "Toda propuesta que coincide con un término de $y_h$ se anula al sustituirse en el operador homogéneo; debe multiplicarse por $x$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_edo_11",
+      "skill_id": "edo_variacion_parametros_cauchy",
+      "nivel_nodo": 9,
+      "area": "EDO Orden Superior",
+      "tema": "Solución de Cauchy-Euler",
+      "enunciado_latex": "¿Cuál es la solución general de $x^2 y'' - 2x y' + 2y = 0$ para $x > 0$?",
+      "opciones": [
+        "$y = C_1 x + C_2 x^2$",
+        "$y = C_1 e^x + C_2 e^{2x}$",
+        "$y = C_1 x + C_2 x\\ln x$",
+        "$y = C_1 x^{-1} + C_2 x^{-2}$"
+      ],
+      "respuesta_correcta": "$y = C_1 x + C_2 x^2$",
+      "explicacion_breve": "$r(r-1) - 2r + 2 = r^2 - 3r + 2 = (r-1)(r-2) = 0$, dando $r = 1, 2$ y $y = C_1 x^1 + C_2 x^2$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_edo_12",
+      "skill_id": "edo_variacion_parametros_cauchy",
+      "nivel_nodo": 9,
+      "area": "EDO Orden Superior",
+      "tema": "Error en Cauchy-Euler",
+      "enunciado_latex": "Para resolver $x^2 y'' + 3x y' + y = 0$ ($x > 0$), un estudiante escribe:\nPaso 1: Prueba $y = x^r$.\nPaso 2: Plantea la ecuación auxiliar $r^2 + 3r + 1 = 0$.\nPaso 3: Resuelve con la fórmula cuadrática.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: olvidó el término $-r$ de $r(r - 1)$; la ecuación correcta es $r^2 + 2r + 1 = 0$ (raíz doble $r = -1$)",
+        "En el Paso 1: debía probar $y = e^{rx}$",
+        "En el Paso 3: $r^2 + 3r + 1 = 0$ no tiene raíces reales",
+        "No hay ningún error en el procedimiento"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó el término $-r$ de $r(r - 1)$; la ecuación correcta es $r^2 + 2r + 1 = 0$ (raíz doble $r = -1$)",
+      "explicacion_breve": "Como $(x^r)'' = r(r-1)x^{r-2}$, la ecuación auxiliar es $r(r-1) + 3r + 1 = r^2 + 2r + 1 = 0$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_edo_13",
+      "skill_id": "edo_laplace_definicion_propiedades",
+      "nivel_nodo": 10,
+      "area": "Transformada de Laplace",
+      "tema": "Transformada con Traslación",
+      "enunciado_latex": "¿Cuál es la Transformada de Laplace de $f(t) = e^{4t}\\cos(3t)$?",
+      "opciones": [
+        "$\\frac{s - 4}{(s - 4)^2 + 9}$",
+        "$\\frac{s}{(s - 4)^2 + 9}$",
+        "$\\frac{3}{(s - 4)^2 + 9}$",
+        "$\\frac{s + 4}{(s + 4)^2 + 9}$"
+      ],
+      "respuesta_correcta": "$\\frac{s - 4}{(s - 4)^2 + 9}$",
+      "explicacion_breve": "Sustituyendo $s \\to s - 4$ en $\\mathcal{L}\\{\\cos(3t)\\} = \\frac{s}{s^2 + 9}$ se obtiene $\\frac{s - 4}{(s - 4)^2 + 9}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_edo_14",
+      "skill_id": "edo_laplace_inversa_pvi",
+      "nivel_nodo": 11,
+      "area": "Transformada de Laplace",
+      "tema": "PVI por Transformada de Laplace",
+      "enunciado_latex": "Al aplicar la Transformada de Laplace a $y'' + 9y = 0$ con $y(0) = 0$ e $y'(0) = 6$, ¿qué solución $y(t)$ se obtiene?",
+      "opciones": [
+        "$y(t) = 2\\sin(3t)$",
+        "$y(t) = 6\\sin(3t)$",
+        "$y(t) = 2\\cos(3t)$",
+        "$y(t) = 18\\sin(3t)$"
+      ],
+      "respuesta_correcta": "$y(t) = 2\\sin(3t)$",
+      "explicacion_breve": "$(s^2 + 9)Y(s) = 6 \\implies Y(s) = 2\\cdot\\frac{3}{s^2 + 9} \\implies y(t) = 2\\sin(3t)$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_edo_15",
+      "skill_id": "edo_escalon_dirac_convolucion",
+      "nivel_nodo": 12,
+      "area": "Transformada de Laplace",
+      "tema": "Error en Segundo Teorema de Traslación",
+      "enunciado_latex": "Para calcular $\\mathcal{L}^{-1}\\left\\{\\frac{e^{-3s}}{s^2 + 1}\\right\\}$, un estudiante escribe:\nPaso 1: Identifica $c = 3$ y $F(s) = \\frac{1}{s^2 + 1}$.\nPaso 2: Calcula $f(t) = \\mathcal{L}^{-1}\\{F(s)\\} = \\sin t$.\nPaso 3: Concluye que la inversa es $u_3(t)\\sin t$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3: olvidó desplazar el argumento de $f$ a $(t - 3)$; debe ser $u_3(t)\\sin(t - 3)$",
+        "En el Paso 1: el escalón corresponde a $c = -3$",
+        "En el Paso 2: la inversa de $\\frac{1}{s^2+1}$ es $\\cos t$",
+        "No hay ningún error; la respuesta es $u_3(t)\\sin t$"
+      ],
+      "respuesta_correcta": "En el Paso 3: olvidó desplazar el argumento de $f$ a $(t - 3)$; debe ser $u_3(t)\\sin(t - 3)$",
+      "explicacion_breve": "El Segundo Teorema de Traslación establece $\\mathcal{L}^{-1}\\{e^{-cs}F(s)\\} = u_c(t)f(t - c)$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_edo_16",
+      "skill_id": "edo_escalon_dirac_convolucion",
+      "nivel_nodo": 12,
+      "area": "Transformada de Laplace",
+      "tema": "Impulso Delta de Dirac",
+      "enunciado_latex": "¿Cuál es la Transformada de Laplace de $f(t) = 5\\delta(t - 2) + 3$?",
+      "opciones": [
+        "$5e^{-2s} + \\frac{3}{s}$",
+        "$\\frac{5e^{-2s}}{s} + \\frac{3}{s}$",
+        "$5e^{2s} + \\frac{3}{s}$",
+        "$\\frac{5}{s - 2} + \\frac{3}{s}$"
+      ],
+      "respuesta_correcta": "$5e^{-2s} + \\frac{3}{s}$",
+      "explicacion_breve": "$\\mathcal{L}\\{\\delta(t - a)\\} = e^{-as}$ (para $a \\ge 0$) y $\\mathcal{L}\\{3\\} = 3/s$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_edo_17",
+      "skill_id": "edo_sistemas_eigenvalores_reales",
+      "nivel_nodo": 13,
+      "area": "Sistemas de EDO",
+      "tema": "Plano de Fase con Eigenvalores Reales",
+      "enunciado_latex": "Dado $\\vec{x}' = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}\\vec{x}$, ¿cuáles son los valores propios de $A$ y el tipo de punto crítico en el origen?",
+      "opciones": [
+        "$\\lambda_1 = 3, \\lambda_2 = 1$; nodo inestable (fuente)",
+        "$\\lambda_1 = 3, \\lambda_2 = -1$; punto de silla",
+        "$\\lambda_1 = -3, \\lambda_2 = -1$; nodo estable",
+        "$\\lambda = 2 \\pm i$; espiral inestable"
+      ],
+      "respuesta_correcta": "$\\lambda_1 = 3, \\lambda_2 = 1$; nodo inestable (fuente)",
+      "explicacion_breve": "$(2-\\lambda)^2 - 1 = \\lambda^2 - 4\\lambda + 3 = (\\lambda-3)(\\lambda-1) = 0$; ambos positivos implican nodo inestable.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_edo_18",
+      "skill_id": "edo_sistemas_complejos_repetidos",
+      "nivel_nodo": 14,
+      "area": "Sistemas de EDO",
+      "tema": "Centros y Espirales en el Plano de Fase",
+      "enunciado_latex": "¿Para qué valor del parámetro $a$ el sistema $\\vec{x}' = \\begin{pmatrix} a & -2 \\\\ 2 & a \\end{pmatrix}\\vec{x}$ presenta un **centro** (órbitas cerradas alrededor del origen)?",
+      "opciones": [
+        "$a = 0$",
+        "$a = -2$",
+        "$a = 2$",
+        "$a = 4$"
+      ],
+      "respuesta_correcta": "$a = 0$",
+      "explicacion_breve": "Los eigenvalores son $\\lambda = a \\pm 2i$; para tener un centro se requiere parte real nula ($a = 0$).",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_edo_19",
+      "skill_id": "edo_series_potencias_intro",
+      "nivel_nodo": 15,
+      "area": "Series en EDO",
+      "tema": "Clasificación de Puntos Singulares",
+      "enunciado_latex": "En la ecuación $(x - 2)^2 y'' + 3(x - 2)y' + y = 0$, ¿cómo se clasifica el punto $x_0 = 2$?",
+      "opciones": [
+        "Punto singular regular",
+        "Punto ordinario",
+        "Punto singular irregular",
+        "Punto de inflexión"
+      ],
+      "respuesta_correcta": "Punto singular regular",
+      "explicacion_breve": "Es una ecuación de Cauchy-Euler centrada en $2$: $(x-2)P(x) = 3$ y $(x-2)^2 Q(x) = 1$ son analíticas en $x = 2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_edo_20",
+      "skill_id": "edo_series_potencias_intro",
+      "nivel_nodo": 15,
+      "area": "Series en EDO",
+      "tema": "Relación de Recurrencia en Series",
+      "enunciado_latex": "Al sustituir $y = \\sum_{n=0}^{\\infty} c_n x^n$ en la ecuación $y'' + y = 0$, ¿qué relación de recurrencia se obtiene para $k \\ge 0$?",
+      "opciones": [
+        "$c_{k+2} = -\\frac{c_k}{(k + 2)(k + 1)}$",
+        "$c_{k+2} = \\frac{c_k}{(k + 2)(k + 1)}$",
+        "$c_{k+2} = -\\frac{c_k}{k + 2}$",
+        "$c_{k+1} = -\\frac{c_k}{k + 1}$"
+      ],
+      "respuesta_correcta": "$c_{k+2} = -\\frac{c_k}{(k + 2)(k + 1)}$",
+      "explicacion_breve": "$\\sum_{k=0}^\\infty (k+2)(k+1)c_{k+2}x^k + \\sum_{k=0}^\\infty c_k x^k = 0 \\implies c_{k+2} = -\\frac{c_k}{(k+2)(k+1)}$.",
+      "tiempo_segundos": 55
+    }
+  ]
+}
