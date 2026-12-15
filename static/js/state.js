@@ -1621,6 +1621,38 @@ export function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+const RICH_MATH_BLOCK_RE =
+  /(\$\$[\s\S]+?\$\$|\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$(?:\\\$|[^$\n])+?\$)/g;
+
+/**
+ * Formatea texto enriquecido (Markdown ligero + saltos de línea) de forma segura (XSS-safe)
+ * protegiendo los bloques matemáticos de KaTeX antes de aplicar transformaciones.
+ */
+export function formatRichMathHtml(rawText) {
+  const escaped = escapeHtml(rawText ?? "");
+  const mathTokens = [];
+
+  const protectedText = escaped.replace(RICH_MATH_BLOCK_RE, (match) => {
+    const idx = mathTokens.length;
+    mathTokens.push(match);
+    return `@@MATHBLOCK_${idx}@@`;
+  });
+
+  const formatted = protectedText
+    .replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`\n]+?)`/g, "<code>$1</code>")
+    .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
+    .replace(/\r?\n/g, "<br>");
+
+  return formatted.replace(/@@MATHBLOCK_(\d+)@@/g, (_m, idx) => mathTokens[Number(idx)] ?? "");
+}
+
+export function renderRichMath(container, rawText) {
+  if (!container) return;
+  container.innerHTML = formatRichMathHtml(rawText);
+  renderMath(container);
+}
+
 export function showBootstrapModal(modalEl) {
   if (!modalEl || !window.bootstrap?.Modal) return;
   window.bootstrap.Modal.getOrCreateInstance(modalEl).show();

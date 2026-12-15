@@ -1342,7 +1342,7 @@
       "tema": "Jerarquía y Signos de Agrupación",
       "area": "Sentido Numérico",
       "tiempo_segundos": 60,
-      "enunciado_latex": "Un estudiante resolvió $10 - 2 \\cdot (3 + 1)$ así:<br>Paso 1: $10 - 2 \\cdot (4)$<br>Paso 2: $8 \\cdot (4)$<br>Paso 3: $32$<br>¿En qué paso cometió el error?",
+      "enunciado_latex": "Un estudiante resolvió $10 - 2 \\cdot (3 + 1)$ así:\nPaso 1: $10 - 2 \\cdot (4)$\nPaso 2: $8 \\cdot (4)$\nPaso 3: $32$\n¿En qué paso cometió el error?",
       "opciones": [
         "En el Paso 2, porque restó $10 - 2$ antes de multiplicar $2 \\cdot 4$",
         "En el Paso 1, porque $(3 + 1)$ debía sumarse al final",
@@ -1381,7 +1381,7 @@
         "$162$",
         "$154$",
         "$135$",
-        "$144$ no, solo $126$"
+        "$150$"
       ],
       "respuesta_correcta": "$162$",
       "explicacion_breve": "$162$ es par (divisible por $2$) y $1+6+2=9$ (divisible por $3$ y por $9$), luego cumple por $6$ y por $9$."
@@ -1461,7 +1461,7 @@
       "tema": "Suma y Resta de Fracciones",
       "area": "Fracciones",
       "tiempo_segundos": 60,
-      "enunciado_latex": "Observa este procedimiento para calcular $\\frac{3}{4} + \\frac{1}{6}$:<br>Paso 1: $\\frac{3+1}{4+6}$<br>Paso 2: $\\frac{4}{10}$<br>Paso 3: $\\frac{2}{5}$<br>¿En qué paso se cometió el error?",
+      "enunciado_latex": "Observa este procedimiento para calcular $\\frac{3}{4} + \\frac{1}{6}$:\nPaso 1: $\\frac{3+1}{4+6}$\nPaso 2: $\\frac{4}{10}$\nPaso 3: $\\frac{2}{5}$\n¿En qué paso se cometió el error?",
       "opciones": [
         "En el Paso 1, porque se sumaron numeradores y denominadores directamente sin usar MCM",
         "En el Paso 2, porque $4 + 6 = 24$",
@@ -1546,7 +1546,7 @@
       "tema": "Leyes de Exponentes y Signos",
       "area": "Potencias y Raíces",
       "tiempo_segundos": 60,
-      "enunciado_latex": "Un estudiante evaluó $-3^2 + 2^{-1}$ así:<br>Paso 1: $9 + 2^{-1}$<br>Paso 2: $9 + \\frac{1}{2}$<br>Paso 3: $\\frac{19}{2}$<br>¿En qué paso cometió el error?",
+      "enunciado_latex": "Un estudiante evaluó $-3^2 + 2^{-1}$ así:\nPaso 1: $9 + 2^{-1}$\nPaso 2: $9 + \\frac{1}{2}$\nPaso 3: $\\frac{19}{2}$\n¿En qué paso cometió el error?",
       "opciones": [
         "En el Paso 1, porque $-3^2 = -9$ (el signo menos queda fuera de la potencia)",
         "En el Paso 2, porque $2^{-1}$ equivale a $-2$",
@@ -1597,7 +1597,7 @@
       "tema": "Propiedades de Radicales",
       "area": "Potencias y Raíces",
       "tiempo_segundos": 60,
-      "enunciado_latex": "Observa este cálculo para $\\sqrt{9 + 16} - 2^3$:<br>Paso 1: $\\sqrt{9} + \\sqrt{16} - 2^3$<br>Paso 2: $3 + 4 - 8$<br>Paso 3: $-1$<br>¿En qué paso se cometió el error?",
+      "enunciado_latex": "Observa este cálculo para $\\sqrt{9 + 16} - 2^3$:\nPaso 1: $\\sqrt{9} + \\sqrt{16} - 2^3$\nPaso 2: $3 + 4 - 8$\nPaso 3: $-1$\n¿En qué paso se cometió el error?",
       "opciones": [
         "En el Paso 1, porque la raíz cuadrada no se distribuye sobre una suma",
         "En el Paso 2, porque $2^3 = 6$",

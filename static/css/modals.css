@@ -306,6 +306,30 @@
   border-bottom: 1px solid var(--border-soft);
 }
 
+.ai-result-header .badge,
+#ai-result-prereq-badge,
+#ai-result-type-badge {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: left;
+  line-height: 1.35;
+  padding: 0.4rem 0.75rem;
+}
+
+#btn-reinforce-prereq {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  text-align: left;
+  line-height: 1.35;
+}
+
 .ai-result-card.result-approved .ai-result-header {
   background-color: var(--duo-green-soft);
 }
@@ -357,6 +381,20 @@
   font-size: 0.94rem;
   line-height: 1.5;
   color: var(--text-strong);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ai-row-value .katex,
+.learn-card .katex,
+.step3-formulas-drawer .katex {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: inline-block;
+  vertical-align: middle;
 }
 
 .ai-baul-note {
