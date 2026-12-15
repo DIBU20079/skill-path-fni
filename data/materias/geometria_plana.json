@@ -1,0 +1,1642 @@
+{
+  "id": "geometria_plana",
+  "nombre": "Geometría Plana, 3D y Medida",
+  "codigo": "NIV-0 · GEOP",
+  "nivel": 0,
+  "etapa": "pre_u",
+  "area": "matematicas",
+  "icono": "bi-bounding-box-circles",
+  "color": "green",
+  "descripcion": "Domina sistemas de unidades y conversiones, ángulos, paralelas, triángulos, Pitágoras, semejanza, polígonos, áreas planas, círculo y sólidos 3D.",
+  "unidades": [
+    {
+      "id": "geop_u1",
+      "titulo": "Unidad 1: Sistemas de Unidades y Ángulos",
+      "descripcion": "Sistema Internacional, conversiones lineales, cuadráticas y cúbicas, y relaciones fundamentales entre ángulos.",
+      "bases_requeridas": [
+        {
+          "id": "arit_potencias_leyes",
+          "nombre": "Potenciación Entera y Leyes de Exponentes"
+        },
+        {
+          "id": "arit_razones_regla_tres",
+          "nombre": "Razones, Proporciones y Regla de Tres"
+        }
+      ],
+      "nodos_ids": [
+        "geop_unidades_lineales",
+        "geop_unidades_area_volumen",
+        "geop_puntos_rectas_angulos"
+      ]
+    },
+    {
+      "id": "geop_u2",
+      "titulo": "Unidad 2: Rectas Paralelas y Triángulos",
+      "descripcion": "Ángulos entre paralelas y transversal, propiedades de triángulos, desigualdad triangular y Teorema de Pitágoras aplicado.",
+      "bases_requeridas": [
+        {
+          "id": "geop_puntos_rectas_angulos",
+          "nombre": "Puntos, Rectas y Relaciones de Ángulos"
+        },
+        {
+          "id": "arit_raices_estimacion",
+          "nombre": "Raíces Exactas, Simplificación y Estimación"
+        }
+      ],
+      "nodos_ids": [
+        "geop_paralelas_transversal",
+        "geop_triangulos_propiedades",
+        "geop_pitagoras_aplicado"
+      ]
+    },
+    {
+      "id": "geop_u3",
+      "titulo": "Unidad 3: Congruencia, Semejanza y Polígonos",
+      "descripcion": "Congruencia y semejanza de triángulos, Teorema de Tales, escalas lineales y de área, cuadriláteros y polígonos regulares.",
+      "bases_requeridas": [
+        {
+          "id": "geop_paralelas_transversal",
+          "nombre": "Rectas Paralelas y Transversal"
+        },
+        {
+          "id": "geop_triangulos_propiedades",
+          "nombre": "Propiedades y Ángulos de Triángulos"
+        }
+      ],
+      "nodos_ids": [
+        "geop_congruencia_semejanza",
+        "geop_teorema_tales_escalas",
+        "geop_cuadrilateros_poligonos"
+      ]
+    },
+    {
+      "id": "geop_u4",
+      "titulo": "Unidad 4: Perímetros, Áreas y Circunferencia",
+      "descripcion": "Perímetros y áreas de polígonos y fórmula de Herón, circunferencia, arcos, sectores circulares y regiones sombreadas.",
+      "bases_requeridas": [
+        {
+          "id": "geop_pitagoras_aplicado",
+          "nombre": "Teorema de Pitágoras Aplicado"
+        },
+        {
+          "id": "geop_cuadrilateros_poligonos",
+          "nombre": "Cuadriláteros y Polígonos Regulares"
+        }
+      ],
+      "nodos_ids": [
+        "geop_perimetro_areas_poligonos",
+        "geop_circunferencia_circulo",
+        "geop_areas_compuestas_sombreadas"
+      ]
+    },
+    {
+      "id": "geop_u5",
+      "titulo": "Unidad 5: Geometría 3D: Superficies y Volúmenes",
+      "descripcion": "Área superficial y volumen de prismas, cilindros, pirámides, conos, esferas, sólidos compuestos y capacidad en litros.",
+      "bases_requeridas": [
+        {
+          "id": "geop_unidades_area_volumen",
+          "nombre": "Conversiones de Área y Volumen"
+        },
+        {
+          "id": "geop_perimetro_areas_poligonos",
+          "nombre": "Perímetros y Áreas de Polígonos"
+        },
+        {
+          "id": "geop_circunferencia_circulo",
+          "nombre": "Circunferencia, Círculo y Sectores"
+        }
+      ],
+      "nodos_ids": [
+        "geop_prismas_cilindros",
+        "geop_piramides_conos",
+        "geop_esfera_solidos_compuestos"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "geop_unidades_lineales",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "92%",
+      "prioridad": "📌 Base clave",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 1: Sistemas de Unidades y Ángulos",
+      "nombre": "Sistema Internacional y Conversiones Lineales",
+      "area": "Sistemas de Medida",
+      "prerrequisito_id": null,
+      "xp": 80,
+      "tip_auxiliar": "Usa factores de conversión unitarios colocando la unidad que quieres **eliminar** en el lado opuesto de la fracción para que se cancele.",
+      "guia_aprendizaje": {
+        "idea_clave": "El Sistema Internacional (SI) emplea unidades base (metro $\\text{m}$, kilogramo $\\text{kg}$, segundo $\\text{s}$) y prefijos decimales basados en potencias de $10$. Convertir unidades mediante factores unitarios garantiza que las magnitudes equivalentes conserven su valor físico.",
+        "formulas": [
+          {
+            "nombre": "Prefijos métricos clave",
+            "latex": "$$1\\text{ km} = 10^3\\text{ m}, \\quad 1\\text{ m} = 10^2\\text{ cm} = 10^3\\text{ mm}$$"
+          },
+          {
+            "nombre": "Masa y tiempo",
+            "latex": "$$1\\text{ kg} = 1000\\text{ g}, \\quad 1\\text{ h} = 60\\text{ min} = 3600\\text{ s}$$"
+          }
+        ],
+        "receta": [
+          "Escribe la cantidad inicial con su unidad explícita.",
+          "Multiplica por una fracción igual a $1$ donde la unidad original quede abajo (para cancelarse) y la unidad destino quede arriba.",
+          "Opera los números y verifica que el tamaño del número tenga sentido (a unidad más pequeña, número más grande)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Convierte $2.5\\text{ km}$ a centímetros ($\\text{cm}$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Pasar de kilómetros a metros",
+              "expresion": "$$2.5\\text{ km} \\cdot \\frac{1000\\text{ m}}{1\\text{ km}} = 2500\\text{ m}$$",
+              "explicacion": "Se cancela $\\text{km}$ del numerador con $\\text{km}$ del denominador."
+            },
+            {
+              "titulo": "Paso 2: Pasar de metros a centímetros",
+              "expresion": "$$2500\\text{ m} \\cdot \\frac{100\\text{ cm}}{1\\text{ m}} = 250\\,000\\text{ cm}$$",
+              "explicacion": "Cada metro contiene $100\\text{ cm}$, así que multiplicamos por $100$."
+            }
+          ],
+          "resultado_final": "$$250\\,000\\text{ cm}$$"
+        },
+        "trampas_examen": [
+          "Dividir cuando hay que multiplicar al pasar de una unidad grande ($\\text{km}$) a una pequeña ($\\text{cm}$).",
+          "Convertir horas a segundos multiplicando por $60$ en lugar de $3600$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Equivalencias métricas y de tiempo",
+        "enunciado_latex": "¿Cuál de las siguientes equivalencias es **correcta**?",
+        "opciones": [
+          "$1.5\\text{ h} = 5400\\text{ s}$",
+          "$450\\text{ g} = 4.5\\text{ kg}$",
+          "$3.2\\text{ m} = 32\\text{ cm}$",
+          "$0.8\\text{ km} = 80\\text{ m}$"
+        ],
+        "respuesta_correcta": "$1.5\\text{ h} = 5400\\text{ s}$",
+        "explicacion": "$1.5\\text{ h} \\times 3600\\text{ s/h} = 5400\\text{ s}$. Las demás tienen errores de potencia de $10$."
+      },
+      "paso2_practica": {
+        "titulo": "Conversión de masa en cadena",
+        "enunciado_latex": "Un paquete pesa $2.4\\text{ kg}$ y se le añaden $600\\text{ g}$. ¿Cuál es la masa total en **kilogramos**?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "3.0",
+          "3 kg"
+        ],
+        "pista": "$600\\text{ g} = 0.6\\text{ kg}$; suma $2.4 + 0.6$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Factor de conversión lineal en cuaderno",
+        "enunciado_latex": "Convierte usando factores de conversión unitarios paso a paso:\n1) $4.8\\text{ km}$ a milímetros ($\\text{mm}$)\n2) $108\\text{ km/h}$ a metros por segundo ($\\text{m/s}$)",
+        "prerrequisito_evaluado": "Uso de fracciones unitarias encadenadas cancelando unidades.",
+        "instrucciones": "Escribe explícitamente cada factor de conversión tachando las unidades que se cancelan."
+      }
+    },
+    {
+      "id": "geop_unidades_area_volumen",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 1: Sistemas de Unidades y Ángulos",
+      "nombre": "Conversiones de Área y Volumen",
+      "area": "Sistemas de Medida",
+      "prerrequisito_id": "geop_unidades_lineales",
+      "xp": 85,
+      "tip_auxiliar": "Si $1\\text{ m} = 100\\text{ cm}$, entonces para **áreas** debes elevar al cuadrado ($1\\text{ m}^2 = 100^2\\text{ cm}^2 = 10\\,000\\text{ cm}^2$) y para **volúmenes** elevar al cubo ($1\\text{ m}^3 = 100^3\\text{ cm}^3 = 1\\,000\\,000\\text{ cm}^3$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Las unidades de superficie están elevadas al cuadrado y las de volumen al cubo, por lo que sus factores de conversión también se elevan a esa potencia. Además, es fundamental recordar el puente entre volumen geométrico y capacidad en litros: $1\\text{ L} = 1\\text{ dm}^3 = 1000\\text{ cm}^3$ y $1\\text{ m}^3 = 1000\\text{ L}$.",
+        "formulas": [
+          {
+            "nombre": "Superficie ($k^2$)",
+            "latex": "$$1\\text{ m}^2 = (100\\text{ cm})^2 = 10^4\\text{ cm}^2, \\quad 1\\text{ km}^2 = 10^6\\text{ m}^2$$"
+          },
+          {
+            "nombre": "Volumen y capacidad ($k^3$)",
+            "latex": "$$1\\text{ m}^3 = 10^6\\text{ cm}^3 = 1000\\text{ L}, \\quad 1\\text{ L} = 1000\\text{ cm}^3 = 1000\\text{ mL}$$"
+          }
+        ],
+        "receta": [
+          "Escribe primero el factor de conversión lineal entre las dos unidades.",
+          "Eleva toda la fracción (número y unidad) al cuadrado si es área, o al cubo si es volumen.",
+          "Para pasar a litros, convierte primero a $\\text{cm}^3$ (divide entre $1000$) o a $\\text{m}^3$ (multiplica por $1000$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Convierte $0.25\\text{ m}^2$ a $\\text{cm}^2$ y $2500\\text{ cm}^3$ a litros.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elevar el factor lineal al cuadrado para área",
+              "expresion": "$$0.25\\text{ m}^2 \\cdot \\left(\\frac{100\\text{ cm}}{1\\text{ m}}\\right)^2 = 0.25 \\cdot 10\\,000\\text{ cm}^2 = 2500\\text{ cm}^2$$",
+              "explicacion": "El factor $100$ también se eleva al cuadrado ($10\\,000$)."
+            },
+            {
+              "titulo": "Paso 2: Convertir $\\text{cm}^3$ a litros",
+              "expresion": "$$2500\\text{ cm}^3 \\cdot \\frac{1\\text{ L}}{1000\\text{ cm}^3} = 2.5\\text{ L}$$",
+              "explicacion": "Cada litro equivale exactamente a $1000\\text{ cm}^3$ ($1\\text{ dm}^3$)."
+            }
+          ],
+          "resultado_final": "$$2500\\text{ cm}^2 \\;\\text{ y }\\; 2.5\\text{ L}$$"
+        },
+        "trampas_examen": [
+          "Error clásico: convertir $\\text{m}^2$ a $\\text{cm}^2$ multiplicando solo por $100$ en vez de $10\\,000$.",
+          "Confundir $1\\text{ m}^3 = 100\\text{ L}$ cuando en realidad $1\\text{ m}^3 = 1000\\text{ L}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Factor cuadrático correcto",
+        "enunciado_latex": "¿Cuántos centímetros cuadrados ($\\text{cm}^2$) hay en $3\\text{ m}^2$?",
+        "opciones": [
+          "$30\\,000\\text{ cm}^2$",
+          "$300\\text{ cm}^2$",
+          "$3000\\text{ cm}^2$",
+          "$3\\,000\\,000\\text{ cm}^2$"
+        ],
+        "respuesta_correcta": "$30\\,000\\text{ cm}^2$",
+        "explicacion": "Como $1\\text{ m}^2 = 100^2\\text{ cm}^2 = 10\\,000\\text{ cm}^2$, entonces $3\\text{ m}^2 = 30\\,000\\text{ cm}^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Capacidad en litros desde metros cúbicos",
+        "enunciado_latex": "Un tanque tiene un volumen de $0.45\\text{ m}^3$. ¿Cuántos **litros** de agua caben en él?",
+        "respuesta_correcta": "450",
+        "respuestas_aceptadas": [
+          "450",
+          "450 L"
+        ],
+        "pista": "Multiplica por $1000\\text{ L/m}^3$: $0.45 \\times 1000$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Conversiones de área y volumen en cuaderno",
+        "enunciado_latex": "Realiza las siguientes conversiones mostrando la potencia del factor unitario:\n1) $45\\,000\\text{ cm}^2$ a $\\text{m}^2$\n2) $1.8\\text{ m}^3$ a $\\text{cm}^3$ y a litros ($\\text{L}$)",
+        "prerrequisito_evaluado": "Elevación al cuadrado y al cubo de factores de conversión y relación $\\text{m}^3 \\leftrightarrow \\text{L}$.",
+        "instrucciones": "Escribe explícitamente $\\left(\\frac{1\\text{ m}}{100\\text{ cm}}\\right)^2$ o $\\left(\\frac{100\\text{ cm}}{1\\text{ m}}\\right)^3$ antes de multiplicar."
+      }
+    },
+    {
+      "id": "geop_puntos_rectas_angulos",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 1: Sistemas de Unidades y Ángulos",
+      "nombre": "Puntos, Rectas y Relaciones de Ángulos",
+      "area": "Geometría Plana",
+      "prerrequisito_id": "geop_unidades_area_volumen",
+      "xp": 85,
+      "tip_auxiliar": "Recuerda la diferencia: **C**omplementarios suman $90^\\circ$ (esquina de **C**uadrado) y **S**uplementarios suman $180^\\circ$ (línea **S**eguida / llana).",
+      "guia_aprendizaje": {
+        "idea_clave": "Dos rectas que se cortan forman pares de ángulos adyacentes suplementarios (suman $180^\\circ$) y pares de ángulos opuestos por el vértice que son siempre iguales. Estas relaciones permiten hallar ángulos desconocidos planteando ecuaciones lineales simples.",
+        "formulas": [
+          {
+            "nombre": "Complementarios y suplementarios",
+            "latex": "$$\\alpha + \\beta = 90^\\circ \\;(\\text{comp.}), \\qquad \\alpha + \\beta = 180^\\circ \\;(\\text{supl.})$$"
+          },
+          {
+            "nombre": "Opuestos por el vértice",
+            "latex": "$$\\alpha = \\gamma \\quad (\\text{ángulos enfrentados al cruzarse dos rectas})$$"
+          }
+        ],
+        "receta": [
+          "Identifica si los ángulos forman un ángulo recto ($90^\\circ$), una línea recta ($180^\\circ$) o un giro completo ($360^\\circ$).",
+          "Si están enfrentados en un cruce de dos rectas, iguálalos como opuestos por el vértice.",
+          "Plantea la ecuación para $x$ y luego sustituye para dar la medida del ángulo pedido."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dos ángulos suplementarios miden $(3x + 10)^\\circ$ y $(2x + 20)^\\circ$. Halla la medida del menor.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear la suma igual a $180^\\circ$",
+              "expresion": "$$(3x + 10) + (2x + 20) = 180 \\implies 5x + 30 = 180 \\implies x = 30$$",
+              "explicacion": "Los ángulos suplementarios siempre suman $180^\\circ$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar ambos ángulos",
+              "expresion": "$$3(30) + 10 = 100^\\circ, \\qquad 2(30) + 20 = 80^\\circ$$",
+              "explicacion": "Verificamos: $100^\\circ + 80^\\circ = 180^\\circ$. El menor mide $80^\\circ$."
+            }
+          ],
+          "resultado_final": "$$80^\\circ$$"
+        },
+        "trampas_examen": [
+          "Responder el valor de $x$ ($30$) cuando la pregunta pide la medida del ángulo ($80^\\circ$).",
+          "Intercambiar complementarios ($90^\\circ$) con suplementarios ($180^\\circ$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación de ángulos",
+        "enunciado_latex": "Si un ángulo mide $38^\\circ$, ¿cuánto mide su **suplemento**?",
+        "opciones": [
+          "$142^\\circ$",
+          "$52^\\circ$",
+          "$322^\\circ$",
+          "$152^\\circ$"
+        ],
+        "respuesta_correcta": "$142^\\circ$",
+        "explicacion": "El suplemento es lo que falta para llegar a $180^\\circ$: $180^\\circ - 38^\\circ = 142^\\circ$."
+      },
+      "paso2_practica": {
+        "titulo": "Ángulos opuestos por el vértice",
+        "enunciado_latex": "Dos rectas se cortan formando dos ángulos opuestos por el vértice que miden $(4x - 15)^\\circ$ y $(2x + 25)^\\circ$. ¿Cuántos grados mide cada uno de esos ángulos?",
+        "respuesta_correcta": "65",
+        "respuestas_aceptadas": [
+          "65",
+          "65°"
+        ],
+        "pista": "Iguala $4x - 15 = 2x + 25 \\implies x = 20$, luego evalúa $2(20) + 25$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación con ángulos complementarios y suplementarios",
+        "enunciado_latex": "La diferencia entre el suplemento de un ángulo $\\alpha$ y el doble de su complemento es igual a $40^\\circ$. Halla la medida del ángulo $\\alpha$ en tu cuaderno.",
+        "prerrequisito_evaluado": "Traducción algebraica de $(180 - \\alpha)$ y $(90 - \\alpha)$.",
+        "instrucciones": "Plantea $(180 - \\alpha) - 2(90 - \\alpha) = 40$, despeja $\\alpha$ cuidando los signos y comprueba el resultado."
+      }
+    },
+    {
+      "id": "geop_paralelas_transversal",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 2: Rectas Paralelas y Triángulos",
+      "nombre": "Rectas Paralelas y Transversal",
+      "area": "Geometría Plana",
+      "prerrequisito_id": "geop_puntos_rectas_angulos",
+      "xp": 95,
+      "tip_auxiliar": "Cuando dos paralelas son cortadas por una transversal, todos los ángulos **agudos** son iguales entre sí, todos los **obtusos** son iguales entre sí, y cualquier agudo más cualquier obtuso suman $180^\\circ$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Al cortar dos rectas paralelas ($L_1 \\parallel L_2$) con una recta transversal, se forman $8$ ángulos. Los ángulos correspondientes y los alternos (internos o externos) son congruentes (iguales), mientras que los ángulos conjugados (del mismo lado de la transversal, ambos internos o ambos externos) son suplementarios ($180^\\circ$).",
+        "formulas": [
+          {
+            "nombre": "Congruencia entre paralelas",
+            "latex": "$$\\text{Correspondientes} = \\text{iguales}; \\qquad \\text{Alternos internos/externos} = \\text{iguales}$$"
+          },
+          {
+            "nombre": "Conjugados internos/externos",
+            "latex": "$$\\alpha + \\beta = 180^\\circ \\;(\\text{mismo lado de la transversal})$$"
+          }
+        ],
+        "receta": [
+          "Verifica que las rectas sean paralelas ($L_1 \\parallel L_2$).",
+          "Identifica visualmente si los dos ángulos son del mismo tipo (ambos agudos o ambos obtusos $\\implies$ iguales) o de distinto tipo (uno agudo y uno obtuso $\\implies$ suman $180^\\circ$).",
+          "Confirma el nombre técnico (alternos, correspondientes o conjugados) y resuelve la ecuación."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dos rectas paralelas son cortadas por una transversal. Dos ángulos **conjugados internos** miden $(3x - 10)^\\circ$ y $(x + 30)^\\circ$. Halla el valor de $x$ y ambos ángulos.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear que los conjugados internos suman $180^\\circ$",
+              "expresion": "$$(3x - 10) + (x + 30) = 180 \\implies 4x + 20 = 180 \\implies x = 40$$",
+              "explicacion": "Los conjugados están del mismo lado entre las paralelas, por lo que son suplementarios."
+            },
+            {
+              "titulo": "Paso 2: Calcular cada ángulo",
+              "expresion": "$$3(40) - 10 = 110^\\circ, \\qquad 40 + 30 = 70^\\circ$$",
+              "explicacion": "Comprobamos: $110^\\circ + 70^\\circ = 180^\\circ$."
+            }
+          ],
+          "resultado_final": "$$x = 40, \\quad \\text{ángulos } 110^\\circ \\text{ y } 70^\\circ$$"
+        },
+        "trampas_examen": [
+          "Igualar ángulos conjugados internos ($\\alpha = \\beta$) en lugar de sumarlos igual a $180^\\circ$.",
+          "Aplicar reglas de paralelas a dos rectas que no se indica que sean paralelas."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de pares entre paralelas",
+        "enunciado_latex": "Si dos rectas paralelas son cortadas por una transversal y un ángulo mide $65^\\circ$, ¿cuánto mide su ángulo **alterno interno**?",
+        "opciones": [
+          "$65^\\circ$",
+          "$115^\\circ$",
+          "$25^\\circ$",
+          "$130^\\circ$"
+        ],
+        "respuesta_correcta": "$65^\\circ$",
+        "explicacion": "Los ángulos alternos internos entre paralelas tienen exactamente la misma medida."
+      },
+      "paso2_practica": {
+        "titulo": "Ángulos correspondientes con ecuación",
+        "enunciado_latex": "Entre dos paralelas, un par de ángulos **correspondientes** miden $(5x - 20)^\\circ$ y $(3x + 18)^\\circ$. ¿Cuánto mide cada ángulo en grados?",
+        "respuesta_correcta": "75",
+        "respuestas_aceptadas": [
+          "75",
+          "75°"
+        ],
+        "pista": "Los correspondientes son iguales: $5x - 20 = 3x + 18 \\implies x = 19$; luego $3(19) + 18 = 75$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Esquema de paralelas y transversal",
+        "enunciado_latex": "Dibuja dos rectas paralelas $L_1 \\parallel L_2$ cortadas por una transversal donde un ángulo agudo mide $(2x + 15)^\\circ$ y su conjugado interno obtuso mide $(4x - 15)^\\circ$. Halla $x$ y los $8$ ángulos del cruce.",
+        "prerrequisito_evaluado": "Suma de conjugados internos igual a $180^\\circ$ y propagación de los $8$ ángulos.",
+        "instrucciones": "Resuelve la ecuación primero y luego etiqueta los $8$ ángulos en tu dibujo."
+      }
+    },
+    {
+      "id": "geop_triangulos_propiedades",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 2: Rectas Paralelas y Triángulos",
+      "nombre": "Propiedades y Ángulos de Triángulos",
+      "area": "Triángulos",
+      "prerrequisito_id": "geop_paralelas_transversal",
+      "xp": 95,
+      "tip_auxiliar": "Tres segmentos forman un triángulo únicamente si cada lado es **estrictamente menor** que la suma de los otros dos ($a + b > c$). Además, un ángulo exterior equivale a la suma de los dos interiores no adyacentes.",
+      "guia_aprendizaje": {
+        "idea_clave": "Todo triángulo cumple dos leyes fundamentales: sus tres ángulos interiores suman siempre $180^\\circ$, y cualquier lado debe ser menor que la suma de los otros dos y mayor que su diferencia (desigualdad triangular). En triángulos isósceles, a lados iguales se oponen ángulos iguales.",
+        "formulas": [
+          {
+            "nombre": "Suma angular y ángulo exterior",
+            "latex": "$$\\alpha + \\beta + \\gamma = 180^\\circ, \\qquad \\theta_{\\text{ext}} = \\alpha + \\beta$$"
+          },
+          {
+            "nombre": "Desigualdad triangular",
+            "latex": "$$|a - b| < c < a + b$$"
+          }
+        ],
+        "receta": [
+          "Si el problema involucra ángulos interiores, súmalos e iguala a $180^\\circ$.",
+          "En triángulos isósceles, identifica cuáles son los dos lados iguales para asignar ángulos iguales frente a ellos.",
+          "Para verificar si tres medidas forman triángulo, basta comprobar que la suma de los dos lados más cortos sea mayor que el lado más largo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un triángulo isósceles, el ángulo desigual mide $44^\\circ$. ¿Cuánto mide cada uno de los ángulos de la base?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Llamar $x$ a cada ángulo igual de la base",
+              "expresion": "$$x + x + 44^\\circ = 180^\\circ \\implies 2x = 136^\\circ$$",
+              "explicacion": "Los dos ángulos opuestos a los lados iguales miden lo mismo."
+            },
+            {
+              "titulo": "Paso 2: Despejar $x$",
+              "expresion": "$$x = \\frac{136^\\circ}{2} = 68^\\circ$$",
+              "explicacion": "Verificamos: $68^\\circ + 68^\\circ + 44^\\circ = 180^\\circ$."
+            }
+          ],
+          "resultado_final": "$$68^\\circ$$"
+        },
+        "trampas_examen": [
+          "Aceptar las medidas $3, 4, 7$ como un triángulo válido: como $3 + 4 = 7$ (no es estrictamente mayor), los segmentos quedan colineales y no cierran.",
+          "Igualar el ángulo exterior al ángulo interior adyacente en vez de a los dos opuestos."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Desigualdad triangular",
+        "enunciado_latex": "¿Cuál de las siguientes ternas de longitudes **puede** formar un triángulo?",
+        "opciones": [
+          "$5, 7, 10$",
+          "$3, 4, 8$",
+          "$2, 5, 7$",
+          "$1, 6, 9$"
+        ],
+        "respuesta_correcta": "$5, 7, 10$",
+        "explicacion": "$5 + 7 = 12 > 10$. En los demás casos, la suma de los dos menores es menor o igual que el mayor."
+      },
+      "paso2_practica": {
+        "titulo": "Ángulo exterior de un triángulo",
+        "enunciado_latex": "Los ángulos interiores de un triángulo no adyacentes a un ángulo exterior miden $48^\\circ$ y $67^\\circ$. ¿Cuántos grados mide ese ángulo exterior?",
+        "respuesta_correcta": "115",
+        "respuestas_aceptadas": [
+          "115",
+          "115°"
+        ],
+        "pista": "El ángulo exterior es igual a la suma de los dos interiores opuestos: $48 + 67$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Triángulo con razones angulares en cuaderno",
+        "enunciado_latex": "Los ángulos interiores de un triángulo están en razón $2 : 3 : 4$. Halla la medida de cada ángulo y clasifica el triángulo según sus ángulos (acutángulo, rectángulo u obtusángulo).",
+        "prerrequisito_evaluado": "Suma angular $180^\\circ$ y proporcionalidad $2k + 3k + 4k = 180$.",
+        "instrucciones": "Plantea la ecuación con $k$, calcula los tres ángulos y justifica la clasificación."
+      }
+    },
+    {
+      "id": "geop_pitagoras_aplicado",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 2: Rectas Paralelas y Triángulos",
+      "nombre": "Teorema de Pitágoras Aplicado",
+      "area": "Triángulos",
+      "prerrequisito_id": "geop_triangulos_propiedades",
+      "xp": 100,
+      "tip_auxiliar": "Identifica primero el ángulo de $90^\\circ$: el lado **opuesto** es la hipotenusa $c$. Si buscas la hipotenusa, **sumas** ($c = \\sqrt{a^2 + b^2}$); si buscas un cateto, **restas** ($a = \\sqrt{c^2 - b^2}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "En todo triángulo rectángulo, el cuadrado de la hipotenusa (el lado más largo, opuesto al ángulo recto) es igual a la suma de los cuadrados de los catetos. Además, reconocer ternas pitagóricas frecuentes como $(3,4,5)$, $(5,12,13)$ y $(8,15,17)$ acelera muchos cálculos.",
+        "formulas": [
+          {
+            "nombre": "Teorema de Pitágoras",
+            "latex": "$$c^2 = a^2 + b^2 \\implies c = \\sqrt{a^2 + b^2}, \\qquad a = \\sqrt{c^2 - b^2}$$"
+          },
+          {
+            "nombre": "Diagonal del cuadrado y altura equilátera",
+            "latex": "$$d_{\\text{cuad}} = L\\sqrt{2}, \\qquad h_{\\text{equil}} = \\frac{L\\sqrt{3}}{2}$$"
+          }
+        ],
+        "receta": [
+          "Ubica el ángulo recto de $90^\\circ$ y etiqueta su lado opuesto como hipotenusa $c$.",
+          "Sustituye en $c^2 = a^2 + b^2$ respetando cuál es $c$.",
+          "Despeja la incógnita (restando si buscas cateto) y extrae raíz cuadrada positiva."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una escalera de $13\\text{ m}$ se apoya sobre una pared vertical con su base a $5\\text{ m}$ de la pared. ¿A qué altura llega sobre la pared?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar hipotenusa y cateto",
+              "expresion": "$$c = 13\\text{ m}, \\quad b = 5\\text{ m}, \\quad h^2 + 5^2 = 13^2$$",
+              "explicacion": "La escalera inclinada es la hipotenusa ($13$), no un cateto."
+            },
+            {
+              "titulo": "Paso 2: Restar cuadrados y sacar raíz",
+              "expresion": "$$h^2 = 169 - 25 = 144 \\implies h = \\sqrt{144} = 12\\text{ m}$$",
+              "explicacion": "Como buscamos un cateto, restamos $c^2 - b^2$."
+            }
+          ],
+          "resultado_final": "$$12\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Error clásico: sumar $13^2 + 5^2$ al buscar un cateto en lugar de restar $13^2 - 5^2$.",
+          "Aplicar Pitágoras a un triángulo que no es rectángulo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Búsqueda de cateto vs hipotenusa",
+        "enunciado_latex": "Un triángulo rectángulo tiene hipotenusa $10\\text{ cm}$ y un cateto de $6\\text{ cm}$. ¿Cuánto mide el otro cateto?",
+        "opciones": [
+          "$8\\text{ cm}$",
+          "$\\sqrt{136}\\text{ cm}$",
+          "$4\\text{ cm}$",
+          "$16\\text{ cm}$"
+        ],
+        "respuesta_correcta": "$8\\text{ cm}$",
+        "explicacion": "$a = \\sqrt{10^2 - 6^2} = \\sqrt{100 - 36} = \\sqrt{64} = 8\\text{ cm}$."
+      },
+      "paso2_practica": {
+        "titulo": "Terna pitagórica escalada",
+        "enunciado_latex": "Los catetos de un triángulo rectángulo miden $9\\text{ cm}$ y $12\\text{ cm}$. ¿Cuántos centímetros mide su hipotenusa?",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15",
+          "15 cm"
+        ],
+        "pista": "$c = \\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225}$ (es el triple de la terna $3, 4, 5$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Pitágoras en altura de triángulo isósceles",
+        "enunciado_latex": "Un triángulo isósceles tiene lados iguales de $10\\text{ cm}$ y base de $12\\text{ cm}$. Traza la altura sobre la base, calcula su longitud usando Pitágoras y halla el área del triángulo.",
+        "prerrequisito_evaluado": "División simétrica de la base ($6\\text{ cm}$) y cálculo de cateto altura.",
+        "instrucciones": "Dibuja el triángulo con su altura perpendicular partiendo la base en dos mitades de $6\\text{ cm}$, calcula $h$ y luego $A = \\frac{b\\cdot h}{2}$."
+      }
+    },
+    {
+      "id": "geop_congruencia_semejanza",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 3: Congruencia, Semejanza y Polígonos",
+      "nombre": "Congruencia y Semejanza de Triángulos",
+      "area": "Triángulos",
+      "prerrequisito_id": "geop_pitagoras_aplicado",
+      "xp": 105,
+      "tip_auxiliar": "**Congruentes** = misma forma y mismo tamaño ($\\cong$). **Semejantes** = misma forma (ángulos iguales) y lados proporcionales ($\\sim$). Al armar proporciones, empareja siempre los lados opuestos a ángulos iguales.",
+      "guia_aprendizaje": {
+        "idea_clave": "Dos triángulos son congruentes si coinciden exactamente mediante sus criterios LLL, LAL o ALA. Son semejantes cuando tienen los mismos ángulos interiores (criterio AA) o lados proporcionales (LAL, LLL), manteniendo una razón constante $k$ entre lados homólogos.",
+        "formulas": [
+          {
+            "nombre": "Proporcionalidad en semejanza",
+            "latex": "$$\\triangle ABC \\sim \\triangle DEF \\implies \\frac{AB}{DE} = \\frac{BC}{EF} = \\frac{AC}{DF} = k$$"
+          }
+        ],
+        "receta": [
+          "Verifica qué criterio aplica (AA basta para semejanza: dos ángulos iguales aseguran el tercero).",
+          "Identifica qué vértice corresponde a qué vértice según ángulos iguales.",
+          "Plantea la proporción colocando arriba los lados de un triángulo y abajo los lados homólogos del otro."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dos triángulos son semejantes. Los lados del menor miden $4, 6, 8$ y el lado más corto del mayor mide $10$. Halla el lado más largo del mayor.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la razón de semejanza $k$",
+              "expresion": "$$k = \\frac{\\text{lado corto mayor}}{\\text{lado corto menor}} = \\frac{10}{4} = 2.5$$",
+              "explicacion": "Emparejamos el lado más corto ($4$) con el más corto ($10$)."
+            },
+            {
+              "titulo": "Paso 2: Aplicar la razón al lado más largo",
+              "expresion": "$$\\frac{x}{8} = \\frac{10}{4} \\implies x = 8 \\cdot 2.5 = 20$$",
+              "explicacion": "El lado más largo crece en la misma proporción $2.5$."
+            }
+          ],
+          "resultado_final": "$$20$$"
+        },
+        "trampas_examen": [
+          "Invertir una de las dos razones al plantear la proporción (ej. $\\frac{4}{10} = \\frac{x}{8}$ en lugar de $\\frac{10}{4} = \\frac{x}{8}$).",
+          "Creer que el criterio LLA (dos lados y un ángulo no comprendido) garantiza congruencia."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Criterio mínimo de semejanza",
+        "enunciado_latex": "¿Cuál de las siguientes condiciones garantiza por sí sola que dos triángulos son **semejantes**?",
+        "opciones": [
+          "Tener dos pares de ángulos correspondientes iguales (AA)",
+          "Tener igual área",
+          "Tener igual perímetro",
+          "Tener un par de lados iguales y un par de ángulos iguales"
+        ],
+        "respuesta_correcta": "Tener dos pares de ángulos correspondientes iguales (AA)",
+        "explicacion": "Si dos ángulos coinciden, el tercero también coincide (suman $180^\\circ$), asegurando la misma forma (AA)."
+      },
+      "paso2_practica": {
+        "titulo": "Lado desconocido por semejanza",
+        "enunciado_latex": "Si $\\triangle ABC \\sim \\triangle DEF$, con $AB = 6$, $BC = 9$ y $DE = 10$, ¿cuánto mide $EF$?",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15"
+        ],
+        "pista": "Plantea $\\frac{EF}{9} = \\frac{10}{6}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Semejanza en triángulos encajados",
+        "enunciado_latex": "En un triángulo $ABC$, se traza un segmento $DE$ paralelo a $BC$ con $D$ sobre $AB$ y $E$ sobre $AC$. Si $AD = 4\\text{ cm}$, $DB = 6\\text{ cm}$ y $DE = 5\\text{ cm}$, justifica por qué $\\triangle ADE \\sim \\triangle ABC$ y halla la longitud de $BC$.",
+        "prerrequisito_evaluado": "Criterio AA con paralelas y suma correcta del lado completo $AB = AD + DB$.",
+        "instrucciones": "Cuidado: el lado del triángulo grande es $AB = 4 + 6 = 10\\text{ cm}$, no $6\\text{ cm}$. Muestra la proporción completa."
+      }
+    },
+    {
+      "id": "geop_teorema_tales_escalas",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "91%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 3: Congruencia, Semejanza y Polígonos",
+      "nombre": "Teorema de Tales y Escalas ($k$ vs $k^2$)",
+      "area": "Proporcionalidad Geométrica",
+      "prerrequisito_id": "geop_congruencia_semejanza",
+      "xp": 110,
+      "tip_auxiliar": "Si una figura o mapa se amplía por un factor lineal $k$, sus longitudes se multiplican por $k$, pero su **área** se multiplica por **$k^2$** (y su volumen por $k^3$).",
+      "guia_aprendizaje": {
+        "idea_clave": "El Teorema de Tales afirma que rectas paralelas cortadas por transversales determinan segmentos proporcionales. Este mismo principio sustenta el cálculo de alturas inaccesibles mediante sombras y la lectura de mapas y maquetas a escala, donde las áreas crecen con el cuadrado de la escala lineal.",
+        "formulas": [
+          {
+            "nombre": "Teorema de Tales",
+            "latex": "$$\\frac{a}{b} = \\frac{c}{d}$$"
+          },
+          {
+            "nombre": "Escala lineal vs área",
+            "latex": "$$\\frac{L_{\\text{real}}}{L_{\\text{plano}}} = k \\implies \\frac{A_{\\text{real}}}{A_{\\text{plano}}} = k^2$$"
+          }
+        ],
+        "receta": [
+          "En problemas de sombras/alturas, forma dos razones coherentes: $\\frac{\\text{altura}_1}{\\text{sombra}_1} = \\frac{\\text{altura}_2}{\\text{sombra}_2}$.",
+          "En mapas $1 : N$, multiplica la distancia medida en el plano por $N$ y convierte a metros o kilómetros.",
+          "Si el problema pide razón entre **áreas** de figuras semejantes, eleva al cuadrado la razón lineal $k$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un poste vertical de $2\\text{ m}$ proyecta una sombra de $1.5\\text{ m}$. A la misma hora, un árbol proyecta una sombra de $6\\text{ m}$. ¿Cuál es la altura del árbol?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear la proporción de alturas y sombras",
+              "expresion": "$$\\frac{h}{6} = \\frac{2}{1.5}$$",
+              "explicacion": "Los rayos del sol son paralelos, formando triángulos rectángulos semejantes."
+            },
+            {
+              "titulo": "Paso 2: Despejar $h$",
+              "expresion": "$$h = \\frac{6 \\cdot 2}{1.5} = \\frac{12}{1.5} = 8\\text{ m}$$",
+              "explicacion": "La sombra del árbol es $4$ veces mayor, así que su altura también es $4 \\cdot 2 = 8\\text{ m}$."
+            }
+          ],
+          "resultado_final": "$$8\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Si los lados de un cuadrado se triplican ($k = 3$), responder que el área se triplica en vez de multiplicarse por $3^2 = 9$.",
+          "En mapas $1:50\\,000$, olvidar convertir centímetros a kilómetros o metros."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Efecto de la escala en el área",
+        "enunciado_latex": "Si se duplica ($k = 2$) la longitud de todos los lados de un triángulo manteniendo su forma, ¿por cuánto se multiplica su **área**?",
+        "opciones": [
+          "$4$",
+          "$2$",
+          "$8$",
+          "$6$"
+        ],
+        "respuesta_correcta": "$4$",
+        "explicacion": "Al duplicar las dimensiones lineales ($k=2$), el área se multiplica por $k^2 = 2^2 = 4$."
+      },
+      "paso2_practica": {
+        "titulo": "Distancia real en mapa a escala",
+        "enunciado_latex": "En un mapa a escala $1 : 25\\,000$, dos pueblos están separados por $8\\text{ cm}$. ¿Cuál es la distancia real entre ellos en **kilómetros**?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2 km"
+        ],
+        "pista": "$8\\text{ cm} \\times 25\\,000 = 200\\,000\\text{ cm} = 2000\\text{ m} = 2\\text{ km}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Teorema de Tales y escala de áreas",
+        "enunciado_latex": "Tres rectas paralelas cortan a dos transversales determinando en la primera segmentos de $6\\text{ cm}$ y $9\\text{ cm}$, y en la segunda un segmento de $8\\text{ cm}$ correspondiente al de $6\\text{ cm}$ y otro de medida $x$.\n1) Calcula $x$ por Tales.\n2) Si el área de un terreno en plano a escala $1:200$ es $15\\text{ cm}^2$, ¿cuántos $\\text{m}^2$ mide en la realidad?",
+        "prerrequisito_evaluado": "Proporción de Tales y elevación al cuadrado de la escala para áreas.",
+        "instrucciones": "Resuelve ambos apartados mostrando la conversión final de $\\text{cm}^2$ a $\\text{m}^2$ ($\\div 10\\,000$)."
+      }
+    },
+    {
+      "id": "geop_cuadrilateros_poligonos",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 3: Congruencia, Semejanza y Polígonos",
+      "nombre": "Cuadriláteros y Polígonos Regulares",
+      "area": "Polígonos",
+      "prerrequisito_id": "geop_teorema_tales_escalas",
+      "xp": 110,
+      "tip_auxiliar": "Para un polígono de $n$ lados, siempre puedes dividirlo desde un vértice en $(n - 2)$ triángulos; por eso sus ángulos interiores suman $(n - 2) \\cdot 180^\\circ$ y los exteriores siempre suman $360^\\circ$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Los cuadriláteros tienen ángulos interiores que suman $360^\\circ$ y se clasifican según el paralelismo de sus lados (paralelogramos, trapecios y trapezoides). En cualquier polígono convexo de $n$ lados, la suma de ángulos interiores, la medida de cada ángulo regular y el número de diagonales se calculan con fórmulas directas basadas en $n$.",
+        "formulas": [
+          {
+            "nombre": "Ángulos de polígono de $n$ lados",
+            "latex": "$$S_{\\text{int}} = 180^\\circ(n - 2), \\qquad \\alpha_{\\text{reg}} = \\frac{180^\\circ(n - 2)}{n}, \\qquad S_{\\text{ext}} = 360^\\circ$$"
+          },
+          {
+            "nombre": "Total de diagonales",
+            "latex": "$$D = \\frac{n(n - 3)}{2}$$"
+          }
+        ],
+        "receta": [
+          "Identifica el número de lados $n$ del polígono (ej. hexágono $n=6$, octógono $n=8$).",
+          "Si es regular y buscas el ángulo interior, muchas veces es más rápido calcular el exterior ($360^\\circ / n$) y restarlo de $180^\\circ$.",
+          "En paralelogramos, recuerda que ángulos opuestos son iguales y consecutivos suman $180^\\circ$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula la medida de cada ángulo interior y el número total de diagonales de un **hexágono regular** ($n = 6$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el ángulo interior",
+              "expresion": "$$\\alpha = \\frac{180^\\circ(6 - 2)}{6} = \\frac{720^\\circ}{6} = 120^\\circ$$",
+              "explicacion": "También podríamos hacer $180^\\circ - \\frac{360^\\circ}{6} = 180^\\circ - 60^\\circ = 120^\\circ$."
+            },
+            {
+              "titulo": "Paso 2: Calcular el número de diagonales",
+              "expresion": "$$D = \\frac{6(6 - 3)}{2} = \\frac{18}{2} = 9\\text{ diagonales}$$",
+              "explicacion": "Dividimos entre $2$ porque cada diagonal conecta dos vértices y se contaría doble."
+            }
+          ],
+          "resultado_final": "$$120^\\circ \\text{ y } 9\\text{ diagonales}$$"
+        },
+        "trampas_examen": [
+          "Olvidar dividir entre $2$ en la fórmula de diagonales $n(n-3)/2$.",
+          "Pensar que un rombo tiene siempre ángulos de $90^\\circ$ (solo tiene $4$ lados iguales; si además tiene ángulos de $90^\\circ$ es un cuadrado)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Suma de ángulos en polígonos",
+        "enunciado_latex": "¿Cuál es la suma de los ángulos interiores de un **pentágono** ($n = 5$ lados)?",
+        "opciones": [
+          "$540^\\circ$",
+          "$360^\\circ$",
+          "$720^\\circ$",
+          "$108^\\circ$"
+        ],
+        "respuesta_correcta": "$540^\\circ$",
+        "explicacion": "$S_{\\text{int}} = 180^\\circ(5 - 2) = 180^\\circ \\cdot 3 = 540^\\circ$."
+      },
+      "paso2_practica": {
+        "titulo": "Identificar polígono por su ángulo exterior",
+        "enunciado_latex": "Cada ángulo exterior de un polígono regular mide $45^\\circ$. ¿Cuántos lados tiene el polígono?",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8",
+          "8 lados"
+        ],
+        "pista": "Como los ángulos exteriores suman $360^\\circ$, divide $360 / 45$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Propiedades de trapecio y polígono regular",
+        "enunciado_latex": "1) En un paralelogramo, dos ángulos consecutivos miden $(3x + 15)^\\circ$ y $(2x + 25)^\\circ$. Halla todos sus ángulos.\n2) ¿Cuántas diagonales tiene un polígono regular cuyos ángulos interiores suman $1080^\\circ$?",
+        "prerrequisito_evaluado": "Ángulos consecutivos suplementarios en paralelogramos y despeje de $n$ en $180(n-2)$.",
+        "instrucciones": "Resuelve ambos puntos paso a paso mostrando cómo obtienes $n = 8$ en el segundo."
+      }
+    },
+    {
+      "id": "geop_perimetro_areas_poligonos",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 4: Perímetros, Áreas y Circunferencia",
+      "nombre": "Perímetros y Áreas de Polígonos",
+      "area": "Áreas y Perímetros",
+      "prerrequisito_id": "geop_cuadrilateros_poligonos",
+      "xp": 115,
+      "tip_auxiliar": "En cualquier área, la altura $h$ debe ser **perpendicular** a la base (nunca un lado inclinado). Si conoces los tres lados de un triángulo sin su altura, usa la fórmula de Herón.",
+      "guia_aprendizaje": {
+        "idea_clave": "El perímetro mide el contorno total sumando todos los lados exteriores, mientras el área mide la superficie interior. Conocer la fórmula de cada figura (rectángulo, triángulo, rombo, trapecio, polígono regular) y la fórmula de Herón para triángulos arbitrarios cubre cualquier cálculo poligonal.",
+        "formulas": [
+          {
+            "nombre": "Triángulo y Herón",
+            "latex": "$$A_{\\triangle} = \\frac{b \\cdot h}{2}, \\qquad A = \\sqrt{s(s - a)(s - b)(s - c)} \\;\\left(s = \\frac{a+b+c}{2}\\right)$$"
+          },
+          {
+            "nombre": "Trapecio, rombo y polígono regular",
+            "latex": "$$A_{\\text{trap}} = \\frac{(B + b)\\cdot h}{2}, \\quad A_{\\text{rombo}} = \\frac{D \\cdot d}{2}, \\quad A_{\\text{reg}} = \\frac{P \\cdot a_p}{2}$$"
+          }
+        ],
+        "receta": [
+          "Verifica que todas las medidas estén en la misma unidad antes de operar.",
+          "Asegúrate de usar la altura perpendicular $h$, no un lado oblicuo.",
+          "Si te dan los tres lados de un triángulo, calcula primero el semiperímetro $s$ y aplica Herón."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el área de un triángulo cuyos lados miden $5\\text{ cm}$, $6\\text{ cm}$ y $7\\text{ cm}$ usando Herón.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el semiperímetro $s$",
+              "expresion": "$$s = \\frac{5 + 6 + 7}{2} = \\frac{18}{2} = 9\\text{ cm}$$",
+              "explicacion": "El semiperímetro es la mitad del perímetro total."
+            },
+            {
+              "titulo": "Paso 2: Aplicar la fórmula de Herón",
+              "expresion": "$$A = \\sqrt{9(9 - 5)(9 - 6)(9 - 7)} = \\sqrt{9 \\cdot 4 \\cdot 3 \\cdot 2} = \\sqrt{216} = 6\\sqrt{6}\\text{ cm}^2$$",
+              "explicacion": "Extraemos $\\sqrt{9 \\cdot 4} = 3 \\cdot 2 = 6$ dejando $\\sqrt{6}$ dentro."
+            }
+          ],
+          "resultado_final": "$$6\\sqrt{6}\\text{ cm}^2$$"
+        },
+        "trampas_examen": [
+          "Olvidar dividir entre $2$ en el área del triángulo, del rombo o del trapecio.",
+          "Usar el perímetro completo $P$ en lugar del semiperímetro $s$ dentro de la fórmula de Herón."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Área de trapecio",
+        "enunciado_latex": "Un trapecio tiene bases de $10\\text{ cm}$ y $6\\text{ cm}$, y una altura perpendicular de $4\\text{ cm}$. ¿Cuál es su área?",
+        "opciones": [
+          "$32\\text{ cm}^2$",
+          "$64\\text{ cm}^2$",
+          "$20\\text{ cm}^2$",
+          "$24\\text{ cm}^2$"
+        ],
+        "respuesta_correcta": "$32\\text{ cm}^2$",
+        "explicacion": "$A = \\frac{(10 + 6) \\cdot 4}{2} = \\frac{16 \\cdot 4}{2} = 32\\text{ cm}^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Área de rombo con diagonales",
+        "enunciado_latex": "Un rombo tiene diagonales de $12\\text{ cm}$ y $16\\text{ cm}$. ¿Cuál es su **perímetro** en centímetros?",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40",
+          "40 cm"
+        ],
+        "pista": "Las diagonales se cortan perpendicularmente por la mitad ($6$ y $8$). Por Pitágoras, cada lado mide $\\sqrt{6^2 + 8^2} = 10\\text{ cm}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Área por Herón y polígono regular",
+        "enunciado_latex": "1) Calcula el área de un triángulo de lados $13\\text{ cm}$, $14\\text{ cm}$ y $15\\text{ cm}$ usando Herón.\n2) Halla el área de un hexágono regular de lado $6\\text{ cm}$ (calculando primero su apotema por Pitágoras).",
+        "prerrequisito_evaluado": "Fórmula de Herón y cálculo de apotema en hexágono regular ($a_p = \\sqrt{6^2 - 3^2}$).",
+        "instrucciones": "Muestra el cálculo completo de $s$ en el primero y el triángulo rectángulo interno de la apotema en el segundo."
+      }
+    },
+    {
+      "id": "geop_circunferencia_circulo",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 4: Perímetros, Áreas y Circunferencia",
+      "nombre": "Circunferencia, Círculo y Sectores",
+      "area": "Círculo",
+      "prerrequisito_id": "geop_perimetro_areas_poligonos",
+      "xp": 115,
+      "tip_auxiliar": "Si el problema te da el **diámetro** $d$, divídelo entre $2$ antes de usar $A = \\pi r^2$. Para un sector circular de ángulo $\\theta$ en grados, simplemente toma la fracción $\\frac{\\theta}{360^\\circ}$ del círculo completo.",
+      "guia_aprendizaje": {
+        "idea_clave": "La circunferencia es la línea curva cerrada cuya longitud es $2\\pi r$, mientras el círculo es la superficie interior de área $\\pi r^2$. Un arco y un sector circular son simplemente fracciones proporcionales de esa longitud y esa área según su ángulo central $\\theta$.",
+        "formulas": [
+          {
+            "nombre": "Círculo completo",
+            "latex": "$$C = 2\\pi r = \\pi d, \\qquad A = \\pi r^2$$"
+          },
+          {
+            "nombre": "Arco y sector ($\\theta$ en grados)",
+            "latex": "$$L_{\\text{arco}} = \\frac{\\theta}{360^\\circ}(2\\pi r), \\qquad A_{\\text{sector}} = \\frac{\\theta}{360^\\circ}(\\pi r^2)$$"
+          }
+        ],
+        "receta": [
+          "Extrae siempre el radio $r$ (si dan el diámetro $d$, calcula $r = d/2$).",
+          "Distingue si piden longitud ($2\\pi r$) o área ($\\pi r^2$).",
+          "Si es un sector circular, calcula la fracción $\\frac{\\theta}{360^\\circ}$ y multiplícala por la fórmula del círculo completo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la longitud de arco y el área de un sector circular de radio $6\\text{ cm}$ y ángulo central $60^\\circ$ (en términos de $\\pi$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la fracción del círculo",
+              "expresion": "$$\\frac{60^\\circ}{360^\\circ} = \\frac{1}{6}$$",
+              "explicacion": "Un sector de $60^\\circ$ equivale exactamente a la sexta parte del círculo."
+            },
+            {
+              "titulo": "Paso 2: Aplicar a longitud y área",
+              "expresion": "$$L = \\frac{1}{6}(2\\pi \\cdot 6) = 2\\pi\\text{ cm}, \\qquad A = \\frac{1}{6}(\\pi \\cdot 6^2) = 6\\pi\\text{ cm}^2$$",
+              "explicacion": "Dejamos el resultado exacto en función de $\\pi$."
+            }
+          ],
+          "resultado_final": "$$L = 2\\pi\\text{ cm}, \\quad A = 6\\pi\\text{ cm}^2$$"
+        },
+        "trampas_examen": [
+          "Error frecuente: usar el diámetro $d$ en lugar del radio $r$ dentro de $\\pi r^2$, multiplicando el área por $4$.",
+          "Olvidar sumar los dos radios rectos al pedir el **perímetro** de un sector circular ($P = L_{\\text{arco}} + 2r$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Diámetro vs radio en el área",
+        "enunciado_latex": "¿Cuál es el área exacta de un círculo cuyo **diámetro** mide $10\\text{ cm}$?",
+        "opciones": [
+          "$25\\pi\\text{ cm}^2$",
+          "$100\\pi\\text{ cm}^2$",
+          "$10\\pi\\text{ cm}^2$",
+          "$50\\pi\\text{ cm}^2$"
+        ],
+        "respuesta_correcta": "$25\\pi\\text{ cm}^2$",
+        "explicacion": "El radio es $r = 10/2 = 5\\text{ cm}$, por lo que $A = \\pi(5)^2 = 25\\pi\\text{ cm}^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Radio desde la longitud de circunferencia",
+        "enunciado_latex": "La longitud de una circunferencia es $16\\pi\\text{ cm}$. ¿Cuál es el coeficiente de $\\pi$ en el área del círculo ($A = k\\pi\\text{ cm}^2$)?",
+        "respuesta_correcta": "64",
+        "respuestas_aceptadas": [
+          "64"
+        ],
+        "pista": "De $2\\pi r = 16\\pi$ sale $r = 8$; luego $A = \\pi(8)^2 = 64\\pi$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Perímetro y área de sector circular",
+        "enunciado_latex": "Un sector circular tiene radio $9\\text{ cm}$ y ángulo central de $120^\\circ$. Calcula en términos de $\\pi$:\n1) El área del sector.\n2) El **perímetro total** del sector (incluyendo sus dos bordes rectos).",
+        "prerrequisito_evaluado": "Fracción $\\frac{120}{360} = \\frac{1}{3}$ y suma de los dos radios al perímetro.",
+        "instrucciones": "Dibuja el sector señalando los dos radios de $9\\text{ cm}$ y el arco; entrega el resultado exacto con $\\pi$."
+      }
+    },
+    {
+      "id": "geop_areas_compuestas_sombreadas",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 4: Perímetros, Áreas y Circunferencia",
+      "nombre": "Áreas Compuestas y Regiones Sombreadas",
+      "area": "Áreas y Perímetros",
+      "prerrequisito_id": "geop_circunferencia_circulo",
+      "xp": 120,
+      "tip_auxiliar": "Cuando una figura sombreada tiene forma rara, **no busques una fórmula mágica**: resta al área de la figura exterior el área de los huecos blancos, o traslada piezas simétricas para formar una figura conocida.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las regiones sombreadas y compuestas combinan polígonos y círculos. Se resuelven descomponiendo la figura en piezas elementales (suma de áreas) o calculando el área del contenedor completo y restando las partes no sombreadas (resta de áreas), incluyendo coronas circulares $\\pi(R^2 - r^2)$.",
+        "formulas": [
+          {
+            "nombre": "Estrategia por sustracción",
+            "latex": "$$A_{\\text{sombreada}} = A_{\\text{total}} - A_{\\text{blanca}}$$"
+          },
+          {
+            "nombre": "Corona circular",
+            "latex": "$$A_{\\text{corona}} = \\pi(R^2 - r^2)$$"
+          }
+        ],
+        "receta": [
+          "Identifica qué figura envuelve a toda la región (cuadrado, rectángulo, círculo grande).",
+          "Identifica las figuras no sombreadas (huecos) y determina sus radios o bases a partir de las dimensiones dadas.",
+          "Plantea la operación $A_{\\text{exterior}} - A_{\\text{huecos}}$ y factoriza $\\pi$ si conviene."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un círculo está inscrito exactamente dentro de un cuadrado de lado $8\\text{ cm}$. Calcula el área de las cuatro esquinas sombreadas fuera del círculo.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar el área del cuadrado y el radio del círculo",
+              "expresion": "$$A_{\\text{cuad}} = 8^2 = 64\\text{ cm}^2, \\qquad r = \\frac{8}{2} = 4\\text{ cm}$$",
+              "explicacion": "El diámetro del círculo inscrito coincide con el lado del cuadrado ($8\\text{ cm}$)."
+            },
+            {
+              "titulo": "Paso 2: Restar el círculo al cuadrado",
+              "expresion": "$$A_{\\text{somb}} = 64 - \\pi(4)^2 = (64 - 16\\pi)\\text{ cm}^2$$",
+              "explicacion": "Dejamos la expresión exacta en términos de $\\pi$."
+            }
+          ],
+          "resultado_final": "$$(64 - 16\\pi)\\text{ cm}^2$$"
+        },
+        "trampas_examen": [
+          "En una corona circular, calcular $\\pi(R - r)^2$ en lugar de $\\pi(R^2 - r^2)$.",
+          "Olvidar contar dos semicírculos de igual radio como un círculo completo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Área de corona circular",
+        "enunciado_latex": "¿Cuál es el área exacta de una corona circular comprendida entre dos círculos concéntricos de radios $R = 5\\text{ cm}$ y $r = 3\\text{ cm}$?",
+        "opciones": [
+          "$16\\pi\\text{ cm}^2$",
+          "$4\\pi\\text{ cm}^2$",
+          "$8\\pi\\text{ cm}^2$",
+          "$34\\pi\\text{ cm}^2$"
+        ],
+        "respuesta_correcta": "$16\\pi\\text{ cm}^2$",
+        "explicacion": "$A = \\pi(R^2 - r^2) = \\pi(25 - 9) = 16\\pi\\text{ cm}^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Pista rectangular con extremos semicirculares",
+        "enunciado_latex": "Una cancha está formada por un rectángulo de $10\\text{ m}$ de largo por $6\\text{ m}$ de ancho, con un semicírculo pegado en cada uno de los dos lados de $6\\text{ m}$. Usando $\\pi \\approx 3.14$, ¿cuál es el área total aproximada en $\\text{m}^2$?",
+        "respuesta_correcta": "88.26",
+        "respuestas_aceptadas": [
+          "88.26",
+          "88,26"
+        ],
+        "pista": "Dos semicírculos de diámetro $6$ forman un círculo completo de radio $r = 3$: $A = 10\\cdot 6 + 3.14(3^2) = 60 + 28.26$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Región sombreada en cuaderno",
+        "enunciado_latex": "Un rectángulo mide $12\\text{ cm}$ de base y $6\\text{ cm}$ de altura, y contiene exactamente dos círculos iguales tangentes entre sí y a los bordes del rectángulo. Calcula el área exacta de la región exterior a los dos círculos dentro del rectángulo.",
+        "prerrequisito_evaluado": "Deducción del radio ($r = 3\\text{ cm}$) y resta $A_{\\text{rect}} - 2A_{\\text{círculo}}$.",
+        "instrucciones": "Dibuja el rectángulo con los dos círculos de diámetro $6\\text{ cm}$ y entrega el resultado exacto en función de $\\pi$."
+      }
+    },
+    {
+      "id": "geop_prismas_cilindros",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 5: Geometría 3D: Superficies y Volúmenes",
+      "nombre": "Prismas Rectos y Cilindros",
+      "area": "Geometría 3D",
+      "prerrequisito_id": "geop_areas_compuestas_sombreadas",
+      "xp": 125,
+      "tip_auxiliar": "Tanto para prismas como para cilindros rectos, el volumen siempre es **Área de la base $\\times$ altura** ($V = A_b \\cdot h$), y el área lateral equivale a desenvolver las paredes en un rectángulo ($A_L = P_b \\cdot h$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Un prisma recto tiene dos bases poligonales paralelas e iguales conectadas por caras rectangulares; un cilindro recto es su equivalente con bases circulares. Al desplegar su red plana, la superficie lateral forma un rectángulo cuya base es el perímetro de la base ($P_b$ o $2\\pi r$).",
+        "formulas": [
+          {
+            "nombre": "Volumen universal (prisma/cilindro)",
+            "latex": "$$V = A_{\\text{base}} \\cdot h, \\qquad V_{\\text{cil}} = \\pi r^2 h$$"
+          },
+          {
+            "nombre": "Área lateral y total",
+            "latex": "$$A_L = P_{\\text{base}} \\cdot h, \\qquad A_T = A_L + 2 A_{\\text{base}}$$"
+          }
+        ],
+        "receta": [
+          "Identifica la forma de la base (rectángulo, triángulo, círculo) y calcula $A_{\\text{base}}$ y $P_{\\text{base}}$.",
+          "Multiplica $A_{\\text{base}} \\cdot h$ para obtener el volumen.",
+          "Para área total, suma el área lateral ($P_{\\text{base}} \\cdot h$) más **dos** veces el área de la base (salvo si el recipiente está abierto arriba)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el volumen y el área total de un cilindro recto de radio $4\\text{ cm}$ y altura $10\\text{ cm}$ (en función de $\\pi$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el volumen",
+              "expresion": "$$V = \\pi r^2 h = \\pi(4^2)(10) = 160\\pi\\text{ cm}^3$$",
+              "explicacion": "Multiplicamos el área del círculo base ($16\\pi$) por la altura ($10$)."
+            },
+            {
+              "titulo": "Paso 2: Calcular área lateral y total",
+              "expresion": "$$A_L = 2\\pi r h = 2\\pi(4)(10) = 80\\pi\\text{ cm}^2, \\quad A_T = 80\\pi + 2(16\\pi) = 112\\pi\\text{ cm}^2$$",
+              "explicacion": "Sumamos dos tapas circulares de $16\\pi$ cada una."
+            }
+          ],
+          "resultado_final": "$$V = 160\\pi\\text{ cm}^3, \\quad A_T = 112\\pi\\text{ cm}^2$$"
+        },
+        "trampas_examen": [
+          "Sumar solo una base en vez de dos al calcular el área total de un cilindro o prisma cerrado.",
+          "Confundir el área de la base triangular ($\\frac{bh}{2}$) olvidando dividir entre $2$ en un prisma triangular."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Área lateral de un cilindro",
+        "enunciado_latex": "Si se recorta verticalmente y se aplana la pared lateral de un cilindro de radio $r$ y altura $h$, ¿qué figura plana se obtiene?",
+        "opciones": [
+          "Un rectángulo de base $2\\pi r$ y altura $h$",
+          "Un rectángulo de base $\\pi r^2$ y altura $h$",
+          "Un triángulo de base $2\\pi r$ y altura $h$",
+          "Un sector circular de radio $h$"
+        ],
+        "respuesta_correcta": "Un rectángulo de base $2\\pi r$ y altura $h$",
+        "explicacion": "El borde de la tapa circular mide $2\\pi r$, que al desenrollarse forma la base del rectángulo lateral."
+      },
+      "paso2_practica": {
+        "titulo": "Volumen de prisma triangular",
+        "enunciado_latex": "Un prisma recto de $12\\text{ cm}$ de altura tiene como base un triángulo rectángulo de catetos $3\\text{ cm}$ y $4\\text{ cm}$. ¿Cuál es su volumen en $\\text{cm}^3$?",
+        "respuesta_correcta": "72",
+        "respuestas_aceptadas": [
+          "72",
+          "72 cm3"
+        ],
+        "pista": "$A_{\\text{base}} = \\frac{3 \\cdot 4}{2} = 6\\text{ cm}^2$; luego $V = 6 \\cdot 12$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cilindro abierto y volumen en cuaderno",
+        "enunciado_latex": "Un depósito cilíndrico **sin tapa superior** tiene diámetro $6\\text{ m}$ y altura $5\\text{ m}$. Calcula:\n1) Su volumen exacto en $\\text{m}^3$ (con $\\pi$).\n2) La superficie total de lámina necesaria (base inferior + pared lateral).",
+        "prerrequisito_evaluado": "Conversión de diámetro a radio ($r=3$) y suma de **una** sola base por estar abierto.",
+        "instrucciones": "Anota $r = 3\\text{ m}$ al inicio, calcula $V = \\pi r^2 h$ y recuerda sumar solo una base en $A_{\\text{lámina}}$."
+      }
+    },
+    {
+      "id": "geop_piramides_conos",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 5: Geometría 3D: Superficies y Volúmenes",
+      "nombre": "Pirámides Rectas y Conos",
+      "area": "Geometría 3D",
+      "prerrequisito_id": "geop_prismas_cilindros",
+      "xp": 130,
+      "tip_auxiliar": "El volumen de una pirámide o cono es siempre **un tercio** del prisma o cilindro con la misma base y altura ($V = \\frac{1}{3}A_b h$). En el cono, distingue altura perpendicular $h$ de generatriz inclinada $g$ usando $g^2 = r^2 + h^2$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las pirámides y los conos terminan en un vértice superior (ápice), lo que reduce su volumen a exactamente la tercera parte de un prisma o cilindro equivalente. Para hallar el área lateral inclinada se necesita la generatriz $g$ (en conos) o la apotema de cara $a_p$ (en pirámides), que se conectan con la altura perpendicular $h$ mediante el Teorema de Pitágoras.",
+        "formulas": [
+          {
+            "nombre": "Volumen ($1/3$ de base por altura)",
+            "latex": "$$V_{\\text{pir}} = \\frac{1}{3}A_{\\text{base}} \\cdot h, \\qquad V_{\\text{cono}} = \\frac{1}{3}\\pi r^2 h$$"
+          },
+          {
+            "nombre": "Cono: Pitágoras y área",
+            "latex": "$$g^2 = r^2 + h^2, \\qquad A_L = \\pi r g, \\qquad A_T = \\pi r g + \\pi r^2$$"
+          }
+        ],
+        "receta": [
+          "Distingue siempre entre altura perpendicular $h$ (para volumen) y generatriz o apotema lateral $g$ (para área lateral).",
+          "Si falta $h$ o $g$, arma el triángulo rectángulo interior con el radio $r$ (o mitad del lado base) y aplica Pitágoras.",
+          "Aplica $\\frac{1}{3}A_{\\text{base}}\\cdot h$ para el volumen y suma solo **una** base al área lateral para el área total."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un cono recto tiene radio $3\\text{ cm}$ y generatriz $g = 5\\text{ cm}$. Calcula su volumen y área total (con $\\pi$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar la altura perpendicular $h$ por Pitágoras",
+              "expresion": "$$h = \\sqrt{g^2 - r^2} = \\sqrt{5^2 - 3^2} = \\sqrt{16} = 4\\text{ cm}$$",
+              "explicacion": "La generatriz $5\\text{ cm}$ es la hipotenusa del triángulo rectángulo interno."
+            },
+            {
+              "titulo": "Paso 2: Calcular volumen y área total",
+              "expresion": "$$V = \\frac{1}{3}\\pi(3^2)(4) = 12\\pi\\text{ cm}^3, \\qquad A_T = \\pi(3)(5) + \\pi(3^2) = 24\\pi\\text{ cm}^2$$",
+              "explicacion": "Usamos $h = 4$ en el volumen y $g = 5$ en el área lateral $\\pi r g$."
+            }
+          ],
+          "resultado_final": "$$V = 12\\pi\\text{ cm}^3, \\quad A_T = 24\\pi\\text{ cm}^2$$"
+        },
+        "trampas_examen": [
+          "Usar la generatriz $g$ en lugar de la altura perpendicular $h$ dentro de la fórmula del volumen.",
+          "Olvidar el factor $\\frac{1}{3}$ al calcular el volumen de un cono o pirámide."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Relación cilindro-cono",
+        "enunciado_latex": "Un cono y un cilindro tienen exactamente el mismo radio y la misma altura. Si el cilindro tiene un volumen de $90\\text{ cm}^3$, ¿cuál es el volumen del cono?",
+        "opciones": [
+          "$30\\text{ cm}^3$",
+          "$45\\text{ cm}^3$",
+          "$270\\text{ cm}^3$",
+          "$60\\text{ cm}^3$"
+        ],
+        "respuesta_correcta": "$30\\text{ cm}^3$",
+        "explicacion": "El volumen del cono es exactamente la tercera parte: $90 / 3 = 30\\text{ cm}^3$."
+      },
+      "paso2_practica": {
+        "titulo": "Volumen de pirámide cuadrada",
+        "enunciado_latex": "Una pirámide recta tiene base cuadrada de lado $6\\text{ cm}$ y altura perpendicular $10\\text{ cm}$. ¿Cuál es su volumen en $\\text{cm}^3$?",
+        "respuesta_correcta": "120",
+        "respuestas_aceptadas": [
+          "120",
+          "120 cm3"
+        ],
+        "pista": "$A_{\\text{base}} = 6^2 = 36\\text{ cm}^2$; luego $V = \\frac{1}{3}(36)(10)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cono con Pitágoras en cuaderno",
+        "enunciado_latex": "Un cono recto tiene diámetro $12\\text{ cm}$ y altura perpendicular $8\\text{ cm}$. Calcula en términos de $\\pi$:\n1) Su generatriz $g$.\n2) Su área total $A_T$.\n3) Su volumen $V$.",
+        "prerrequisito_evaluado": "Radio $r=6$, cálculo de generatriz $g = \\sqrt{6^2 + 8^2} = 10$ y fórmulas de cono.",
+        "instrucciones": "Dibuja el corte transversal del cono mostrando $r=6, h=8, g$ y presenta las tres respuestas claramente."
+      }
+    },
+    {
+      "id": "geop_esfera_solidos_compuestos",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Plana, 3D y Medida",
+      "unidad": "Unidad 5: Geometría 3D: Superficies y Volúmenes",
+      "nombre": "Esfera, Sólidos Compuestos y Capacidad",
+      "area": "Geometría 3D",
+      "prerrequisito_id": "geop_piramides_conos",
+      "xp": 135,
+      "tip_auxiliar": "En una **semiesfera** sólida cerrada, su volumen es la mitad del de la esfera ($\\frac{2}{3}\\pi r^3$), pero su área total incluye la tapa circular plana: $2\\pi r^2 + \\pi r^2 = 3\\pi r^2$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La esfera de radio $r$ tiene volumen $\\frac{4}{3}\\pi r^3$ y superficie $4\\pi r^2$. Los sólidos compuestos (como un tanque cilíndrico con semiesferas o un silo de cilindro + cono) se resuelven sumando volúmenes por separado y cuidando no contar caras internas ocultas en el área exterior, para finalmente expresar capacidades en litros ($1000\\text{ cm}^3 = 1\\text{ L}$).",
+        "formulas": [
+          {
+            "nombre": "Esfera completa",
+            "latex": "$$V = \\frac{4}{3}\\pi r^3, \\qquad A = 4\\pi r^2$$"
+          },
+          {
+            "nombre": "Semiesfera cerrada",
+            "latex": "$$V_{\\text{semi}} = \\frac{2}{3}\\pi r^3, \\qquad A_{T,\\text{semi}} = 2\\pi r^2 + \\pi r^2 = 3\\pi r^2$$"
+          }
+        ],
+        "receta": [
+          "Descompón el sólido compuesto en piezas simples (cilindro, cono, esfera/semiesfera) verificando el radio compartido.",
+          "Para volumen total, suma los volúmenes de cada pieza.",
+          "Para área exterior, suma solo las superficies visibles al aire (excluye las uniones internas).",
+          "Si piden litros, divide $\\text{cm}^3$ entre $1000$ o multiplica $\\text{m}^3$ por $1000$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una cápsula está formada por un cilindro de radio $3\\text{ cm}$ y altura $8\\text{ cm}$ con dos semiesferas de radio $3\\text{ cm}$ en sus extremos. Halla su volumen exacto.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Unir las dos semiesferas en una esfera completa",
+              "expresion": "$$V_{\\text{esfera}} = \\frac{4}{3}\\pi(3^3) = \\frac{4}{3}\\pi(27) = 36\\pi\\text{ cm}^3$$",
+              "explicacion": "Dos semiesferas iguales forman exactamente una esfera de radio $3\\text{ cm}$."
+            },
+            {
+              "titulo": "Paso 2: Sumar el volumen del cilindro",
+              "expresion": "$$V_{\\text{cil}} = \\pi(3^2)(8) = 72\\pi\\text{ cm}^3 \\implies V_{\\text{total}} = 72\\pi + 36\\pi = 108\\pi\\text{ cm}^3$$",
+              "explicacion": "El volumen compuesto es la suma directa de ambas partes."
+            }
+          ],
+          "resultado_final": "$$108\\pi\\text{ cm}^3$$"
+        },
+        "trampas_examen": [
+          "En el área total de una semiesfera sólida, olvidar sumar la base circular $\\pi r^2$ y responder $2\\pi r^2$ en vez de $3\\pi r^2$.",
+          "Elevar el radio al cuadrado en lugar de al cubo en $V = \\frac{4}{3}\\pi r^3$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Área total de una semiesfera sólida",
+        "enunciado_latex": "¿Cuál es el área superficial **total** de una semiesfera sólida (incluyendo su base plana circular) de radio $r = 4\\text{ cm}$?",
+        "opciones": [
+          "$48\\pi\\text{ cm}^2$",
+          "$32\\pi\\text{ cm}^2$",
+          "$64\\pi\\text{ cm}^2$",
+          "$16\\pi\\text{ cm}^2$"
+        ],
+        "respuesta_correcta": "$48\\pi\\text{ cm}^2$",
+        "explicacion": "La cúpula mide $2\\pi r^2 = 32\\pi$ y la base plana mide $\\pi r^2 = 16\\pi$, sumando $3\\pi(4^2) = 48\\pi\\text{ cm}^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Capacidad en litros de sólido compuesto",
+        "enunciado_latex": "Un recipiente tiene un volumen calculado de $6.5\\text{ m}^3$. Si se llena al $80\\%$ de su capacidad, ¿cuántos **litros** contiene?",
+        "respuesta_correcta": "5200",
+        "respuestas_aceptadas": [
+          "5200",
+          "5200 L"
+        ],
+        "pista": "$6.5\\text{ m}^3 = 6500\\text{ L}$; calcula el $80\\%$ ($6500 \\times 0.80$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Sólido compuesto (cilindro + cono) a litros",
+        "enunciado_latex": "Un silo metálico consta de un cilindro de radio $2\\text{ m}$ y altura $6\\text{ m}$, coronado arriba por un cono de radio $2\\text{ m}$ y altura $3\\text{ m}$.\n1) Calcula el volumen total en términos de $\\pi$ (en $\\text{m}^3$).\n2) Usando $\\pi \\approx 3.14$, expresa su capacidad total en **litros**.",
+        "prerrequisito_evaluado": "Suma de volumen cilíndrico y cónico y conversión $\\text{m}^3 \\to \\text{L}$.",
+        "instrucciones": "Calcula $V_{\\text{cil}}$ y $V_{\\text{cono}}$ por separado, súmalos con $\\pi$ y al final multiplica por $3.14$ y por $1000$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_geop_01",
+      "skill_id": "geop_unidades_lineales",
+      "nivel_nodo": 1,
+      "area": "Sistemas de Medida",
+      "tema": "Conversiones Lineales SI",
+      "enunciado_latex": "¿A cuántos metros equivale la suma $1.2\\text{ km} + 350\\text{ m} + 5000\\text{ cm}$?",
+      "opciones": [
+        "$1600\\text{ m}$",
+        "$1555\\text{ m}$",
+        "$2050\\text{ m}$",
+        "$1550.5\\text{ m}$"
+      ],
+      "respuesta_correcta": "$1600\\text{ m}$",
+      "explicacion_breve": "$1.2\\text{ km} = 1200\\text{ m}$ y $5000\\text{ cm} = 50\\text{ m}$; sumando $1200 + 350 + 50 = 1600\\text{ m}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geop_02",
+      "skill_id": "geop_unidades_area_volumen",
+      "nivel_nodo": 2,
+      "area": "Sistemas de Medida",
+      "tema": "Conversiones Cuadráticas",
+      "enunciado_latex": "Un alumno convirtió $2.5\\text{ m}^2$ a $\\text{cm}^2$ así:\nPaso 1: Como $1\\text{ m} = 100\\text{ cm}$, multiplicó $2.5 \\times 100 = 250\\text{ cm}^2$\n¿Cuál fue su error?",
+      "opciones": [
+        "No elevó el factor de conversión al cuadrado ($100^2 = 10\\,000$); el valor real es $25\\,000\\text{ cm}^2$",
+        "Debió dividir entre $100$ obteniendo $0.025\\text{ cm}^2$",
+        "Debió multiplicar por $1000$ obteniendo $2500\\text{ cm}^2$",
+        "No hay ningún error, $2.5\\text{ m}^2 = 250\\text{ cm}^2$"
+      ],
+      "respuesta_correcta": "No elevó el factor de conversión al cuadrado ($100^2 = 10\\,000$); el valor real es $25\\,000\\text{ cm}^2$",
+      "explicacion_breve": "En unidades de área el factor se eleva al cuadrado: $2.5 \\times 10\\,000 = 25\\,000\\text{ cm}^2$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geop_03",
+      "skill_id": "geop_unidades_area_volumen",
+      "nivel_nodo": 2,
+      "area": "Sistemas de Medida",
+      "tema": "Capacidad y Volumen",
+      "enunciado_latex": "¿Cuántas botellas de $500\\text{ cm}^3$ se pueden llenar completamente con un tanque de $0.3\\text{ m}^3$?",
+      "opciones": [
+        "$600$",
+        "$60$",
+        "$6000$",
+        "$150$"
+      ],
+      "respuesta_correcta": "$600$",
+      "explicacion_breve": "$0.3\\text{ m}^3 = 300\\text{ L} = 300\\,000\\text{ cm}^3$; dividiendo entre $500\\text{ cm}^3$ resulta $600$ botellas.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_geop_04",
+      "skill_id": "geop_puntos_rectas_angulos",
+      "nivel_nodo": 3,
+      "area": "Geometría Plana",
+      "tema": "Complemento y Suplemento",
+      "enunciado_latex": "Si el complemento de un ángulo $\\alpha$ mide $28^\\circ$, ¿cuánto mide el **suplemento** de $\\alpha$?",
+      "opciones": [
+        "$118^\\circ$",
+        "$62^\\circ$",
+        "$152^\\circ$",
+        "$108^\\circ$"
+      ],
+      "respuesta_correcta": "$118^\\circ$",
+      "explicacion_breve": "$\\alpha = 90^\\circ - 28^\\circ = 62^\\circ$; su suplemento es $180^\\circ - 62^\\circ = 118^\\circ$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_geop_05",
+      "skill_id": "geop_paralelas_transversal",
+      "nivel_nodo": 4,
+      "area": "Geometría Plana",
+      "tema": "Paralelas y Transversal",
+      "enunciado_latex": "Dos rectas paralelas son cortadas por una transversal. Dos ángulos **conjugados internos** miden $(2x + 10)^\\circ$ y $(3x + 20)^\\circ$. ¿Cuánto mide el ángulo **menor**?",
+      "opciones": [
+        "$70^\\circ$",
+        "$110^\\circ$",
+        "$30^\\circ$",
+        "$80^\\circ$"
+      ],
+      "respuesta_correcta": "$70^\\circ$",
+      "explicacion_breve": "Suman $180^\\circ$: $5x + 30 = 180 \\implies x = 30$. Los ángulos son $70^\\circ$ y $110^\\circ$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_geop_06",
+      "skill_id": "geop_triangulos_propiedades",
+      "nivel_nodo": 5,
+      "area": "Triángulos",
+      "tema": "Ángulos en Triángulos",
+      "enunciado_latex": "En un triángulo, un ángulo mide $40^\\circ$ y otro mide el triple del tercero. ¿Cuánto mide el ángulo **mayor**?",
+      "opciones": [
+        "$105^\\circ$",
+        "$35^\\circ$",
+        "$120^\\circ$",
+        "$95^\\circ$"
+      ],
+      "respuesta_correcta": "$105^\\circ$",
+      "explicacion_breve": "$40 + x + 3x = 180 \\implies 4x = 140 \\implies x = 35^\\circ$; el mayor es $3(35^\\circ) = 105^\\circ$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_geop_07",
+      "skill_id": "geop_pitagoras_aplicado",
+      "nivel_nodo": 6,
+      "area": "Triángulos",
+      "tema": "Error Común en Pitágoras",
+      "enunciado_latex": "Para hallar la altura $h$ de una rampa de $10\\text{ m}$ de largo (hipotenusa) cuya base horizontal mide $8\\text{ m}$, un estudiante escribió:\nPaso 1: $h^2 = 10^2 + 8^2$\nPaso 2: $h = \\sqrt{164} \\approx 12.8\\text{ m}$\n¿Dónde está el error?",
+      "opciones": [
+        "En el Paso 1, porque al buscar un cateto debía restar $10^2 - 8^2$ obteniendo $h = 6\\text{ m}$",
+        "En el Paso 2, porque $\\sqrt{164} = 82$",
+        "En el Paso 1, porque la hipotenusa es $8\\text{ m}$",
+        "El procedimiento es correcto"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque al buscar un cateto debía restar $10^2 - 8^2$ obteniendo $h = 6\\text{ m}$",
+      "explicacion_breve": "Como $10\\text{ m}$ es la hipotenusa, $h = \\sqrt{10^2 - 8^2} = \\sqrt{36} = 6\\text{ m}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_geop_08",
+      "skill_id": "geop_pitagoras_aplicado",
+      "nivel_nodo": 6,
+      "area": "Triángulos",
+      "tema": "Diagonal del Rectángulo",
+      "enunciado_latex": "¿Cuánto mide la diagonal de un rectángulo de $5\\text{ cm}$ de ancho y $12\\text{ cm}$ de largo?",
+      "opciones": [
+        "$13\\text{ cm}$",
+        "$17\\text{ cm}$",
+        "$\\sqrt{119}\\text{ cm}$",
+        "$15\\text{ cm}$"
+      ],
+      "respuesta_correcta": "$13\\text{ cm}$",
+      "explicacion_breve": "$d = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} = \\sqrt{169} = 13\\text{ cm}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_geop_09",
+      "skill_id": "geop_congruencia_semejanza",
+      "nivel_nodo": 7,
+      "area": "Triángulos",
+      "tema": "Semejanza de Triángulos",
+      "enunciado_latex": "Dos triángulos son semejantes con razón de semejanza $3 : 2$ (mayor a menor). Si el perímetro del triángulo menor es $24\\text{ cm}$, ¿cuál es el perímetro del mayor?",
+      "opciones": [
+        "$36\\text{ cm}$",
+        "$16\\text{ cm}$",
+        "$54\\text{ cm}$",
+        "$30\\text{ cm}$"
+      ],
+      "respuesta_correcta": "$36\\text{ cm}$",
+      "explicacion_breve": "Los perímetros mantienen la misma razón lineal: $P_{\\text{mayor}} = 24 \\cdot \\frac{3}{2} = 36\\text{ cm}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geop_10",
+      "skill_id": "geop_teorema_tales_escalas",
+      "nivel_nodo": 8,
+      "area": "Proporcionalidad Geométrica",
+      "tema": "Escala de Áreas",
+      "enunciado_latex": "En un plano a escala $1 : 100$, un jardín rectangular tiene un área dibujada de $12\\text{ cm}^2$. ¿Cuál es el área real del jardín en $\\text{m}^2$?",
+      "opciones": [
+        "$12\\text{ m}^2$",
+        "$1.2\\text{ m}^2$",
+        "$120\\text{ m}^2$",
+        "$1200\\text{ m}^2$"
+      ],
+      "respuesta_correcta": "$12\\text{ m}^2$",
+      "explicacion_breve": "La escala de área es $100^2 = 10\\,000$, así que $A_{\\text{real}} = 12 \\times 10\\,000\\text{ cm}^2 = 120\\,000\\text{ cm}^2 = 12\\text{ m}^2$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_geop_11",
+      "skill_id": "geop_teorema_tales_escalas",
+      "nivel_nodo": 8,
+      "area": "Proporcionalidad Geométrica",
+      "tema": "Alturas por Sombras",
+      "enunciado_latex": "Un niño de $1.5\\text{ m}$ proyecta una sombra de $2\\text{ m}$. En ese instante, un edificio cercano proyecta una sombra de $16\\text{ m}$. ¿Cuál es la altura del edificio?",
+      "opciones": [
+        "$12\\text{ m}$",
+        "$21.3\\text{ m}$",
+        "$10\\text{ m}$",
+        "$14\\text{ m}$"
+      ],
+      "respuesta_correcta": "$12\\text{ m}$",
+      "explicacion_breve": "$\\frac{h}{16} = \\frac{1.5}{2} \\implies h = 8 \\cdot 1.5 = 12\\text{ m}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geop_12",
+      "skill_id": "geop_cuadrilateros_poligonos",
+      "nivel_nodo": 9,
+      "area": "Polígonos",
+      "tema": "Diagonales y Ángulos",
+      "enunciado_latex": "¿Cuánto mide cada ángulo interior de un **octógono regular** ($8$ lados)?",
+      "opciones": [
+        "$135^\\circ$",
+        "$120^\\circ$",
+        "$140^\\circ$",
+        "$108^\\circ$"
+      ],
+      "respuesta_correcta": "$135^\\circ$",
+      "explicacion_breve": "Ángulo exterior $= 360^\\circ / 8 = 45^\\circ$; ángulo interior $= 180^\\circ - 45^\\circ = 135^\\circ$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geop_13",
+      "skill_id": "geop_perimetro_areas_poligonos",
+      "nivel_nodo": 10,
+      "area": "Áreas y Perímetros",
+      "tema": "Área de Polígonos",
+      "enunciado_latex": "Un triángulo rectángulo tiene hipotenusa $15\\text{ cm}$ y un cateto de $9\\text{ cm}$. ¿Cuál es su área?",
+      "opciones": [
+        "$54\\text{ cm}^2$",
+        "$108\\text{ cm}^2$",
+        "$67.5\\text{ cm}^2$",
+        "$36\\text{ cm}^2$"
+      ],
+      "respuesta_correcta": "$54\\text{ cm}^2$",
+      "explicacion_breve": "El otro cateto es $\\sqrt{15^2 - 9^2} = 12\\text{ cm}$; entonces $A = \\frac{9 \\cdot 12}{2} = 54\\text{ cm}^2$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_geop_14",
+      "skill_id": "geop_circunferencia_circulo",
+      "nivel_nodo": 11,
+      "area": "Círculo",
+      "tema": "Diámetro vs Radio en Círculo",
+      "enunciado_latex": "Para calcular el área de un círculo de diámetro $12\\text{ cm}$, alguien escribió:\nPaso 1: $A = \\pi \\cdot 12^2$\nPaso 2: $A = 144\\pi\\text{ cm}^2$\n¿Cuál es el error?",
+      "opciones": [
+        "En el Paso 1 usó el diámetro en vez del radio ($r = 6$); el área real es $36\\pi\\text{ cm}^2$",
+        "En el Paso 1 faltó multiplicar por $2$",
+        "En el Paso 2 debía ser $24\\pi\\text{ cm}^2$",
+        "El cálculo es correcto"
+      ],
+      "respuesta_correcta": "En el Paso 1 usó el diámetro en vez del radio ($r = 6$); el área real es $36\\pi\\text{ cm}^2$",
+      "explicacion_breve": "El radio es $r = d/2 = 6\\text{ cm}$, por lo que $A = \\pi(6)^2 = 36\\pi\\text{ cm}^2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_geop_15",
+      "skill_id": "geop_circunferencia_circulo",
+      "nivel_nodo": 11,
+      "area": "Círculo",
+      "tema": "Sector Circular",
+      "enunciado_latex": "¿Cuál es la longitud de arco de un sector circular de radio $10\\text{ cm}$ y ángulo central de $72^\\circ$?",
+      "opciones": [
+        "$4\\pi\\text{ cm}$",
+        "$20\\pi\\text{ cm}$",
+        "$2\\pi\\text{ cm}$",
+        "$8\\pi\\text{ cm}$"
+      ],
+      "respuesta_correcta": "$4\\pi\\text{ cm}$",
+      "explicacion_breve": "$L = \\frac{72^\\circ}{360^\\circ}(2\\pi \\cdot 10) = \\frac{1}{5}(20\\pi) = 4\\pi\\text{ cm}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_geop_16",
+      "skill_id": "geop_areas_compuestas_sombreadas",
+      "nivel_nodo": 12,
+      "area": "Áreas y Perímetros",
+      "tema": "Regiones Sombreadas",
+      "enunciado_latex": "Dentro de un cuadrado de lado $10\\text{ cm}$ se recorta un semicírculo cuyo diámetro coincide con uno de los lados del cuadrado. ¿Cuál es el área restante?",
+      "opciones": [
+        "$(100 - 12.5\\pi)\\text{ cm}^2$",
+        "$(100 - 25\\pi)\\text{ cm}^2$",
+        "$(100 - 50\\pi)\\text{ cm}^2$",
+        "$(100 - 5\\pi)\\text{ cm}^2$"
+      ],
+      "respuesta_correcta": "$(100 - 12.5\\pi)\\text{ cm}^2$",
+      "explicacion_breve": "Radio $r = 5\\text{ cm}$; el semicírculo tiene área $\\frac{1}{2}\\pi(5)^2 = 12.5\\pi\\text{ cm}^2$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_geop_17",
+      "skill_id": "geop_prismas_cilindros",
+      "nivel_nodo": 13,
+      "area": "Geometría 3D",
+      "tema": "Área Total de Cilindro",
+      "enunciado_latex": "¿Cuál es el área superficial **total** de un cilindro cerrado de radio $3\\text{ cm}$ y altura $7\\text{ cm}$?",
+      "opciones": [
+        "$60\\pi\\text{ cm}^2$",
+        "$42\\pi\\text{ cm}^2$",
+        "$51\\pi\\text{ cm}^2$",
+        "$63\\pi\\text{ cm}^2$"
+      ],
+      "respuesta_correcta": "$60\\pi\\text{ cm}^2$",
+      "explicacion_breve": "$A_L = 2\\pi(3)(7) = 42\\pi$ y las dos bases miden $2\\pi(3^2) = 18\\pi$, sumando $60\\pi\\text{ cm}^2$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_geop_18",
+      "skill_id": "geop_piramides_conos",
+      "nivel_nodo": 14,
+      "area": "Geometría 3D",
+      "tema": "Altura vs Generatriz en Cono",
+      "enunciado_latex": "Para hallar el volumen de un cono de radio $6\\text{ cm}$ y generatriz $10\\text{ cm}$, un alumno escribió:\nPaso 1: $V = \\frac{1}{3}\\pi(6^2)(10)$\nPaso 2: $V = 120\\pi\\text{ cm}^3$\n¿En qué falló el Paso 1?",
+      "opciones": [
+        "Usó la generatriz $10$ en lugar de la altura perpendicular $h = \\sqrt{10^2 - 6^2} = 8$ (el volumen real es $96\\pi\\text{ cm}^3$)",
+        "Faltó multiplicar por $2$ el radio",
+        "No debía dividir entre $3$ en el volumen del cono",
+        "El procedimiento es correcto"
+      ],
+      "respuesta_correcta": "Usó la generatriz $10$ en lugar de la altura perpendicular $h = \\sqrt{10^2 - 6^2} = 8$ (el volumen real es $96\\pi\\text{ cm}^3$)",
+      "explicacion_breve": "La altura perpendicular es $h = 8\\text{ cm}$, así que $V = \\frac{1}{3}\\pi(36)(8) = 96\\pi\\text{ cm}^3$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_geop_19",
+      "skill_id": "geop_esfera_solidos_compuestos",
+      "nivel_nodo": 15,
+      "area": "Geometría 3D",
+      "tema": "Volumen de la Esfera",
+      "enunciado_latex": "Si el volumen de una esfera es $36\\pi\\text{ cm}^3$, ¿cuál es su **área superficial**?",
+      "opciones": [
+        "$36\\pi\\text{ cm}^2$",
+        "$18\\pi\\text{ cm}^2$",
+        "$12\\pi\\text{ cm}^2$",
+        "$24\\pi\\text{ cm}^2$"
+      ],
+      "respuesta_correcta": "$36\\pi\\text{ cm}^2$",
+      "explicacion_breve": "De $\\frac{4}{3}\\pi r^3 = 36\\pi$ se obtiene $r^3 = 27 \\implies r = 3\\text{ cm}$; luego $A = 4\\pi(3^2) = 36\\pi\\text{ cm}^2$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_geop_20",
+      "skill_id": "geop_esfera_solidos_compuestos",
+      "nivel_nodo": 15,
+      "area": "Geometría 3D",
+      "tema": "Sólido Compuesto",
+      "enunciado_latex": "Un sólido está formado por un cilindro de radio $2\\text{ cm}$ y altura $5\\text{ cm}$, unido a un cono del mismo radio y altura $3\\text{ cm}$. ¿Cuál es su volumen total?",
+      "opciones": [
+        "$24\\pi\\text{ cm}^3$",
+        "$32\\pi\\text{ cm}^3$",
+        "$20\\pi\\text{ cm}^3$",
+        "$28\\pi\\text{ cm}^3$"
+      ],
+      "respuesta_correcta": "$24\\pi\\text{ cm}^3$",
+      "explicacion_breve": "$V_{\\text{cil}} = \\pi(4)(5) = 20\\pi$ y $V_{\\text{cono}} = \\frac{1}{3}\\pi(4)(3) = 4\\pi$; total $= 24\\pi\\text{ cm}^3$.",
+      "tiempo_segundos": 60
+    }
+  ]
+}

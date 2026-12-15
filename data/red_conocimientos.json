@@ -99,6 +99,18 @@
       "descripcion": "Ecuaciones lineales y despejes, cuadráticas con discriminante y complejos, ecuaciones especiales, inecuaciones con tabla de signos y sistemas."
     },
     {
+      "id": "geometria_plana",
+      "nombre": "Geometría Plana, 3D y Medida",
+      "codigo": "NIV-0 · GEOP",
+      "nivel": 0,
+      "etapa": "pre_u",
+      "area": "matematicas",
+      "grupo_id": "geometria_trigonometria",
+      "orden_en_grupo": 1,
+      "archivo": "geometria_plana.json",
+      "descripcion": "Sistemas de unidades y conversiones, ángulos, paralelas, triángulos, Pitágoras, semejanza, polígonos, áreas planas, círculo y sólidos 3D."
+    },
+    {
       "id": "trigonometria",
       "nombre": "Trigonometría Aplicada",
       "codigo": "NIV-0 · TRIG",
@@ -106,7 +118,7 @@
       "etapa": "pre_u",
       "area": "matematicas",
       "grupo_id": "geometria_trigonometria",
-      "orden_en_grupo": 1,
+      "orden_en_grupo": 2,
       "archivo": "trigonometria.json",
       "descripcion": "Círculo trigonométrico, vectores no ortogonales, identidades y ecuaciones indispensables para Cálculo I y Física I."
     },
@@ -118,7 +130,7 @@
       "etapa": "pre_u",
       "area": "matematicas",
       "grupo_id": "geometria_trigonometria",
-      "orden_en_grupo": 2,
+      "orden_en_grupo": 3,
       "archivo": "geometria_analitica.json",
       "descripcion": "Pendientes, distancias, rectas tangentes/normales y cónicas para visualizar funciones, optimización y trayectorias."
     },
@@ -170,6 +182,81 @@
           "materia_id": "aritmetica_inicial",
           "nodo_id": "aini_decimales_cotidianos",
           "nombre": "Decimales Cotidianos y Punto Decimal"
+        }
+      ]
+    },
+    {
+      "id": "conn_arit_geop",
+      "origen": "aritmetica",
+      "destino": "geometria_plana",
+      "tipo": "prerrequisito",
+      "etiqueta": "Exponentes, raíces y proporciones para medida y geometría",
+      "descripcion": "Convertir unidades cuadráticas y cúbicas, calcular hipotenusas con Pitágoras y resolver escalas geométricas se apoya en potencias, raíces y regla de tres.",
+      "temas_clave": [
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_potencias_leyes",
+          "nombre": "Potenciación Entera y Leyes de Exponentes"
+        },
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_raices_estimacion",
+          "nombre": "Raíces Exactas, Simplificación y Estimación"
+        },
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_razones_regla_tres",
+          "nombre": "Razones, Proporciones y Regla de Tres"
+        }
+      ]
+    },
+    {
+      "id": "conn_geop_trig",
+      "origen": "geometria_plana",
+      "destino": "trigonometria",
+      "tipo": "prerrequisito",
+      "etiqueta": "Triángulos, Pitágoras y semejanza para razones trigonométricas",
+      "descripcion": "Las razones trigonométricas en el triángulo rectángulo y el círculo unitario nacen de la semejanza de triángulos, el Teorema de Pitágoras y la medida angular.",
+      "temas_clave": [
+        {
+          "materia_id": "geometria_plana",
+          "nodo_id": "geop_triangulos_propiedades",
+          "nombre": "Propiedades y Ángulos de Triángulos"
+        },
+        {
+          "materia_id": "geometria_plana",
+          "nodo_id": "geop_pitagoras_aplicado",
+          "nombre": "Teorema de Pitágoras Aplicado"
+        },
+        {
+          "materia_id": "geometria_plana",
+          "nodo_id": "geop_congruencia_semejanza",
+          "nombre": "Congruencia y Semejanza de Triángulos"
+        }
+      ]
+    },
+    {
+      "id": "conn_geop_geo",
+      "origen": "geometria_plana",
+      "destino": "geometria_analitica",
+      "tipo": "prerrequisito",
+      "etiqueta": "Pitágoras, paralelismo y cónicas desde la geometría plana",
+      "descripcion": "La fórmula de distancia entre puntos proviene de Pitágoras, y las rectas paralelas/perpendiculares, circunferencias y áreas analíticas extienden la geometría plana al plano cartesiano.",
+      "temas_clave": [
+        {
+          "materia_id": "geometria_plana",
+          "nodo_id": "geop_paralelas_transversal",
+          "nombre": "Rectas Paralelas y Transversal"
+        },
+        {
+          "materia_id": "geometria_plana",
+          "nodo_id": "geop_pitagoras_aplicado",
+          "nombre": "Teorema de Pitágoras Aplicado"
+        },
+        {
+          "materia_id": "geometria_plana",
+          "nodo_id": "geop_circunferencia_circulo",
+          "nombre": "Circunferencia, Círculo y Sectores"
         }
       ]
     },
