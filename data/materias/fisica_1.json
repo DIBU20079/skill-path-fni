@@ -19,12 +19,12 @@
           "nombre": "Descomposición en Componentes Rectangulares"
         },
         {
-          "id": "geo_01_plano_distancias",
-          "nombre": "Plano Cartesiano, Distancia entre Puntos y Punto Medio"
+          "id": "geoa_plano_distancia",
+          "nombre": "Plano Cartesiano y Distancia entre Puntos"
         },
         {
-          "id": "geo_04_parabola",
-          "nombre": "Parábola Vertical/Horizontal y Trayectorias"
+          "id": "geoa_parabola_aplicaciones",
+          "nombre": "Construcción y Aplicaciones de la Parábola"
         }
       ],
       "nodos_ids": [
@@ -47,8 +47,8 @@
           "nombre": "Ley de Cosenos y Área Trigonométrica"
         },
         {
-          "id": "geo_03_circunferencia",
-          "nombre": "Circunferencia y Completación de Cuadrados"
+          "id": "geoa_circunferencia_ordinaria",
+          "nombre": "Circunferencia en Forma Ordinaria"
         },
         {
           "id": "fac_fis_01_vectores",

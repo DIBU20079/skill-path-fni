@@ -1,582 +1,1625 @@
 {
   "id": "geometria_analitica",
   "nombre": "Geometría Analítica",
-  "codigo": "NIV-0 · GEO",
-  "nivel": 0,
+  "codigo": "NIV-1 · GEO",
+  "nivel": 1,
   "etapa": "pre_u",
   "area": "matematicas",
   "icono": "bi-bezier2",
   "color": "blue",
-  "descripcion": "Pendientes, distancias, rectas tangentes/normales y cónicas para visualizar funciones, optimización y trayectorias.",
+  "descripcion": "Domina el plano cartesiano, la línea recta, circunferencia, parábola, elipse, hipérbola y clasificación de cónicas desde sus ecuaciones ordinarias y generales.",
   "unidades": [
     {
       "id": "geo_u1",
-      "titulo": "Unidad 1: Plano Cartesiano, Rectas, Pendientes, Paralelismo/Perpendicularidad y Distancias",
-      "descripcion": "Coordenadas, distancia punto-recta, paralelismo/perpendicularidad y forma punto-pendiente para rectas tangentes y normales.",
+      "titulo": "Unidad 1: Plano Cartesiano y Segmentos",
+      "descripcion": "Distancia entre dos puntos, punto medio y división en razón dada, áreas de polígonos y lugares geométricos.",
       "bases_requeridas": [
+        {
+          "id": "geop_pitagoras_aplicado",
+          "nombre": "Teorema de Pitágoras Aplicado"
+        },
         {
           "id": "alg1_lenguaje_evaluacion",
           "nombre": "Lenguaje Algebraico y Evaluación Numérica"
-        },
-        {
-          "id": "trig_razones_rectangulo",
-          "nombre": "Razones en Triángulo Rectángulo"
         }
       ],
       "nodos_ids": [
-        "geo_01_plano_distancias",
-        "geo_02_rectas_pendientes"
+        "geoa_plano_distancia",
+        "geoa_punto_medio_razon",
+        "geoa_lugar_geometrico_areas"
       ]
     },
     {
       "id": "geo_u2",
-      "titulo": "Unidad 2: Cónicas Fundamentales",
-      "descripcion": "Circunferencia, parábola, elipse e hipérbola mediante completación de cuadrados e interpretación geométrica.",
+      "titulo": "Unidad 2: La Línea Recta",
+      "descripcion": "Pendiente e inclinación, formas de la recta, paralelismo, perpendicularidad, distancia punto-recta y ángulo entre rectas.",
       "bases_requeridas": [
         {
-          "id": "alg1_factor_trinomios",
-          "nombre": "Factorización de Trinomios"
+          "id": "geop_paralelas_transversal",
+          "nombre": "Rectas Paralelas y Transversal"
         },
         {
-          "id": "geo_01_plano_distancias",
-          "nombre": "Plano Cartesiano, Distancia entre Puntos y Punto Medio"
+          "id": "alg2_ecuaciones_lineales",
+          "nombre": "Ecuaciones Lineales y Tipos de Solución"
         },
         {
-          "id": "geo_02_rectas_pendientes",
-          "nombre": "Pendiente, Recta Tangente/Normal y Paralelismo/Perpendicularidad"
+          "id": "geoa_plano_distancia",
+          "nombre": "Plano Cartesiano y Distancia entre Puntos"
         }
       ],
       "nodos_ids": [
-        "geo_03_circunferencia",
-        "geo_04_parabola",
-        "geo_05_elipse_hiperbola"
+        "geoa_pendiente_ecuaciones",
+        "geoa_paralelas_perpendiculares",
+        "geoa_distancia_punto_recta"
+      ]
+    },
+    {
+      "id": "geo_u3",
+      "titulo": "Unidad 3: La Circunferencia",
+      "descripcion": "Ecuación ordinaria y general de la circunferencia, completación de cuadrados, existencia y rectas tangentes.",
+      "bases_requeridas": [
+        {
+          "id": "alg1_productos_cuadraticos",
+          "nombre": "Productos Notables Cuadráticos"
+        },
+        {
+          "id": "alg2_completar_cuadrado_formula",
+          "nombre": "Completación de Cuadrados y Fórmula General"
+        },
+        {
+          "id": "geoa_distancia_punto_recta",
+          "nombre": "Distancia Punto-Recta y Ángulo entre Rectas"
+        }
+      ],
+      "nodos_ids": [
+        "geoa_circunferencia_ordinaria",
+        "geoa_circunferencia_general",
+        "geoa_circunferencia_tangentes"
+      ]
+    },
+    {
+      "id": "geo_u4",
+      "titulo": "Unidad 4: La Parábola",
+      "descripcion": "Parábola con vértice en el origen y trasladado, completación de cuadrados y aplicaciones en arcos y reflectores.",
+      "bases_requeridas": [
+        {
+          "id": "geoa_circunferencia_general",
+          "nombre": "Ecuación General de la Circunferencia"
+        },
+        {
+          "id": "alg2_completar_cuadrado_formula",
+          "nombre": "Completación de Cuadrados y Fórmula General"
+        }
+      ],
+      "nodos_ids": [
+        "geoa_parabola_origen",
+        "geoa_parabola_trasladada",
+        "geoa_parabola_aplicaciones"
+      ]
+    },
+    {
+      "id": "geo_u5",
+      "titulo": "Unidad 5: Elipse, Hipérbola y Cónicas",
+      "descripcion": "Elipse, hipérbola con asíntotas y excentricidad, y clasificación general de cónicas sin término mixto.",
+      "bases_requeridas": [
+        {
+          "id": "geoa_parabola_trasladada",
+          "nombre": "Parábola Trasladada y Forma General"
+        },
+        {
+          "id": "alg2_cuadraticas_factor",
+          "nombre": "Ecuaciones Cuadráticas por Factorización"
+        }
+      ],
+      "nodos_ids": [
+        "geoa_elipse_elementos",
+        "geoa_hiperbola_elementos",
+        "geoa_identificacion_conicas"
       ]
     }
   ],
   "skills": [
     {
-      "id": "geo_01_plano_distancias",
+      "id": "geoa_plano_distancia",
       "ranking_criticidad": 1,
-      "frecuencia_examen": "92%",
-      "prioridad": "⭐ Muy frecuente",
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
       "materia": "Geometría Analítica",
-      "unidad": "Unidad 1: Plano Cartesiano, Rectas, Pendientes, Paralelismo/Perpendicularidad y Distancias",
-      "nombre": "Plano Cartesiano, Distancia entre Puntos y Punto Medio",
-      "area": "Plano y Rectas",
+      "unidad": "Unidad 1: Plano Cartesiano y Segmentos",
+      "nombre": "Plano Cartesiano y Distancia entre Puntos",
+      "area": "Plano Cartesiano",
       "prerrequisito_id": null,
-      "xp": 100,
-      "tip_auxiliar": "No memorices signos sin pensar: en distancia $(x_2 - x_1)^2$ SIEMPRE da positivo al elevar al cuadrado, mientras en el vector desplazamiento $\\vec{PQ} = Q - P$ el orden sí importa.",
+      "xp": 85,
+      "tip_auxiliar": "Al restar coordenadas negativas en $(x_2 - x_1)^2 + (y_2 - y_1)^2$, usa paréntesis protectores: $3 - (-2) = 5$. Y recuerda que toda distancia es siempre $\\ge 0$.",
       "guia_aprendizaje": {
-        "idea_clave": "La métrica euclidiana en $\\mathbb{R}^2$ permite medir longitudes exactas, optimizar distancias mínimas en Cálculo I y ubicar posiciones y trayectorias en Física I.",
+        "idea_clave": "El plano cartesiano ubica cada punto mediante un par ordenado $(x, y)$ en cuatro cuadrantes. La distancia entre dos puntos $P_1(x_1, y_1)$ y $P_2(x_2, y_2)$ es una aplicación directa del Teorema de Pitágoras sobre los catetos horizontal $|x_2 - x_1|$ y vertical $|y_2 - y_1|$.",
         "formulas": [
           {
-            "nombre": "Distancia entre puntos",
+            "nombre": "Distancia entre dos puntos",
             "latex": "$$d(P_1, P_2) = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$"
           },
           {
-            "nombre": "Punto medio",
-            "latex": "$$M = \\left(\\frac{x_1 + x_2}{2},\\; \\frac{y_1 + y_2}{2}\\right)$$"
-          },
-          {
-            "nombre": "Distancia punto a recta",
-            "latex": "$$d(P_0, L) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$$"
+            "nombre": "Signos por cuadrante",
+            "latex": "$$\\text{I}: (+,+), \\quad \\text{II}: (-,+), \\quad \\text{III}: (-,-), \\quad \\text{IV}: (+,-)$$"
           }
         ],
         "receta": [
-          "Identifica claramente coordenadas $(x_1, y_1)$ y $(x_2, y_2)$ antes de restar.",
-          "Respeta signos negativos dentro del paréntesis: $x_2 - (-3) = x_2 + 3$.",
-          "Para distancia mínima de un punto a una recta $Ax + By + C = 0$, iguala primero la recta a cero."
+          "Etiqueta $(x_1, y_1)$ y $(x_2, y_2)$ cuidando el signo de cada coordenada.",
+          "Calcula $\\Delta x = x_2 - x_1$ y $\\Delta y = y_2 - y_1$ usando paréntesis si hay negativos.",
+          "Eleva ambos al cuadrado (siempre quedan positivos), súmalos y extrae la raíz cuadrada."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Dados $A(-2, 5)$ y $B(4, -3)$, halla la distancia $d(A, B)$, su punto medio $M$, y la distancia de $B$ a la recta $L: 3x + 4y - 10 = 0$.",
+          "enunciado": "Calcula la distancia entre $A(-2, 5)$ y $B(4, -3)$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Calcular $d(A, B)$ cuidando el signo de $x_1 = -2$",
-              "expresion": "$$d(A,B) = \\sqrt{(4 - (-2))^2 + (-3 - 5)^2} = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = 10$$",
-              "explicacion": "$(-8)^2 = +64$, jamás $-64$. Resulta el triángulo 6-8-10."
+              "titulo": "Paso 1: Sustituir en la fórmula de distancia",
+              "expresion": "$$d = \\sqrt{(4 - (-2))^2 + (-3 - 5)^2}$$",
+              "explicacion": "Protegemos el $-2$ con paréntesis para obtener $4 + 2 = 6$."
             },
             {
-              "titulo": "Paso 2: Obtener el punto medio $M$",
-              "expresion": "$$M = \\left(\\frac{-2 + 4}{2},\\; \\frac{5 + (-3)}{2}\\right) = (1, 1)$$",
-              "explicacion": "Promediamos las abscisas y las ordenadas por separado."
-            },
-            {
-              "titulo": "Paso 3: Distancia de $B(4, -3)$ a $3x + 4y - 10 = 0$",
-              "expresion": "$$d(B, L) = \\frac{|3(4) + 4(-3) - 10|}{\\sqrt{3^2 + 4^2}} = \\frac{|12 - 12 - 10|}{5} = \\frac{10}{5} = 2$$",
-              "explicacion": "El valor absoluto garantiza distancia no negativa."
+              "titulo": "Paso 2: Elevar al cuadrado y sumar",
+              "expresion": "$$d = \\sqrt{6^2 + (-8)^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10$$",
+              "explicacion": "$(-8)^2 = +64$ siempre es positivo."
             }
           ],
-          "resultado_final": "$$d(A, B) = 10, \\quad M = (1, 1), \\quad d(B, L) = 2$$"
+          "resultado_final": "$$d = 10$$"
         },
         "trampas_examen": [
-          "Error frecuente: calcular $(-8)^2$ como $-64$ en vez de $+64$ al restar ordenadas negativas.",
-          "Aplicar $d(P_0, L)$ sin haber pasado la constante $C$ al mismo lado que $Ax + By$."
+          "Escribir $(-8)^2 = -64$ al olvidar los paréntesis.",
+          "Sumar las coordenadas $(x_2 + x_1)^2$ en lugar de restarlas $(x_2 - x_1)^2$."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Orden de signos en distancia euclidiana",
-        "enunciado_latex": "¿Cuál es la distancia exacta entre los puntos $P(-1, -4)$ y $Q(2, 0)$?",
+        "titulo": "Ubicación en cuadrantes",
+        "enunciado_latex": "Si un punto $P(a, b)$ cumple $a < 0$ y $b > 0$, ¿en qué cuadrante se ubica y a qué distancia está del origen?",
         "opciones": [
-          "$3$",
-          "$5$",
-          "$\\sqrt{7}$",
-          "$7$"
+          "Cuadrante II, a distancia $\\sqrt{a^2 + b^2}$",
+          "Cuadrante IV, a distancia $\\sqrt{a^2 + b^2}$",
+          "Cuadrante II, a distancia $a + b$",
+          "Cuadrante III, a distancia $\\sqrt{a^2 - b^2}$"
         ],
-        "respuesta_correcta": "$5$",
-        "explicacion": "$d = \\sqrt{(2 - (-1))^2 + (0 - (-4))^2} = \\sqrt{3^2 + 4^2} = 5$."
+        "respuesta_correcta": "Cuadrante II, a distancia $\\sqrt{a^2 + b^2}$",
+        "explicacion": "Abscisa negativa y ordenada positiva corresponden al Cuadrante II, y la distancia al $(0,0)$ es $\\sqrt{a^2 + b^2}$."
       },
       "paso2_practica": {
-        "titulo": "Distancia de un punto al origen",
-        "enunciado_latex": "Calcula la distancia exacta desde el origen $(0,0)$ hasta la recta $6x + 8y - 30 = 0$.",
-        "respuesta_correcta": "3",
+        "titulo": "Distancia exacta con negativos",
+        "enunciado_latex": "Calcula la distancia entre los puntos $P(-1, -2)$ y $Q(4, 10)$.",
+        "respuesta_correcta": "13",
         "respuestas_aceptadas": [
-          "3",
-          "3.0"
+          "13"
         ],
-        "pista": "$d = \\frac{|0 + 0 - 30|}{\\sqrt{6^2 + 8^2}} = \\frac{30}{10}$."
+        "pista": "$\\Delta x = 4 - (-1) = 5$ y $\\Delta y = 10 - (-2) = 12$; luego $\\sqrt{5^2 + 12^2}$."
       },
       "paso3_reto_foto": {
-        "titulo": "Métrica y punto medio en papel",
-        "enunciado_latex": "El punto medio de $AB$ es $M(3, -1)$. Si $A$ tiene coordenadas $(-1, 5)$, determina las coordenadas del extremo $B$ y la longitud $d(A, B)$.",
-        "prerrequisito_evaluado": "Despeje de coordenadas mediante punto medio y cálculo de distancia.",
-        "instrucciones": "Iguala $\\frac{-1 + x_B}{2} = 3$ y $\\frac{5 + y_B}{2} = -1$, luego calcula $\\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$."
+        "titulo": "Triángulo isósceles por distancias en cuaderno",
+        "enunciado_latex": "Demuestra mediante la fórmula de distancia que el triángulo con vértices $A(1, 1)$, $B(5, 3)$ y $C(3, 7)$ es **isósceles** y calcula su perímetro exacto.",
+        "prerrequisito_evaluado": "Cálculo de tres distancias entre vértices y suma de radicales.",
+        "instrucciones": "Calcula $d(A,B)$, $d(B,C)$ y $d(A,C)$ por separado y muestra los dos lados iguales."
       }
     },
     {
-      "id": "geo_02_rectas_pendientes",
+      "id": "geoa_punto_medio_razon",
       "ranking_criticidad": 2,
-      "frecuencia_examen": "96%",
+      "frecuencia_examen": "92%",
       "prioridad": "🔥 Tema Esencial",
       "materia": "Geometría Analítica",
-      "unidad": "Unidad 1: Plano Cartesiano, Rectas, Pendientes, Paralelismo/Perpendicularidad y Distancias",
-      "nombre": "Pendiente, Recta Tangente/Normal y Paralelismo/Perpendicularidad",
-      "area": "Plano y Rectas",
-      "prerrequisito_id": "geo_01_plano_distancias",
-      "xp": 115,
-      "tip_auxiliar": "La forma punto-pendiente $y - y_0 = m(x - x_0)$ es la fórmula reina para escribir rectas tangentes y normales usando $m = f'(x_0)$ en Cálculo I.",
+      "unidad": "Unidad 1: Plano Cartesiano y Segmentos",
+      "nombre": "Punto Medio y División en una Razón",
+      "area": "Plano Cartesiano",
+      "prerrequisito_id": "geoa_plano_distancia",
+      "xp": 90,
+      "tip_auxiliar": "El punto medio es el **promedio** de las coordenadas: $M = \\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)$. Si te dan el punto medio $M$ y un extremo $A$, despeja el otro extremo $B = 2M - A$.",
       "guia_aprendizaje": {
-        "idea_clave": "La pendiente $m = \\frac{\\Delta y}{\\Delta x}$ mide razón de cambio constante (velocidad en MRU de Física I) y su relación $m_1 \\cdot m_2 = -1$ construye rectas normales a curvas en Cálculo I.",
+        "idea_clave": "El punto medio divide un segmento en dos partes iguales promediando sus coordenadas. De forma más general, un punto $P$ divide el segmento dirigido $\\overline{P_1 P_2}$ en una razón $r = \\frac{P_1 P}{P P_2}$ ponderando ambos extremos.",
         "formulas": [
           {
-            "nombre": "Pendiente entre dos puntos",
-            "latex": "$$m = \\frac{y_2 - y_1}{x_2 - x_1} = \\tan\\alpha$$"
+            "nombre": "Punto medio",
+            "latex": "$$M = \\left(\\frac{x_1 + x_2}{2}, \\; \\frac{y_1 + y_2}{2}\\right)$$"
           },
           {
-            "nombre": "Forma punto-pendiente",
-            "latex": "$$y - y_0 = m(x - x_0)$$"
-          },
-          {
-            "nombre": "Paralelas y perpendiculares",
-            "latex": "$$L_1 \\parallel L_2 \\iff m_1 = m_2, \\qquad L_1 \\perp L_2 \\iff m_1 \\cdot m_2 = -1$$"
+            "nombre": "División en razón $r$",
+            "latex": "$$x = \\frac{x_1 + r x_2}{1 + r}, \\qquad y = \\frac{y_1 + r y_2}{1 + r} \\quad (r \\neq -1)$$"
           }
         ],
         "receta": [
-          "Despeja $y$ para leer directamente la pendiente $m$ de una recta general $Ax + By + C = 0 \\implies m = -A/B$.",
-          "Si buscas una recta paralela, conserva $m$; si es perpendicular (normal), usa la recíproca opuesta $m_\\perp = -\\frac{1}{m}$.",
-          "Reemplaza $(x_0, y_0)$ y $m$ en $y - y_0 = m(x - x_0)$."
+          "Si buscas el punto medio, suma las coordenadas con su signo y divide entre $2$.",
+          "Si te dan $M$ y un extremo $A$, plantea $\\frac{x_A + x_B}{2} = x_M$ y despeja $x_B = 2x_M - x_A$ (igual para $y$).",
+          "Para razón $r$, identifica cuál es el punto inicial $P_1$ y cuál el final $P_2$ antes de aplicar la fórmula."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Halla la ecuación de la recta $L_2$ que pasa por $P(2, -1)$ y es perpendicular a la recta $L_1: 2x - 3y + 6 = 0$.",
+          "enunciado": "El punto medio del segmento $AB$ es $M(3, -1)$. Si $A(-2, 4)$, halla las coordenadas de $B$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Obtener la pendiente $m_1$ de $L_1$",
-              "expresion": "$$3y = 2x + 6 \\implies y = \\frac{2}{3}x + 2 \\implies m_1 = \\frac{2}{3}$$",
-              "explicacion": "Despejamos $y$ para identificar el coeficiente de $x$."
+              "titulo": "Paso 1: Igualar las fórmulas del punto medio",
+              "expresion": "$$\\frac{-2 + x_B}{2} = 3, \\qquad \\frac{4 + y_B}{2} = -1$$",
+              "explicacion": "La coordenada del punto medio es el promedio de las coordenadas de $A$ y $B$."
             },
             {
-              "titulo": "Paso 2: Calcular la pendiente perpendicular $m_2$",
-              "expresion": "$$m_1 \\cdot m_2 = -1 \\implies m_2 = -\\frac{1}{2/3} = -\\frac{3}{2}$$",
-              "explicacion": "Invertimos la fracción y cambiamos el signo."
-            },
-            {
-              "titulo": "Paso 3: Aplicar forma punto-pendiente con $P(2, -1)$",
-              "expresion": "$$y - (-1) = -\\frac{3}{2}(x - 2) \\implies y + 1 = -\\frac{3}{2}x + 3 \\implies 3x + 2y - 4 = 0$$",
-              "explicacion": "Podemos dejarla en forma explícita $y = -\\frac{3}{2}x + 2$ o general $3x + 2y - 4 = 0$."
+              "titulo": "Paso 2: Despejar $x_B$ e $y_B$",
+              "expresion": "$$-2 + x_B = 6 \\implies x_B = 8; \\qquad 4 + y_B = -2 \\implies y_B = -6$$",
+              "explicacion": "Verificamos: $\\frac{-2+8}{2}=3$ y $\\frac{4-6}{2}=-1$."
             }
           ],
-          "resultado_final": "$$y = -\\frac{3}{2}x + 2 \\quad \\text{ó} \\quad 3x + 2y - 4 = 0$$"
+          "resultado_final": "$$B(8, -6)$$"
         },
         "trampas_examen": [
-          "Pensar que la perpendicular a $m = 2$ tiene pendiente $-2$ (olvidan invertir) o $+\\frac{1}{2}$ (olvidan el signo menos).",
-          "Confundir rectas verticales ($x = c$, pendiente indefinida) con horizontales ($y = c$, $m = 0$)."
+          "Restar coordenadas en el punto medio ($\\frac{x_2 - x_1}{2}$) en vez de sumarlas ($\\frac{x_1 + x_2}{2}$).",
+          "Confundir la razón $r = \\frac{P_1 P}{P P_2}$ con la fracción del total $\\frac{P_1 P}{P_1 P_2}$ (por ejemplo, la tercera parte del segmento corresponde a $r = 1/2$, no $r = 1/3$)."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Pendiente de recta perpendicular",
-        "enunciado_latex": "Si una recta tiene ecuación $y = 4x - 5$, ¿cuál es la pendiente de cualquier recta perpendicular (normal) a ella?",
+        "titulo": "Cálculo de punto medio",
+        "enunciado_latex": "¿Cuál es el punto medio del segmento que une $P(-6, 5)$ y $Q(2, -9)$?",
         "opciones": [
-          "$4$",
-          "$-4$",
-          "$-\\frac{1}{4}$",
-          "$\\frac{1}{4}$"
+          "$(-2, -2)$",
+          "$(-4, -7)$",
+          "$(4, -7)$",
+          "$(-2, 2)$"
         ],
-        "respuesta_correcta": "$-\\frac{1}{4}$",
-        "explicacion": "$m_1 \\cdot m_2 = -1 \\implies 4 \\cdot m_2 = -1 \\implies m_2 = -\\frac{1}{4}$."
+        "respuesta_correcta": "$(-2, -2)$",
+        "explicacion": "$x_M = \\frac{-6 + 2}{2} = -2$ y $y_M = \\frac{5 + (-9)}{2} = -2$."
       },
       "paso2_practica": {
-        "titulo": "Ordenada al origen con punto-pendiente",
-        "enunciado_latex": "Una recta pasa por $(3, 7)$ con pendiente $m = 2$. Si la escribes como $y = mx + b$, ¿cuánto vale $b$?",
+        "titulo": "División en razón dada",
+        "enunciado_latex": "Un punto $P$ divide el segmento de $A(1, 2)$ a $B(7, 8)$ en la razón $r = 2$. ¿Cuál es la suma $x_P + y_P$ de las coordenadas de $P$?",
+        "respuesta_correcta": "11",
+        "respuestas_aceptadas": [
+          "11"
+        ],
+        "pista": "$x_P = \\frac{1 + 2(7)}{1 + 2} = 5$ y $y_P = \\frac{2 + 2(8)}{1 + 2} = 6$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Extremo faltante y trisección en cuaderno",
+        "enunciado_latex": "1) Si $M(-1, 4)$ es el punto medio de $AB$ y $A(3, -2)$, halla $B$.\n2) Halla el punto $P$ que divide el segmento de $C(-3, 1)$ a $D(5, 9)$ en la razón $r = \\frac{1}{3}$.",
+        "prerrequisito_evaluado": "Despeje de extremo desde punto medio y división en razón fraccionaria.",
+        "instrucciones": "Muestra las ecuaciones de $x$ e $y$ por separado y comprueba que $P$ queda más cerca de $C$ que de $D$."
+      }
+    },
+    {
+      "id": "geoa_lugar_geometrico_areas",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 1: Plano Cartesiano y Segmentos",
+      "nombre": "Áreas en el Plano y Lugar Geométrico",
+      "area": "Plano Cartesiano",
+      "prerrequisito_id": "geoa_punto_medio_razon",
+      "xp": 95,
+      "tip_auxiliar": "Un **lugar geométrico** es la ecuación que cumplen todos los puntos $P(x, y)$ que satisfacen una condición (como equidistar de dos puntos: $d(P, A) = d(P, B)$). Para áreas por determinante, ordena los vértices en sentido antihorario y repite el primero al final.",
+      "guia_aprendizaje": {
+        "idea_clave": "En el plano cartesiano podemos calcular el área exacta de cualquier polígono usando únicamente las coordenadas de sus vértices (método del determinante o lazada). Además, traducir condiciones geométricas (equidistancia, simetrías) a ecuaciones en $x$ e $y$ define lugares geométricos como la mediatriz.",
+        "formulas": [
+          {
+            "nombre": "Área de triángulo con vértices",
+            "latex": "$$A = \\frac{1}{2}\\left| x_1(y_2 - y_3) + x_2(y_3 - y_1) + x_3(y_1 - y_2) \\right|$$"
+          },
+          {
+            "nombre": "Simetrías de $(x, y)$",
+            "latex": "$$\\text{Eje } x: (x, -y); \\qquad \\text{Eje } y: (-x, y); \\qquad \\text{Origen}: (-x, -y)$$"
+          }
+        ],
+        "receta": [
+          "Para áreas, lista los vértices en columna repitiendo el primero al final; multiplica diagonales hacia abajo (suman) y hacia arriba (restan), toma valor absoluto y divide entre $2$.",
+          "Si el área resulta $0$, los puntos son colineales.",
+          "Para hallar la mediatriz de $AB$ como lugar geométrico, iguala $[d(P, A)]^2 = [d(P, B)]^2$ y simplifica."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la ecuación del lugar geométrico (mediatriz) de los puntos $P(x, y)$ que equidistan de $A(1, 2)$ y $B(5, 4)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Igualar las distancias al cuadrado",
+              "expresion": "$$(x - 1)^2 + (y - 2)^2 = (x - 5)^2 + (y - 4)^2$$",
+              "explicacion": "Como ambas distancias son no negativas, igualar sus cuadrados elimina las raíces."
+            },
+            {
+              "titulo": "Paso 2: Desarrollar y cancelar $x^2$ e $y^2$",
+              "expresion": "$$x^2 - 2x + 1 + y^2 - 4y + 4 = x^2 - 10x + 25 + y^2 - 8y + 16$$",
+              "explicacion": "Pasamos todo a un lado: $8x + 4y - 36 = 0$, que al dividir entre $4$ da $2x + y - 9 = 0$."
+            }
+          ],
+          "resultado_final": "$$2x + y - 9 = 0$$"
+        },
+        "trampas_examen": [
+          "Olvidar dividir entre $2$ o tomar valor absoluto en el área por determinante.",
+          "En simetría respecto al eje $x$, cambiar el signo de $x$ en vez de cambiar el signo de $y$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Simetría en el plano",
+        "enunciado_latex": "¿Cuál es el punto simétrico de $P(-3, 5)$ respecto al **eje $y$**?",
+        "opciones": [
+          "$(3, 5)$",
+          "$(-3, -5)$",
+          "$(3, -5)$",
+          "$(5, -3)$"
+        ],
+        "respuesta_correcta": "$(3, 5)$",
+        "explicacion": "La reflexión respecto al eje $y$ cambia el signo de la abscisa $x$ y conserva $y$: $(3, 5)$."
+      },
+      "paso2_practica": {
+        "titulo": "Área de triángulo por coordenadas",
+        "enunciado_latex": "Calcula el área del triángulo con vértices $A(0, 0)$, $B(6, 0)$ y $C(2, 5)$.",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15"
+        ],
+        "pista": "Base sobre el eje $x$ de longitud $6$ y altura $y_C = 5$: $A = \\frac{6 \\cdot 5}{2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Área por determinante y lugar geométrico",
+        "enunciado_latex": "1) Calcula el área del triángulo con vértices $A(1, 2)$, $B(4, 6)$ y $C(7, 2)$.\n2) Halla la ecuación de la mediatriz del segmento $PQ$ con $P(-2, 1)$ y $Q(4, 3)$ igualando distancias.",
+        "prerrequisito_evaluado": "Cálculo de área con determinante y simplificación de lugar geométrico lineal.",
+        "instrucciones": "Muestra las dos sumas de diagonales en el determinante y cancela $x^2, y^2$ en la mediatriz."
+      }
+    },
+    {
+      "id": "geoa_pendiente_ecuaciones",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 2: La Línea Recta",
+      "nombre": "Pendiente y Formas de la Recta",
+      "area": "La Línea Recta",
+      "prerrequisito_id": "geoa_lugar_geometrico_areas",
+      "xp": 100,
+      "tip_auxiliar": "La pendiente es $m = \\frac{y_2 - y_1}{x_2 - x_1}$ (siempre $y$ arriba y $x$ abajo). Si la recta es vertical ($x_1 = x_2$), su pendiente es **indefinida** y su ecuación es $x = k$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La pendiente $m = \\tan\\alpha$ mide la inclinación constante de una recta. A partir de un punto y la pendiente, podemos escribir la recta en forma punto-pendiente, pendiente-ordenada ($y = mx + b$), simétrica (usando cortes con los ejes) o general ($Ax + By + C = 0$).",
+        "formulas": [
+          {
+            "nombre": "Pendiente y punto-pendiente",
+            "latex": "$$m = \\frac{y_2 - y_1}{x_2 - x_1} = \\tan\\alpha, \\qquad y - y_1 = m(x - x_1)$$"
+          },
+          {
+            "nombre": "Pendiente-ordenada, simétrica y general",
+            "latex": "$$y = mx + b, \\qquad \\frac{x}{a} + \\frac{y}{b} = 1, \\qquad Ax + By + C = 0 \\;\\left(m = -\\frac{A}{B}\\right)$$"
+          }
+        ],
+        "receta": [
+          "Calcula $m = \\frac{y_2 - y_1}{x_2 - x_1}$ respetando el mismo orden de puntos arriba y abajo.",
+          "Sustituye $m$ y un punto en $y - y_1 = m(x - x_1)$.",
+          "Despeja $y$ para obtener $y = mx + b$, o pasa todo a un lado con coeficientes enteros para la forma general $Ax + By + C = 0$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la ecuación general de la recta que pasa por $A(-1, 3)$ y $B(3, -5)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la pendiente $m$",
+              "expresion": "$$m = \\frac{-5 - 3}{3 - (-1)} = \\frac{-8}{4} = -2$$",
+              "explicacion": "La pendiente es negativa, así que la recta desciende de izquierda a derecha."
+            },
+            {
+              "titulo": "Paso 2: Aplicar punto-pendiente y pasar a forma general",
+              "expresion": "$$y - 3 = -2(x - (-1)) \\implies y - 3 = -2x - 2 \\implies 2x + y - 1 = 0$$",
+              "explicacion": "Agrupamos todo en el lado izquierdo dejando $A > 0$."
+            }
+          ],
+          "resultado_final": "$$2x + y - 1 = 0$$"
+        },
+        "trampas_examen": [
+          "Invertir la fórmula de pendiente poniendo $\\frac{x_2 - x_1}{y_2 - y_1}$.",
+          "Leer la pendiente de $3x + 2y - 6 = 0$ como $m = 3$ en lugar de despejar $y = -\\frac{3}{2}x + 3$ ($m = -\\frac{3}{2}$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de pendiente en forma general",
+        "enunciado_latex": "¿Cuál es la pendiente $m$ de la recta cuya ecuación general es $3x - 4y + 12 = 0$?",
+        "opciones": [
+          "$\\frac{3}{4}$",
+          "$-\\frac{3}{4}$",
+          "$3$",
+          "$-\\frac{4}{3}$"
+        ],
+        "respuesta_correcta": "$\\frac{3}{4}$",
+        "explicacion": "Despejando $y$: $4y = 3x + 12 \\implies y = \\frac{3}{4}x + 3$, por lo que $m = \\frac{3}{4}$."
+      },
+      "paso2_practica": {
+        "titulo": "Ordenada al origen desde dos puntos",
+        "enunciado_latex": "La recta que pasa por $(2, 5)$ y $(4, 9)$ tiene ecuación $y = mx + b$. ¿Cuál es el valor de $b$?",
         "respuesta_correcta": "1",
         "respuestas_aceptadas": [
           "1",
           "+1"
         ],
-        "pista": "$y - 7 = 2(x - 3) \\implies y = 2x - 6 + 7$."
+        "pista": "$m = \\frac{9 - 5}{4 - 2} = 2$; luego $5 = 2(2) + b \\implies b = 1$."
       },
       "paso3_reto_foto": {
-        "titulo": "Recta tangente y normal con pendiente dada",
-        "enunciado_latex": "Una curva tiene pendiente $m = 3$ en el punto $P(1, 4)$. Escribe la ecuación general de su recta tangente y de su recta perpendicular (normal) en $P$.",
-        "prerrequisito_evaluado": "Forma punto-pendiente y relación de perpendicularidad $m_1 m_2 = -1$.",
-        "instrucciones": "Usa $y - 4 = m(x - 1)$ primero con $m_T = 3$ y luego con $m_N = -1/3$."
+        "titulo": "Formas de la recta en cuaderno",
+        "enunciado_latex": "Una recta corta al eje $x$ en $a = 4$ y al eje $y$ en $b = -3$. Escribe su ecuación en forma **simétrica**, conviértela a **forma general** y expresa su **pendiente-ordenada**.",
+        "prerrequisito_evaluado": "Conversión entre forma simétrica $\\frac{x}{a} + \\frac{y}{b} = 1$, general y $y = mx + b$.",
+        "instrucciones": "Parte de $\\frac{x}{4} + \\frac{y}{-3} = 1$, multiplica por $12$ para la general y despeja $y$."
       }
     },
     {
-      "id": "geo_03_circunferencia",
-      "ranking_criticidad": 3,
-      "frecuencia_examen": "93%",
-      "prioridad": "⭐ Muy frecuente",
+      "id": "geoa_paralelas_perpendiculares",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
       "materia": "Geometría Analítica",
-      "unidad": "Unidad 2: Cónicas Fundamentales",
-      "nombre": "Circunferencia y Completación de Cuadrados",
-      "area": "Cónicas",
-      "prerrequisito_id": "geo_02_rectas_pendientes",
-      "xp": 115,
-      "tip_auxiliar": "Para hallar centro $(h, k)$ y radio $R$ desde $x^2 + y^2 + Dx + Ey + F = 0$, completa cuadrados dividiendo entre $2$ los coeficientes lineales y recuerda SUMAR las mitades al cuadrado en ambos miembros.",
+      "unidad": "Unidad 2: La Línea Recta",
+      "nombre": "Paralelismo, Perpendicularidad y Normales",
+      "area": "La Línea Recta",
+      "prerrequisito_id": "geoa_pendiente_ecuaciones",
+      "xp": 105,
+      "tip_auxiliar": "Rectas **paralelas** tienen pendientes iguales ($m_1 = m_2$). Rectas **perpendiculares** (como una tangente y su normal) tienen pendientes **recíprocas y opuestas**: $m_2 = -\\frac{1}{m_1}$.",
       "guia_aprendizaje": {
-        "idea_clave": "La circunferencia modela movimiento circular en Física I, regiones acotadas en Optimización y fronteras $\\sqrt{R^2 - x^2}$ en Cálculo I.",
+        "idea_clave": "Comparar las pendientes de dos rectas revela si son paralelas, perpendiculares o secantes. La relación $m_1 \\cdot m_2 = -1$ permite construir inmediatamente rectas normales (perpendiculares a una recta o tangente dada), y resolver el sistema lineal de dos rectas secantes entrega su punto de intersección.",
         "formulas": [
           {
-            "nombre": "Ecuación ordinaria",
-            "latex": "$$(x - h)^2 + (y - k)^2 = R^2$$"
+            "nombre": "Paralelas y perpendiculares",
+            "latex": "$$L_1 \\parallel L_2 \\iff m_1 = m_2; \\qquad L_1 \\perp L_2 \\iff m_1 \\cdot m_2 = -1 \\;\\left(m_2 = -\\frac{1}{m_1}\\right)$$"
+          }
+        ],
+        "receta": [
+          "Obtén primero la pendiente $m_1$ de la recta de referencia.",
+          "Si piden paralela, usa $m_2 = m_1$; si piden perpendicular (o normal), invierte la fracción y cambia el signo ($m_2 = -1/m_1$).",
+          "Aplica punto-pendiente con el punto dado $(x_0, y_0)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la ecuación de la recta **perpendicular** a $2x + 3y - 6 = 0$ que pasa por $P(4, -1)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar la pendiente original y la perpendicular",
+              "expresion": "$$m_1 = -\\frac{2}{3} \\implies m_2 = -\\frac{1}{-2/3} = \\frac{3}{2}$$",
+              "explicacion": "Invertimos $\\frac{2}{3}$ a $\\frac{3}{2}$ y cambiamos de $-$ a $+$."
+            },
+            {
+              "titulo": "Paso 2: Usar punto-pendiente con $P(4, -1)$",
+              "expresion": "$$y - (-1) = \\frac{3}{2}(x - 4) \\implies 2y + 2 = 3x - 12 \\implies 3x - 2y - 14 = 0$$",
+              "explicacion": "Multiplicamos por $2$ para dejar coeficientes enteros."
+            }
+          ],
+          "resultado_final": "$$3x - 2y - 14 = 0$$"
+        },
+        "trampas_examen": [
+          "Olvidar el signo negativo en $m_2 = -1/m_1$ (por ejemplo, pasar de $m_1 = 2$ a $m_2 = 1/2$ en vez de $-1/2$).",
+          "Aplicar $m_2 = -1/m_1$ a una recta horizontal ($m_1 = 0$): su perpendicular es vertical ($x = x_0$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Pendiente perpendicular",
+        "enunciado_latex": "Si una recta tiene pendiente $m_1 = -\\frac{5}{2}$, ¿cuál debe ser la pendiente $m_2$ de una recta **perpendicular** a ella?",
+        "opciones": [
+          "$\\frac{2}{5}$",
+          "$-\\frac{2}{5}$",
+          "$\\frac{5}{2}$",
+          "$-\\frac{5}{2}$"
+        ],
+        "respuesta_correcta": "$\\frac{2}{5}$",
+        "explicacion": "$m_2 = -\\frac{1}{-5/2} = \\frac{2}{5}$. Comprobamos: $(-5/2)(2/5) = -1$."
+      },
+      "paso2_practica": {
+        "titulo": "Parámetro para paralelismo",
+        "enunciado_latex": "¿Qué valor de $k$ hace que las rectas $kx + 3y - 5 = 0$ y $4x + 6y + 1 = 0$ sean **paralelas**?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "+2"
+        ],
+        "pista": "Iguala pendientes: $-\\frac{k}{3} = -\\frac{4}{6}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Recta paralela, normal e intersección",
+        "enunciado_latex": "Dada la recta $L: 3x - y + 2 = 0$ y el punto $P(3, 1)$:\n1) Halla la recta perpendicular (normal) a $L$ que pasa por $P$.\n2) Halla el punto de intersección entre $L$ y esa normal.",
+        "prerrequisito_evaluado": "Pendiente perpendicular $m_2 = -1/3$ y solución de sistema lineal $2\\times 2$.",
+        "instrucciones": "Escribe primero la ecuación de la normal y luego resuelve el sistema entre ambas rectas."
+      }
+    },
+    {
+      "id": "geoa_distancia_punto_recta",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 2: La Línea Recta",
+      "nombre": "Distancia Punto-Recta y Ángulo entre Rectas",
+      "area": "La Línea Recta",
+      "prerrequisito_id": "geoa_paralelas_perpendiculares",
+      "xp": 110,
+      "tip_auxiliar": "Para usar la fórmula de distancia de un punto $(x_0, y_0)$ a una recta, **la recta debe estar obligatoriamente en forma general** $Ax + By + C = 0$ (igualada a cero).",
+      "guia_aprendizaje": {
+        "idea_clave": "La distancia más corta desde un punto exterior $P(x_0, y_0)$ hasta una recta $Ax + By + C = 0$ se mide perpendicularmente a la recta. Esta fórmula también permite calcular la distancia entre dos rectas paralelas y verificar cuándo una recta es tangente a una circunferencia. El ángulo agudo $\\theta$ entre dos rectas se halla a partir de sus pendientes.",
+        "formulas": [
+          {
+            "nombre": "Distancia punto-recta",
+            "latex": "$$d(P, L) = \\frac{|Ax_0 + By_0 + C|}{\\sqrt{A^2 + B^2}}$$"
           },
           {
-            "nombre": "Semicircunferencia superior",
-            "latex": "$$y = k + \\sqrt{R^2 - (x - h)^2}$$"
+            "nombre": "Ángulo entre dos rectas",
+            "latex": "$$\\tan\\theta = \\left|\\frac{m_2 - m_1}{1 + m_1 m_2}\\right| \\quad (m_1 m_2 \\neq -1)$$"
+          }
+        ],
+        "receta": [
+          "Pasa la recta a la forma $Ax + By + C = 0$ (si estaba como $y = mx + b$, mueve $y$ al otro lado).",
+          "Sustituye $(x_0, y_0)$ en el numerador y toma valor absoluto $|\\cdot|$.",
+          "Divide entre $\\sqrt{A^2 + B^2}$ y simplifica o racionaliza si queda raíz."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula la distancia del punto $P(2, -1)$ a la recta $3x - 4y + 5 = 0$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar $A, B, C$ y sustituir $(2, -1)$",
+              "expresion": "$$d = \\frac{|3(2) - 4(-1) + 5|}{\\sqrt{3^2 + (-4)^2}}$$",
+              "explicacion": "Respetamos los signos de $B = -4$ y $y_0 = -1$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar numerador y denominador",
+              "expresion": "$$d = \\frac{|6 + 4 + 5|}{\\sqrt{9 + 16}} = \\frac{15}{5} = 3$$",
+              "explicacion": "La distancia perpendicular exacta es $3$ unidades."
+            }
+          ],
+          "resultado_final": "$$d = 3$$"
+        },
+        "trampas_examen": [
+          "Olvidar igualar a cero la recta (por ejemplo, usar $C = +5$ en $3x - 4y = 5$ en vez de $C = -5$).",
+          "Olvidar las barras de valor absoluto y entregar una distancia negativa."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Preparación de la ecuación general",
+        "enunciado_latex": "Para calcular la distancia del origen $(0, 0)$ a la recta $y = \\frac{4}{3}x + 5$, ¿qué ecuación general debes sustituir en la fórmula?",
+        "opciones": [
+          "$4x - 3y + 15 = 0$",
+          "$4x + 3y + 15 = 0$",
+          "$4x - 3y + 5 = 0$",
+          "$\\frac{4}{3}x + y + 5 = 0$"
+        ],
+        "respuesta_correcta": "$4x - 3y + 15 = 0$",
+        "explicacion": "Multiplicando por $3$: $3y = 4x + 15 \\implies 4x - 3y + 15 = 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Distancia entre rectas paralelas",
+        "enunciado_latex": "Calcula la distancia entre las rectas paralelas $5x + 12y - 10 = 0$ y $5x + 12y + 16 = 0$.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2"
+        ],
+        "pista": "Con los mismos coeficientes $A=5, B=12$, usa $d = \\frac{|C_2 - C_1|}{\\sqrt{5^2 + 12^2}} = \\frac{|16 - (-10)|}{13}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Distancia punto-recta y ángulo entre rectas",
+        "enunciado_latex": "1) Halla la distancia del punto $P(-3, 2)$ a la recta $6x + 8y - 18 = 0$.\n2) Calcula $\\tan\\theta$ para el ángulo agudo entre las rectas de pendientes $m_1 = \\frac{1}{2}$ y $m_2 = 3$.",
+        "prerrequisito_evaluado": "Fórmula de distancia punto-recta y ángulo entre rectas.",
+        "instrucciones": "Muestra ambas sustituciones paso a paso y simplifica las fracciones."
+      }
+    },
+    {
+      "id": "geoa_circunferencia_ordinaria",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 3: La Circunferencia",
+      "nombre": "Circunferencia en Forma Ordinaria",
+      "area": "La Circunferencia",
+      "prerrequisito_id": "geoa_distancia_punto_recta",
+      "xp": 110,
+      "tip_auxiliar": "En $(x - h)^2 + (y - k)^2 = r^2$, las coordenadas del centro $(h, k)$ se leen con el **signo cambiado** respecto a los paréntesis, y el radio es la **raíz cuadrada** del número de la derecha ($r = \\sqrt{r^2}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una circunferencia es el lugar geométrico de los puntos que están a una distancia constante $r > 0$ (radio) de un punto fijo $C(h, k)$ (centro). Aplicar la fórmula de distancia al cuadrado da inmediatamente su ecuación ordinaria.",
+        "formulas": [
+          {
+            "nombre": "Forma ordinaria y canónica",
+            "latex": "$$(x - h)^2 + (y - k)^2 = r^2; \\qquad x^2 + y^2 = r^2 \\;(\\text{centro en } (0, 0))$$"
+          }
+        ],
+        "receta": [
+          "Para leer el centro $(h, k)$ desde $(x - h)^2 + (y - k)^2 = r^2$, iguala cada paréntesis a cero.",
+          "Extrae $\\sqrt{\\cdot}$ al lado derecho para obtener el radio $r$.",
+          "Si te dan los extremos de un diámetro $A$ y $B$, halla el centro como punto medio y el radio como $d(C, A)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Encuentra la ecuación ordinaria de la circunferencia cuyo diámetro tiene extremos $A(-1, 2)$ y $B(5, 10)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar el centro $C$ (punto medio de $AB$)",
+              "expresion": "$$C = \\left(\\frac{-1 + 5}{2}, \\; \\frac{2 + 10}{2}\\right) = (2, 6)$$",
+              "explicacion": "El centro de toda circunferencia es el punto medio de cualquiera de sus diámetros."
+            },
+            {
+              "titulo": "Paso 2: Calcular $r^2$ como $[d(C, B)]^2$",
+              "expresion": "$$r^2 = (5 - 2)^2 + (10 - 6)^2 = 9 + 16 = 25 \\implies (x - 2)^2 + (y - 6)^2 = 25$$",
+              "explicacion": "Sustituimos $h=2, k=6, r^2=25$ en la forma ordinaria."
+            }
+          ],
+          "resultado_final": "$$(x - 2)^2 + (y - 6)^2 = 25$$"
+        },
+        "trampas_examen": [
+          "Leer el centro de $(x + 3)^2 + (y - 5)^2 = 16$ como $(3, -5)$ en vez de $(-3, 5)$.",
+          "Responder que el radio de $(x - 1)^2 + y^2 = 9$ es $9$ en lugar de $\\sqrt{9} = 3$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de centro y radio",
+        "enunciado_latex": "¿Cuál es el centro $C$ y el radio $r$ de la circunferencia $(x + 4)^2 + (y - 1)^2 = 36$?",
+        "opciones": [
+          "$C(-4, 1), \\; r = 6$",
+          "$C(4, -1), \\; r = 6$",
+          "$C(-4, 1), \\; r = 36$",
+          "$C(4, -1), \\; r = 36$"
+        ],
+        "respuesta_correcta": "$C(-4, 1), \\; r = 6$",
+        "explicacion": "$x + 4 = 0 \\implies h = -4$, $y - 1 = 0 \\implies k = 1$, y $r = \\sqrt{36} = 6$."
+      },
+      "paso2_practica": {
+        "titulo": "Circunferencia con centro y punto de paso",
+        "enunciado_latex": "Una circunferencia tiene centro en $C(1, -2)$ y pasa por el punto $P(4, 2)$. ¿Cuál es el valor de su **radio** $r$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "$r = \\sqrt{(4 - 1)^2 + (2 - (-2))^2} = \\sqrt{3^2 + 4^2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Circunferencia tangente a un eje en cuaderno",
+        "enunciado_latex": "Halla la ecuación ordinaria y general de la circunferencia con centro en $C(-3, 4)$ que es tangente al **eje $x$**.",
+        "prerrequisito_evaluado": "Interpretación geométrica del radio ($r = |k| = 4$) y desarrollo de binomios.",
+        "instrucciones": "Haz un bosquejo rápido en el plano para justificar por qué $r = 4$, escribe la forma ordinaria y luego expándela a la general."
+      }
+    },
+    {
+      "id": "geoa_circunferencia_general",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 3: La Circunferencia",
+      "nombre": "Ecuación General de la Circunferencia",
+      "area": "La Circunferencia",
+      "prerrequisito_id": "geoa_circunferencia_ordinaria",
+      "xp": 115,
+      "tip_auxiliar": "Para pasar de $x^2 + y^2 + Dx + Ey + F = 0$ a ordinaria, agrupa $x$ y $y$, suma $(D/2)^2$ y $(E/2)^2$ en **ambos lados** de la ecuación, y revisa el signo del lado derecho: si es $>0$ es circunferencia real, si es $=0$ es un punto, si es $<0$ no existe en $\\mathbb{R}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Al expandir la forma ordinaria se obtiene la ecuación general $x^2 + y^2 + Dx + Ey + F = 0$ (con coeficientes iguales y positivos en $x^2$ e $y^2$). Completar cuadrados en $x$ e $y$ devuelve el centro y el radio, además de revelar si la ecuación representa realmente una circunferencia, un solo punto o el conjunto vacío.",
+        "formulas": [
+          {
+            "nombre": "Forma general a ordinaria",
+            "latex": "$$\\left(x + \\frac{D}{2}\\right)^2 + \\left(y + \\frac{E}{2}\\right)^2 = \\frac{D^2 + E^2 - 4F}{4}$$"
+          },
+          {
+            "nombre": "Criterio de existencia ($M = r^2$)",
+            "latex": "$$M > 0 \\;(\\text{real}); \\qquad M = 0 \\;(\\text{un punto}); \\qquad M < 0 \\;(\\text{vacía en } \\mathbb{R})$$"
           }
         ],
         "receta": [
           "Si $x^2$ e $y^2$ tienen coeficiente $A \\neq 1$, divide toda la ecuación entre $A$ primero.",
-          "Agrupa las $x$ por un lado, las $y$ por otro y pasa el término independiente $F$ al lado derecho.",
-          "Suma $(D/2)^2$ y $(E/2)^2$ a ambos lados para formar $(x - h)^2 + (y - k)^2 = R^2$.",
-          "Verifica que el lado derecho sea $> 0$ (si es $\\le 0$, no representa una circunferencia real)."
+          "Agrupa $(x^2 + Dx) + (y^2 + Ey) = -F$.",
+          "Suma $(D/2)^2$ y $(E/2)^2$ dentro de los paréntesis y **también en el lado derecho**.",
+          "Factoriza ambos trinomios cuadrados y lee $(h, k)$ y $r = \\sqrt{M}$."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Halla el centro $(h, k)$ y radio $R$ de la circunferencia: $$x^2 + y^2 - 4x + 6y - 12 = 0$$",
+          "enunciado": "Determina centro y radio de: $$x^2 + y^2 - 6x + 8y + 9 = 0$$",
           "pasos": [
             {
-              "titulo": "Paso 1: Agrupar variables y mover la constante $-12$",
-              "expresion": "$$(x^2 - 4x) + (y^2 + 6y) = 12$$",
-              "explicacion": "Separamos los términos en $x$ y en $y$."
+              "titulo": "Paso 1: Agrupar y completar cuadrados sumando a ambos lados",
+              "expresion": "$$(x^2 - 6x + 9) + (y^2 + 8y + 16) = -9 + 9 + 16$$",
+              "explicacion": "Sumamos $(-6/2)^2 = 9$ y $(8/2)^2 = 16$ en ambos miembros para mantener la igualdad."
             },
             {
-              "titulo": "Paso 2: Completar cuadrados sumando $(-4/2)^2=4$ y $(6/2)^2=9$ en ambos lados",
-              "expresion": "$$(x^2 - 4x + 4) + (y^2 + 6y + 9) = 12 + 4 + 9$$",
-              "explicacion": "Todo lo que sumamos a la izquierda para formar binomios al cuadrado debe sumarse también a la derecha."
-            },
-            {
-              "titulo": "Paso 3: Factorizar e identificar $(h, k)$ y $R$",
-              "expresion": "$$(x - 2)^2 + (y + 3)^2 = 25 \\implies C(2, -3), \\quad R = \\sqrt{25} = 5$$",
-              "explicacion": "En $(y + 3) = (y - (-3))$, así que $k = -3$."
+              "titulo": "Paso 2: Factorizar a forma ordinaria",
+              "expresion": "$$(x - 3)^2 + (y + 4)^2 = 16$$",
+              "explicacion": "El miembro derecho es $16 > 0$, así que es una circunferencia real."
             }
           ],
-          "resultado_final": "$$\\text{Centro } (2, -3), \\quad \\text{Radio } R = 5$$"
+          "resultado_final": "$$C(3, -4), \\quad r = 4$$"
         },
         "trampas_examen": [
-          "Olvidar cambiar el signo al leer el centro: $(x + 2)^2$ da $h = -2$, NO $+2$.",
-          "Olvidar sacar raíz cuadrada al lado derecho y reportar $R = 25$ en vez de $R = 5$."
+          "Sumar $(D/2)^2$ y $(E/2)^2$ en el lado izquierdo pero olvidar sumarlos en el lado derecho.",
+          "Asumir que toda ecuación $x^2 + y^2 + Dx + Ey + F = 0$ es circunferencia sin comprobar que $r^2 > 0$."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Leer centro y radio desde forma ordinaria",
-        "enunciado_latex": "¿Cuáles son el centro $C$ y radio $R$ de la circunferencia $$(x + 3)^2 + (y - 1)^2 = 16$$?",
+        "titulo": "Criterio de existencia",
+        "enunciado_latex": "Al completar cuadrados en $x^2 + y^2 - 4x + 2y + 10 = 0$ se obtiene $(x - 2)^2 + (y + 1)^2 = -5$. ¿Qué representa esta ecuación en $\\mathbb{R}^2$?",
         "opciones": [
-          "$C(3, -1),\\; R = 16$",
-          "$C(-3, 1),\\; R = 4$",
-          "$C(-3, 1),\\; R = 16$",
-          "$C(3, -1),\\; R = 4$"
+          "Ningún punto real (conjunto vacío)",
+          "Una circunferencia de radio $\\sqrt{5}$",
+          "Un único punto en $(2, -1)$",
+          "Una circunferencia de radio $-5$"
         ],
-        "respuesta_correcta": "$C(-3, 1),\\; R = 4$",
-        "explicacion": "$(x - (-3))^2 + (y - 1)^2 = 4^2 \\implies C(-3, 1)$ y $R = 4$."
+        "respuesta_correcta": "Ningún punto real (conjunto vacío)",
+        "explicacion": "Una suma de dos cuadrados reales nunca puede ser negativa ($-5 < 0$)."
       },
       "paso2_practica": {
         "titulo": "Radio tras completar cuadrados",
-        "enunciado_latex": "Determina el radio $R$ de la circunferencia $x^2 + y^2 - 8x + 2y + 8 = 0$.",
-        "respuesta_correcta": "3",
+        "enunciado_latex": "Halla el **radio** de la circunferencia cuya ecuación general es $x^2 + y^2 + 4x - 10y + 4 = 0$.",
+        "respuesta_correcta": "5",
         "respuestas_aceptadas": [
-          "3",
-          "3.0"
+          "5"
         ],
-        "pista": "$(x - 4)^2 + (y + 1)^2 = -8 + 16 + 1 = 9$."
+        "pista": "$(x+2)^2 + (y-5)^2 = -4 + 4 + 25 = 25$."
       },
       "paso3_reto_foto": {
-        "titulo": "Recta tangente a una circunferencia",
-        "enunciado_latex": "Dada la circunferencia $x^2 + y^2 = 25$, verifica que el punto $P(3, 4)$ pertenece a ella y halla la ecuación de la recta tangente en $P$ (perpendicular al radio $OP$).",
-        "prerrequisito_evaluado": "Pendiente radial y perpendicularidad en punto de tangencia.",
-        "instrucciones": "Calcula $m_{\\text{radio}} = 4/3$, usa $m_T = -1/m_{\\text{radio}}$ y arma la recta que pasa por $(3,4)$."
+        "titulo": "Completación con coeficiente distinto de 1",
+        "enunciado_latex": "Halla el centro y el radio exacto de la circunferencia:\n$$2x^2 + 2y^2 - 8x + 12y - 6 = 0$$",
+        "prerrequisito_evaluado": "División previa entre $2$ y completación de cuadrados en $x$ e $y$.",
+        "instrucciones": "Divide toda la ecuación entre $2$ en el primer paso, completa cuadrados sumando a ambos lados y entrega $C(h, k)$ y $r$."
       }
     },
     {
-      "id": "geo_04_parabola",
-      "ranking_criticidad": 4,
+      "id": "geoa_circunferencia_tangentes",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 3: La Circunferencia",
+      "nombre": "Tangentes y Condiciones Geométricas",
+      "area": "La Circunferencia",
+      "prerrequisito_id": "geoa_circunferencia_general",
+      "xp": 115,
+      "tip_auxiliar": "Toda recta tangente a una circunferencia en un punto $T$ es **perpendicular** al radio $\\overline{CT}$, y la distancia del centro $C$ a la recta tangente es exactamente igual al radio ($d(C, L) = r$).",
+      "guia_aprendizaje": {
+        "idea_clave": "La posición relativa entre una recta $L$ y una circunferencia se determina comparando la distancia $d(C, L)$ con el radio $r$: secante si $d < r$, tangente si $d = r$, y exterior si $d > r$. Para hallar la recta tangente en un punto $T$ de la circunferencia, basta usar la pendiente perpendicular al radio $CT$.",
+        "formulas": [
+          {
+            "nombre": "Posición relativa recta-circunferencia",
+            "latex": "$$d < r \\;(\\text{secante}); \\qquad d = r \\;(\\text{tangente}); \\qquad d > r \\;(\\text{exterior})$$"
+          },
+          {
+            "nombre": "Pendiente tangente en $T$",
+            "latex": "$$m_{\\text{tan}} = -\\frac{1}{m_{CT}}$$"
+          }
+        ],
+        "receta": [
+          "Identifica el centro $C(h, k)$ y el radio $r$ de la circunferencia.",
+          "Si dan el punto de tangencia $T$, calcula $m_{CT}$ y luego $m_{\\text{tan}} = -1/m_{CT}$ para usar punto-pendiente en $T$.",
+          "Si te piden construir una circunferencia tangente a una recta $L$ desde un centro $C$, calcula el radio mediante $r = d(C, L)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la ecuación de la recta tangente a la circunferencia $(x - 1)^2 + (y + 2)^2 = 25$ en el punto $T(4, 2)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la pendiente del radio $\\overline{CT}$",
+              "expresion": "$$C(1, -2), \\; T(4, 2) \\implies m_{CT} = \\frac{2 - (-2)}{4 - 1} = \\frac{4}{3}$$",
+              "explicacion": "Verificamos primero que $T$ está en la curva: $(4-1)^2 + (2+2)^2 = 9+16 = 25$."
+            },
+            {
+              "titulo": "Paso 2: Obtener pendiente perpendicular y recta tangente",
+              "expresion": "$$m_{\\text{tan}} = -\\frac{3}{4} \\implies y - 2 = -\\frac{3}{4}(x - 4) \\implies 3x + 4y - 20 = 0$$",
+              "explicacion": "Multiplicamos por $4$ y pasamos todo a la izquierda."
+            }
+          ],
+          "resultado_final": "$$3x + 4y - 20 = 0$$"
+        },
+        "trampas_examen": [
+          "Usar la misma pendiente $m_{CT}$ para la tangente en vez de la perpendicular $-1/m_{CT}$.",
+          "Evaluar la ecuación de la recta en el centro $C$ en lugar de pasarla por el punto de tangencia $T$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Criterio de tangencia",
+        "enunciado_latex": "Una circunferencia tiene centro $C(2, -1)$ y radio $r = 4$. Si la distancia de $C$ a una recta $L$ es $d = 5$, ¿cómo es $L$ respecto a la circunferencia?",
+        "opciones": [
+          "Exterior (no la corta)",
+          "Tangente (la toca en $1$ punto)",
+          "Secante (la corta en $2$ puntos)",
+          "Pasa por el centro"
+        ],
+        "respuesta_correcta": "Exterior (no la corta)",
+        "explicacion": "Como $d = 5 > r = 4$, la recta queda completamente fuera de la circunferencia."
+      },
+      "paso2_practica": {
+        "titulo": "Radio desde recta tangente",
+        "enunciado_latex": "Una circunferencia con centro en $C(1, 2)$ es tangente a la recta $3x + 4y - 1 = 0$. ¿Cuál es su **radio**?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2"
+        ],
+        "pista": "$r = d(C, L) = \\frac{|3(1) + 4(2) - 1|}{\\sqrt{3^2 + 4^2}} = \\frac{10}{5}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Recta tangente a circunferencia en cuaderno",
+        "enunciado_latex": "Halla la ecuación general de la recta tangente a $x^2 + y^2 = 13$ en el punto $T(-2, 3)$.",
+        "prerrequisito_evaluado": "Perpendicularidad entre radio $\\overline{OT}$ y recta tangente en $T$.",
+        "instrucciones": "Calcula $m_{OT}$ desde el centro $(0,0)$, toma $m_{\\text{tan}} = -1/m_{OT}$ y usa punto-pendiente en $T(-2, 3)$."
+      }
+    },
+    {
+      "id": "geoa_parabola_origen",
+      "ranking_criticidad": 10,
       "frecuencia_examen": "94%",
       "prioridad": "🔥 Tema Esencial",
       "materia": "Geometría Analítica",
-      "unidad": "Unidad 2: Cónicas Fundamentales",
-      "nombre": "Parábola Vertical/Horizontal y Trayectorias",
-      "area": "Cónicas",
-      "prerrequisito_id": "geo_03_circunferencia",
-      "xp": 120,
-      "tip_auxiliar": "La variable que NO está al cuadrado indica el eje de simetría de la parábola; y el vértice $V(h, k)$ corresponde al máximo o mínimo donde la derivada vale $0$.",
+      "unidad": "Unidad 4: La Parábola",
+      "nombre": "Parábola con Vértice en el Origen",
+      "area": "La Parábola",
+      "prerrequisito_id": "geoa_circunferencia_tangentes",
+      "xp": 115,
+      "tip_auxiliar": "La variable que **NO** está al cuadrado indica hacia qué eje abre la parábola: $x^2 = 4py$ abre hacia arriba/abajo (eje $y$), mientras $y^2 = 4px$ abre hacia derecha/izquierda (eje $x$).",
       "guia_aprendizaje": {
-        "idea_clave": "La ecuación cuadrática $y = ax^2 + bx + c$ describe tanto las trayectorias parabólicas de proyectiles en Física I como máximos/mínimos cuadráticos y áreas bajo curvas en Cálculo I.",
+        "idea_clave": "Una parábola es el lugar geométrico de los puntos que equidistan de un punto fijo llamado foco $F$ y una recta fija llamada directriz. Con vértice en el origen $(0,0)$, la distancia focal $|p|$ determina el foco, la directriz y el ancho focal o lado recto $LR = |4p|$.",
         "formulas": [
           {
-            "nombre": "Parábola vertical",
-            "latex": "$$(x - h)^2 = 4p(y - k) \\quad \\text{ó} \\quad y = a(x - h)^2 + k$$"
+            "nombre": "Parábola vertical (eje $y$)",
+            "latex": "$$x^2 = 4py \\implies F(0, p), \\quad \\text{Directriz: } y = -p, \\quad LR = |4p|$$"
           },
           {
-            "nombre": "Parábola horizontal",
-            "latex": "$$(y - k)^2 = 4p(x - h)$$"
-          },
-          {
-            "nombre": "Vértice y foco",
-            "latex": "$$V(h, k), \\quad \\text{eje focal paralelo al término lineal}$$"
+            "nombre": "Parábola horizontal (eje $x$)",
+            "latex": "$$y^2 = 4px \\implies F(p, 0), \\quad \\text{Directriz: } x = -p, \\quad LR = |4p|$$"
           }
         ],
         "receta": [
-          "Identifica cuál variable aparece al cuadrado ($x^2 \\to$ vertical; $y^2 \\to$ horizontal).",
-          "Completa el cuadrado solo en la variable cuadrática y factoriza el coeficiente del miembro lineal.",
-          "Lee $V(h, k)$ y el parámetro focal $4p$ (si $p > 0$ abre hacia arriba/derecha; si $p < 0$, abajo/izquierda)."
+          "Despeja la variable al cuadrado en el lado izquierdo ($x^2 = \\dots$ o $y^2 = \\dots$).",
+          "Iguala el coeficiente del lado derecho a $4p$ para obtener $p$ (con su signo).",
+          "Si $p > 0$ abre hacia el sentido positivo; si $p < 0$ hacia el negativo. El foco está a distancia $p$ del vértice y la directriz a $-p$."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Encuentra vértice, foco y abertura de la parábola: $$y = -\\frac{1}{8}x^2 + x + 2$$",
+          "enunciado": "Halla el foco, la directriz y el lado recto de la parábola $y^2 = -12x$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Ordenar en forma estándar multiplicando por $-8$",
-              "expresion": "$$x^2 - 8x = -8y + 16$$",
-              "explicacion": "Pasamos todo para despejar $x^2 - 8x$ con coeficiente $1$."
+              "titulo": "Paso 1: Comparar con $y^2 = 4px$ y hallar $p$",
+              "expresion": "$$4p = -12 \\implies p = -3$$",
+              "explicacion": "Como $y$ está al cuadrado y $p < 0$, abre hacia la izquierda (eje $x$ negativo)."
             },
             {
-              "titulo": "Paso 2: Completar cuadrado sumando $(-8/2)^2 = 16$",
-              "expresion": "$$(x^2 - 8x + 16) = -8y + 16 + 16 \\implies (x - 4)^2 = -8(y - 4)$$",
-              "explicacion": "Factorizamos $-8$ a la derecha para obtener $(y - k)$."
-            },
-            {
-              "titulo": "Paso 3: Identificar vértice $V$, $p$ y foco $F$",
-              "expresion": "$$V(4, 4), \\quad 4p = -8 \\implies p = -2 \\implies \\text{Abre hacia abajo}, \\quad F(4, 4 - 2) = (4, 2)$$",
-              "explicacion": "Como $p = -2 < 0$, el foco queda $2$ unidades debajo del vértice."
+              "titulo": "Paso 2: Escribir foco, directriz y lado recto",
+              "expresion": "$$F(-3, 0), \\qquad \\text{Directriz: } x = 3, \\qquad LR = |-12| = 12$$",
+              "explicacion": "El foco queda en $(p, 0) = (-3, 0)$ y la directriz en $x = -p = 3$."
             }
           ],
-          "resultado_final": "$$V(4, 4), \\quad F(4, 2), \\quad \\text{directriz } y = 6$$"
+          "resultado_final": "$$F(-3, 0), \\; x = 3, \\; LR = 12$$"
         },
         "trampas_examen": [
-          "Confundir quién es $h$ y quién es $k$ en $(y - k)^2 = 4p(x - h)$ ($h$ siempre acompaña a $x$ y $k$ a $y$).",
-          "En proyectiles $y = x\\tan\\theta - \\frac{g x^2}{2v_0^2\\cos^2\\theta}$, olvidar que el alcance máximo se halla igualando $y = 0$ (raíces de la parábola)."
+          "Confundir $x^2 = 4py$ con parábola horizontal: si $x$ está al cuadrado, el eje focal es **vertical** ($y$).",
+          "Escribir un lado recto negativo ($LR = -12$); el lado recto es una longitud y siempre es $|4p| > 0$."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Orientación de una parábola horizontal",
-        "enunciado_latex": "La ecuación $$(y - 2)^2 = -12(x + 1)$$ representa una parábola con vértice $V(-1, 2)$ que abre hacia:",
+        "titulo": "Orientación y foco en el origen",
+        "enunciado_latex": "¿Cuál es el foco y la directriz de la parábola $x^2 = 8y$?",
         "opciones": [
-          "Arriba",
-          "Abajo",
-          "La derecha",
-          "La izquierda"
+          "$F(0, 2)$ y directriz $y = -2$",
+          "$F(2, 0)$ y directriz $x = -2$",
+          "$F(0, 8)$ y directriz $y = -8$",
+          "$F(0, -2)$ y directriz $y = 2$"
         ],
-        "respuesta_correcta": "La izquierda",
-        "explicacion": "Como la variable cuadrática es $y$, es horizontal; y como $4p = -12 < 0$, abre hacia el eje $-X$ (izquierda)."
+        "respuesta_correcta": "$F(0, 2)$ y directriz $y = -2$",
+        "explicacion": "$4p = 8 \\implies p = 2$. Como $x$ está al cuadrado, abre hacia arriba sobre el eje $y$: $F(0, 2)$ y $y = -2$."
       },
       "paso2_practica": {
-        "titulo": "Altura máxima usando vértice",
-        "enunciado_latex": "Un proyectil sigue la ecuación $y = -5t^2 + 20t + 3$. ¿Cuál es su altura máxima $y_{\\max}$?",
-        "respuesta_correcta": "23",
+        "titulo": "Lado recto desde foco",
+        "enunciado_latex": "Una parábola con vértice en $(0, 0)$ tiene su foco en $F(-5, 0)$. ¿Cuánto mide su **lado recto**?",
+        "respuesta_correcta": "20",
         "respuestas_aceptadas": [
-          "23",
-          "23.0"
+          "20"
         ],
-        "pista": "$t_V = \\frac{-b}{2a} = \\frac{-20}{-10} = 2\\text{ s}$; evalúa $y(2)$."
+        "pista": "$p = -5$, y la longitud del lado recto es $|4p| = |4(-5)|$."
       },
       "paso3_reto_foto": {
-        "titulo": "Transformación a forma canónica",
-        "enunciado_latex": "Convierte a forma ordinaria y halla vértice y foco de: $$x^2 - 6x - 8y + 1 = 0$$",
-        "prerrequisito_evaluado": "Completación de cuadrados e interpretación de $4p$.",
-        "instrucciones": "Deja las $x$ a la izquierda, completa cuadrados, factoriza el coeficiente de $y$ y determina $V(h, k)$ y $F$."
+        "titulo": "Ecuación desde directriz y gráfica",
+        "enunciado_latex": "Halla la ecuación canónica, foco y lado recto de la parábola con vértice en el origen y directriz $y = 4$, y traza su bosquejo.",
+        "prerrequisito_evaluado": "Relación $y = -p \\implies p = -4$ y trazado usando extremos del lado recto.",
+        "instrucciones": "Deduce $p = -4$, sustituye en $x^2 = 4py$ y marca los extremos del lado recto en el dibujo."
       }
     },
     {
-      "id": "geo_05_elipse_hiperbola",
-      "ranking_criticidad": 5,
-      "frecuencia_examen": "88%",
-      "prioridad": "📌 Base clave",
+      "id": "geoa_parabola_trasladada",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
       "materia": "Geometría Analítica",
-      "unidad": "Unidad 2: Cónicas Fundamentales",
-      "nombre": "Elipse, Hipérbola y Propiedades Focales",
-      "area": "Cónicas",
-      "prerrequisito_id": "geo_04_parabola",
-      "xp": 125,
-      "tip_auxiliar": "Diferencia rápida: en la elipse ambos términos al cuadrado SUMAN ($+$) y $a > b$ con $a^2 = b^2 + c^2$; en la hipérbola RESTAN ($-$) y $c^2 = a^2 + b^2$.",
+      "unidad": "Unidad 4: La Parábola",
+      "nombre": "Parábola Trasladada y Forma General",
+      "area": "La Parábola",
+      "prerrequisito_id": "geoa_parabola_origen",
+      "xp": 120,
+      "tip_auxiliar": "En $(x - h)^2 = 4p(y - k)$ o $(y - k)^2 = 4p(x - h)$, recuerda siempre que **$h$ acompaña a $x$** y **$k$ acompaña a $y$**, incluso cuando el binomio en $y$ aparece primero.",
       "guia_aprendizaje": {
-        "idea_clave": "Reconocer al instante si una ecuación es elipse o hipérbola, trazar sus asíntotas y acotar sus valores $|x| \\le a$ o $|x| \\ge a$ resulta clave en dominios, áreas entre curvas y órbitas gravitatorias.",
+        "idea_clave": "Cuando el vértice de la parábola se traslada a $V(h, k)$, su ecuación ordinaria conserva la misma estructura desplazada. A partir de la ecuación general (donde solo una variable aparece al cuadrado), completamos el cuadrado de esa variable y factorizamos el coeficiente de la variable lineal para leer $V(h, k)$ y $4p$.",
         "formulas": [
           {
-            "nombre": "Elipse centrada en $(h,k)$",
-            "latex": "$$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1, \\qquad c^2 = a^2 - b^2 \\;(a > b)$$"
-          },
-          {
-            "nombre": "Hipérbola horizontal",
-            "latex": "$$\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1, \\qquad c^2 = a^2 + b^2$$"
-          },
-          {
-            "nombre": "Asíntotas de hipérbola",
-            "latex": "$$y - k = \\pm\\frac{b}{a}(x - h)$$"
+            "nombre": "Ordinarias con vértice $V(h, k)$",
+            "latex": "$$(x - h)^2 = 4p(y - k) \\;(\\text{vertical}), \\qquad (y - k)^2 = 4p(x - h) \\;(\\text{horizontal})$$"
           }
         ],
         "receta": [
-          "Verifica los signos de $x^2$ e $y^2$: iguales coeficientes positivos $\\to$ circunferencia; distintos coeficientes positivos $\\to$ elipse; signos opuestos $\\to$ hipérbola.",
-          "Divide toda la ecuación para dejar un $1$ exacto en el lado derecho.",
-          "En elipses, $a^2$ siempre es el denominador MAYOR; en hipérbolas, $a^2$ siempre es el denominador del término POSITIVO."
+          "Identifica qué variable está elevada al cuadrado y déjala sola en el lado izquierdo; pasa la variable lineal y la constante a la derecha.",
+          "Completa el cuadrado en la izquierda sumando el término necesario a **ambos lados**.",
+          "En el lado derecho, extrae como factor común el coeficiente de la variable lineal para dejar $(y - k)$ o $(x - h)$ limpio."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Identifica la cónica, centro, vértices y asíntotas de: $$9x^2 - 16y^2 = 144$$",
+          "enunciado": "Halla el vértice y el foco de la parábola $x^2 - 4x - 8y + 20 = 0$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Dividir todo entre $144$ para dejar $1$ a la derecha",
-              "expresion": "$$\\frac{9x^2}{144} - \\frac{16y^2}{144} = 1 \\implies \\frac{x^2}{16} - \\frac{y^2}{9} = 1$$",
-              "explicacion": "Los signos son opuestos ($+$ en $x^2$ y $-$ en $y^2$), luego es una hipérbola horizontal centrada en $(0,0)$."
+              "titulo": "Paso 1: Aislar $x$ y completar el cuadrado",
+              "expresion": "$$x^2 - 4x = 8y - 20 \\implies x^2 - 4x + 4 = 8y - 20 + 4$$",
+              "explicacion": "Sumamos $(-4/2)^2 = 4$ en ambos miembros."
             },
             {
-              "titulo": "Paso 2: Leer $a$, $b$ y calcular la distancia focal $c$",
-              "expresion": "$$a = \\sqrt{16} = 4, \\quad b = \\sqrt{9} = 3 \\implies c = \\sqrt{a^2 + b^2} = \\sqrt{16 + 9} = 5$$",
-              "explicacion": "Los vértices reales están en $(\\pm 4, 0)$ y los focos en $(\\pm 5, 0)$."
-            },
-            {
-              "titulo": "Paso 3: Escribir las ecuaciones de sus asíntotas",
-              "expresion": "$$y = \\pm \\frac{b}{a}x \\implies y = \\pm\\frac{3}{4}x$$",
-              "explicacion": "Igualando $\\frac{x^2}{16} - \\frac{y^2}{9} = 0$ salen directamente las dos asíntotas."
+              "titulo": "Paso 2: Factorizar ambos lados",
+              "expresion": "$$(x - 2)^2 = 8(y - 2) \\implies V(2, 2), \\quad 4p = 8 \\implies p = 2$$",
+              "explicacion": "Como abre hacia arriba ($+y$), el foco sube $p=2$ unidades desde el vértice: $F(2, 2+2) = (2, 4)$."
             }
           ],
-          "resultado_final": "$$\\text{Hipérbola horizontal: } V(\\pm 4, 0),\\; F(\\pm 5, 0),\\; y = \\pm\\frac{3}{4}x$$"
+          "resultado_final": "$$V(2, 2), \\quad F(2, 4)$$"
         },
         "trampas_examen": [
-          "Usar $c^2 = a^2 + b^2$ dentro de una elipse (en la elipse el foco está DENTRO, así que $c < a$ y $c^2 = a^2 - b^2$).",
-          "Suponer que en la hipérbola $a$ debe ser mayor que $b$: en la hipérbola $a^2$ es el denominador del término POSITIVO aunque sea menor."
+          "Leer el vértice de $(y - 3)^2 = 8(x + 1)$ como $(3, -1)$ invirtiendo el orden de $h$ y $k$: lo correcto es $V(-1, 3)$.",
+          "Olvidar factorizar el coeficiente de la variable lineal en el lado derecho (ej. dejar $8y - 16$ sin sacar el $8$)."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Clasificación rápida de cónicas",
-        "enunciado_latex": "La ecuación $$4x^2 + 9y^2 = 36$$ corresponde gráficamente a:",
+        "titulo": "Lectura de vértice en parábola horizontal",
+        "enunciado_latex": "¿Cuál es el vértice $V(h, k)$ de la parábola $(y + 2)^2 = -12(x - 5)$?",
         "opciones": [
-          "Una circunferencia de radio $6$",
-          "Una elipse horizontal con semiejes $a = 3, b = 2$",
-          "Una elipse vertical con semiejes $a = 3, b = 2$",
-          "Una hipérbola con asíntotas $y = \\pm\\frac{2}{3}x$"
+          "$(5, -2)$",
+          "$(-2, 5)$",
+          "$(-5, 2)$",
+          "$(2, -5)$"
         ],
-        "respuesta_correcta": "Una elipse horizontal con semiejes $a = 3, b = 2$",
-        "explicacion": "Al dividir entre $36$ queda $\\frac{x^2}{9} + \\frac{y^2}{4} = 1$, suma de cuadrados con mayor denominador $a^2 = 9$ bajo $x^2$."
+        "respuesta_correcta": "$(5, -2)$",
+        "explicacion": "$h$ acompaña a $x$ ($x - 5 = 0 \\implies h = 5$) y $k$ acompaña a $y$ ($y + 2 = 0 \\implies k = -2$)."
       },
       "paso2_practica": {
-        "titulo": "Semieje focal de una elipse",
-        "enunciado_latex": "En la elipse $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$, ¿cuál es el valor numérico de la distancia focal $c$ desde el centro hasta un foco?",
+        "titulo": "Parámetro $p$ tras completar cuadrados",
+        "enunciado_latex": "Al llevar $y^2 - 6y - 12x + 33 = 0$ a su forma ordinaria $(y - k)^2 = 4p(x - h)$, ¿cuál es el valor de $p$?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "+3"
+        ],
+        "pista": "$(y - 3)^2 = 12x - 33 + 9 = 12(x - 2)$, así que $4p = 12$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Conversión a ordinaria y elementos en cuaderno",
+        "enunciado_latex": "Transforma a forma ordinaria completando cuadrados y halla vértice, foco y directriz:\n$$x^2 + 6x + 4y + 1 = 0$$",
+        "prerrequisito_evaluado": "Completación de cuadrado y extracción de factor negativo $-4$ en $y$.",
+        "instrucciones": "Obtendrás $(x + 3)^2 = -4(y - 2)$ ($p = -1$); halla foco y directriz desplazando desde $V(-3, 2)$."
+      }
+    },
+    {
+      "id": "geoa_parabola_aplicaciones",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 4: La Parábola",
+      "nombre": "Construcción y Aplicaciones de la Parábola",
+      "area": "La Parábola",
+      "prerrequisito_id": "geoa_parabola_trasladada",
+      "xp": 120,
+      "tip_auxiliar": "En problemas de arcos, puentes o antenas parabólicas, coloca el **vértice en el origen $(0, 0)$** (o en el centro de la base) para simplificar a $x^2 = 4py$, y usa un punto conocido del borde para despejar $4p$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Gracias a su propiedad reflexiva (todo rayo paralelo al eje converge en el foco), la parábola modela antenas, reflectores y puentes colgantes. Además, a partir de datos geométricos como foco y directriz podemos reconstruir su ecuación ubicando primero el vértice exactamente a la mitad entre ambos.",
+        "formulas": [
+          {
+            "nombre": "Vértice entre foco y directriz",
+            "latex": "$$V = \\text{punto medio entre } F \\text{ y la proyección sobre la directriz}, \\quad |p| = \\frac{d(F, \\text{dir})}{2}$$"
+          }
+        ],
+        "receta": [
+          "Si dan foco y directriz, dibuja ambos: el vértice está justo a la mitad y la parábola envuelve al foco.",
+          "En problemas aplicados (arco o reflector), ubica el vértice en $(0, 0)$ y anota las coordenadas $(x_0, y_0)$ de un extremo.",
+          "Sustituye $(x_0, y_0)$ en $x^2 = 4py$ para determinar $4p$ y responde la altura o profundidad pedida."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un reflector parabólico mide $12\\text{ cm}$ de diámetro en su boca y $3\\text{ cm}$ de profundidad. ¿A qué distancia del vértice debe colocarse la bombilla (foco)?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Ubicar el vértice en $(0, 0)$ y leer un punto del borde",
+              "expresion": "$$\\text{Mitad del diámetro: } x = 6, \\quad \\text{profundidad: } y = 3 \\implies P(6, 3)$$",
+              "explicacion": "La parábola abre hacia arriba ($x^2 = 4py$) con borde en $(6, 3)$."
+            },
+            {
+              "titulo": "Paso 2: Sustituir $P(6, 3)$ para hallar $p$",
+              "expresion": "$$6^2 = 4p(3) \\implies 36 = 12p \\implies p = 3\\text{ cm}$$",
+              "explicacion": "La bombilla va en el foco, a $3\\text{ cm}$ del vértice."
+            }
+          ],
+          "resultado_final": "$$3\\text{ cm}$$"
+        },
+        "trampas_examen": [
+          "Usar el diámetro completo ($12$) en lugar de la mitad ($6$) como coordenada $x$ del borde.",
+          "Ubicar la directriz del mismo lado que el foco respecto al vértice."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Vértice desde foco y directriz",
+        "enunciado_latex": "Una parábola tiene foco en $F(2, 5)$ y directriz $y = 1$. ¿Cuáles son su vértice $V$ y su parámetro $p$?",
+        "opciones": [
+          "$V(2, 3)$ y $p = 2$",
+          "$V(2, 3)$ y $p = -2$",
+          "$V(2, 1)$ y $p = 4$",
+          "$V(3, 2)$ y $p = 2$"
+        ],
+        "respuesta_correcta": "$V(2, 3)$ y $p = 2$",
+        "explicacion": "El punto medio entre $y=5$ y $y=1$ es $y=3$, así que $V(2, 3)$ y como el foco está arriba, $p = 5 - 3 = +2$."
+      },
+      "paso2_practica": {
+        "titulo": "Altura en un arco parabólico",
+        "enunciado_latex": "Un arco parabólico con vértice en la parte superior $(0, 9)$ toca el suelo en $(-3, 0)$ y $(3, 0)$. ¿A qué altura (en metros) se encuentra el arco a $1\\text{ m}$ del eje central ($x = 1$)?",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8",
+          "8 m"
+        ],
+        "pista": "De $x^2 = 4p(y - 9)$ usando $(3, 0)$: $9 = 4p(-9) \\implies 4p = -1$. Luego para $x=1$: $1 = -(y - 9) \\implies y = 8$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Antena parabólica y ecuación desde foco",
+        "enunciado_latex": "1) Halla la ecuación ordinaria de la parábola con foco $F(-1, 2)$ y directriz $x = 3$.\n2) Una antena parabólica tiene $8\\text{ m}$ de ancho y $2\\text{ m}$ de profundidad en su vértice $(0,0)$. Halla la distancia del vértice al foco.",
+        "prerrequisito_evaluado": "Construcción desde foco/directriz horizontal y modelado de reflector.",
+        "instrucciones": "Haz un dibujo breve para cada caso y muestra el despeje de $p$."
+      }
+    },
+    {
+      "id": "geoa_elipse_elementos",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 5: Elipse, Hipérbola y Cónicas",
+      "nombre": "Elipse: Elementos y Excentricidad",
+      "area": "Cónicas",
+      "prerrequisito_id": "geoa_parabola_aplicaciones",
+      "xp": 125,
+      "tip_auxiliar": "En una elipse, **$a$ siempre es mayor que $b$** ($a^2 > b^2$). El denominador más grande indica si el eje mayor es horizontal (bajo $x$) o vertical (bajo $y$), y los focos cumplen $c^2 = a^2 - b^2$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una elipse es el lugar geométrico de los puntos cuya suma de distancias a dos focos es constante ($2a$). Su forma ordinaria igualada a $1$ permite leer el semieje mayor $a$ y menor $b$ directamente, hallar la distancia focal $c = \\sqrt{a^2 - b^2}$ y medir qué tan achatada es mediante su excentricidad $e = c/a \\in (0, 1)$.",
+        "formulas": [
+          {
+            "nombre": "Elipse horizontal vs vertical",
+            "latex": "$$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1 \\;(\\text{horiz.}); \\qquad \\frac{(x-h)^2}{b^2} + \\frac{(y-k)^2}{a^2} = 1 \\;(\\text{vert.})$$"
+          },
+          {
+            "nombre": "Relación focal, lado recto y excentricidad",
+            "latex": "$$a^2 = b^2 + c^2, \\qquad LR = \\frac{2b^2}{a}, \\qquad e = \\frac{c}{a} < 1$$"
+          }
+        ],
+        "receta": [
+          "Si la ecuación no está igualada a $1$, divide todo entre el término independiente derecho (completando cuadrados antes si está en forma general).",
+          "Identifica $a^2$ como el **mayor** de los dos denominadores y $b^2$ como el menor.",
+          "Calcula $c = \\sqrt{a^2 - b^2}$ y ubica vértices y focos desplazando $\\pm a$ y $\\pm c$ sobre el eje mayor."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla centro, vértices, focos y excentricidad de la elipse: $$\\frac{(x - 1)^2}{9} + \\frac{(y + 2)^2}{25} = 1$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar orientación, centro, $a$ y $b$",
+              "expresion": "$$C(1, -2), \\quad a^2 = 25 \\implies a = 5 \\;(\\text{bajo } y \\to \\text{vertical}), \\quad b^2 = 9 \\implies b = 3$$",
+              "explicacion": "Como $25 > 9$ está debajo de $y$, el eje mayor es vertical."
+            },
+            {
+              "titulo": "Paso 2: Calcular $c$, vértices, focos y $e$",
+              "expresion": "$$c = \\sqrt{25 - 9} = 4 \\implies V(1, -2 \\pm 5), \\; F(1, -2 \\pm 4), \\; e = \\frac{4}{5}$$",
+              "explicacion": "Sumamos y restamos $a=5$ y $c=4$ a la coordenada $y$ del centro."
+            }
+          ],
+          "resultado_final": "$$C(1, -2), \\; V_1(1, 3), V_2(1, -7), \\; F_1(1, 2), F_2(1, -6), \\; e = \\frac{4}{5}$$"
+        },
+        "trampas_examen": [
+          "Sumar $a^2 + b^2$ en vez de restar $a^2 - b^2$ al buscar $c$ en una elipse.",
+          "Asumir que $a^2$ siempre está debajo de $x$, aunque el denominador mayor esté debajo de $y$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Orientación y semiejes de elipse",
+        "enunciado_latex": "Para la elipse $\\frac{x^2}{16} + \\frac{y^2}{25} = 1$, ¿cuál es su eje mayor y cuánto vale su distancia focal $c$?",
+        "opciones": [
+          "Eje mayor vertical y $c = 3$",
+          "Eje mayor horizontal y $c = 3$",
+          "Eje mayor vertical y $c = \\sqrt{41}$",
+          "Eje mayor horizontal y $c = 4$"
+        ],
+        "respuesta_correcta": "Eje mayor vertical y $c = 3$",
+        "explicacion": "$25 > 16$ está debajo de $y$ (vertical) y $c = \\sqrt{25 - 16} = \\sqrt{9} = 3$."
+      },
+      "paso2_practica": {
+        "titulo": "Excentricidad desde forma no normalizada",
+        "enunciado_latex": "Dada la elipse $9x^2 + 25y^2 = 225$, ¿cuál es su excentricidad $e = c/a$ en decimal?",
+        "respuesta_correcta": "0.8",
+        "respuestas_aceptadas": [
+          "0.8",
+          "0,8",
+          "4/5"
+        ],
+        "pista": "Divide entre $225$: $\\frac{x^2}{25} + \\frac{y^2}{9} = 1$, así que $a = 5, b = 3$ y $c = 4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Elipse desde forma general en cuaderno",
+        "enunciado_latex": "Transforma a forma ordinaria completando cuadrados y halla centro, semiejes $a, b$ y focos:\n$$4x^2 + 9y^2 - 16x + 18y - 11 = 0$$",
+        "prerrequisito_evaluado": "Factorización de coeficientes $4$ y $9$ antes de completar cuadrados y división final entre $36$.",
+        "instrucciones": "Agrupa $4(x^2 - 4x + 4) + 9(y^2 + 2y + 1) = 11 + 16 + 9 = 36$, divide entre $36$ y calcula $c = \\sqrt{a^2 - b^2}$."
+      }
+    },
+    {
+      "id": "geoa_hiperbola_elementos",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "89%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 5: Elipse, Hipérbola y Cónicas",
+      "nombre": "Hipérbola, Asíntotas y Excentricidad",
+      "area": "Cónicas",
+      "prerrequisito_id": "geoa_elipse_elementos",
+      "xp": 130,
+      "tip_auxiliar": "En la hipérbola, **$a^2$ siempre es el denominador del término POSITIVO** (no necesariamente el más grande), la relación focal es **$c^2 = a^2 + b^2$** (con suma) y $e = c/a > 1$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una hipérbola es el lugar geométrico de los puntos cuya diferencia de distancias a dos focos es constante ($2a$). Su ecuación ordinaria tiene signos opuestos entre los términos cuadráticos; el término positivo fija el eje transverso (donde están vértices y focos), mientras dos rectas asíntotas guían la apertura de sus ramas.",
+        "formulas": [
+          {
+            "nombre": "Hipérbola horizontal vs vertical",
+            "latex": "$$\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1 \\;(\\text{horiz.}); \\qquad \\frac{(y-k)^2}{a^2} - \\frac{(x-h)^2}{b^2} = 1 \\;(\\text{vert.})$$"
+          },
+          {
+            "nombre": "Focos y asíntotas",
+            "latex": "$$c^2 = a^2 + b^2, \\quad e = \\frac{c}{a} > 1, \\quad \\text{Asíntotas: } y - k = \\pm\\frac{b}{a}(x - h) \\;(\\text{horiz.}) \\text{ o } \\pm\\frac{a}{b}(x - h) \\;(\\text{vert.})$$"
+          }
+        ],
+        "receta": [
+          "Identifica qué término cuadrático es positivo: ese define el eje transverso y su denominador es siempre $a^2$.",
+          "Calcula $c = \\sqrt{a^2 + b^2}$ (recuerda: en hipérbola $c$ es el mayor y suma $a^2 + b^2$).",
+          "Para hallar las asíntotas rápido sin memorizar, iguala la ecuación ordinaria a $0$ en vez de $1$ y despeja $y - k$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla vértices, focos y asíntotas de la hipérbola: $$\\frac{y^2}{16} - \\frac{x^2}{9} = 1$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar eje transverso, $a$, $b$ y $c$",
+              "expresion": "$$\\text{Positivo en } y \\implies \\text{vertical}, \\quad a = 4, \\; b = 3 \\implies c = \\sqrt{16 + 9} = 5$$",
+              "explicacion": "El término $y^2$ es positivo, así que vértices y focos están sobre el eje $y$."
+            },
+            {
+              "titulo": "Paso 2: Vértices, focos y asíntotas",
+              "expresion": "$$V(0, \\pm 4), \\quad F(0, \\pm 5), \\quad \\frac{y^2}{16} - \\frac{x^2}{9} = 0 \\implies y = \\pm\\frac{4}{3}x$$",
+              "explicacion": "Al igualar a cero y sacar raíz obtenemos directamente las dos asíntotas."
+            }
+          ],
+          "resultado_final": "$$V(0, \\pm 4), \\; F(0, \\pm 5), \\; y = \\pm\\frac{4}{3}x$$"
+        },
+        "trampas_examen": [
+          "Elegir $a^2$ como el denominador más grande en lugar del denominador del término **positivo**.",
+          "Usar $c^2 = a^2 - b^2$ (propio de la elipse) en vez de $c^2 = a^2 + b^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de orientación en hipérbola",
+        "enunciado_latex": "Para la hipérbola $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$, ¿en qué eje están sus focos y cuánto vale $c$?",
+        "opciones": [
+          "Sobre el eje $x$, con $c = 5$",
+          "Sobre el eje $y$, con $c = 5$",
+          "Sobre el eje $x$, con $c = \\sqrt{7}$",
+          "Sobre el eje $y$, con $c = 4$"
+        ],
+        "respuesta_correcta": "Sobre el eje $x$, con $c = 5$",
+        "explicacion": "El término positivo es $x^2$ (eje $x$), $a^2=9, b^2=16$, y $c = \\sqrt{9 + 16} = 5$."
+      },
+      "paso2_practica": {
+        "titulo": "Pendiente de las asíntotas",
+        "enunciado_latex": "Una hipérbola horizontal tiene ecuación $\\frac{x^2}{4} - \\frac{y^2}{36} = 1$. ¿Cuál es la pendiente **positiva** de sus asíntotas?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "+3"
+        ],
+        "pista": "De $\\frac{x^2}{4} - \\frac{y^2}{36} = 0$ se obtiene $y = \\pm\\frac{6}{2}x = \\pm 3x$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Hipérbola trasladada en cuaderno",
+        "enunciado_latex": "Halla centro, vértices, focos, excentricidad y ecuaciones de las asíntotas de:\n$$\\frac{(x + 1)^2}{25} - \\frac{(y - 2)^2}{144} = 1$$",
+        "prerrequisito_evaluado": "Lectura de centro $(h,k)$, cálculo de $c = \\sqrt{25+144} = 13$ y asíntotas desplazadas.",
+        "instrucciones": "Calcula $a=5, b=12, c=13$, ubica vértices y focos desde $C(-1, 2)$ y escribe ambas asíntotas."
+      }
+    },
+    {
+      "id": "geoa_identificacion_conicas",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Geometría Analítica",
+      "unidad": "Unidad 5: Elipse, Hipérbola y Cónicas",
+      "nombre": "Clasificación General de Cónicas",
+      "area": "Cónicas",
+      "prerrequisito_id": "geoa_hiperbola_elementos",
+      "xp": 135,
+      "tip_auxiliar": "En $Ax^2 + Cy^2 + Dx + Ey + F = 0$ (sin término $xy$): si $A \\cdot C = 0$ es **parábola**; si $A = C \\neq 0$ es **circunferencia**; si $A$ y $C$ tienen el **mismo signo** ($AC > 0, A \\neq C$) es **elipse**; y si tienen **signo opuesto** ($AC < 0$) es **hipérbola**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Toda sección cónica con ejes paralelos a los ejes coordenados responde a $Ax^2 + Cy^2 + Dx + Ey + F = 0$. El signo y relación entre los coeficientes cuadráticos $A$ y $C$ clasifican al instante el tipo de cónica, aunque completar cuadrados sigue siendo necesario para descartar casos degenerados (punto, par de rectas o vacío).",
+        "formulas": [
+          {
+            "nombre": "Criterio rápido por $A$ y $C$",
+            "latex": "$$A = C \\neq 0 \\;(\\text{circ.}); \\quad AC > 0, A\\neq C \\;(\\text{elipse}); \\quad AC < 0 \\;(\\text{hipérbola}); \\quad AC = 0 \\;(\\text{parábola})$$"
+          }
+        ],
+        "receta": [
+          "Verifica que la ecuación esté ordenada con todos los términos en un mismo lado.",
+          "Observa únicamente los coeficientes $A$ (de $x^2$) y $C$ (de $y^2$).",
+          "Clasifica según $AC$: positivo e iguales (circunferencia), positivo y distintos (elipse), negativo (hipérbola), uno de ellos cero (parábola).",
+          "Si el problema pide confirmar si es real o degenerada, completa cuadrados."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Clasifica las siguientes ecuaciones y verifica si alguna es degenerada:\na) $3x^2 - 5y^2 + 6x + 20y - 2 = 0$\nb) $x^2 + 4y^2 - 2x + 1 = 0$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Analizar $A$ y $C$ en (a)",
+              "expresion": "$$A = 3, \\; C = -5 \\implies A \\cdot C = -15 < 0 \\;(\\text{hipérbola})$$",
+              "explicacion": "Signos opuestos en $x^2$ e $y^2$ garantizan una hipérbola."
+            },
+            {
+              "titulo": "Paso 2: Analizar (b) y completar cuadrados",
+              "expresion": "$$A = 1, \\; C = 4 \\;(AC > 0 \\text{ tipo elipse}), \\;\\text{ pero } (x - 1)^2 + 4y^2 = 0$$",
+              "explicacion": "Al quedar igualado a $0$, se degenera en un **único punto** $(1, 0)$."
+            }
+          ],
+          "resultado_final": "$$\\text{a) Hipérbola; } \\quad \\text{b) Caso degenerado: punto } (1, 0)$$"
+        },
+        "trampas_examen": [
+          "Clasificar $x^2 - 4y^2 = 0$ como hipérbola sin notar que está igualada a $0$: $(x-2y)(x+2y)=0$ son **dos rectas que se cortan** (hipérbola degenerada).",
+          "Pasar un término cuadrático al otro lado sin cuidar el cambio de signo (ej. $4x^2 = 9y^2 + 36 \\implies 4x^2 - 9y^2 = 36$ es hipérbola, no elipse)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación rápida de cónica",
+        "enunciado_latex": "¿Qué cónica representa la ecuación $2x^2 + 5y^2 - 8x + 10y - 7 = 0$?",
+        "opciones": [
+          "Elipse",
+          "Hipérbola",
+          "Parábola",
+          "Circunferencia"
+        ],
+        "respuesta_correcta": "Elipse",
+        "explicacion": "$A = 2$ y $C = 5$ tienen el mismo signo ($AC = 10 > 0$) y son distintos ($2 \\neq 5$), por lo que es una elipse."
+      },
+      "paso2_practica": {
+        "titulo": "Parámetro para circunferencia",
+        "enunciado_latex": "¿Qué valor debe tener $k$ para que $3x^2 + (k - 1)y^2 - 6x + 4y - 12 = 0$ represente una **circunferencia**?",
         "respuesta_correcta": "4",
         "respuestas_aceptadas": [
           "4",
-          "4.0"
+          "+4"
         ],
-        "pista": "$c = \\sqrt{a^2 - b^2} = \\sqrt{25 - 9}$."
+        "pista": "Para circunferencia se requiere $A = C$, es decir, $k - 1 = 3$."
       },
       "paso3_reto_foto": {
-        "titulo": "Elipse trasladada mediante cuadrados",
-        "enunciado_latex": "Halla el centro y los semiejes de la elipse: $$4x^2 + y^2 - 8x + 4y - 8 = 0$$",
-        "prerrequisito_evaluado": "Factor común antes de completar cuadrados y división para normalizar a $1$.",
-        "instrucciones": "Factoriza el $4$ en $4(x^2 - 2x)$ antes de completar el cuadrado de $x$, suma $4(1)=4$ al lado derecho y divide todo entre $16$."
+        "titulo": "Clasificación y verificación de degeneración",
+        "enunciado_latex": "Clasifica las siguientes ecuaciones pasándolas primero a un mismo miembro y completando cuadrados para confirmar si son reales o degeneradas:\n1) $4x^2 = 36 - 9y^2$\n2) $x^2 - y^2 - 2x + 1 = 0$",
+        "prerrequisito_evaluado": "Agrupación previa de signos cuadráticos y detección de caso degenerado.",
+        "instrucciones": "En la primera pasa $-9y^2$ a sumar; en la segunda factoriza $(x - 1)^2 - y^2 = 0$ como diferencia de cuadrados."
       }
     }
   ],
   "preguntas_examen": [
     {
-      "id": "exam_geo_1",
-      "skill_id": "geo_01_plano_distancias",
+      "id": "exam_geoa_01",
+      "skill_id": "geoa_plano_distancia",
       "nivel_nodo": 1,
-      "tema": "Distancias y Punto Medio",
-      "area": "Plano y Rectas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "¿Cuál es la distancia desde el punto $(2, -1)$ hasta la recta $3x - 4y + 5 = 0$?",
+      "area": "Plano Cartesiano",
+      "tema": "Distancia entre Puntos",
+      "enunciado_latex": "¿Cuál es la distancia entre los puntos $A(-3, 2)$ y $B(5, -4)$?",
       "opciones": [
-        "$3$",
-        "$5$",
-        "$2$",
+        "$10$",
+        "$\\sqrt{20}$",
+        "$14$",
+        "$2\\sqrt{7}$"
+      ],
+      "respuesta_correcta": "$10$",
+      "explicacion_breve": "$d = \\sqrt{(5 - (-3))^2 + (-4 - 2)^2} = \\sqrt{8^2 + (-6)^2} = \\sqrt{64 + 36} = 10$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geoa_02",
+      "skill_id": "geoa_punto_medio_razon",
+      "nivel_nodo": 2,
+      "area": "Plano Cartesiano",
+      "tema": "Punto Medio y Extremo",
+      "enunciado_latex": "El punto medio del segmento $AB$ es $M(2, -3)$. Si $A(-4, 1)$, ¿cuáles son las coordenadas de $B$?",
+      "opciones": [
+        "$(8, -7)$",
+        "$(-1, -1)$",
+        "$(0, -5)$",
+        "$(6, -4)$"
+      ],
+      "respuesta_correcta": "$(8, -7)$",
+      "explicacion_breve": "$x_B = 2(2) - (-4) = 8$ y $y_B = 2(-3) - 1 = -7$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geoa_03",
+      "skill_id": "geoa_lugar_geometrico_areas",
+      "nivel_nodo": 3,
+      "area": "Plano Cartesiano",
+      "tema": "Área por Coordenadas",
+      "enunciado_latex": "¿Cuál es el área del triángulo cuyos vértices son $A(1, 1)$, $B(5, 1)$ y $C(3, 6)$?",
+      "opciones": [
+        "$10$",
+        "$20$",
+        "$12$",
         "$15$"
       ],
-      "respuesta_correcta": "$3$",
-      "explicacion_breve": "$d = \\frac{|3(2) - 4(-1) + 5|}{\\sqrt{3^2 + (-4)^2}} = \\frac{|6 + 4 + 5|}{5} = \\frac{15}{5} = 3$."
+      "respuesta_correcta": "$10$",
+      "explicacion_breve": "La base $AB$ es horizontal de longitud $4$ y la altura es $6 - 1 = 5$; luego $A = \\frac{4 \\cdot 5}{2} = 10$.",
+      "tiempo_segundos": 45
     },
     {
-      "id": "exam_geo_2",
-      "skill_id": "geo_02_rectas_pendientes",
-      "nivel_nodo": 2,
-      "tema": "Rectas Perpendiculares",
-      "area": "Plano y Rectas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "La recta que pasa por $(0, 3)$ y es paralela a $4x + 2y - 1 = 0$ es:",
-      "opciones": [
-        "$y = -2x + 3$",
-        "$y = 2x + 3$",
-        "$y = \\frac{1}{2}x + 3$",
-        "$y = -4x + 3$"
-      ],
-      "respuesta_correcta": "$y = -2x + 3$",
-      "explicacion_breve": "De $2y = -4x + 1$ se lee $m = -2$; con corte $b = 3$ da $y = -2x + 3$."
-    },
-    {
-      "id": "exam_geo_3",
-      "skill_id": "geo_03_circunferencia",
+      "id": "exam_geoa_04",
+      "skill_id": "geoa_lugar_geometrico_areas",
       "nivel_nodo": 3,
-      "tema": "Circunferencia",
-      "area": "Cónicas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "El centro y radio de $x^2 + y^2 + 6x - 2y + 6 = 0$ son:",
+      "area": "Plano Cartesiano",
+      "tema": "Mediatriz como Lugar Geométrico",
+      "enunciado_latex": "¿Cuál es la ecuación de la mediatriz del segmento que une $P(-2, 0)$ y $Q(4, 0)$?",
       "opciones": [
-        "$C(-3, 1),\\; R = 2$",
-        "$C(3, -1),\\; R = 2$",
-        "$C(-3, 1),\\; R = 4$",
-        "$C(3, -1),\\; R = 4$"
+        "$x = 1$",
+        "$y = 1$",
+        "$x = 3$",
+        "$x + y = 1$"
       ],
-      "respuesta_correcta": "$C(-3, 1),\\; R = 2$",
-      "explicacion_breve": "$(x + 3)^2 + (y - 1)^2 = -6 + 9 + 1 = 4 \\implies C(-3, 1), R = 2$."
+      "respuesta_correcta": "$x = 1$",
+      "explicacion_breve": "Todos los puntos equidistantes de $(-2, 0)$ y $(4, 0)$ cumplen $(x+2)^2 + y^2 = (x-4)^2 + y^2 \\implies 12x = 12 \\implies x = 1$.",
+      "tiempo_segundos": 45
     },
     {
-      "id": "exam_geo_4",
-      "skill_id": "geo_04_parabola",
+      "id": "exam_geoa_05",
+      "skill_id": "geoa_pendiente_ecuaciones",
       "nivel_nodo": 4,
-      "tema": "Parábola",
-      "area": "Cónicas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "El vértice de la parábola $y = 2x^2 - 8x + 11$ es el punto:",
+      "area": "La Línea Recta",
+      "tema": "Pendiente entre Dos Puntos",
+      "enunciado_latex": "Un estudiante calculó la pendiente entre $(1, 4)$ y $(3, 10)$ así:\nPaso 1: $m = \\frac{3 - 1}{10 - 4} = \\frac{2}{6} = \\frac{1}{3}$\n¿Cuál es el error?",
       "opciones": [
-        "$(2, 3)$",
-        "$(-2, 3)$",
-        "$(4, 11)$",
-        "$(2, 11)$"
+        "Invirtió el cociente poniendo $\\Delta x$ arriba y $\\Delta y$ abajo; la pendiente real es $3$",
+        "Restó en orden inverso y debía dar $-\\frac{1}{3}$",
+        "Simplificó mal $\\frac{2}{6}$",
+        "El cálculo es correcto"
       ],
-      "respuesta_correcta": "$(2, 3)$",
-      "explicacion_breve": "$y = 2(x - 2)^2 + 3 \\implies V(2, 3)$."
+      "respuesta_correcta": "Invirtió el cociente poniendo $\\Delta x$ arriba y $\\Delta y$ abajo; la pendiente real es $3$",
+      "explicacion_breve": "La pendiente siempre es $m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{10 - 4}{3 - 1} = 3$.",
+      "tiempo_segundos": 45
     },
     {
-      "id": "exam_geo_5",
-      "skill_id": "geo_05_elipse_hiperbola",
+      "id": "exam_geoa_06",
+      "skill_id": "geoa_paralelas_perpendiculares",
       "nivel_nodo": 5,
-      "tema": "Hipérbola",
-      "area": "Cónicas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Las ecuaciones de las asíntotas de la hipérbola $\\frac{x^2}{4} - \\frac{y^2}{25} = 1$ son:",
+      "area": "La Línea Recta",
+      "tema": "Recta Normal / Perpendicular",
+      "enunciado_latex": "¿Cuál es la ecuación de la recta perpendicular a $y = 2x - 3$ que pasa por el punto $(4, 1)$?",
       "opciones": [
-        "$y = \\pm\\frac{5}{2}x$",
-        "$y = \\pm\\frac{2}{5}x$",
-        "$y = \\pm\\frac{25}{4}x$",
-        "$y = \\pm x$"
+        "$x + 2y - 6 = 0$",
+        "$x - 2y - 2 = 0$",
+        "$2x + y - 9 = 0$",
+        "$2x - y - 7 = 0$"
       ],
-      "respuesta_correcta": "$y = \\pm\\frac{5}{2}x$",
-      "explicacion_breve": "$a = 2, b = 5 \\implies y = \\pm\\frac{b}{a}x = \\pm\\frac{5}{2}x$."
+      "respuesta_correcta": "$x + 2y - 6 = 0$",
+      "explicacion_breve": "La pendiente perpendicular es $m_2 = -\\frac{1}{2}$; luego $y - 1 = -\\frac{1}{2}(x - 4) \\implies x + 2y - 6 = 0$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_geoa_07",
+      "skill_id": "geoa_paralelas_perpendiculares",
+      "nivel_nodo": 5,
+      "area": "La Línea Recta",
+      "tema": "Intersección de Rectas",
+      "enunciado_latex": "¿En qué punto se intersectan las rectas $x + y = 5$ y $2x - y = 4$?",
+      "opciones": [
+        "$(3, 2)$",
+        "$(2, 3)$",
+        "$(4, 1)$",
+        "$(1, 4)$"
+      ],
+      "respuesta_correcta": "$(3, 2)$",
+      "explicacion_breve": "Sumando ambas ecuaciones: $3x = 9 \\implies x = 3$, y luego $y = 5 - 3 = 2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_geoa_08",
+      "skill_id": "geoa_distancia_punto_recta",
+      "nivel_nodo": 6,
+      "area": "La Línea Recta",
+      "tema": "Distancia Punto-Recta",
+      "enunciado_latex": "¿Cuál es la distancia del punto $P(1, -2)$ a la recta $4x - 3y + 5 = 0$?",
+      "opciones": [
+        "$3$",
+        "$1$",
+        "$5$",
+        "$2$"
+      ],
+      "respuesta_correcta": "$3$",
+      "explicacion_breve": "$d = \\frac{|4(1) - 3(-2) + 5|}{\\sqrt{4^2 + (-3)^2}} = \\frac{|4 + 6 + 5|}{5} = \\frac{15}{5} = 3$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_geoa_09",
+      "skill_id": "geoa_circunferencia_ordinaria",
+      "nivel_nodo": 7,
+      "area": "La Circunferencia",
+      "tema": "Lectura de Centro y Radio",
+      "enunciado_latex": "Dada la circunferencia $(x - 3)^2 + (y + 5)^2 = 16$, ¿cuáles son su centro $C$ y su radio $r$?",
+      "opciones": [
+        "$C(3, -5), \\; r = 4$",
+        "$C(-3, 5), \\; r = 4$",
+        "$C(3, -5), \\; r = 16$",
+        "$C(-3, 5), \\; r = 16$"
+      ],
+      "respuesta_correcta": "$C(3, -5), \\; r = 4$",
+      "explicacion_breve": "$h = 3, \\; k = -5$ (signos opuestos a los paréntesis) y $r = \\sqrt{16} = 4$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_geoa_10",
+      "skill_id": "geoa_circunferencia_general",
+      "nivel_nodo": 8,
+      "area": "La Circunferencia",
+      "tema": "Error al Completar Cuadrados",
+      "enunciado_latex": "Revisa el paso a ordinaria de $x^2 + y^2 - 4x + 6y - 3 = 0$:\nPaso 1: $(x^2 - 4x + 4) + (y^2 + 6y + 9) = 3$\nPaso 2: $(x - 2)^2 + (y + 3)^2 = 3$\n¿Dónde está el error?",
+      "opciones": [
+        "En el Paso 1 olvidó sumar $+4$ y $+9$ en el miembro derecho (debía quedar $= 16$, $r = 4$)",
+        "En el Paso 2 debía ser $(x + 2)^2 + (y - 3)^2$",
+        "El término $-3$ debía pasar negativo al lado derecho",
+        "No hay ningún error"
+      ],
+      "respuesta_correcta": "En el Paso 1 olvidó sumar $+4$ y $+9$ en el miembro derecho (debía quedar $= 16$, $r = 4$)",
+      "explicacion_breve": "Para mantener la igualdad, $3 + 4 + 9 = 16$, por lo que $r = 4$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_geoa_11",
+      "skill_id": "geoa_circunferencia_tangentes",
+      "nivel_nodo": 9,
+      "area": "La Circunferencia",
+      "tema": "Tangente a Circunferencia",
+      "enunciado_latex": "¿Cuál es la ecuación de la recta tangente a $x^2 + y^2 = 25$ en el punto $T(3, 4)$?",
+      "opciones": [
+        "$3x + 4y - 25 = 0$",
+        "$4x - 3y = 0$",
+        "$3x - 4y + 7 = 0$",
+        "$4x + 3y - 24 = 0$"
+      ],
+      "respuesta_correcta": "$3x + 4y - 25 = 0$",
+      "explicacion_breve": "$m_{OT} = 4/3 \\implies m_{\\text{tan}} = -3/4$; luego $y - 4 = -\\frac{3}{4}(x - 3) \\implies 3x + 4y - 25 = 0$.",
+      "tiempo_segundos": 65
+    },
+    {
+      "id": "exam_geoa_12",
+      "skill_id": "geoa_circunferencia_general",
+      "nivel_nodo": 8,
+      "area": "La Circunferencia",
+      "tema": "Existencia de Circunferencia",
+      "enunciado_latex": "¿Para qué valores de $k$ la ecuación $x^2 + y^2 + 2x - 4y + k = 0$ representa una circunferencia **real** ($r > 0$)?",
+      "opciones": [
+        "$k < 5$",
+        "$k > 5$",
+        "$k = 5$",
+        "$k < -5$"
+      ],
+      "respuesta_correcta": "$k < 5$",
+      "explicacion_breve": "$(x+1)^2 + (y-2)^2 = 1 + 4 - k = 5 - k$. Para $r^2 > 0$ se exige $5 - k > 0 \\implies k < 5$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_geoa_13",
+      "skill_id": "geoa_parabola_origen",
+      "nivel_nodo": 10,
+      "area": "La Parábola",
+      "tema": "Parábola en el Origen",
+      "enunciado_latex": "¿Cuál es la directriz de la parábola $x^2 = -16y$?",
+      "opciones": [
+        "$y = 4$",
+        "$y = -4$",
+        "$x = 4$",
+        "$x = -4$"
+      ],
+      "respuesta_correcta": "$y = 4$",
+      "explicacion_breve": "$4p = -16 \\implies p = -4$. Abre hacia abajo sobre el eje $y$, así que la directriz es $y = -p = 4$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_geoa_14",
+      "skill_id": "geoa_parabola_trasladada",
+      "nivel_nodo": 11,
+      "area": "La Parábola",
+      "tema": "Vértice de Parábola Trasladada",
+      "enunciado_latex": "Un alumno leyó la parábola $(y - 4)^2 = 8(x + 2)$:\nPaso 1: Vértice $V(4, -2)$\nPaso 2: $4p = 8 \\implies p = 2$\n¿Cuál es el error del Paso 1?",
+      "opciones": [
+        "Intercambió $h$ y $k$; $h$ acompaña a $x$ y $k$ a $y$, así que el vértice real es $V(-2, 4)$",
+        "No cambió el signo de $4$, debía ser $V(-4, 2)$",
+        "En el Paso 2 el valor de $p$ es $4$",
+        "El procedimiento es correcto"
+      ],
+      "respuesta_correcta": "Intercambió $h$ y $k$; $h$ acompaña a $x$ y $k$ a $y$, así que el vértice real es $V(-2, 4)$",
+      "explicacion_breve": "En $(y - k)^2 = 4p(x - h)$, $h = -2$ y $k = 4$, por lo que $V(-2, 4)$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geoa_15",
+      "skill_id": "geoa_parabola_trasladada",
+      "nivel_nodo": 11,
+      "area": "La Parábola",
+      "tema": "Foco de Parábola Trasladada",
+      "enunciado_latex": "¿Cuál es el foco de la parábola $(x - 1)^2 = 12(y + 2)$?",
+      "opciones": [
+        "$(1, 1)$",
+        "$(4, -2)$",
+        "$(1, -5)$",
+        "$(1, 10)$"
+      ],
+      "respuesta_correcta": "$(1, 1)$",
+      "explicacion_breve": "$V(1, -2)$ y $4p = 12 \\implies p = 3$ hacia arriba ($+y$); entonces $F(1, -2 + 3) = (1, 1)$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_geoa_16",
+      "skill_id": "geoa_parabola_aplicaciones",
+      "nivel_nodo": 12,
+      "area": "La Parábola",
+      "tema": "Ecuación desde Foco y Directriz",
+      "enunciado_latex": "Una parábola tiene vértice en $V(0, 0)$ y foco en $F(3, 0)$. ¿Cuál es su ecuación?",
+      "opciones": [
+        "$y^2 = 12x$",
+        "$x^2 = 12y$",
+        "$y^2 = 3x$",
+        "$y^2 = -12x$"
+      ],
+      "respuesta_correcta": "$y^2 = 12x$",
+      "explicacion_breve": "Foco sobre $+x$ con $p = 3$ implica parábola horizontal derecha: $y^2 = 4(3)x = 12x$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_geoa_17",
+      "skill_id": "geoa_elipse_elementos",
+      "nivel_nodo": 13,
+      "area": "Cónicas",
+      "tema": "Elipse y Distancia Focal",
+      "enunciado_latex": "Dada la elipse $\\frac{(x - 2)^2}{100} + \\frac{(y + 1)^2}{36} = 1$, ¿cuál es su excentricidad $e$?",
+      "opciones": [
+        "$0.8$",
+        "$0.6$",
+        "$0.36$",
+        "$1.25$"
+      ],
+      "respuesta_correcta": "$0.8$",
+      "explicacion_breve": "$a = 10, \\; b = 6 \\implies c = \\sqrt{100 - 36} = 8$, por lo que $e = \\frac{8}{10} = 0.8$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_geoa_18",
+      "skill_id": "geoa_hiperbola_elementos",
+      "nivel_nodo": 14,
+      "area": "Cónicas",
+      "tema": "Error Focal en Hipérbola",
+      "enunciado_latex": "Para la hipérbola $\\frac{x^2}{16} - \\frac{y^2}{9} = 1$, un estudiante calculó los focos así:\nPaso 1: $c^2 = 16 - 9 = 7$\nPaso 2: $F(\\pm\\sqrt{7}, 0)$\n¿En qué falló?",
+      "opciones": [
+        "En la hipérbola la relación es $c^2 = a^2 + b^2 = 16 + 9 = 25$, así que $F(\\pm 5, 0)$",
+        "Los focos van sobre el eje $y$: $(0, \\pm 5)$",
+        "Debió dividir $16$ entre $9$",
+        "El cálculo es correcto"
+      ],
+      "respuesta_correcta": "En la hipérbola la relación es $c^2 = a^2 + b^2 = 16 + 9 = 25$, así que $F(\\pm 5, 0)$",
+      "explicacion_breve": "En la hipérbola $c > a$ y cumple $c^2 = a^2 + b^2 = 25 \\implies c = 5$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geoa_19",
+      "skill_id": "geoa_hiperbola_elementos",
+      "nivel_nodo": 14,
+      "area": "Cónicas",
+      "tema": "Asíntotas de Hipérbola",
+      "enunciado_latex": "¿Cuáles son las ecuaciones de las asíntotas de la hipérbola $\\frac{y^2}{9} - \\frac{x^2}{4} = 1$?",
+      "opciones": [
+        "$y = \\pm\\frac{3}{2}x$",
+        "$y = \\pm\\frac{2}{3}x$",
+        "$y = \\pm\\frac{9}{4}x$",
+        "$y = \\pm 3x$"
+      ],
+      "respuesta_correcta": "$y = \\pm\\frac{3}{2}x$",
+      "explicacion_breve": "Igualando a cero: $\\frac{y^2}{9} = \\frac{x^2}{4} \\implies y = \\pm\\frac{3}{2}x$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_geoa_20",
+      "skill_id": "geoa_identificacion_conicas",
+      "nivel_nodo": 15,
+      "area": "Cónicas",
+      "tema": "Clasificación de Cónicas",
+      "enunciado_latex": "¿Qué tipo de cónica representa la ecuación $4x^2 - y^2 + 8x + 6y - 9 = 0$?",
+      "opciones": [
+        "Hipérbola",
+        "Elipse",
+        "Parábola",
+        "Circunferencia"
+      ],
+      "respuesta_correcta": "Hipérbola",
+      "explicacion_breve": "$A = 4$ y $C = -1$ tienen signos opuestos ($AC = -4 < 0$), lo cual define una hipérbola.",
+      "tiempo_segundos": 45
     }
   ]
 }
