@@ -1,0 +1,1643 @@
+{
+  "id": "calculo_series",
+  "nombre": "Series, Polares y Paramétricas",
+  "codigo": "NIV-2 · CALS",
+  "nivel": 2,
+  "etapa": "facultad",
+  "area": "matematicas",
+  "icono": "bi-bezier",
+  "color": "amber",
+  "descripcion": "Domina sucesiones reales, series numéricas y sus criterios de convergencia, series de potencias, desarrollos de Taylor y Maclaurin, cálculo con curvas paramétricas y coordenadas polares.",
+  "unidades": [
+    {
+      "id": "calcs_u1",
+      "titulo": "Unidad 1: Sucesiones y Series Numéricas",
+      "descripcion": "Convergencia de sucesiones, sumas parciales, series geométricas y telescópicas, series-p, criterio de la integral y criterios de comparación.",
+      "bases_requeridas": [
+        {
+          "id": "calcd_limites_trig_infinito",
+          "nombre": "Límites Trigonométricos y al Infinito"
+        },
+        {
+          "id": "calcd_regla_lhopital",
+          "nombre": "Regla de L'Hôpital y Formas Indeterminadas"
+        },
+        {
+          "id": "calci_integrales_impropias",
+          "nombre": "Integrales Impropias (Tipo I y Tipo II)"
+        }
+      ],
+      "nodos_ids": [
+        "calcs_sucesiones_convergencia",
+        "calcs_series_geometricas_telescopicas",
+        "calcs_series_p_integral_comparacion"
+      ]
+    },
+    {
+      "id": "calcs_u2",
+      "titulo": "Unidad 2: Criterios de Convergencia y Alternancia",
+      "descripcion": "Criterio de Leibniz para series alternantes, estimación del resto, convergencia absoluta/condicional, criterio de la razón y de la raíz, y estrategia mixta.",
+      "bases_requeridas": [
+        {
+          "id": "calcs_series_geometricas_telescopicas",
+          "nombre": "Series Geométricas, Telescópicas y Divergencia"
+        },
+        {
+          "id": "calcs_series_p_integral_comparacion",
+          "nombre": "Series-p, Criterio Integral y Comparación"
+        }
+      ],
+      "nodos_ids": [
+        "calcs_series_alternantes",
+        "calcs_criterio_razon_raiz",
+        "calcs_estrategia_convergencia"
+      ]
+    },
+    {
+      "id": "calcs_u3",
+      "titulo": "Unidad 3: Series de Potencias y Taylor",
+      "descripcion": "Radio e intervalo de convergencia con análisis de extremos, representación funcional por derivación/integración término a término y series de Taylor y Maclaurin.",
+      "bases_requeridas": [
+        {
+          "id": "calcs_criterio_razon_raiz",
+          "nombre": "Criterio de la Razón y de la Raíz"
+        },
+        {
+          "id": "calcd_derivacion_logaritmica_superior",
+          "nombre": "Derivación Logarítmica y Orden Superior"
+        },
+        {
+          "id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        }
+      ],
+      "nodos_ids": [
+        "calcs_series_potencias_radio",
+        "calcs_representacion_operaciones",
+        "calcs_taylor_maclaurin"
+      ]
+    },
+    {
+      "id": "calcs_u4",
+      "titulo": "Unidad 4: Curvas Paramétricas",
+      "descripcion": "Ecuaciones paramétricas, orientación, eliminación del parámetro, primera y segunda derivada paramétrica, longitud de arco, área y superficie de revolución.",
+      "bases_requeridas": [
+        {
+          "id": "calcd_regla_cadena",
+          "nombre": "Regla de la Cadena"
+        },
+        {
+          "id": "calci_definida_sustitucion_simetria",
+          "nombre": "Sustitución Definida, Partes y Simetría"
+        },
+        {
+          "id": "trig_identidades_fundamentales",
+          "nombre": "Identidades Fundamentales y Pitagóricas"
+        }
+      ],
+      "nodos_ids": [
+        "calcs_curvas_parametricas",
+        "calcs_calculo_parametrico",
+        "calcs_longitud_area_parametrica"
+      ]
+    },
+    {
+      "id": "calcs_u5",
+      "titulo": "Unidad 5: Coordenadas Polares y su Cálculo",
+      "descripcion": "Sistema polar (r, theta), conversiones, familias clásicas, rectas tangentes e intersecciones en polares, área entre curvas y longitud de arco polar.",
+      "bases_requeridas": [
+        {
+          "id": "calcs_calculo_parametrico",
+          "nombre": "Derivadas y Tangentes Paramétricas"
+        },
+        {
+          "id": "calcs_longitud_area_parametrica",
+          "nombre": "Longitud de Arco y Área Paramétrica"
+        },
+        {
+          "id": "trig_angulo_doble_mitad",
+          "nombre": "Ángulo Doble, Mitad y Reducción"
+        }
+      ],
+      "nodos_ids": [
+        "calcs_coordenadas_polares",
+        "calcs_tangentes_polares",
+        "calcs_area_longitud_polar"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "calcs_sucesiones_convergencia",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 1: Sucesiones y Series Numéricas",
+      "nombre": "Sucesiones: Límite, Monotonía y Acotación",
+      "area": "Sucesiones y Series",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "Si una sucesión tiene la forma $a_n = f(n)$ con indeterminación $\\frac{\\infty}{\\infty}$ o $1^\\infty$, pásala a variable real $x \\to \\infty$ para aplicar L'Hôpital antes de evaluar.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una sucesión real $\\{a_n\\}_{n=1}^\\infty$ es una función definida sobre los enteros positivos. Converge a $L$ si $\\lim_{n\\to\\infty} a_n = L$ existe y es finito; además, toda sucesión monótona y acotada converge necesariamente.",
+        "formulas": [
+          {
+            "nombre": "Teorema del emparedado y valor absoluto",
+            "latex": "$$\\text{Si } b_n \\le a_n \\le c_n \\text{ y } \\lim_{n\\to\\infty} b_n = \\lim_{n\\to\\infty} c_n = L \\implies \\lim_{n\\to\\infty} a_n = L; \\qquad \\lim_{n\\to\\infty} |a_n| = 0 \\implies \\lim_{n\\to\\infty} a_n = 0$$"
+          },
+          {
+            "nombre": "Límite exponencial clásico",
+            "latex": "$$\\lim_{n\\to\\infty} \\left(1 + \\frac{k}{n}\\right)^n = e^k, \\qquad \\lim_{n\\to\\infty} r^n = 0 \\;(|r| < 1)$$"
+          }
+        ],
+        "receta": [
+          "Evalúa $\\lim_{n\\to\\infty} a_n$ dividiendo entre la mayor potencia o tasa dominante del denominador.",
+          "Si aparece $(-1)^n$ multiplicando a algo que tiende a cero, usa el teorema del emparedado con $-|a_n| \\le a_n \\le |a_n|$.",
+          "Para potencias indeterminadas ($1^\\infty$), toma logaritmo natural y aplica L'Hôpital en variable continua $x$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina si la sucesión $a_n = \\frac{\\ln(n)}{n}$ converge y halla su límite.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Asociar a función continua $f(x) = \\frac{\\ln x}{x}$",
+              "expresion": "$$\\lim_{x\\to\\infty} \\frac{\\ln x}{x} \\quad \\left(\\text{indeterminación } \\frac{\\infty}{\\infty}\\right)$$",
+              "explicacion": "La regla de L'Hôpital se aplica sobre funciones derivables de variable real $x$, no directamente sobre índices discretos $n$."
+            },
+            {
+              "titulo": "Paso 2: Derivar numerador y denominador",
+              "expresion": "$$\\lim_{x\\to\\infty} \\frac{1/x}{1} = \\lim_{x\\to\\infty} \\frac{1}{x} = 0$$",
+              "explicacion": "Como $\\lim_{x\\to\\infty} f(x) = 0$, la sucesión $a_n = f(n)$ también converge a $0$."
+            }
+          ],
+          "resultado_final": "$$\\text{Converge a } 0$$"
+        },
+        "trampas_examen": [
+          "Concluir que $a_n = (-1)^n$ converge porque está acotada entre $-1$ y $1$: oscila sin acercarse a un único límite.",
+          "Evaluar $\\left(1 + \\frac{3}{n}\\right)^n$ como $1^\\infty = 1$ en lugar de $e^3$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Criterio de convergencia por acotación y monotonía",
+        "enunciado_latex": "¿Cuál de las siguientes sucesiones **diverge** aunque está acotada?",
+        "opciones": [
+          "$a_n = \\cos(n\\pi)$",
+          "$a_n = \\frac{(-1)^n}{n}$",
+          "$a_n = \\frac{2n}{n + 1}$",
+          "$a_n = \\left(\\frac{1}{2}\\right)^n$"
+        ],
+        "respuesta_correcta": "$a_n = \\cos(n\\pi)$",
+        "explicacion": "$\\cos(n\\pi) = (-1)^n$ alterna indefinidamente entre $-1$ y $1$, por lo que está acotada pero no tiene límite único."
+      },
+      "paso2_practica": {
+        "titulo": "Límite de sucesión con factorial o exponencial",
+        "enunciado_latex": "Calcula el límite cuando $n \\to \\infty$ de la sucesión $a_n = \\frac{3n^2 - 5n}{2n^2 + 7}$ (en fracción irreducible $p/q$).",
+        "respuesta_correcta": "3/2",
+        "respuestas_aceptadas": [
+          "3/2",
+          "1.5"
+        ],
+        "pista": "Divide numerador y denominador entre $n^2$: los términos $\\frac{5}{n}$ y $\\frac{7}{n^2}$ tienden a $0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Límite de sucesión indeterminada en cuaderno",
+        "enunciado_latex": "Determina si la sucesión $a_n = \\left(\\frac{n + 2}{n}\\right)^{3n}$ converge o diverge y calcula su límite exacto.",
+        "prerrequisito_evaluado": "Uso de logaritmo natural, regla de L'Hôpital en variable continua y exponenciación.",
+        "instrucciones": "Escribe $y = \\left(1 + \\frac{2}{x}\\right)^{3x}$, aplica $\\ln y$, resuelve el límite con L'Hôpital y recupera $e^L$."
+      }
+    },
+    {
+      "id": "calcs_series_geometricas_telescopicas",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 1: Sucesiones y Series Numéricas",
+      "nombre": "Series Geométricas, Telescópicas y Divergencia",
+      "area": "Sucesiones y Series",
+      "prerrequisito_id": "calcs_sucesiones_convergencia",
+      "xp": 100,
+      "tip_auxiliar": "El criterio del término $n$-ésimo **solo** sirve para probar divergencia: si $\\lim_{n\\to\\infty} a_n \\neq 0$, diverge; pero si $\\lim_{n\\to\\infty} a_n = 0$, **no puedes concluir convergencia**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una serie $\\sum_{n=1}^\\infty a_n$ converge a $S$ si su sucesión de sumas parciales $S_N = \\sum_{n=1}^N a_n$ tiende a $S$. Las series geométricas y telescópicas son de las pocas familias cuya suma exacta puede calcularse explícitamente.",
+        "formulas": [
+          {
+            "nombre": "Serie geométrica",
+            "latex": "$$\\sum_{n=0}^{\\infty} ar^n = \\frac{a}{1 - r} \\;\\text{ si } |r| < 1; \\qquad \\text{diverge si } |r| \\ge 1$$"
+          },
+          {
+            "nombre": "Criterio de divergencia",
+            "latex": "$$\\text{Si } \\lim_{n\\to\\infty} a_n \\neq 0 \\text{ (o no existe)} \\implies \\sum a_n \\text{ diverge}$$"
+          }
+        ],
+        "receta": [
+          "Verifica primero $\\lim_{n\\to\\infty} a_n$; si es distinto de $0$, concluye divergencia de inmediato.",
+          "Si es geométrica, reescríbela en la forma $\\sum a r^n$ identificando el primer término real y la razón $r$.",
+          "Si es racional factorizable, usa fracciones parciales para expresar $S_N$ de forma telescópica y toma $\\lim_{N\\to\\infty} S_N$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula la suma exacta de la serie telescópica $\\sum_{n=1}^{\\infty} \\frac{1}{n(n + 2)}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Descomponer en fracciones parciales",
+              "expresion": "$$\\frac{1}{n(n+2)} = \\frac{1}{2}\\left(\\frac{1}{n} - \\frac{1}{n+2}\\right)$$",
+              "explicacion": "La diferencia de dos unidades en el denominador produce cancelación con desfase de $2$ índices."
+            },
+            {
+              "titulo": "Paso 2: Escribir la suma parcial $S_N$ y tomar límite",
+              "expresion": "$$S_N = \\frac{1}{2}\\left(1 + \\frac{1}{2} - \\frac{1}{N+1} - \\frac{1}{N+2}\\right) \\xrightarrow{N\\to\\infty} \\frac{1}{2}\\left(\\frac{3}{2}\\right) = \\frac{3}{4}$$",
+              "explicacion": "Sobreviven los dos primeros términos positivos y los dos últimos negativos tienden a $0$."
+            }
+          ],
+          "resultado_final": "$$S = \\frac{3}{4}$$"
+        },
+        "trampas_examen": [
+          "Afirmar que una serie converge solo porque $\\lim_{n\\to\\infty} a_n = 0$ (contraejemplo: $\\sum \\frac{1}{n}$ diverge).",
+          "En una serie geométrica que empieza en $n = 1$ o $n = 2$, usar el numerador como primer término $a$ sin evaluar el término inicial."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Alcance del criterio del término n-ésimo",
+        "enunciado_latex": "Si $\\lim_{n\\to\\infty} a_n = 0$ para una serie $\\sum_{n=1}^\\infty a_n$, ¿qué se puede afirmar con certeza?",
+        "opciones": [
+          "El criterio no es concluyente: la serie puede converger o divergir",
+          "La serie converge necesariamente",
+          "La serie diverge necesariamente",
+          "La suma parcial $S_N$ tiende a $0$"
+        ],
+        "respuesta_correcta": "El criterio no es concluyente: la serie puede converger o divergir",
+        "explicacion": "$\\lim a_n = 0$ es condición necesaria pero no suficiente para converger (por ejemplo, $\\sum 1/n^2$ converge pero $\\sum 1/n$ diverge)."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de serie geométrica desplazada",
+        "enunciado_latex": "Calcula la suma exacta de la serie geométrica $\\sum_{n=1}^{\\infty} \\frac{2^{n}}{3^{n+1}}$ (en fracción irreducible).",
+        "respuesta_correcta": "2/3",
+        "respuestas_aceptadas": [
+          "2/3"
+        ],
+        "pista": "El primer término ($n=1$) es $a = \\frac{2}{9}$ y la razón es $r = \\frac{2}{3}$. Aplica $\\frac{a}{1-r}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Serie telescópica completa en cuaderno",
+        "enunciado_latex": "Demuestra que la serie $\\sum_{n=1}^{\\infty} \\ln\\left(\\frac{n}{n+1}\\right)$ diverge o converge, y en caso de converger halla su suma exacta.",
+        "prerrequisito_evaluado": "Propiedades de logaritmos, suma parcial telescópica $S_N$ y límite cuando $N \\to \\infty$.",
+        "instrucciones": "Expande $\\ln\\left(\\frac{n}{n+1}\\right) = \\ln n - \\ln(n+1)$, simplifica $S_N$ mostrando las cancelaciones y evalúa $\\lim_{N\\to\\infty} S_N$."
+      }
+    },
+    {
+      "id": "calcs_series_p_integral_comparacion",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 1: Sucesiones y Series Numéricas",
+      "nombre": "Series-p, Criterio Integral y Comparación",
+      "area": "Sucesiones y Series",
+      "prerrequisito_id": "calcs_series_geometricas_telescopicas",
+      "xp": 105,
+      "tip_auxiliar": "Al usar comparación en el límite $\\lim_{n\\to\\infty} \\frac{a_n}{b_n} = L$, si $0 < L < \\infty$, ambas series hacen **exactamente lo mismo**. Elige $b_n$ conservando solo los términos dominantes de $a_n$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Para series de términos positivos, comparamos contra series conocidas (geométricas o series-$p$ $\\sum 1/n^p$) o contra la integral impropia $\\int_1^\\infty f(x)\\,dx$ cuando $f$ es continua, positiva y decreciente.",
+        "formulas": [
+          {
+            "nombre": "Series-p y Criterio de la Integral",
+            "latex": "$$\\sum_{n=1}^{\\infty} \\frac{1}{n^p} \\text{ converge} \\iff p > 1; \\qquad \\sum_{n=1}^{\\infty} f(n) \\text{ y } \\int_1^{\\infty} f(x)\\,dx \\text{ tienen el mismo carácter}$$"
+          },
+          {
+            "nombre": "Comparación en el límite ($a_n, b_n > 0$)",
+            "latex": "$$L = \\lim_{n\\to\\infty} \\frac{a_n}{b_n} \\in (0, \\infty) \\implies \\sum a_n \\text{ y } \\sum b_n \\text{ convergen o divergen juntas}$$"
+          }
+        ],
+        "receta": [
+          "Para aplicar el criterio de la integral, verifica primero que $f(x) > 0$, continua y decreciente ($f'(x) < 0$) para $x \\ge N$.",
+          "Para comparación en el límite, toma la razón de las potencias mayores de $n$ como serie auxiliar $b_n$.",
+          "Para comparación directa: acota por arriba con algo convergente, o acota por abajo con algo divergente."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina la convergencia de $\\sum_{n=1}^{\\infty} \\frac{n + 3}{\\sqrt{n^5 + 2n + 1}}$ mediante comparación en el límite.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir $b_n$ conservando los términos dominantes",
+              "expresion": "$$b_n = \\frac{n}{\\sqrt{n^5}} = \\frac{n}{n^{5/2}} = \\frac{1}{n^{3/2}}$$",
+              "explicacion": "$\\sum 1/n^{3/2}$ es una serie-$p$ con $p = 3/2 > 1$, por lo que converge."
+            },
+            {
+              "titulo": "Paso 2: Calcular el límite del cociente $a_n / b_n$",
+              "expresion": "$$\\lim_{n\\to\\infty} \\frac{(n+3)/\\sqrt{n^5+2n+1}}{1/n^{3/2}} = \\lim_{n\\to\\infty} \\frac{n^{5/2} + 3n^{3/2}}{\\sqrt{n^5 + 2n + 1}} = 1$$",
+              "explicacion": "Como $L = 1 \\in (0, \\infty)$, ambas series comparten el mismo comportamiento."
+            }
+          ],
+          "resultado_final": "$$\\text{La serie converge por comparación en el límite con } \\sum \\frac{1}{n^{3/2}}$$"
+        },
+        "trampas_examen": [
+          "Creer que la serie armónica $\\sum \\frac{1}{n}$ ($p = 1$) converge porque sus términos tienden a cero.",
+          "Invertir la desigualdad en comparación directa (mostrar $a_n \\le \\text{divergente}$ o $a_n \\ge \\text{convergente}$ no demuestra nada)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Carácter de las series-p",
+        "enunciado_latex": "¿Cuál de las siguientes series **converge**?",
+        "opciones": [
+          "$\\sum_{n=1}^{\\infty} \\frac{1}{n\\sqrt{n}}$",
+          "$\\sum_{n=1}^{\\infty} \\frac{1}{n}$",
+          "$\\sum_{n=1}^{\\infty} \\frac{1}{\\sqrt{n}}$",
+          "$\\sum_{n=1}^{\\infty} n^{-0.99}$"
+        ],
+        "respuesta_correcta": "$\\sum_{n=1}^{\\infty} \\frac{1}{n\\sqrt{n}}$",
+        "explicacion": "$\\frac{1}{n\\sqrt{n}} = \\frac{1}{n^{3/2}}$, que es una serie-$p$ con $p = 1.5 > 1$, mientras las otras tienen $p \\le 1$."
+      },
+      "paso2_practica": {
+        "titulo": "Integral impropia asociada al criterio integral",
+        "enunciado_latex": "Para aplicar el criterio de la integral a $\\sum_{n=1}^{\\infty} \\frac{4}{n^3}$, calcula el valor exacto de $\\int_{1}^{\\infty} \\frac{4}{x^3}\\,dx$.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2.0"
+        ],
+        "pista": "La antiderivada de $4x^{-3}$ es $-2x^{-2}$. Evalúa de $1$ a $\\infty$: $0 - (-2(1)^{-2}) = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Criterio de la integral completo en cuaderno",
+        "enunciado_latex": "Aplica el criterio de la integral para determinar si la serie $\\sum_{n=2}^{\\infty} \\frac{1}{n\\ln n}$ converge o diverge.",
+        "prerrequisito_evaluado": "Verificación de hipótesis (positiva, continua, decreciente) e integral impropia con $u$-sustitución.",
+        "instrucciones": "Justifica que $f(x) = \\frac{1}{x\\ln x}$ es positiva, continua y decreciente en $[2, \\infty)$, y evalúa $\\lim_{b\\to\\infty} \\int_2^b \\frac{dx}{x\\ln x}$."
+      }
+    },
+    {
+      "id": "calcs_series_alternantes",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 2: Criterios de Convergencia y Alternancia",
+      "nombre": "Series Alternantes y Convergencia Absoluta",
+      "area": "Criterios de Convergencia",
+      "prerrequisito_id": "calcs_series_p_integral_comparacion",
+      "xp": 105,
+      "tip_auxiliar": "Verifica siempre las **dos** condiciones de Leibniz sobre la parte positiva $b_n$: (1) $b_{n+1} \\le b_n$ (decreciente) y (2) $\\lim_{n\\to\\infty} b_n = 0$. Luego revisa $\\sum |a_n|$ para distinguir convergencia absoluta vs. condicional.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una serie alternante $\\sum (-1)^n b_n$ (con $b_n > 0$) converge si sus términos decrecen en magnitud hacia cero. Si además $\\sum |a_n|$ converge, decimos que converge absolutamente; si $\\sum a_n$ converge pero $\\sum |a_n|$ diverge, converge condicionalmente.",
+        "formulas": [
+          {
+            "nombre": "Criterio de Leibniz y cota del resto",
+            "latex": "$$b_{n+1} \\le b_n \\;\\text{ y }\\; \\lim_{n\\to\\infty} b_n = 0 \\implies \\sum (-1)^{n-1}b_n \\text{ converge, y } |R_n| = |S - S_n| \\le b_{n+1}$$"
+          },
+          {
+            "nombre": "Convergencia absoluta",
+            "latex": "$$\\sum |a_n| \\text{ converge} \\implies \\sum a_n \\text{ converge absolutamente}$$"
+          }
+        ],
+        "receta": [
+          "Para estudiar $\\sum a_n$ con signos alternos, analiza primero $\\sum |a_n|$: si converge, ya terminaste (convergencia absoluta).",
+          "Si $\\sum |a_n|$ diverge, aplica Leibniz a $b_n = |a_n|$ comprobando decrecimiento y límite cero.",
+          "Para acotar el error al truncar en el término $N$, basta tomar $b_{N+1}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Clasifica la serie $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{\\sqrt{n}}$ y halla el menor $N$ para que $|R_N| \\le 0.1$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Probar convergencia absoluta con $\\sum |a_n|$",
+              "expresion": "$$\\sum_{n=1}^{\\infty} \\left|\\frac{(-1)^{n-1}}{\\sqrt{n}}\\right| = \\sum_{n=1}^{\\infty} \\frac{1}{n^{1/2}} \\quad \\text{(diverge, serie-}p \\text{ con } p = 1/2 \\le 1\\text{)}$$",
+              "explicacion": "Por tanto, la serie no converge absolutamente."
+            },
+            {
+              "titulo": "Paso 2: Aplicar Leibniz a $b_n = 1/\\sqrt{n}$ y acotar el resto",
+              "expresion": "$$\\frac{1}{\\sqrt{n+1}} < \\frac{1}{\\sqrt{n}}, \\quad \\lim_{n\\to\\infty}\\frac{1}{\\sqrt{n}} = 0; \\qquad b_{N+1} = \\frac{1}{\\sqrt{N+1}} \\le 0.1 \\implies N + 1 \\ge 100 \\implies N \\ge 99$$",
+              "explicacion": "Cumple las dos condiciones de Leibniz, luego converge condicionalmente."
+            }
+          ],
+          "resultado_final": "$$\\text{Converge condicionalmente; } N_{\\min} = 99$$"
+        },
+        "trampas_examen": [
+          "Usar $b_n$ en lugar de $b_{n+1}$ para acotar el error $|R_n| = |S - S_n|$.",
+          "Llamar 'divergente' a una serie alternante solo porque $\\sum |a_n|$ diverge (como la armónica alternante $\\sum (-1)^{n-1}/n$, que converge condicionalmente)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación absoluta vs. condicional",
+        "enunciado_latex": "¿Cómo se clasifica la serie armónica alternante $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n}$?",
+        "opciones": [
+          "Converge condicionalmente",
+          "Converge absolutamente",
+          "Diverge por el criterio de la serie-$p$",
+          "Diverge porque $\\sum 1/n$ diverge"
+        ],
+        "respuesta_correcta": "Converge condicionalmente",
+        "explicacion": "Por Leibniz converge (pues $1/(n+1) < 1/n$ y $1/n \\to 0$), pero la serie de valores absolutos $\\sum 1/n$ diverge."
+      },
+      "paso2_practica": {
+        "titulo": "Número mínimo de términos para cota de error",
+        "enunciado_latex": "Para la serie alternante $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^2}$, ¿cuál es el menor número de términos $N$ necesarios para garantizar que el error $|R_N| \\le 0.01$?",
+        "respuesta_correcta": "9",
+        "respuestas_aceptadas": [
+          "9",
+          "N=9",
+          "N = 9"
+        ],
+        "pista": "Exige $b_{N+1} = \\frac{1}{(N+1)^2} \\le \\frac{1}{100}$, lo que da $(N+1)^2 \\ge 100 \\implies N + 1 \\ge 10$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Análisis completo de serie alternante en cuaderno",
+        "enunciado_latex": "Determina si la serie $\\sum_{n=1}^{\\infty} (-1)^n \\frac{n}{n^2 + 1}$ diverge, converge condicionalmente o converge absolutamente.",
+        "prerrequisito_evaluado": "Comparación en el límite para $\\sum |a_n|$ y verificación de decrecimiento mediante derivada $f'(x) < 0$ para Leibniz.",
+        "instrucciones": "Analiza primero $\\sum \\frac{n}{n^2+1}$ comparando con $1/n$, y luego demuestra con $f'(x)$ que $b_n = \\frac{n}{n^2+1}$ es decreciente para $n \\ge 1$."
+      }
+    },
+    {
+      "id": "calcs_criterio_razon_raiz",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 2: Criterios de Convergencia y Alternancia",
+      "nombre": "Criterio de la Razón y de la Raíz",
+      "area": "Criterios de Convergencia",
+      "prerrequisito_id": "calcs_series_alternantes",
+      "xp": 110,
+      "tip_auxiliar": "Cuando el límite del criterio de la razón o de la raíz da $L = 1$, el criterio **no decide nada**; nunca respondas que diverge por $L = 1$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El criterio de la razón (D'Alembert) compara términos consecutivos $|a_{n+1}/a_n|$ y es ideal cuando aparecen factoriales ($n!$) o exponenciales ($a^n$). El criterio de la raíz (Cauchy) evalúa $|a_n|^{1/n}$ y brilla cuando todo el término está elevado a la potencia $n$.",
+        "formulas": [
+          {
+            "nombre": "Criterio de la razón y de la raíz",
+            "latex": "$$L = \\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| \\quad \\text{o} \\quad L = \\lim_{n\\to\\infty} \\sqrt[n]{|a_n|}$$"
+          },
+          {
+            "nombre": "Regla de decisión",
+            "latex": "$$L < 1 \\implies \\text{converge absolutamente}; \\qquad L > 1 \\implies \\text{diverge}; \\qquad L = 1 \\implies \\text{no concluyente}$$"
+          }
+        ],
+        "receta": [
+          "Si hay factoriales ($n!$, $(2n)!$) o productos crecientes, aplica el criterio de la razón.",
+          "Si toda la expresión es una potencia $n$-ésima $[f(n)]^n$, aplica el criterio de la raíz.",
+          "Recuerda que $(n+1)! = (n+1)\\cdot n!$ para simplificar rápidamente los cocientes."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Analiza la convergencia de $\\sum_{n=1}^{\\infty} \\frac{n^2 3^n}{n!}$ mediante el criterio de la razón.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear el cociente $|a_{n+1}/a_n|$",
+              "expresion": "$$\\left|\\frac{a_{n+1}}{a_n}\\right| = \\frac{(n+1)^2 3^{n+1}}{(n+1)!} \\cdot \\frac{n!}{n^2 3^n} = \\frac{3}{n+1} \\left(\\frac{n+1}{n}\\right)^2$$",
+              "explicacion": "Cancelamos $3^{n+1}/3^n = 3$ y $n!/(n+1)! = 1/(n+1)$."
+            },
+            {
+              "titulo": "Paso 2: Tomar el límite cuando $n \\to \\infty$",
+              "expresion": "$$L = \\lim_{n\\to\\infty} \\frac{3}{n+1}\\left(1 + \\frac{1}{n}\\right)^2 = 0 \\cdot 1^2 = 0 < 1$$",
+              "explicacion": "Como $L = 0 < 1$, la serie converge absolutamente."
+            }
+          ],
+          "resultado_final": "$$L = 0 < 1 \\implies \\text{Converge absolutamente}$$"
+        },
+        "trampas_examen": [
+          "Simplificar $(2n+2)! / (2n)!$ como $(2n+2)$ olvidando el factor $(2n+1)$: $(2n+2)! = (2n+2)(2n+1)(2n)!$.",
+          "Usar el criterio de la razón en series racionales puras como $\\sum \\frac{n}{n^3+1}$, donde siempre da $L = 1$ (no concluyente)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Casos donde L = 1 no decide",
+        "enunciado_latex": "Al aplicar el criterio de la razón a una serie $\\sum a_n$ se obtiene $L = \\lim_{n\\to\\infty} \\left|\\frac{a_{n+1}}{a_n}\\right| = 1$. ¿Qué debes hacer?",
+        "opciones": [
+          "Cambiar a otro criterio (por ejemplo serie-$p$, comparación o integral), pues $L = 1$ no es concluyente",
+          "Concluir que la serie diverge",
+          "Concluir que la serie converge condicionalmente",
+          "Aplicar el criterio de la raíz, que siempre dará $L \\neq 1$"
+        ],
+        "respuesta_correcta": "Cambiar a otro criterio (por ejemplo serie-$p$, comparación o integral), pues $L = 1$ no es concluyente",
+        "explicacion": "Tanto $\\sum 1/n$ (divergente) como $\\sum 1/n^2$ (convergente) producen $L = 1$ en razón y raíz."
+      },
+      "paso2_practica": {
+        "titulo": "Límite del criterio de la raíz",
+        "enunciado_latex": "Al aplicar el criterio de la raíz a la serie $\\sum_{n=1}^{\\infty} \\left(\\frac{2n + 1}{5n - 2}\\right)^n$, ¿cuál es el valor del límite $L$ (en fracción irreducible)?",
+        "respuesta_correcta": "2/5",
+        "respuestas_aceptadas": [
+          "2/5",
+          "0.4"
+        ],
+        "pista": "$\\sqrt[n]{|a_n|} = \\frac{2n+1}{5n-2} \\to \\frac{2}{5}$ cuando $n \\to \\infty$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Criterio de la razón con (2n)! en cuaderno",
+        "enunciado_latex": "Determina si la serie $\\sum_{n=1}^{\\infty} \\frac{(2n)!}{4^n (n!)^2}$ converge o diverge usando el criterio de la razón (y verifica si $L=1$ ocurre o no).",
+        "prerrequisito_evaluado": "Expansión algebraica de factoriales $(2n+2)!$ y $(n+1)!^2$ y cálculo de límite racional.",
+        "instrucciones": "Escribe $a_{n+1}/a_n$, simplifica $(2n+2)!/(2n)! = (2n+2)(2n+1)$ y calcula el límite exacto."
+      }
+    },
+    {
+      "id": "calcs_estrategia_convergencia",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 2: Criterios de Convergencia y Alternancia",
+      "nombre": "Estrategia General de Convergencia",
+      "area": "Criterios de Convergencia",
+      "prerrequisito_id": "calcs_criterio_razon_raiz",
+      "xp": 110,
+      "tip_auxiliar": "Sigue un orden mental fijo: (1) ¿$\\lim a_n \\neq 0$?, (2) ¿Geométrica o serie-$p$?, (3) ¿Alternante?, (4) ¿Factoriales/exponenciales $\\to$ Razón/Raíz?, (5) ¿Racional o radical $\\to$ Comparación en el límite?",
+      "guia_aprendizaje": {
+        "idea_clave": "En problemas mixtos no se indica qué criterio aplicar. Elegir el criterio correcto desde el inicio evita cálculos inútiles (como usar razón en funciones racionales o integral en factoriales).",
+        "formulas": [
+          {
+            "nombre": "Mapa de decisión rápida",
+            "latex": "$$n!\\text{ o }a^n \\to \\text{Razón}; \\quad [f(n)]^n \\to \\text{Raíz}; \\quad (-1)^n b_n \\to \\text{Leibniz}; \\quad \\frac{P(n)}{Q(n)} \\to \\text{Comp. límite}$$"
+          }
+        ],
+        "receta": [
+          "Siempre verifica primero el límite del término general $a_n$: si no tiende a $0$, diverge al instante.",
+          "Identifica la estructura dominante: potencias puras ($p$), exponenciales ($r^n$), factoriales ($n!$), o cocientes algebraicos.",
+          "Si aparece $\\ln n$ multiplicado o dividiendo a $1/n$ en forma integrable, prueba el criterio de la integral."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Elige el criterio más eficiente y determina el carácter de $\\sum_{n=1}^{\\infty} \\frac{n^2}{2n^2 + 5}$ y $\\sum_{n=1}^{\\infty} \\frac{\\arctan n}{n^2 + 1}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Analizar la primera serie por término n-ésimo",
+              "expresion": "$$\\lim_{n\\to\\infty} \\frac{n^2}{2n^2 + 5} = \\frac{1}{2} \\neq 0 \\implies \\text{Diverge}$$",
+              "explicacion": "No hace falta aplicar razón ni integral: el término general no tiende a cero."
+            },
+            {
+              "titulo": "Paso 2: Analizar la segunda serie por comparación directa",
+              "expresion": "$$0 < \\frac{\\arctan n}{n^2 + 1} \\le \\frac{\\pi/2}{n^2 + 1} < \\frac{\\pi/2}{n^2}$$",
+              "explicacion": "Como $\\sum \\frac{1}{n^2}$ converge ($p=2>1$), la serie converge por comparación directa."
+            }
+          ],
+          "resultado_final": "$$\\text{1) Diverge; } \\quad \\text{2) Converge}$$"
+        },
+        "trampas_examen": [
+          "Intentar aplicar el criterio de la integral a series con $(-1)^n$ o $n!$ (no son funciones continuas positivas).",
+          "Usar comparación directa con $\\sin n$ sin tomar valor absoluto primero."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Selección del criterio óptimo",
+        "enunciado_latex": "¿Cuál es el criterio **más directo** para determinar la convergencia de $\\sum_{n=1}^{\\infty} \\frac{n^3 + 2n}{4n^5 - n + 1}$?",
+        "opciones": [
+          "Comparación en el límite con $\\sum \\frac{1}{n^2}$",
+          "Criterio de la razón (D'Alembert)",
+          "Criterio de la raíz (Cauchy)",
+          "Criterio de Leibniz"
+        ],
+        "respuesta_correcta": "Comparación en el límite con $\\sum \\frac{1}{n^2}$",
+        "explicacion": "Para cocientes de polinomios, razón y raíz dan $L = 1$ (no concluyente), mientras que comparar en el límite con $n^3/n^5 = 1/n^2$ resuelve el carácter en dos líneas."
+      },
+      "paso2_practica": {
+        "titulo": "Límite para divergencia inmediata",
+        "enunciado_latex": "Dada la serie $\\sum_{n=1}^{\\infty} \\left(1 + \\frac{2}{n}\\right)^n$, calcula $\\lim_{n\\to\\infty} a_n$ en términos de $e$ (escribe `e^2`, `e`, `0` o `1`).",
+        "respuesta_correcta": "e^2",
+        "respuestas_aceptadas": [
+          "e^2",
+          "e**2"
+        ],
+        "pista": "Como $\\lim_{n\\to\\infty} \\left(1 + \\frac{2}{n}\\right)^n = e^2 \\neq 0$, la serie diverge por el criterio del término $n$-ésimo."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Diagnóstico de dos series mixtas en cuaderno",
+        "enunciado_latex": "Justifica qué criterio eliges y determina si convergen o divergen:\na) $\\sum_{n=1}^{\\infty} \\frac{2^n n!}{n^n}$\nb) $\\sum_{n=1}^{\\infty} \\frac{\\sin^2(n)}{n\\sqrt{n}}$",
+        "prerrequisito_evaluado": "Selección de criterios (razón con límite $e$ y comparación directa con serie-$p$).",
+        "instrucciones": "En (a) aplica el criterio de la razón reconociendo $(1 + 1/n)^n \\to e$; en (b) acota $0 \\le \\sin^2(n) \\le 1$ y compara con $\\sum 1/n^{3/2}$."
+      }
+    },
+    {
+      "id": "calcs_series_potencias_radio",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 3: Series de Potencias y Taylor",
+      "nombre": "Series de Potencias: Radio e Intervalo",
+      "area": "Series de Potencias y Taylor",
+      "prerrequisito_id": "calcs_estrategia_convergencia",
+      "xp": 115,
+      "tip_auxiliar": "El criterio de la razón te da el radio $R$ y el intervalo abierto $(a - R, a + R)$, pero **siempre** debes sustituir $x = a - R$ y $x = a + R$ por separado para decidir si los corchetes van cerrados o abiertos.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una serie de potencias centrada en $a$ tiene la forma $\\sum_{n=0}^\\infty c_n(x - a)^n$. Siempre converge en su centro $x = a$ y posee un radio de convergencia $R \\in [0, \\infty]$ tal que converge absolutamente si $|x - a| < R$ y diverge si $|x - a| > R$.",
+        "formulas": [
+          {
+            "nombre": "Cálculo del radio de convergencia",
+            "latex": "$$\\lim_{n\\to\\infty} \\left|\\frac{c_{n+1}(x-a)^{n+1}}{c_n(x-a)^n}\\right| = |x - a|\\lim_{n\\to\\infty}\\left|\\frac{c_{n+1}}{c_n}\\right| < 1 \\implies R = \\lim_{n\\to\\infty}\\left|\\frac{c_n}{c_{n+1}}\\right|$$"
+          }
+        ],
+        "receta": [
+          "Aplica el criterio de la razón (o de la raíz) al término completo $a_n(x) = c_n(x - a)^n$.",
+          "Impón $L < 1$ para despejar $|x - a| < R$ y obtener el radio $R$ y los extremos $a - R$ y $a + R$.",
+          "Sustituye cada extremo en la serie original y analiza las dos series numéricas resultantes por separado."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla el radio e intervalo de convergencia de $\\sum_{n=1}^{\\infty} \\frac{(x - 2)^n}{n \\cdot 3^n}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar criterio de la razón para hallar $R$",
+              "expresion": "$$\\lim_{n\\to\\infty} \\left|\\frac{(x-2)^{n+1}}{(n+1)3^{n+1}} \\cdot \\frac{n \\cdot 3^n}{(x-2)^n}\\right| = \\frac{|x - 2|}{3} < 1 \\implies |x - 2| < 3$$",
+              "explicacion": "El centro es $a = 2$ y el radio es $R = 3$, dando el intervalo abierto $(-1, 5)$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar los extremos $x = -1$ y $x = 5$",
+              "expresion": "$$x = -1: \\sum_{n=1}^{\\infty} \\frac{(-3)^n}{n 3^n} = \\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n} \\;(\\text{converge}); \\qquad x = 5: \\sum_{n=1}^{\\infty} \\frac{3^n}{n 3^n} = \\sum_{n=1}^{\\infty} \\frac{1}{n} \\;(\\text{diverge})$$",
+              "explicacion": "En $x = -1$ queda la armónica alternante (convergente) y en $x = 5$ la armónica (divergente)."
+            }
+          ],
+          "resultado_final": "$$R = 3, \\qquad I = [-1,\\; 5)$$"
+        },
+        "trampas_examen": [
+          "Dejar el intervalo abierto $(-1, 5)$ sin probar los extremos $x = -1$ y $x = 5$.",
+          "Olvidar el centro $a$ y escribir el intervalo como $(-R, R)$ en lugar de $(a - R, a + R)$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Simetría del intervalo respecto al centro",
+        "enunciado_latex": "Si una serie de potencias $\\sum_{n=0}^{\\infty} c_n(x - 3)^n$ converge en $x = 7$ y diverge en $x = -2$, ¿qué puede afirmarse sobre su radio de convergencia $R$?",
+        "opciones": [
+          "$4 \\le R \\le 5$",
+          "$R = 7$",
+          "$R = 2$",
+          "$R > 5$"
+        ],
+        "respuesta_correcta": "$4 \\le R \\le 5$",
+        "explicacion": "La distancia del centro $3$ a $7$ es $|7-3| = 4$ (converge, luego $R \\ge 4$) y la distancia a $-2$ es $|-2-3| = 5$ (diverge, luego $R \\le 5$)."
+      },
+      "paso2_practica": {
+        "titulo": "Radio de convergencia",
+        "enunciado_latex": "Calcula el radio de convergencia $R$ de la serie de potencias $\\sum_{n=1}^{\\infty} \\frac{n(x + 1)^n}{4^n}$.",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "R=4",
+          "R = 4"
+        ],
+        "pista": "Por el criterio de la razón, $\\lim_{n\\to\\infty} \\frac{n+1}{n} \\cdot \\frac{|x+1|}{4} = \\frac{|x+1|}{4} < 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Intervalo completo con análisis de extremos en cuaderno",
+        "enunciado_latex": "Determina el radio $R$ y el intervalo de convergencia completo (incluyendo extremos) de la serie:\n$$\\sum_{n=1}^{\\infty} \\frac{(-1)^n (x + 2)^n}{\\sqrt{n} \\cdot 2^n}$$",
+        "prerrequisito_evaluado": "Criterio de la razón para $R$ y criterios de series numéricas en los dos extremos.",
+        "instrucciones": "Halla $R$ con el criterio de la razón, sustituye $x = -4$ y $x = 0$ explícitamente y justifica qué ocurre en cada extremo."
+      }
+    },
+    {
+      "id": "calcs_representacion_operaciones",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 3: Series de Potencias y Taylor",
+      "nombre": "Representación y Cálculo con Series de Potencias",
+      "area": "Series de Potencias y Taylor",
+      "prerrequisito_id": "calcs_series_potencias_radio",
+      "xp": 110,
+      "tip_auxiliar": "Cuando integres una serie término a término para representar $\\ln(1+x)$ o $\\arctan x$, recuerda determinar la constante de integración $C$ evaluando en el centro ($x = 0$).",
+      "guia_aprendizaje": {
+        "idea_clave": "A partir de la serie geométrica $\\frac{1}{1 - u} = \\sum_{n=0}^\\infty u^n$ ($|u| < 1$), podemos obtener desarrollos de funciones racionales, logarítmicas e inversas trigonométricas mediante sustituciones algebraicas, derivación e integración término a término dentro del intervalo de convergencia.",
+        "formulas": [
+          {
+            "nombre": "Base geométrica y derivación/integración",
+            "latex": "$$\\frac{1}{1 - u} = \\sum_{n=0}^{\\infty} u^n \\;(|u|<1), \\qquad \\frac{d}{dx}\\left(\\sum c_n x^n\\right) = \\sum_{n=1}^{\\infty} n c_n x^{n-1}$$"
+          },
+          {
+            "nombre": "Logaritmo y arcotangente por integración",
+            "latex": "$$\\ln(1 + x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{n+1}}{n+1}, \\qquad \\arctan x = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+1}}{2n+1} \\quad (|x| < 1)$$"
+          }
+        ],
+        "receta": [
+          "Reescribe la función racional en la forma $\\frac{A}{1 - u}$ factorizando la constante del denominador.",
+          "Sustituye $u$ en $\\sum_{n=0}^\\infty u^n$ y ajusta la condición $|u| < 1$ para hallar el radio.",
+          "Si la función es derivada o integral de una forma geométrica (como $\\frac{1}{(1-x)^2}$ o $\\arctan x$), deriva o integra término a término."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Encuentra la representación en serie de potencias centrada en $0$ para $f(x) = \\frac{x}{3 + x^2}$ y su radio de convergencia.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Llevar a la forma $\\frac{1}{1 - u}$",
+              "expresion": "$$\\frac{x}{3 + x^2} = \\frac{x}{3}\\cdot\\frac{1}{1 - (-x^2/3)} = \\frac{x}{3}\\sum_{n=0}^{\\infty} \\left(-\\frac{x^2}{3}\\right)^n$$",
+              "explicacion": "Factorizamos $3$ en el denominador para obtener $1$ como primer término y $u = -x^2/3$."
+            },
+            {
+              "titulo": "Paso 2: Simplificar y hallar el radio",
+              "expresion": "$$f(x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+1}}{3^{n+1}}, \\qquad \\left|-\\frac{x^2}{3}\\right| < 1 \\implies x^2 < 3 \\implies R = \\sqrt{3}$$",
+              "explicacion": "Multiplicamos $x/3$ dentro de la sumatoria y resolvemos $|u| < 1$."
+            }
+          ],
+          "resultado_final": "$$f(x) = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+1}}{3^{n+1}}, \\qquad R = \\sqrt{3}$$"
+        },
+        "trampas_examen": [
+          "Olvidar factorizar el término constante cuando el denominador es $3 + x^2$ en vez de $1 + x^2$.",
+          "Olvidar la constante de integración $C$ al integrar término a término (por ejemplo en $\\ln(2 + x)$, donde $\\ln(2+0) = \\ln 2 \\neq 0$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Radio de convergencia tras sustituir en 1/(1-u)",
+        "enunciado_latex": "Al representar $f(x) = \\frac{1}{1 + 4x^2}$ como serie de potencias centrada en $0$, ¿cuál es su radio de convergencia $R$?",
+        "opciones": [
+          "$R = \\frac{1}{2}$",
+          "$R = \\frac{1}{4}$",
+          "$R = 2$",
+          "$R = 4$"
+        ],
+        "respuesta_correcta": "$R = \\frac{1}{2}$",
+        "explicacion": "Usando $u = -4x^2$, la serie geométrica converge para $|-4x^2| < 1 \\iff x^2 < \\frac{1}{4} \\iff |x| < \\frac{1}{2}$."
+      },
+      "paso2_practica": {
+        "titulo": "Coeficiente de x^3 mediante serie geométrica",
+        "enunciado_latex": "En el desarrollo en serie de potencias de $f(x) = \\frac{1}{(1 - x)^2} = \\sum_{n=0}^{\\infty} c_n x^n$, ¿cuál es el valor del coeficiente $c_3$ (coeficiente de $x^3$)?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4"
+        ],
+        "pista": "Derivando $\\frac{1}{1-x} = 1 + x + x^2 + x^3 + x^4 + \\dots$ se obtiene $\\frac{1}{(1-x)^2} = 1 + 2x + 3x^2 + 4x^3 + \\dots$"
+      },
+      "paso3_reto_foto": {
+        "titulo": "Serie de ln(2 + x) por integración en cuaderno",
+        "enunciado_latex": "Encuentra una representación en serie de potencias centrada en $0$ para $f(x) = \\ln(2 + x)$ integrando la serie de $f'(x) = \\frac{1}{2 + x}$, e indica su radio de convergencia.",
+        "prerrequisito_evaluado": "Reescritura geométrica de $1/(2+x)$, integración término a término y cálculo de $C$ en $x=0$.",
+        "instrucciones": "Escribe la serie de $\\frac{1}{2+x}$, integra término a término y evalúa en $x = 0$ para hallar $C = \\ln 2$."
+      }
+    },
+    {
+      "id": "calcs_taylor_maclaurin",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 3: Series de Potencias y Taylor",
+      "nombre": "Series de Taylor, Maclaurin y Aplicaciones",
+      "area": "Series de Potencias y Taylor",
+      "prerrequisito_id": "calcs_representacion_operaciones",
+      "xp": 120,
+      "tip_auxiliar": "Memoriza los $5$ desarrollos de Maclaurin ($e^x, \\sin x, \\cos x, \\frac{1}{1-x}, \\ln(1+x)$); con ellos puedes construir series compuestas, resolver límites $\\frac{0}{0}$ en segundos y aproximar integrales sin primitiva elemental.",
+      "guia_aprendizaje": {
+        "idea_clave": "La serie de Taylor de $f$ centrada en $a$ aproxima localmente a $f$ mediante polinomios que igualan su valor y todas sus derivadas en $a$. En $a = 0$ se llama serie de Maclaurin.",
+        "formulas": [
+          {
+            "nombre": "Fórmula general de Taylor",
+            "latex": "$$f(x) = \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x - a)^n, \\qquad |R_n(x)| \\le \\frac{M}{(n+1)!}|x - a|^{n+1}$$"
+          },
+          {
+            "nombre": "Desarrollos fundamentales de Maclaurin",
+            "latex": "$$e^x = \\sum_{n=0}^{\\infty} \\frac{x^n}{n!}, \\quad \\sin x = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n+1}}{(2n+1)!}, \\quad \\cos x = \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^{2n}}{(2n)!}$$"
+          }
+        ],
+        "receta": [
+          "Si el centro es $a \\neq 0$, calcula $f(a), f'(a), f''(a), \\dots$ y arma $\\sum \\frac{f^{(n)}(a)}{n!}(x-a)^n$.",
+          "Si el centro es $a = 0$ y la función combina $e^x, \\sin x, \\cos x$, sustituye en las series conocidas en lugar de derivar muchas veces.",
+          "Para límites $\\frac{0}{0}$, reemplaza cada función por sus primeros términos no nulos de Maclaurin y simplifica."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Usa series de Maclaurin para evaluar $\\lim_{x\\to 0} \\frac{\\sin x - x + \\frac{x^3}{6}}{x^5}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Sustituir el desarrollo de $\\sin x$ hasta el término $x^5$",
+              "expresion": "$$\\sin x = x - \\frac{x^3}{3!} + \\frac{x^5}{5!} - \\dots = x - \\frac{x^3}{6} + \\frac{x^5}{120} - \\dots$$",
+              "explicacion": "Necesitamos llegar hasta $x^5$ porque los términos $x$ y $x^3/6$ se cancelan en el numerador."
+            },
+            {
+              "titulo": "Paso 2: Simplificar y tomar el límite",
+              "expresion": "$$\\lim_{x\\to 0} \\frac{\\frac{x^5}{120} - \\frac{x^7}{5040} + \\dots}{x^5} = \\lim_{x\\to 0} \\left(\\frac{1}{120} - \\frac{x^2}{5040} + \\dots\\right) = \\frac{1}{120}$$",
+              "explicacion": "Al dividir entre $x^5$, todos los términos posteriores tienen potencias positivas de $x$ y tienden a $0$."
+            }
+          ],
+          "resultado_final": "$$\\frac{1}{120}$$"
+        },
+        "trampas_examen": [
+          "Olvidar dividir entre $n!$ en el coeficiente $\\frac{f^{(n)}(a)}{n!}$ de Taylor.",
+          "Confundir las paridades: $\\sin x$ solo tiene potencias **impares** y $\\cos x$ solo potencias **pares**."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Término de orden 3 de Maclaurin",
+        "enunciado_latex": "Si la serie de Maclaurin de $f(x)$ comienza como $f(x) = 2 - 3x + 4x^2 - 5x^3 + \\dots$, ¿cuál es el valor de $f'''(0)$?",
+        "opciones": [
+          "$-30$",
+          "$-5$",
+          "$-15$",
+          "$30$"
+        ],
+        "respuesta_correcta": "$-30$",
+        "explicacion": "El coeficiente de $x^3$ es $\\frac{f'''(0)}{3!} = -5$, por lo tanto $f'''(0) = -5 \\cdot 6 = -30$."
+      },
+      "paso2_practica": {
+        "titulo": "Polinomio de Taylor centrado en a != 0",
+        "enunciado_latex": "Halla el coeficiente de $(x - 1)^2$ en el polinomio de Taylor de $f(x) = \\ln x$ centrado en $a = 1$ (en fracción irreducible, con signo).",
+        "respuesta_correcta": "-1/2",
+        "respuestas_aceptadas": [
+          "-1/2",
+          "-0.5"
+        ],
+        "pista": "$f'(x) = x^{-1}$, $f''(x) = -x^{-2}$, así que $f''(1) = -1$ y el coeficiente es $\\frac{f''(1)}{2!}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Serie de Maclaurin compuesta e integral aproximada en cuaderno",
+        "enunciado_latex": "1) Obtén los primeros $4$ términos no nulos de la serie de Maclaurin de $f(x) = e^{-x^2}$.\n2) Úsalos para expresar $\\int_0^1 e^{-x^2}\\,dx$ como suma de los primeros $3$ términos.",
+        "prerrequisito_evaluado": "Sustitución en la serie de $e^u$ e integración término a término.",
+        "instrucciones": "Sustituye $u = -x^2$ en $\\sum u^n/n!$, integra cada potencia en $[0, 1]$ y deja el resultado aproximado como fracción."
+      }
+    },
+    {
+      "id": "calcs_curvas_parametricas",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 4: Curvas Paramétricas",
+      "nombre": "Curvas Paramétricas y Orientación",
+      "area": "Curvas Paramétricas",
+      "prerrequisito_id": "calcs_taylor_maclaurin",
+      "xp": 95,
+      "tip_auxiliar": "Al eliminar el parámetro $t$, verifica siempre el **dominio** de $x(t)$ e $y(t)$: una ecuación cartesiana sin restricción puede dibujar toda una recta o parábola cuando la curva paramétrica solo recorre un segmento o arco.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una curva paramétrica describe las coordenadas $(x, y)$ en función de un parámetro $t$: $x = f(t), y = g(t)$. Además de la forma geométrica, el parámetro $t$ asigna una orientación (sentido de recorrido) a medida que $t$ crece.",
+        "formulas": [
+          {
+            "nombre": "Parametrización de circunferencia y elipse",
+            "latex": "$$x = h + a\\cos t,\\; y = k + b\\sin t \\implies \\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1$$"
+          },
+          {
+            "nombre": "Segmento de P a Q",
+            "latex": "$$\\vec{r}(t) = (1 - t)P + tQ, \\qquad 0 \\le t \\le 1$$"
+          }
+        ],
+        "receta": [
+          "Para eliminar $t$ en funciones algebraicas, despeja $t$ de la ecuación más simple y sustituye en la otra.",
+          "Si aparecen $\\cos t$ y $\\sin t$, despeja ambos y usa $\\cos^2 t + \\sin^2 t = 1$.",
+          "Evalúa dos o tres valores crecientes de $t$ para dibujar las flechas de orientación y fijar los extremos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Elimina el parámetro e identifica la curva y su orientación para $x = 2\\cos t$, $y = 3\\sin t$ con $0 \\le t \\le \\pi$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Despejar $\\cos t$ y $\\sin t$ y usar la identidad pitagórica",
+              "expresion": "$$\\left(\\frac{x}{2}\\right)^2 + \\left(\\frac{y}{3}\\right)^2 = \\cos^2 t + \\sin^2 t = 1 \\implies \\frac{x^2}{4} + \\frac{y^2}{9} = 1$$",
+              "explicacion": "La trayectoria yace sobre la elipse centrada en el origen con semiejes $a=2, b=3$."
+            },
+            {
+              "titulo": "Paso 2: Restringir el recorrido y verificar orientación",
+              "expresion": "$$t = 0 \\to (2, 0), \\quad t = \\frac{\\pi}{2} \\to (0, 3), \\quad t = \\pi \\to (-2, 0)$$",
+              "explicacion": "Como $0 \\le t \\le \\pi$, $\\sin t \\ge 0$, así que solo recorre la mitad superior ($y \\ge 0$) en sentido antihorario."
+            }
+          ],
+          "resultado_final": "$$\\frac{x^2}{4} + \\frac{y^2}{9} = 1 \\; (y \\ge 0), \\; \\text{de } (2,0) \\text{ a } (-2,0) \\text{ (antihorario)}$$"
+        },
+        "trampas_examen": [
+          "Olvidar la restricción de rango (por ejemplo, $x = t^2, y = t^2 + 1$ solo recorre la semirrecta $y = x + 1$ con $x \\ge 0$).",
+          "Asumir que toda parametrización trigonométrica gira en sentido antihorario: $x = \\sin t, y = \\cos t$ gira en sentido horario."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Restricción de recorrido al eliminar parámetro",
+        "enunciado_latex": "¿Qué figura geométrica exacta describe la curva paramétrica $x = \\cos^2 t$, $y = \\sin^2 t$ para $t \\in \\mathbb{R}$?",
+        "opciones": [
+          "El segmento de recta $x + y = 1$ desde $(0, 1)$ hasta $(1, 0)$ ($0 \\le x \\le 1$)",
+          "Toda la recta $x + y = 1$",
+          "La circunferencia $x^2 + y^2 = 1$",
+          "La parábola $y = 1 - x^2$"
+        ],
+        "respuesta_correcta": "El segmento de recta $x + y = 1$ desde $(0, 1)$ hasta $(1, 0)$ ($0 \\le x \\le 1$)",
+        "explicacion": "$x + y = \\cos^2 t + \\sin^2 t = 1$, pero como $0 \\le \\cos^2 t \\le 1$ y $0 \\le \\sin^2 t \\le 1$, solo se recorre el segmento en el primer cuadrante."
+      },
+      "paso2_practica": {
+        "titulo": "Eliminación del parámetro en curva algebraica",
+        "enunciado_latex": "Dada la curva $x = 2t - 1$, $y = t^2 + 3$, al expresar $y$ como función de $x$ en la forma $y = \\frac{x^2 + bx + c}{4}$, ¿cuál es el valor de $c$?",
+        "respuesta_correcta": "13",
+        "respuestas_aceptadas": [
+          "13"
+        ],
+        "pista": "Despeja $t = \\frac{x+1}{2}$ y sustituye: $y = \\frac{(x+1)^2}{4} + 3 = \\frac{x^2 + 2x + 1 + 12}{4}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Eliminación de parámetro y orientación en cuaderno",
+        "enunciado_latex": "Elimina el parámetro $t$ para obtener la ecuación cartesiana de $x = e^t$, $y = e^{-2t}$ ($t \\in \\mathbb{R}$), indica la restricción de dominio en $x$ y señala la orientación cuando $t$ aumenta.",
+        "prerrequisito_evaluado": "Despeje exponencial, dominio estricto ($x > 0$) y análisis de sentido de recorrido.",
+        "instrucciones": "Relaciona $e^{-2t} = (e^t)^{-2}$, escribe la ecuación cartesiana con $x > 0$ y evalúa $t = -1, 0, 1$ para marcar la dirección."
+      }
+    },
+    {
+      "id": "calcs_calculo_parametrico",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 4: Curvas Paramétricas",
+      "nombre": "Derivadas y Tangentes Paramétricas",
+      "area": "Curvas Paramétricas",
+      "prerrequisito_id": "calcs_curvas_parametricas",
+      "xp": 110,
+      "tip_auxiliar": "La segunda derivada paramétrica es $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(dy/dx)}{dx/dt}$. **Nunca** dividas simplemente $y''(t) / x''(t)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Aplicando la regla de la cadena sobre $x(t)$ e $y(t)$, podemos hallar la pendiente $dy/dx$, localizar tangentes horizontales ($dy/dt = 0$ con $dx/dt \\neq 0$) y verticales ($dx/dt = 0$ con $dy/dt \\neq 0$), y estudiar la concavidad con $d^2y/dx^2$ sin eliminar el parámetro.",
+        "formulas": [
+          {
+            "nombre": "Primera y segunda derivada paramétrica",
+            "latex": "$$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} \\;\\left(\\frac{dx}{dt} \\neq 0\\right), \\qquad \\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)}{dx/dt}$$"
+          }
+        ],
+        "receta": [
+          "Calcula $x'(t)$ y $y'(t)$ por separado.",
+          "Forma el cociente $y'(t)/x'(t)$ y simplifícalo antes de volver a derivar respecto a $t$.",
+          "Para $d^2y/dx^2$, deriva respecto a $t$ el resultado de $dy/dx$ y vuelve a dividir entre $x'(t)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Para $x = t^2 + 1$, $y = t^3 - 3t$, halla $\\frac{dy}{dx}$, $\\frac{d^2y}{dx^2}$ y los puntos con tangente horizontal.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $dy/dx$ y tangentes horizontales",
+              "expresion": "$$\\frac{dy}{dx} = \\frac{3t^2 - 3}{2t} = \\frac{3}{2}t - \\frac{3}{2t}; \\qquad 3t^2 - 3 = 0 \\implies t = \\pm 1$$",
+              "explicacion": "En $t = \\pm 1$, $x'(\\pm 1) = \\pm 2 \\neq 0$, luego hay tangente horizontal en $(2, -2)$ y $(2, 2)$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $\\frac{d^2y}{dx^2}$ derivando $dy/dx$ respecto a $t$ y dividiendo entre $x'(t)$",
+              "expresion": "$$\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}\\left(\\frac{3}{2}t - \\frac{3}{2}t^{-1}\\right)}{2t} = \\frac{\\frac{3}{2} + \\frac{3}{2t^2}}{2t} = \\frac{3(t^2 + 1)}{4t^3}$$",
+              "explicacion": "El denominador $x'(t) = 2t$ vuelve a aparecer por la regla de la cadena."
+            }
+          ],
+          "resultado_final": "$$\\frac{dy}{dx} = \\frac{3t^2 - 3}{2t}, \\qquad \\frac{d^2y}{dx^2} = \\frac{3(t^2 + 1)}{4t^3}$$"
+        },
+        "trampas_examen": [
+          "Calcular $\\frac{d^2y}{dx^2} = \\frac{y''(t)}{x''(t)}$ olvidando la regla de la cadena.",
+          "Declarar tangente horizontal donde $y'(t) = 0$ sin comprobar que $x'(t) \\neq 0$ (si ambos son $0$, se requiere L'Hôpital)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Condición de tangente vertical",
+        "enunciado_latex": "En una curva paramétrica suave $(x(t), y(t))$, ¿cuándo se presenta una **tangente vertical** en $t = t_0$?",
+        "opciones": [
+          "$x'(t_0) = 0$ y $y'(t_0) \\neq 0$",
+          "$y'(t_0) = 0$ y $x'(t_0) \\neq 0$",
+          "$x'(t_0) = 0$ y $y'(t_0) = 0$",
+          "$x''(t_0) = 0$ y $y''(t_0) \\neq 0$"
+        ],
+        "respuesta_correcta": "$x'(t_0) = 0$ y $y'(t_0) \\neq 0$",
+        "explicacion": "Cuando $dx/dt = 0$ y $dy/dt \\neq 0$, la pendiente $dy/dx$ tiende a $\\pm\\infty$, produciendo una recta tangente vertical."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación de d^2y/dx^2 en un punto",
+        "enunciado_latex": "Dada la curva $x = t^2$, $y = t^3 + t$, calcula el valor de $\\frac{d^2y}{dx^2}$ cuando $t = 1$ (en fracción irreducible).",
+        "respuesta_correcta": "1/2",
+        "respuestas_aceptadas": [
+          "1/2",
+          "0.5"
+        ],
+        "pista": "$\\frac{dy}{dx} = \\frac{3t^2 + 1}{2t} = \\frac{3}{2}t + \\frac{1}{2t}$. Deriva respecto a $t$ y divide entre $x'(1) = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Recta tangente y concavidad paramétrica en cuaderno",
+        "enunciado_latex": "Para la curva $x = t - \\sin t$, $y = 1 - \\cos t$ en $t = \\frac{\\pi}{2}$, halla la ecuación de la recta tangente y determina si la curva es cóncava hacia arriba o hacia abajo en ese punto.",
+        "prerrequisito_evaluado": "Cálculo de $dy/dx$, ecuación punto-pendiente y signo de $d^2y/dx^2$.",
+        "instrucciones": "Evalúa el punto $(x(\\pi/2), y(\\pi/2))$, calcula $dy/dx$ y $d^2y/dx^2$ mostrando el cociente completo $\\frac{d}{dt}(dy/dx) / x'(t)$."
+      }
+    },
+    {
+      "id": "calcs_longitud_area_parametrica",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 4: Curvas Paramétricas",
+      "nombre": "Longitud de Arco y Área Paramétrica",
+      "area": "Curvas Paramétricas",
+      "prerrequisito_id": "calcs_calculo_parametrico",
+      "xp": 115,
+      "tip_auxiliar": "En la longitud de arco paramétrica $L = \\int_a^b \\sqrt{(x'(t))^2 + (y'(t))^2}\\,dt$, busca completar un trinomio cuadrado perfecto dentro de la raíz para eliminar el radical.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las integrales de área bajo la curva, longitud de arco y área de superficie de revolución se adaptan a ecuaciones paramétricas sustituyendo $dx = x'(t)\\,dt$ y $ds = \\sqrt{(x'(t))^2 + (y'(t))^2}\\,dt$.",
+        "formulas": [
+          {
+            "nombre": "Longitud de arco y área bajo curva",
+            "latex": "$$L = \\int_{\\alpha}^{\\beta} \\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}\\,dt, \\qquad A = \\int_{\\alpha}^{\\beta} y(t)\\,x'(t)\\,dt$$"
+          },
+          {
+            "nombre": "Área de superficie (giro respecto al eje x)",
+            "latex": "$$S = \\int_{\\alpha}^{\\beta} 2\\pi y(t)\\sqrt{\\left(\\frac{dx}{dt}\\right)^2 + \\left(\\frac{dy}{dt}\\right)^2}\\,dt \\quad (y(t) \\ge 0)$$"
+          }
+        ],
+        "receta": [
+          "Calcula $x'(t)$ y $y'(t)$, elévalos al cuadrado y súmalos simplificando identidades trigonométricas o cuadrados perfectos.",
+          "Verifica que la curva se recorra **una sola vez** en el intervalo $[\\alpha, \\beta]$ para no duplicar la longitud.",
+          "En el área bajo la curva, cuida los límites para que $x$ avance de izquierda a derecha (o toma valor absoluto)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula la longitud de arco de la curva $x = 3t^2$, $y = 2t^3$ para $0 \\le t \\le 1$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $(x'(t))^2 + (y'(t))^2$",
+              "expresion": "$$x'(t) = 6t, \\; y'(t) = 6t^2 \\implies (6t)^2 + (6t^2)^2 = 36t^2(1 + t^2)$$",
+              "explicacion": "Factorizamos $36t^2$ para extraer $6t$ fuera de la raíz (como $t \\ge 0$, $\\sqrt{t^2} = t$)."
+            },
+            {
+              "titulo": "Paso 2: Integrar con sustitución $u = 1 + t^2$",
+              "expresion": "$$L = \\int_0^1 6t\\sqrt{1 + t^2}\\,dt = \\Big[2(1 + t^2)^{3/2}\\Big]_0^1 = 2(2\\sqrt{2} - 1)$$",
+              "explicacion": "Con $du = 2t\\,dt$, queda $3\\int_1^2 u^{1/2}\\,du = 2u^{3/2}$."
+            }
+          ],
+          "resultado_final": "$$L = 4\\sqrt{2} - 2$$"
+        },
+        "trampas_examen": [
+          "Olvidar multiplicar por $x'(t)$ en el área paramétrica $\\int y(t)x'(t)\\,dt$.",
+          "Integrar en $[0, 4\\pi]$ una circunferencia que ya completó una vuelta en $[0, 2\\pi]$, obteniendo el doble de la longitud."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Diferencial de arco paramétrico",
+        "enunciado_latex": "¿Cuál es la integral correcta para la longitud de arco de $x = \\cos t + t\\sin t$, $y = \\sin t - t\\cos t$ en $0 \\le t \\le \\pi$?",
+        "opciones": [
+          "$\\int_0^\\pi t\\,dt$",
+          "$\\int_0^\\pi \\sqrt{1 + t^2}\\,dt$",
+          "$\\int_0^\\pi (\\cos t + \\sin t)\\,dt$",
+          "$\\int_0^\\pi t^2\\,dt$"
+        ],
+        "respuesta_correcta": "$\\int_0^\\pi t\\,dt$",
+        "explicacion": "$x'(t) = t\\cos t$ y $y'(t) = t\\sin t$, así que $\\sqrt{(x')^2 + (y')^2} = \\sqrt{t^2(\\cos^2 t + \\sin^2 t)} = t$ para $t \\ge 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Longitud de arco lineal/trigonométrica",
+        "enunciado_latex": "Calcula la longitud de arco de la curva $x = 3\\cos(2t)$, $y = 3\\sin(2t)$ para $0 \\le t \\le \\frac{\\pi}{2}$ en términos de $\\pi$ (escribe por ejemplo `3pi`).",
+        "respuesta_correcta": "3pi",
+        "respuestas_aceptadas": [
+          "3pi",
+          "3*pi"
+        ],
+        "pista": "$x'(t) = -6\\sin(2t)$ y $y'(t) = 6\\cos(2t)$, luego $\\sqrt{(x')^2 + (y')^2} = 6$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Longitud de arco con trinomio cuadrado perfecto en cuaderno",
+        "enunciado_latex": "Calcula la longitud de arco de $x = e^t \\cos t$, $y = e^t \\sin t$ en el intervalo $0 \\le t \\le 1$.",
+        "prerrequisito_evaluado": "Derivación de producto, simplificación con $\\cos^2 t + \\sin^2 t = 1$ e integral exponencial.",
+        "instrucciones": "Desarrolla $(x'(t))^2 + (y'(t))^2$ cancelando los términos cruzados $\\pm 2e^{2t}\\sin t\\cos t$ y evalúa la integral resultante."
+      }
+    },
+    {
+      "id": "calcs_coordenadas_polares",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 5: Coordenadas Polares y su Cálculo",
+      "nombre": "Coordenadas Polares y Gráficas Clásicas",
+      "area": "Coordenadas Polares",
+      "prerrequisito_id": "calcs_longitud_area_parametrica",
+      "xp": 100,
+      "tip_auxiliar": "Un mismo punto en polares tiene **infinitas** representaciones: $(r, \\theta) = (r, \\theta + 2k\\pi) = (-r, \\theta + \\pi + 2k\\pi)$. Cuando $r < 0$, caminas en dirección opuesta al ángulo $\\theta$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El sistema polar ubica cada punto del plano mediante su distancia dirigida $r$ desde el polo (origen) y su ángulo $\\theta$ respecto al eje polar. Permite describir de forma compacta circunferencias, cardioides, limaçons y rosas de $n$ o $2n$ pétalos.",
+        "formulas": [
+          {
+            "nombre": "Conversiones polar <-> cartesiana",
+            "latex": "$$x = r\\cos\\theta, \\quad y = r\\sin\\theta, \\qquad r^2 = x^2 + y^2, \\quad \\tan\\theta = \\frac{y}{x}$$"
+          },
+          {
+            "nombre": "Familias clásicas",
+            "latex": "$$r = a\\cos\\theta \\text{ (circunf.)}, \\quad r = a(1\\pm\\cos\\theta) \\text{ (cardioide)}, \\quad r = a\\cos(n\\theta) \\text{ (rosa)}$$"
+          }
+        ],
+        "receta": [
+          "Para pasar de polar a cartesiana, multiplica por $r$ si necesitas $r^2$, $r\\cos\\theta$ o $r\\sin\\theta$.",
+          "Para pasar de cartesiana a polar, verifica el cuadrante de $(x, y)$ antes de elegir $\\theta$ desde $\\tan\\theta = y/x$.",
+          "En rosas $r = a\\cos(n\\theta)$ o $a\\sin(n\\theta)$: si $n$ es impar hay $n$ pétalos; si $n$ es par hay $2n$ pétalos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Convierte la ecuación polar $r = 4\\sin\\theta$ a coordenadas cartesianas e identifica la figura.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Multiplicar ambos lados por $r$",
+              "expresion": "$$r^2 = 4r\\sin\\theta \\implies x^2 + y^2 = 4y$$",
+              "explicacion": "Sustituimos $r^2 = x^2 + y^2$ y $r\\sin\\theta = y$."
+            },
+            {
+              "titulo": "Paso 2: Completar cuadrados en $y$",
+              "expresion": "$$x^2 + (y - 2)^2 = 4$$",
+              "explicacion": "Sumamos $4$ a ambos lados para reconocer centro y radio."
+            }
+          ],
+          "resultado_final": "$$\\text{Circunferencia de centro } (0, 2) \\text{ y radio } 2$$"
+        },
+        "trampas_examen": [
+          "Contar mal los pétalos de una rosa: $r = \\cos(3\\theta)$ tiene $3$ pétalos, pero $r = \\cos(2\\theta)$ tiene $4$ pétalos.",
+          "Elegir el cuadrante equivocado al convertir $(-1, -1)$ a polares escribiendo $\\theta = \\pi/4$ en lugar de $5\\pi/4$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Representaciones equivalentes con r < 0",
+        "enunciado_latex": "¿Cuál de las siguientes coordenadas polares representa al **mismo punto** que $(r, \\theta) = \\left(2,\\; \\frac{\\pi}{3}\\right)$?",
+        "opciones": [
+          "$\\left(-2,\\; \\frac{4\\pi}{3}\\right)$",
+          "$\\left(-2,\\; \\frac{\\pi}{3}\\right)$",
+          "$\\left(-2,\\; -\\frac{\\pi}{3}\\right)$",
+          "$\\left(2,\\; \\frac{4\\pi}{3}\\right)$"
+        ],
+        "respuesta_correcta": "$\\left(-2,\\; \\frac{4\\pi}{3}\\right)$",
+        "explicacion": "Cambiar el signo de $r$ equivale a sumar $\\pi$ al ángulo: $\\frac{\\pi}{3} + \\pi = \\frac{4\\pi}{3}$."
+      },
+      "paso2_practica": {
+        "titulo": "Número de pétalos de una rosa polar",
+        "enunciado_latex": "¿Cuántos pétalos tiene la rosa polar definida por $r = 5\\sin(4\\theta)$?",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8"
+        ],
+        "pista": "En $r = a\\sin(n\\theta)$, como $n = 4$ es par, la rosa tiene $2n$ pétalos."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Conversión polar-cartesiana y bosquejo en cuaderno",
+        "enunciado_latex": "Convierte a ecuación cartesiana la curva polar $r = \\frac{6}{2\\cos\\theta - 3\\sin\\theta}$ e identifica qué curva es.",
+        "prerrequisito_evaluado": "Sustitución de $r\\cos\\theta = x$ y $r\\sin\\theta = y$ tras multiplicar por el denominador.",
+        "instrucciones": "Multiplica por $(2\\cos\\theta - 3\\sin\\theta)$, sustituye $x$ e $y$ y despeja la ecuación de la recta resultante."
+      }
+    },
+    {
+      "id": "calcs_tangentes_polares",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 5: Coordenadas Polares y su Cálculo",
+      "nombre": "Tangentes e Intersecciones en Polares",
+      "area": "Coordenadas Polares",
+      "prerrequisito_id": "calcs_coordenadas_polares",
+      "xp": 115,
+      "tip_auxiliar": "La pendiente en polares **no** es $dr/d\\theta$: debes parametrizar $x(\\theta) = r(\\theta)\\cos\\theta$, $y(\\theta) = r(\\theta)\\sin\\theta$ y calcular $\\frac{dy/d\\theta}{dx/d\\theta}$. Además, al buscar intersecciones de dos curvas polares, revisa siempre si ambas pasan por el polo ($r = 0$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una curva polar $r = f(\\theta)$ es un caso particular de curva paramétrica con parámetro $\\theta$. Esto permite calcular su pendiente $dy/dx$, localizar tangentes en el polo ($r(\\theta_0) = 0$ con $r'(\\theta_0) \\neq 0$) y detectar intersecciones que no aparecen igualando $r_1(\\theta) = r_2(\\theta)$ porque ocurren en ángulos distintos o en el polo.",
+        "formulas": [
+          {
+            "nombre": "Pendiente de la recta tangente polar",
+            "latex": "$$\\frac{dy}{dx} = \\frac{\\frac{dr}{d\\theta}\\sin\\theta + r\\cos\\theta}{\\frac{dr}{d\\theta}\\cos\\theta - r\\sin\\theta}$$"
+          },
+          {
+            "nombre": "Tangente en el polo",
+            "latex": "$$\\text{Si } r(\\theta_0) = 0 \\text{ y } r'(\\theta_0) \\neq 0 \\implies \\theta = \\theta_0 \\text{ es recta tangente en el polo}$$"
+          }
+        ],
+        "receta": [
+          "Calcula $r'(\\theta) = dr/d\\theta$ y sustituye en la fórmula de $dy/dx$ (o deriva $r\\sin\\theta$ y $r\\cos\\theta$ directamente).",
+          "Para intersecciones: (1) iguala $r_1(\\theta) = r_2(\\theta)$, (2) verifica si ambas curvas pasan por $r = 0$, y (3) grafica o revisa $(-r, \\theta + \\pi)$.",
+          "Para tangentes horizontales/verticales, iguala a cero el numerador o denominador de $dy/dx$ cuidando que no se anulen simultáneamente."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla la pendiente de la recta tangente al cardioide $r = 1 + \\cos\\theta$ en $\\theta = \\frac{\\pi}{2}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $r$ y $r'$ en $\\theta = \\pi/2$",
+              "expresion": "$$r(\\pi/2) = 1 + 0 = 1, \\qquad r'(\\theta) = -\\sin\\theta \\implies r'(\\pi/2) = -1$$",
+              "explicacion": "Calculamos los valores en $\\theta = \\pi/2$ antes de armar el cociente."
+            },
+            {
+              "titulo": "Paso 2: Sustituir en la fórmula de $dy/dx$",
+              "expresion": "$$\\frac{dy}{dx} = \\frac{(-1)(1) + 1(0)}{(-1)(0) - 1(1)} = \\frac{-1}{-1} = 1$$",
+              "explicacion": "La recta tangente en $(1, \\pi/2)$ tiene pendiente $m = 1$."
+            }
+          ],
+          "resultado_final": "$$\\left.\\frac{dy}{dx}\\right|_{\\theta=\\pi/2} = 1$$"
+        },
+        "trampas_examen": [
+          "Confundir la pendiente $dy/dx$ con la derivada radial $dr/d\\theta$.",
+          "Olvidar el polo $(0, 0)$ como punto de intersección entre $r = 1 + \\cos\\theta$ y $r = 1 - \\cos\\theta$ porque $r = 0$ ocurre en $\\theta = \\pi$ para una y en $\\theta = 0$ para la otra."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Intersecciones ocultas en el polo",
+        "enunciado_latex": "¿Cuántos puntos de intersección reales tienen las curvas polares $r = \\sin\\theta$ y $r = \\cos\\theta$ en todo el plano?",
+        "opciones": [
+          "$2$ puntos: el polo $(0, 0)$ y el punto $\\left(\\frac{\\sqrt{2}}{2},\\; \\frac{\\pi}{4}\\right)$",
+          "$1$ punto: únicamente $\\left(\\frac{\\sqrt{2}}{2},\\; \\frac{\\pi}{4}\\right)$",
+          "$3$ puntos distintos",
+          "No se intersecan"
+        ],
+        "respuesta_correcta": "$2$ puntos: el polo $(0, 0)$ y el punto $\\left(\\frac{\\sqrt{2}}{2},\\; \\frac{\\pi}{4}\\right)$",
+        "explicacion": "Igualar $\\sin\\theta = \\cos\\theta$ da $\\theta = \\pi/4$ (y $\\theta = 5\\pi/4$ que es el mismo punto), pero además ambas circunferencias pasan por el polo $r = 0$ en $\\theta = 0$ y $\\theta = \\pi/2$."
+      },
+      "paso2_practica": {
+        "titulo": "Pendiente polar en un ángulo notable",
+        "enunciado_latex": "Calcula la pendiente $\\frac{dy}{dx}$ de la recta tangente al cardioide $r = 2 + 2\\sin\\theta$ en $\\theta = 0$.",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "En $\\theta = 0$, $r(0) = 2$ y $r'(0) = 2\\cos(0) = 2$. Sustituye en $\\frac{r'\\sin\\theta + r\\cos\\theta}{r'\\cos\\theta - r\\sin\\theta}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tangentes horizontales de un cardioide en cuaderno",
+        "enunciado_latex": "Encuentra todos los ángulos $\\theta \\in [0, 2\\pi)$ donde el cardioide $r = 1 + \\cos\\theta$ tiene rectas tangentes horizontales.",
+        "prerrequisito_evaluado": "Derivación de $y(\\theta) = (1 + \\cos\\theta)\\sin\\theta$, ecuación trigonométrica y verificación de $dx/d\\theta \\neq 0$.",
+        "instrucciones": "Iguala $dy/d\\theta = 0$ usando $\\cos(2\\theta)$ o $\\cos^2\\theta - \\sin^2\\theta$, resuelve para $\\cos\\theta$ y descarta $\\theta = \\pi$ si también anula $dx/d\\theta$."
+      }
+    },
+    {
+      "id": "calcs_area_longitud_polar",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Series, Polares y Paramétricas",
+      "unidad": "Unidad 5: Coordenadas Polares y su Cálculo",
+      "nombre": "Área y Longitud de Arco en Polares",
+      "area": "Coordenadas Polares",
+      "prerrequisito_id": "calcs_tangentes_polares",
+      "xp": 130,
+      "tip_auxiliar": "El área entre dos curvas polares **no** es $\\frac{1}{2}\\int (r_{\\text{ext}} - r_{\\text{int}})^2\\,d\\theta$, sino $\\frac{1}{2}\\int (r_{\\text{ext}}^2 - r_{\\text{int}}^2)\\,d\\theta$. Y nunca olvides el factor $\\frac{1}{2}$ delante de la integral.",
+      "guia_aprendizaje": {
+        "idea_clave": "El área en coordenadas polares se calcula sumando sectores circulares infinitesimales de radio $r(\\theta)$ y ángulo $d\\theta$, cuya área elemental es $\\frac{1}{2}r^2\\,d\\theta$. Para la longitud de arco polar, aplicamos $ds = \\sqrt{(dx/d\\theta)^2 + (dy/d\\theta)^2}\\,d\\theta$, que se simplifica directamente a $\\sqrt{r^2 + (r')^2}\\,d\\theta$.",
+        "formulas": [
+          {
+            "nombre": "Área polar y área entre curvas",
+            "latex": "$$A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} [r(\\theta)]^2\\,d\\theta, \\qquad A = \\frac{1}{2}\\int_{\\alpha}^{\\beta} \\left(r_{\\text{ext}}^2 - r_{\\text{int}}^2\\right)d\\theta$$"
+          },
+          {
+            "nombre": "Longitud de arco polar",
+            "latex": "$$L = \\int_{\\alpha}^{\\beta} \\sqrt{r^2 + \\left(\\frac{dr}{d\\theta}\\right)^2}\\,d\\theta$$"
+          }
+        ],
+        "receta": [
+          "Dibuja o ubica los límites $\\alpha, \\beta$ donde $r(\\theta) = 0$ si quieres encerrar un pétalo o lazo.",
+          "Usa simetría cuando la curva sea par/impar para integrar en un intervalo más corto y multiplicar por $2$.",
+          "Para integrar $\\cos^2(k\\theta)$ o $\\sin^2(k\\theta)$, aplica la identidad de ángulo doble: $\\cos^2 u = \\frac{1 + \\cos(2u)}{2}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el área encerrada por **un pétalo** de la rosa $r = 2\\cos(2\\theta)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Encontrar los ángulos donde $r = 0$ alrededor de $\\theta = 0$",
+              "expresion": "$$2\\cos(2\\theta) = 0 \\implies 2\\theta = \\pm\\frac{\\pi}{2} \\implies \\theta = -\\frac{\\pi}{4} \\text{ a } \\frac{\\pi}{4}$$",
+              "explicacion": "Por simetría, integramos de $0$ a $\\pi/4$ y multiplicamos por $2$."
+            },
+            {
+              "titulo": "Paso 2: Plantear el área con el factor $\\frac{1}{2}$ y reducir $\\cos^2(2\\theta)$",
+              "expresion": "$$A = 2 \\cdot \\frac{1}{2}\\int_0^{\\pi/4} 4\\cos^2(2\\theta)\\,d\\theta = \\int_0^{\\pi/4} 2(1 + \\cos(4\\theta))\\,d\\theta = \\left[2\\theta + \\frac{\\sin(4\\theta)}{2}\\right]_0^{\\pi/4} = \\frac{\\pi}{2}$$",
+              "explicacion": "El factor $2$ de la simetría cancela el $\\frac{1}{2}$ de la fórmula polar."
+            }
+          ],
+          "resultado_final": "$$A = \\frac{\\pi}{2}$$"
+        },
+        "trampas_examen": [
+          "Olvidar el factor $\\frac{1}{2}$ en la fórmula de área polar.",
+          "Usar $(r_{\\text{ext}} - r_{\\text{int}})^2$ en lugar de $r_{\\text{ext}}^2 - r_{\\text{int}}^2$ al restar regiones polares."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fórmula de área entre dos curvas polares",
+        "enunciado_latex": "¿Qué integral expresa correctamente el área de la región **dentro** de $r = 2$ y **fuera** de $r = 2(1 - \\cos\\theta)$ en el primer cuadrante ($0 \\le \\theta \\le \\pi/2$)?",
+        "opciones": [
+          "$\\frac{1}{2}\\int_0^{\\pi/2} \\left(2^2 - [2(1 - \\cos\\theta)]^2\\right)d\\theta$",
+          "$\\frac{1}{2}\\int_0^{\\pi/2} \\left(2 - 2(1 - \\cos\\theta)\\right)^2 d\\theta$",
+          "$\\int_0^{\\pi/2} \\left(2^2 - [2(1 - \\cos\\theta)]^2\\right)d\\theta$",
+          "$\\frac{1}{2}\\int_0^{\\pi/2} \\left([2(1 - \\cos\\theta)]^2 - 2^2\\right)d\\theta$"
+        ],
+        "respuesta_correcta": "$\\frac{1}{2}\\int_0^{\\pi/2} \\left(2^2 - [2(1 - \\cos\\theta)]^2\\right)d\\theta$",
+        "explicacion": "En $[0, \\pi/2]$, $2 \\ge 2(1-\\cos\\theta)$, por lo que $r_{\\text{ext}} = 2$, $r_{\\text{int}} = 2(1-\\cos\\theta)$ y se resta $r_{\\text{ext}}^2 - r_{\\text{int}}^2$ multiplicado por $\\frac{1}{2}$."
+      },
+      "paso2_practica": {
+        "titulo": "Longitud de arco polar de cardioide/espiral",
+        "enunciado_latex": "Calcula la longitud de arco de la circunferencia polar $r = 4\\sin\\theta$ para $0 \\le \\theta \\le \\pi$ en términos de $\\pi$ (escribe por ejemplo `4pi`).",
+        "respuesta_correcta": "4pi",
+        "respuestas_aceptadas": [
+          "4pi",
+          "4*pi"
+        ],
+        "pista": "$r^2 + (r')^2 = 16\\sin^2\\theta + 16\\cos^2\\theta = 16$, luego $L = \\int_0^\\pi 4\\,d\\theta$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Área completa de un cardioide en cuaderno",
+        "enunciado_latex": "Calcula el área total encerrada por el cardioide $r = 2(1 + \\cos\\theta)$ para $0 \\le \\theta \\le 2\\pi$.",
+        "prerrequisito_evaluado": "Fórmula $A = \\frac{1}{2}\\int r^2\\,d\\theta$, expansión binomial y reducción de $\\cos^2\\theta$.",
+        "instrucciones": "Usa simetría ($2 \\cdot \\frac{1}{2}\\int_0^\\pi$), expande $(1 + \\cos\\theta)^2$, aplica $\\cos^2\\theta = \\frac{1+\\cos(2\\theta)}{2}$ e integra paso a paso."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_calcs_1",
+      "skill_id": "calcs_sucesiones_convergencia",
+      "nivel_nodo": 1,
+      "area": "Sucesiones y Series",
+      "tema": "Límite de Sucesión",
+      "enunciado_latex": "¿Cuál es el límite $\\lim_{n\\to\\infty} \\left(1 - \\frac{3}{n}\\right)^{2n}$?",
+      "opciones": [
+        "$e^{-6}$",
+        "$e^{-3}$",
+        "$1$",
+        "$e^6$"
+      ],
+      "respuesta_correcta": "$e^{-6}$",
+      "explicacion_breve": "$\\left[\\left(1 + \\frac{-3}{n}\\right)^n\\right]^2 \\to (e^{-3})^2 = e^{-6}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcs_2",
+      "skill_id": "calcs_series_geometricas_telescopicas",
+      "nivel_nodo": 2,
+      "area": "Sucesiones y Series",
+      "tema": "Criterio de Divergencia y Series Geométricas",
+      "enunciado_latex": "Respecto a la serie $\\sum_{n=1}^{\\infty} \\frac{n}{2n + 1}$, ¿qué se puede concluir?",
+      "opciones": [
+        "Diverge porque $\\lim_{n\\to\\infty} a_n = \\frac{1}{2} \\neq 0$",
+        "Converge a $\\frac{1}{2}$",
+        "El criterio del término $n$-ésimo no es concluyente",
+        "Converge por comparación con $\\sum 1/n^2$"
+      ],
+      "respuesta_correcta": "Diverge porque $\\lim_{n\\to\\infty} a_n = \\frac{1}{2} \\neq 0$",
+      "explicacion_breve": "Si $\\lim_{n\\to\\infty} a_n \\neq 0$, la serie diverge de inmediato.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcs_3",
+      "skill_id": "calcs_series_p_integral_comparacion",
+      "nivel_nodo": 3,
+      "area": "Sucesiones y Series",
+      "tema": "Comparación en el Límite",
+      "enunciado_latex": "¿Cuál es el carácter de la serie $\\sum_{n=1}^{\\infty} \\frac{3n + 1}{n^2 + 4n + 5}$?",
+      "opciones": [
+        "Diverge, por comparación en el límite con la serie armónica $\\sum \\frac{1}{n}$",
+        "Converge, porque $\\lim_{n\\to\\infty} a_n = 0$",
+        "Converge, por comparación con $\\sum \\frac{1}{n^2}$",
+        "Oscila sin converger ni diverger"
+      ],
+      "respuesta_correcta": "Diverge, por comparación en el límite con la serie armónica $\\sum \\frac{1}{n}$",
+      "explicacion_breve": "El término dominante es $3n/n^2 = 3/n$, y $\\lim (a_n / (1/n)) = 3 \\in (0, \\infty)$, por lo que diverge junto con $\\sum 1/n$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcs_4",
+      "skill_id": "calcs_series_geometricas_telescopicas",
+      "nivel_nodo": 2,
+      "area": "Sucesiones y Series",
+      "tema": "Error en Serie Geométrica",
+      "enunciado_latex": "Un estudiante calcula la suma de $\\sum_{n=1}^{\\infty} \\frac{3}{4^n}$:\nPaso 1: Identifica la razón $r = \\frac{1}{4}$ con $|r| < 1$.\nPaso 2: Toma $a = 3$ directamente del numerador.\nPaso 3: Concluye que $S = \\frac{3}{1 - 1/4} = 4$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: la serie inicia en $n = 1$, por lo que el primer término es $a = \\frac{3}{4}$ y $S = 1$",
+        "En el Paso 1: la razón es $r = 4$ y la serie diverge",
+        "En el Paso 3: la fórmula de la suma geométrica es $\\frac{a}{1 + r}$",
+        "No hay ningún error; la suma es $4$"
+      ],
+      "respuesta_correcta": "En el Paso 2: la serie inicia en $n = 1$, por lo que el primer término es $a = \\frac{3}{4}$ y $S = 1$",
+      "explicacion_breve": "En $n = 1$ el primer término es $3/4^1 = 3/4$, así que $S = \\frac{3/4}{1 - 1/4} = 1$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcs_5",
+      "skill_id": "calcs_series_alternantes",
+      "nivel_nodo": 4,
+      "area": "Criterios de Convergencia",
+      "tema": "Cota de Error en Serie Alternante",
+      "enunciado_latex": "Si se aproxima $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^3}$ usando la suma parcial $S_3$ (los primeros $3$ términos), ¿cuál es una cota superior garantizada para el error $|S - S_3|$?",
+      "opciones": [
+        "$\\frac{1}{64}$",
+        "$\\frac{1}{27}$",
+        "$\\frac{1}{16}$",
+        "$\\frac{1}{81}$"
+      ],
+      "respuesta_correcta": "$\\frac{1}{64}$",
+      "explicacion_breve": "Por el criterio de Leibniz, $|R_3| \\le b_4 = \\frac{1}{4^3} = \\frac{1}{64}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_calcs_6",
+      "skill_id": "calcs_criterio_razon_raiz",
+      "nivel_nodo": 5,
+      "area": "Criterios de Convergencia",
+      "tema": "Criterio de la Razón",
+      "enunciado_latex": "Al aplicar el criterio de la razón a $\\sum_{n=1}^{\\infty} \\frac{5^n}{n!}$, ¿qué límite $L$ se obtiene y qué se concluye?",
+      "opciones": [
+        "$L = 0 < 1$, la serie converge absolutamente",
+        "$L = 5 > 1$, la serie diverge",
+        "$L = 1$, el criterio no es concluyente",
+        "$L = \\infty$, la serie diverge"
+      ],
+      "respuesta_correcta": "$L = 0 < 1$, la serie converge absolutamente",
+      "explicacion_breve": "$\\lim_{n\\to\\infty} \\frac{5^{n+1}/(n+1)!}{5^n/n!} = \\lim_{n\\to\\infty} \\frac{5}{n+1} = 0 < 1$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_calcs_7",
+      "skill_id": "calcs_estrategia_convergencia",
+      "nivel_nodo": 6,
+      "area": "Criterios de Convergencia",
+      "tema": "Selección de Criterios",
+      "enunciado_latex": "¿Cuál de las siguientes series converge **absolutamente**?",
+      "opciones": [
+        "$\\sum_{n=1}^{\\infty} \\frac{(-1)^n n}{n^3 + 2}$",
+        "$\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n}$",
+        "$\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{\\sqrt{n}}$",
+        "$\\sum_{n=2}^{\\infty} \\frac{(-1)^n}{\\ln n}$"
+      ],
+      "respuesta_correcta": "$\\sum_{n=1}^{\\infty} \\frac{(-1)^n n}{n^3 + 2}$",
+      "explicacion_breve": "En valor absoluto, $\\frac{n}{n^3 + 2} < \\frac{1}{n^2}$, cuya serie converge ($p = 2 > 1$). Las demás solo convergen condicionalmente.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcs_8",
+      "skill_id": "calcs_criterio_razon_raiz",
+      "nivel_nodo": 5,
+      "area": "Criterios de Convergencia",
+      "tema": "Error en Criterio de la Razón",
+      "enunciado_latex": "Un estudiante analiza $\\sum_{n=1}^{\\infty} \\frac{n}{n^2 + 1}$ con el criterio de la razón:\nPaso 1: Plantea $L = \\lim_{n\\to\\infty} \\frac{(n+1)/((n+1)^2+1)}{n/(n^2+1)}$.\nPaso 2: Calcula correctamente $L = 1$.\nPaso 3: Concluye que la serie diverge porque $L$ no es menor que $1$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3: cuando $L = 1$ el criterio de la razón no es concluyente (debe usar comparación con $1/n$)",
+        "En el Paso 1: debía elevar el cociente a la potencia $1/n$",
+        "En el Paso 2: el límite del cociente vale $0$ y no $1$",
+        "No hay ningún error; $L = 1$ implica divergencia"
+      ],
+      "respuesta_correcta": "En el Paso 3: cuando $L = 1$ el criterio de la razón no es concluyente (debe usar comparación con $1/n$)",
+      "explicacion_breve": "El criterio de la razón solo concluye si $L < 1$ (converge) o $L > 1$ (diverge); para $L = 1$ no decide nada.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcs_9",
+      "skill_id": "calcs_series_potencias_radio",
+      "nivel_nodo": 7,
+      "area": "Series de Potencias y Taylor",
+      "tema": "Intervalo de Convergencia",
+      "enunciado_latex": "¿Cuál es el intervalo de convergencia completo de $\\sum_{n=1}^{\\infty} \\frac{x^n}{n}$?",
+      "opciones": [
+        "$[-1,\\; 1)$",
+        "$(-1,\\; 1)$",
+        "$[-1,\\; 1]$",
+        "$(-1,\\; 1]$"
+      ],
+      "respuesta_correcta": "$[-1,\\; 1)$",
+      "explicacion_breve": "El radio es $R = 1$; en $x = -1$ queda $\\sum (-1)^n/n$ (converge) y en $x = 1$ queda $\\sum 1/n$ (diverge).",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcs_10",
+      "skill_id": "calcs_representacion_operaciones",
+      "nivel_nodo": 8,
+      "area": "Series de Potencias y Taylor",
+      "tema": "Representación por Derivación",
+      "enunciado_latex": "Partiendo de $\\frac{1}{1 - x} = \\sum_{n=0}^{\\infty} x^n$ ($|x| < 1$), ¿cuál es la representación en serie de $\\frac{1}{(1 - x)^2}$?",
+      "opciones": [
+        "$\\sum_{n=1}^{\\infty} n x^{n-1}$",
+        "$\\sum_{n=0}^{\\infty} x^{2n}$",
+        "$\\sum_{n=0}^{\\infty} \\frac{x^{n+1}}{n+1}$",
+        "$\\sum_{n=0}^{\\infty} n^2 x^n$"
+      ],
+      "respuesta_correcta": "$\\sum_{n=1}^{\\infty} n x^{n-1}$",
+      "explicacion_breve": "Como $\\frac{d}{dx}\\left(\\frac{1}{1-x}\\right) = \\frac{1}{(1-x)^2}$, derivamos $\\sum x^n$ término a término obteniendo $\\sum_{n=1}^\\infty n x^{n-1}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_calcs_11",
+      "skill_id": "calcs_taylor_maclaurin",
+      "nivel_nodo": 9,
+      "area": "Series de Potencias y Taylor",
+      "tema": "Desarrollo de Maclaurin",
+      "enunciado_latex": "¿Cuáles son los primeros $3$ términos no nulos de la serie de Maclaurin de $f(x) = \\cos(2x)$?",
+      "opciones": [
+        "$1 - 2x^2 + \\frac{2}{3}x^4$",
+        "$1 - x^2 + \\frac{1}{12}x^4$",
+        "$1 - 4x^2 + 16x^4$",
+        "$2x - \\frac{4}{3}x^3 + \\frac{4}{15}x^5$"
+      ],
+      "respuesta_correcta": "$1 - 2x^2 + \\frac{2}{3}x^4$",
+      "explicacion_breve": "Sustituyendo $u = 2x$ en $1 - \\frac{u^2}{2!} + \\frac{u^4}{4!}$: $1 - \\frac{4x^2}{2} + \\frac{16x^4}{24} = 1 - 2x^2 + \\frac{2}{3}x^4$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcs_12",
+      "skill_id": "calcs_taylor_maclaurin",
+      "nivel_nodo": 9,
+      "area": "Series de Potencias y Taylor",
+      "tema": "Error en Polinomio de Taylor",
+      "enunciado_latex": "Para hallar el polinomio de Maclaurin de grado $3$ de $f(x) = e^{2x}$, un estudiante escribe:\nPaso 1: $f(0) = 1$, $f'(0) = 2$, $f''(0) = 4$, $f'''(0) = 8$.\nPaso 2: Arma $P_3(x) = 1 + 2x + 4x^2 + 8x^3$.\nPaso 3: Evalúa $P_3(0.1) = 1.248$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: olvidó dividir cada derivada entre $n!$; debía escribir $\\frac{4}{2!}x^2 + \\frac{8}{3!}x^3$",
+        "En el Paso 1: la tercera derivada de $e^{2x}$ en $0$ es $2$",
+        "En el Paso 3: $1 + 2(0.1) + 4(0.01) + 8(0.001) = 1.208$",
+        "No hay ningún error en el desarrollo"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó dividir cada derivada entre $n!$; debía escribir $\\frac{4}{2!}x^2 + \\frac{8}{3!}x^3$",
+      "explicacion_breve": "La fórmula de Maclaurin requiere $\\frac{f^{(n)}(0)}{n!}x^n$, así que $P_3(x) = 1 + 2x + 2x^2 + \\frac{4}{3}x^3$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcs_13",
+      "skill_id": "calcs_curvas_parametricas",
+      "nivel_nodo": 10,
+      "area": "Curvas Paramétricas",
+      "tema": "Ecuación Cartesiana de Elipse Paramétrica",
+      "enunciado_latex": "¿Qué ecuación cartesiana corresponde a la curva $x = 1 + 3\\cos t$, $y = -2 + 5\\sin t$?",
+      "opciones": [
+        "$\\frac{(x - 1)^2}{9} + \\frac{(y + 2)^2}{25} = 1$",
+        "$\\frac{(x + 1)^2}{9} + \\frac{(y - 2)^2}{25} = 1$",
+        "$\\frac{(x - 1)^2}{3} + \\frac{(y + 2)^2}{5} = 1$",
+        "$(x - 1)^2 + (y + 2)^2 = 34$"
+      ],
+      "respuesta_correcta": "$\\frac{(x - 1)^2}{9} + \\frac{(y + 2)^2}{25} = 1$",
+      "explicacion_breve": "$\\cos t = \\frac{x-1}{3}$ y $\\sin t = \\frac{y+2}{5}$; elevando al cuadrado y sumando se obtiene la elipse.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcs_14",
+      "skill_id": "calcs_calculo_parametrico",
+      "nivel_nodo": 11,
+      "area": "Curvas Paramétricas",
+      "tema": "Error en Segunda Derivada Paramétrica",
+      "enunciado_latex": "Para la curva $x = t^2 + 1$, $y = t^3$, un estudiante calcula $\\frac{d^2y}{dx^2}$ así:\nPaso 1: $x'(t) = 2t$, $y'(t) = 3t^2$, luego $\\frac{dy}{dx} = \\frac{3t}{2}$.\nPaso 2: Calcula $x''(t) = 2$ y $y''(t) = 6t$.\nPaso 3: Concluye $\\frac{d^2y}{dx^2} = \\frac{y''(t)}{x''(t)} = 3t$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3: debía derivar $\\frac{dy}{dx}$ respecto a $t$ y dividir entre $x'(t)$, obteniendo $\\frac{3/2}{2t} = \\frac{3}{4t}$",
+        "En el Paso 1: $\\frac{dy}{dx}$ es $\\frac{2t}{3t^2}$",
+        "En el Paso 2: la segunda derivada de $t^3$ es $3t$",
+        "No hay ningún error; $\\frac{d^2y}{dx^2} = 3t$"
+      ],
+      "respuesta_correcta": "En el Paso 3: debía derivar $\\frac{dy}{dx}$ respecto a $t$ y dividir entre $x'(t)$, obteniendo $\\frac{3/2}{2t} = \\frac{3}{4t}$",
+      "explicacion_breve": "Por regla de la cadena, $\\frac{d^2y}{dx^2} = \\frac{\\frac{d}{dt}(dy/dx)}{dx/dt} = \\frac{3/2}{2t} = \\frac{3}{4t}$, nunca $y''(t)/x''(t)$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcs_15",
+      "skill_id": "calcs_longitud_area_parametrica",
+      "nivel_nodo": 12,
+      "area": "Curvas Paramétricas",
+      "tema": "Longitud de Arco Paramétrica",
+      "enunciado_latex": "¿Cuál es la longitud de arco de la hélice plana $x = 4\\cos t$, $y = 4\\sin t$ en $0 \\le t \\le \\frac{3\\pi}{2}$?",
+      "opciones": [
+        "$6\\pi$",
+        "$3\\pi$",
+        "$12\\pi$",
+        "$24\\pi$"
+      ],
+      "respuesta_correcta": "$6\\pi$",
+      "explicacion_breve": "$\\sqrt{(-4\\sin t)^2 + (4\\cos t)^2} = 4$, luego $L = \\int_0^{3\\pi/2} 4\\,dt = 6\\pi$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcs_16",
+      "skill_id": "calcs_calculo_parametrico",
+      "nivel_nodo": 11,
+      "area": "Curvas Paramétricas",
+      "tema": "Tangentes Horizontales en Curva Paramétrica",
+      "enunciado_latex": "¿En qué punto $(x, y)$ la curva $x = t^2 - 4t$, $y = t^2 - 2t$ tiene una **tangente horizontal**?",
+      "opciones": [
+        "$(-3, -1)$",
+        "$(-4, 0)$",
+        "$(0, 0)$",
+        "$(-3, 1)$"
+      ],
+      "respuesta_correcta": "$(-3, -1)$",
+      "explicacion_breve": "Tangente horizontal exige $y'(t) = 2t - 2 = 0 \\implies t = 1$ (donde $x'(1) = -2 \\neq 0$). En $t = 1$, $x = -3$ e $y = -1$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcs_17",
+      "skill_id": "calcs_coordenadas_polares",
+      "nivel_nodo": 13,
+      "area": "Coordenadas Polares",
+      "tema": "Conversión Cartesiana-Polar",
+      "enunciado_latex": "¿Qué ecuación polar equivale a la recta cartesiana $x = 5$?",
+      "opciones": [
+        "$r = 5\\sec\\theta$",
+        "$r = 5\\csc\\theta$",
+        "$r = 5\\cos\\theta$",
+        "$r = 5$"
+      ],
+      "respuesta_correcta": "$r = 5\\sec\\theta$",
+      "explicacion_breve": "Sustituyendo $x = r\\cos\\theta = 5$, se despeja $r = \\frac{5}{\\cos\\theta} = 5\\sec\\theta$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcs_18",
+      "skill_id": "calcs_tangentes_polares",
+      "nivel_nodo": 14,
+      "area": "Coordenadas Polares",
+      "tema": "Tangentes en el Polo",
+      "enunciado_latex": "¿Qué ángulos $\\theta \\in [0, \\pi)$ definen las rectas tangentes en el polo de la rosa $r = 3\\cos(2\\theta)$?",
+      "opciones": [
+        "$\\theta = \\frac{\\pi}{4}$ y $\\theta = \\frac{3\\pi}{4}$",
+        "$\\theta = 0$ y $\\theta = \\frac{\\pi}{2}$",
+        "$\\theta = \\frac{\\pi}{2}$ únicamente",
+        "$\\theta = \\frac{\\pi}{6}$ y $\\theta = \\frac{5\\pi}{6}$"
+      ],
+      "respuesta_correcta": "$\\theta = \\frac{\\pi}{4}$ y $\\theta = \\frac{3\\pi}{4}$",
+      "explicacion_breve": "Igualando $r = 0$: $\\cos(2\\theta) = 0 \\implies 2\\theta = \\frac{\\pi}{2}, \\frac{3\\pi}{2}$, con $r'(\\theta_0) \\neq 0$, dando $\\theta = \\frac{\\pi}{4}, \\frac{3\\pi}{4}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_calcs_19",
+      "skill_id": "calcs_area_longitud_polar",
+      "nivel_nodo": 15,
+      "area": "Coordenadas Polares",
+      "tema": "Área Total de Rosa Polar",
+      "enunciado_latex": "¿Cuál es el área total encerrada por los $4$ pétalos de la rosa $r = 2\\sin(2\\theta)$?",
+      "opciones": [
+        "$2\\pi$",
+        "$4\\pi$",
+        "$\\pi$",
+        "$8\\pi$"
+      ],
+      "respuesta_correcta": "$2\\pi$",
+      "explicacion_breve": "$A = \\frac{1}{2}\\int_0^{2\\pi} 4\\sin^2(2\\theta)\\,d\\theta = \\int_0^{2\\pi} (1 - \\cos(4\\theta))\\,d\\theta = 2\\pi$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcs_20",
+      "skill_id": "calcs_area_longitud_polar",
+      "nivel_nodo": 15,
+      "area": "Coordenadas Polares",
+      "tema": "Error en Área entre Curvas Polares",
+      "enunciado_latex": "Para hallar el área dentro de $r_1 = 3$ y fuera de $r_2 = 2\\cos\\theta$ ($0 \\le \\theta \\le 2\\pi$), un estudiante escribe:\nPaso 1: Identifica $r_{\\text{ext}} = 3$ y $r_{\\text{int}} = 2\\cos\\theta$.\nPaso 2: Plantea $A = \\frac{1}{2}\\int_0^{2\\pi} (3 - 2\\cos\\theta)^2\\,d\\theta$.\nPaso 3: Integra para obtener el área.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: la fórmula correcta resta los cuadrados por separado: $\\frac{1}{2}\\int_0^{2\\pi} (3^2 - (2\\cos\\theta)^2)\\,d\\theta$",
+        "En el Paso 1: $r_{\\text{ext}}$ debe ser $2\\cos\\theta$",
+        "En el Paso 2: sobra el factor $\\frac{1}{2}$ delante de la integral",
+        "No hay ningún error en el planteamiento"
+      ],
+      "respuesta_correcta": "En el Paso 2: la fórmula correcta resta los cuadrados por separado: $\\frac{1}{2}\\int_0^{2\\pi} (3^2 - (2\\cos\\theta)^2)\\,d\\theta$",
+      "explicacion_breve": "El área entre dos curvas polares es $\\frac{1}{2}\\int (r_{\\text{ext}}^2 - r_{\\text{int}}^2)\\,d\\theta$, nunca $\\frac{1}{2}\\int (r_{\\text{ext}} - r_{\\text{int}})^2\\,d\\theta$.",
+      "tiempo_segundos": 60
+    }
+  ]
+}
