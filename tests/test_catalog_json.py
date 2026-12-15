@@ -411,6 +411,7 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         "precalculo_funciones": ("calculo", 1),
         "calculo_1": ("calculo", 2),
         "calculo_integral": ("calculo", 3),
+        "calculo_series": ("calculo", 4),
         "fisica_1": ("fisica", 1),
         "fisica_dinamica": ("fisica", 2),
     }
