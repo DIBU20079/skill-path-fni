@@ -399,6 +399,7 @@ export function hydrateStateFromUser(userData) {
     Object.assign(state, hydrated);
     appContext.skillsSelectedMateriaId = state.materia_activa || null;
     inferInitiatedMateriasFromNodes();
+    ensureConsistentNodeStatesForStage(state.etapa, { persist: false });
     persistLocalOnly();
   } finally {
     appContext.suppressCloudSync = false;
@@ -1122,9 +1123,79 @@ export function findSkillGlobal(skillId) {
   return null;
 }
 
-export function ensureConsistentNodeStatesForStage(_stageKey = state.etapa) {
+export function ensureMateriaFirstNodeActive(
+  materiaOrId,
+  { markInitiated = false, persist = true } = {}
+) {
+  const materia =
+    typeof materiaOrId === "string"
+      ? findMateriaById(materiaOrId)?.materia || null
+      : materiaOrId && typeof materiaOrId === "object"
+        ? materiaOrId
+        : null;
+  if (!materia || !materia.id) return false;
+
+  const skills = getMateriaSkills(materia);
+  if (skills.length === 0) return false;
+
+  if (!state.nodos_estado || typeof state.nodos_estado !== "object") {
+    state.nodos_estado = {};
+  }
+  if (!state.nodos_pasos || typeof state.nodos_pasos !== "object") {
+    state.nodos_pasos = {};
+  }
+
+  let changed = false;
+  skills.forEach((s) => {
+    if (!state.nodos_estado[s.id]) {
+      state.nodos_estado[s.id] = "locked";
+      changed = true;
+    }
+  });
+
+  const hasProgressOrActive = skills.some((s) => {
+    const st = state.nodos_estado[s.id];
+    return st === "active" || st === "unlocked" || st === "blocker";
+  });
+
+  if (!hasProgressOrActive) {
+    const firstNodeId = skills[0].id;
+    state.nodos_estado[firstNodeId] = "active";
+    if (typeof state.nodos_pasos[firstNodeId] !== "number") {
+      state.nodos_pasos[firstNodeId] = 0;
+    }
+    changed = true;
+  }
+
+  if (markInitiated) {
+    if (!state.materias_iniciadas || typeof state.materias_iniciadas !== "object") {
+      state.materias_iniciadas = {};
+    }
+    if (!state.materias_iniciadas[materia.id]) {
+      state.materias_iniciadas[materia.id] = true;
+      changed = true;
+    }
+  }
+
+  if (changed && persist) {
+    saveState();
+  }
+  return changed;
+}
+
+export function ensureConsistentNodeStatesForStage(
+  _stageKey = state.etapa,
+  { persist = true } = {}
+) {
   const materias = getAllMaterias();
   if (materias.length === 0) return;
+
+  if (!state.nodos_estado || typeof state.nodos_estado !== "object") {
+    state.nodos_estado = {};
+  }
+  if (!state.nodos_pasos || typeof state.nodos_pasos !== "object") {
+    state.nodos_pasos = {};
+  }
 
   let changed = false;
   materias.forEach((mat) => {
@@ -1136,7 +1207,15 @@ export function ensureConsistentNodeStatesForStage(_stageKey = state.etapa) {
       }
     });
 
-    if (isMateriaIniciada(mat.id)) {
+    const shouldHaveActiveNode =
+      isMateriaIniciada(mat.id) ||
+      Boolean(state.is_tester) ||
+      mat.id === state.materia_activa;
+
+    if (shouldHaveActiveNode) {
+      if (ensureMateriaFirstNodeActive(mat, { markInitiated: false, persist: false })) {
+        changed = true;
+      }
       const hasActionable = skills.some((s) => {
         const st = state.nodos_estado[s.id];
         return st === "active" || st === "blocker";
@@ -1145,13 +1224,16 @@ export function ensureConsistentNodeStatesForStage(_stageKey = state.etapa) {
         const firstLocked = skills.find((s) => state.nodos_estado[s.id] === "locked");
         if (firstLocked) {
           state.nodos_estado[firstLocked.id] = "active";
+          if (typeof state.nodos_pasos[firstLocked.id] !== "number") {
+            state.nodos_pasos[firstLocked.id] = 0;
+          }
           changed = true;
         }
       }
     }
   });
 
-  if (changed) saveState();
+  if (changed && persist) saveState();
 }
 
 /* ========================================================================
