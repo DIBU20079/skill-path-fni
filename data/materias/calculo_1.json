@@ -38,7 +38,7 @@
           "nombre": "Radicales Algebraicos y Racionalización"
         },
         {
-          "id": "trig_03_identidades_pitagoricas",
+          "id": "trig_identidades_fundamentales",
           "nombre": "Identidades Fundamentales y Pitagóricas"
         },
         {
@@ -98,8 +98,8 @@
       "descripcion": "Antiderivadas inmediatas, cambio de variable u-du e integrales trigonométricas.",
       "bases_requeridas": [
         {
-          "id": "trig_04_angulo_doble_compuesto",
-          "nombre": "Ángulo Compuesto, Doble y Mitad"
+          "id": "trig_angulo_doble_mitad",
+          "nombre": "Ángulo Doble, Mitad y Reducción"
         },
         {
           "id": "alg1_factor_trinomios",

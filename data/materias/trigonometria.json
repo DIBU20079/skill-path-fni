@@ -1,578 +1,1646 @@
 {
   "id": "trigonometria",
-  "nombre": "Trigonometría Aplicada",
-  "codigo": "NIV-0 · TRIG",
-  "nivel": 0,
+  "nombre": "Trigonometría",
+  "codigo": "NIV-1 · TRIG",
+  "nivel": 1,
   "etapa": "pre_u",
   "area": "matematicas",
   "icono": "bi-triangle-half",
   "color": "teal",
-  "descripcion": "Círculo trigonométrico, vectores no ortogonales, identidades y ecuaciones indispensables para Cálculo I y Física I.",
+  "descripcion": "Domina radianes y grados, razones trigonométricas, círculo unitario, gráficas e inversas, ley de senos y cosenos, descomposición de componentes, identidades y ecuaciones trigonométricas.",
   "unidades": [
     {
       "id": "trig_u1",
-      "titulo": "Unidad 1: Razones, Círculo Trigonométrico y Ley de Senos/Cosenos",
-      "descripcion": "Círculo unitario, signos por cuadrante, descomposición de vectores y triángulos no rectángulos.",
-      "bases_requeridas": [],
+      "titulo": "Unidad 1: Razones Trigonométricas y Ángulos",
+      "descripcion": "Conversión entre grados y radianes, ángulos coterminales, las 6 razones en triángulos rectángulos y valores exactos de ángulos notables.",
+      "bases_requeridas": [
+        {
+          "id": "geop_pitagoras_aplicado",
+          "nombre": "Teorema de Pitágoras Aplicado"
+        },
+        {
+          "id": "geop_congruencia_semejanza",
+          "nombre": "Congruencia y Semejanza de Triángulos"
+        }
+      ],
       "nodos_ids": [
-        "trig_01_razones_circulo",
-        "trig_02_ley_senos_cosenos"
+        "trig_radianes_grados",
+        "trig_razones_rectangulo",
+        "trig_angulos_notables"
       ]
     },
     {
       "id": "trig_u2",
-      "titulo": "Unidad 2: Identidades Pitagóricas, Ángulo Doble y Ecuaciones Trigonométricas",
-      "descripcion": "Identidades pitagóricas, reducción de potencias con ángulo doble y ecuaciones periódicas.",
+      "titulo": "Unidad 2: Círculo Unitario, Gráficas e Inversas",
+      "descripcion": "Círculo unitario, signos por cuadrante, ángulos de referencia, gráficas de funciones periódicas y funciones trigonométricas inversas.",
       "bases_requeridas": [
         {
-          "id": "trig_01_razones_circulo",
-          "nombre": "Razones, Círculo Trigonométrico y Descomposición Vectorial"
+          "id": "trig_radianes_grados",
+          "nombre": "Radianes, Grados y Coterminales"
         },
         {
-          "id": "trig_02_ley_senos_cosenos",
-          "nombre": "Ley de Senos, Ley de Cosenos y Triángulos Aplicados"
-        },
-        {
-          "id": "alg1_productos_cuadraticos",
-          "nombre": "Productos Notables Cuadráticos"
+          "id": "trig_angulos_notables",
+          "nombre": "Valores Exactos de Ángulos Notables"
         }
       ],
       "nodos_ids": [
-        "trig_03_identidades_pitagoricas",
-        "trig_04_angulo_doble_compuesto",
-        "trig_05_ecuaciones_trig"
+        "trig_circulo_unitario",
+        "trig_graficas_sen_cos",
+        "trig_graficas_otras_inversas"
+      ]
+    },
+    {
+      "id": "trig_u3",
+      "titulo": "Unidad 3: Triángulos Oblicuángulos y Componentes",
+      "descripcion": "Ley de senos (incluyendo caso ambiguo), ley de cosenos, área trigonométrica y descomposición en componentes rectangulares.",
+      "bases_requeridas": [
+        {
+          "id": "trig_razones_rectangulo",
+          "nombre": "Razones en Triángulo Rectángulo"
+        },
+        {
+          "id": "trig_circulo_unitario",
+          "nombre": "Círculo Unitario y Ángulos de Referencia"
+        }
+      ],
+      "nodos_ids": [
+        "trig_ley_senos",
+        "trig_ley_cosenos",
+        "trig_descomposicion_vectorial"
+      ]
+    },
+    {
+      "id": "trig_u4",
+      "titulo": "Unidad 4: Identidades Trigonométricas",
+      "descripcion": "Identidades fundamentales y pitagóricas, suma y resta de ángulos, ángulo doble, ángulo mitad y reducción de potencias.",
+      "bases_requeridas": [
+        {
+          "id": "alg1_frac_suma_resta_complejas",
+          "nombre": "Suma, Resta y Fracciones Compuestas"
+        },
+        {
+          "id": "trig_circulo_unitario",
+          "nombre": "Círculo Unitario y Ángulos de Referencia"
+        }
+      ],
+      "nodos_ids": [
+        "trig_identidades_fundamentales",
+        "trig_suma_resta_angulos",
+        "trig_angulo_doble_mitad"
+      ]
+    },
+    {
+      "id": "trig_u5",
+      "titulo": "Unidad 5: Ecuaciones Trigonométricas",
+      "descripcion": "Resolución de ecuaciones trigonométricas lineales, cuadráticas por factorización, ángulos múltiples y sustitución con identidades.",
+      "bases_requeridas": [
+        {
+          "id": "trig_graficas_otras_inversas",
+          "nombre": "Tangente y Funciones Inversas Acotadas"
+        },
+        {
+          "id": "trig_identidades_fundamentales",
+          "nombre": "Identidades Fundamentales y Pitagóricas"
+        },
+        {
+          "id": "trig_angulo_doble_mitad",
+          "nombre": "Ángulo Doble, Mitad y Reducción"
+        }
+      ],
+      "nodos_ids": [
+        "trig_ecuaciones_lineales",
+        "trig_ecuaciones_factor_cuadraticas",
+        "trig_ecuaciones_con_identidades"
       ]
     }
   ],
   "skills": [
     {
-      "id": "trig_01_razones_circulo",
+      "id": "trig_radianes_grados",
       "ranking_criticidad": 1,
-      "frecuencia_examen": "96%",
+      "frecuencia_examen": "94%",
       "prioridad": "🔥 Tema Esencial",
-      "materia": "Trigonometría Aplicada",
-      "unidad": "Unidad 1: Razones, Círculo Trigonométrico y Ley de Senos/Cosenos",
-      "nombre": "Razones, Círculo Trigonométrico y Descomposición Vectorial",
-      "area": "Trigonometría Geométrica",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 1: Razones Trigonométricas y Ángulos",
+      "nombre": "Radianes, Grados y Coterminales",
+      "area": "Medición Angular",
       "prerrequisito_id": null,
-      "xp": 100,
-      "tip_auxiliar": "Si el ángulo está medido respecto al eje horizontal $x$, $V_x = V\\cos\\theta$ y $V_y = V\\sin\\theta$; si está medido respecto a la vertical, los roles se invierten.",
+      "xp": 85,
+      "tip_auxiliar": "Usa siempre la equivalencia base $180^\\circ = \\pi\\text{ rad}$. Dos ángulos son coterminales si su diferencia es un múltiplo entero de $360^\\circ$ (o $2\\pi\\text{ rad}$).",
       "guia_aprendizaje": {
-        "idea_clave": "El círculo unitario $(x, y) = (\\cos\\theta, \\sin\\theta)$ fija el signo exacto en cada cuadrante y permite descomponer fuerzas y vectores en Física I y evaluar límites en Cálculo I.",
+        "idea_clave": "Los ángulos pueden medirse en grados sexagesimales ($360^\\circ$ por vuelta) o en radianes ($2\\pi$ por vuelta, donde $1\\text{ rad}$ es el ángulo cuyo arco iguala al radio). Además, sumar o restar vueltas completas genera ángulos coterminales que comparten exactamente el mismo lado terminal.",
         "formulas": [
           {
-            "nombre": "Círculo unitario",
-            "latex": "$$x = r\\cos\\theta, \\quad y = r\\sin\\theta, \\quad \\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$$"
+            "nombre": "Conversión grados $\\leftrightarrow$ radianes",
+            "latex": "$$\\theta_{\\text{rad}} = \\theta^\\circ \\cdot \\frac{\\pi}{180^\\circ}, \\qquad \\theta^\\circ = \\theta_{\\text{rad}} \\cdot \\frac{180^\\circ}{\\pi}$$"
           },
           {
-            "nombre": "Conversión a radianes",
-            "latex": "$$\\theta_{\\text{rad}} = \\theta^\\circ \\cdot \\frac{\\pi}{180^\\circ}$$"
-          },
-          {
-            "nombre": "Valores clave",
-            "latex": "$$\\sin 30^\\circ = \\cos 60^\\circ = \\frac{1}{2}, \\quad \\sin 45^\\circ = \\cos 45^\\circ = \\frac{\\sqrt{2}}{2}$$"
+            "nombre": "Ángulos coterminales",
+            "latex": "$$\\theta_{\\text{cot}} = \\theta + 360^\\circ k \\quad \\text{o} \\quad \\theta + 2\\pi k \\;(k \\in \\mathbb{Z})$$"
           }
         ],
         "receta": [
-          "Ubica primero el ángulo en el cuadrante correcto (I: todas $+$, II: $\\sin +$, III: $\\tan +$, IV: $\\cos +$).",
-          "Determina el ángulo agudo de referencia respecto al eje $X$ horizontal.",
-          "En triángulos rectángulos físicos, verifica siempre qué cateto es adyacente al ángulo dado antes de asignar $\\cos$ o $\\sin$."
+          "Para convertir a radianes, multiplica por $\\frac{\\pi}{180^\\circ}$ y simplifica la fracción dejando $\\pi$ indicado.",
+          "Para convertir a grados, reemplaza directamente $\\pi$ por $180^\\circ$ (o multiplica por $\\frac{180^\\circ}{\\pi}$).",
+          "Para hallar el coterminal principal en $[0^\\circ, 360^\\circ)$ o $[0, 2\\pi)$, suma o resta múltiplos de $360^\\circ$ ($2\\pi$)."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Un vector fuerza $F = 20\\text{ N}$ apunta en dirección $\\theta = 150^\\circ$ respecto al semieje $+X$. Halla sus componentes $(F_x, F_y)$ exactas.",
+          "enunciado": "Convierte $135^\\circ$ a radianes y encuentra el ángulo coterminal en $[0, 2\\pi)$ de $-\\frac{\\pi}{4}$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Identificar el cuadrante y el ángulo de referencia",
-              "expresion": "$$150^\\circ \\in \\text{II Cuadrante} \\implies \\alpha = 180^\\circ - 150^\\circ = 30^\\circ$$",
-              "explicacion": "En el cuadrante II, el coseno es negativo y el seno es positivo."
+              "titulo": "Paso 1: Convertir $135^\\circ$ a radianes",
+              "expresion": "$$135^\\circ \\cdot \\frac{\\pi}{180^\\circ} = \\frac{135}{180}\\pi = \\frac{3\\pi}{4}\\text{ rad}$$",
+              "explicacion": "Dividimos numerador y denominador entre $45$."
             },
             {
-              "titulo": "Paso 2: Calcular $\\cos 150^\\circ$ y $\\sin 150^\\circ$",
-              "expresion": "$$\\cos 150^\\circ = -\\cos 30^\\circ = -\\frac{\\sqrt{3}}{2}, \\qquad \\sin 150^\\circ = +\\sin 30^\\circ = \\frac{1}{2}$$",
-              "explicacion": "Usamos el triángulo notable de $30^\\circ$-$60^\\circ$ ajustando los signos por cuadrante."
-            },
-            {
-              "titulo": "Paso 3: Multiplicar por la magnitud $F = 20\\text{ N}$",
-              "expresion": "$$F_x = 20\\left(-\\frac{\\sqrt{3}}{2}\\right) = -10\\sqrt{3}\\text{ N}, \\qquad F_y = 20\\left(\\frac{1}{2}\\right) = 10\\text{ N}$$",
-              "explicacion": "Las componentes mantienen signo negativo en $X$ y positivo en $Y$."
+              "titulo": "Paso 2: Sumar una vuelta ($2\\pi$) a $-\\frac{\\pi}{4}$",
+              "expresion": "$$-\\frac{\\pi}{4} + 2\\pi = -\\frac{\\pi}{4} + \\frac{8\\pi}{4} = \\frac{7\\pi}{4}$$",
+              "explicacion": "Como $\\frac{7\\pi}{4} \\in [0, 2\\pi)$, es su coterminal positivo principal."
             }
           ],
-          "resultado_final": "$$(F_x, F_y) = (-10\\sqrt{3},\\; 10)\\text{ N}$$"
+          "resultado_final": "$$\\frac{3\\pi}{4}\\text{ rad} \\;\\text{ y }\\; \\frac{7\\pi}{4}\\text{ rad}$$"
         },
         "trampas_examen": [
-          "Confundir radianes y grados en calculadora cuando se evalúan límites o derivadas trigonométricas (en Cálculo I siempre se usan radianes).",
-          "Suponer automáticamente que la componente vertical siempre usa $\\sin$ sin mirar contra qué eje está dibujado el ángulo en planos inclinados."
+          "Invertir el factor de conversión (multiplicar grados por $\\frac{180}{\\pi}$ en lugar de $\\frac{\\pi}{180}$).",
+          "Confundir $\\pi$ radianes ($180^\\circ$) con $360^\\circ$."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Signos en el círculo trigonométrico",
-        "enunciado_latex": "Si $\\sin\\theta < 0$ y $\\tan\\theta > 0$, ¿en qué cuadrante se encuentra el ángulo $\\theta$?",
+        "titulo": "Conversión de radianes a grados",
+        "enunciado_latex": "¿A cuántos grados sexagesimales equivale el ángulo $\\frac{5\\pi}{6}\\text{ rad}$?",
         "opciones": [
-          "Cuadrante I",
-          "Cuadrante II",
-          "Cuadrante III",
-          "Cuadrante IV"
+          "$150^\\circ$",
+          "$120^\\circ$",
+          "$210^\\circ$",
+          "$300^\\circ$"
         ],
-        "respuesta_correcta": "Cuadrante III",
-        "explicacion": "Como $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta} > 0$ y $\\sin\\theta < 0$, necesariamente $\\cos\\theta < 0$, lo cual ocurre en el Cuadrante III."
+        "respuesta_correcta": "$150^\\circ$",
+        "explicacion": "$\\frac{5\\pi}{6} \\cdot \\frac{180^\\circ}{\\pi} = 5 \\cdot 30^\\circ = 150^\\circ$."
       },
       "paso2_practica": {
-        "titulo": "Componente vertical exacta",
-        "enunciado_latex": "Un proyectil sale con rapidez $v_0 = 40\\text{ m/s}$ a $\\theta = 30^\\circ$ sobre la horizontal. ¿Cuánto vale su componente vertical inicial $v_{0y}$ en m/s?",
-        "respuesta_correcta": "20",
+        "titulo": "Ángulo coterminal positivo menor",
+        "enunciado_latex": "Encuentra el menor ángulo positivo (en grados, dentro de $[0^\\circ, 360^\\circ)$) que es coterminal con $780^\\circ$.",
+        "respuesta_correcta": "60",
         "respuestas_aceptadas": [
-          "20",
-          "20.0"
+          "60",
+          "60°"
         ],
-        "pista": "$v_{0y} = v_0 \\sin 30^\\circ = 40 \\cdot \\frac{1}{2}$."
+        "pista": "Resta dos vueltas completas: $780^\\circ - 2(360^\\circ) = 780^\\circ - 720^\\circ$."
       },
       "paso3_reto_foto": {
-        "titulo": "Razones desde un cuadrante dado",
-        "enunciado_latex": "Sabiendo que $\\cos\\theta = -\\frac{5}{13}$ y $\\theta \\in (\\pi, \\frac{3\\pi}{2})$ (Cuadrante III), calcula el valor exacto de $\\sin\\theta$ y $\\tan\\theta$.",
-        "prerrequisito_evaluado": "Relación pitagórica y signos del Cuadrante III.",
-        "instrucciones": "Construye el triángulo rectángulo de catetos $5$-$12$-$13$ y justifica el signo de cada razón."
+        "titulo": "Conversiones y coterminales en cuaderno",
+        "enunciado_latex": "1) Convierte $225^\\circ$ y $-60^\\circ$ a radianes en términos de $\\pi$.\n2) Halla el coterminal en $[0, 2\\pi)$ de $\\frac{17\\pi}{4}$.",
+        "prerrequisito_evaluado": "Factores de conversión exactos y resta de múltiplos de $2\\pi$.",
+        "instrucciones": "Simplifica las fracciones paso a paso y escribe el intervalo $[0, 2\\pi)$ como $\\left[0, \\frac{8\\pi}{4}\\right)$ para restar."
       }
     },
     {
-      "id": "trig_02_ley_senos_cosenos",
+      "id": "trig_razones_rectangulo",
       "ranking_criticidad": 2,
-      "frecuencia_examen": "91%",
-      "prioridad": "⭐ Muy frecuente",
-      "materia": "Trigonometría Aplicada",
-      "unidad": "Unidad 1: Razones, Círculo Trigonométrico y Ley de Senos/Cosenos",
-      "nombre": "Ley de Senos, Ley de Cosenos y Triángulos Aplicados",
-      "area": "Trigonometría Geométrica",
-      "prerrequisito_id": "trig_01_razones_circulo",
-      "xp": 110,
-      "tip_auxiliar": "Si conoces DOS lados y el ángulo ENTRE ellos (LAL), o los TRES lados (LLL), usa Ley de Cosenos. Si conoces un par lado-ángulo opuesto completo, usa Ley de Senos.",
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 1: Razones Trigonométricas y Ángulos",
+      "nombre": "Razones en Triángulo Rectángulo",
+      "area": "Razones Trigonométricas",
+      "prerrequisito_id": "trig_radianes_grados",
+      "xp": 90,
+      "tip_auxiliar": "El cateto **opuesto** y el **adyacente** dependen del ángulo agudo elegido; la única que nunca cambia es la **hipotenusa** (frente a $90^\\circ$). Recuerda SOH-CAH-TOA.",
       "guia_aprendizaje": {
-        "idea_clave": "Cuando dos fuerzas o trayectorias NO son perpendiculares ($90^\\circ$), la suma vectorial analítica usa directamente la Ley de Cosenos (con $+2AB\\cos\\theta$ en paralelogramo o $-2ab\\cos C$ en triángulo).",
+        "idea_clave": "En todo triángulo rectángulo, los cocientes entre pares de lados dependen únicamente del ángulo agudo $\\theta$. Esto define las $6$ razones trigonométricas (seno, coseno, tangente y sus recíprocas cosecante, secante y cotangente), permitiendo calcular distancias inaccesibles mediante ángulos de elevación o depresión.",
+        "formulas": [
+          {
+            "nombre": "Razones principales (SOH-CAH-TOA)",
+            "latex": "$$\\sin\\theta = \\frac{\\text{CO}}{H}, \\quad \\cos\\theta = \\frac{\\text{CA}}{H}, \\quad \\tan\\theta = \\frac{\\text{CO}}{\\text{CA}}$$"
+          },
+          {
+            "nombre": "Razones recíprocas",
+            "latex": "$$\\csc\\theta = \\frac{H}{\\text{CO}}, \\quad \\sec\\theta = \\frac{H}{\\text{CA}}, \\quad \\cot\\theta = \\frac{\\text{CA}}{\\text{CO}}$$"
+          }
+        ],
+        "receta": [
+          "Ubica el ángulo agudo de referencia y etiqueta Hipotenusa ($H$), Cateto Opuesto ($\\text{CO}$) y Cateto Adyacente ($\\text{CA}$).",
+          "Si solo conoces dos lados y te piden una razón del tercer lado, aplica primero Pitágoras.",
+          "Para problemas de elevación o depresión, traza primero la línea **horizontal** desde el observador (el ángulo siempre se mide respecto a la horizontal)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un triángulo rectángulo, $\\cos\\theta = \\frac{5}{13}$ para un ángulo agudo $\\theta$. Halla $\\sin\\theta$ y $\\tan\\theta$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el cateto opuesto por Pitágoras",
+              "expresion": "$$\\text{CA} = 5, \\; H = 13 \\implies \\text{CO} = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$$",
+              "explicacion": "Identificamos $\\text{CA}=5$ y $H=13$ desde $\\cos\\theta = \\text{CA}/H$."
+            },
+            {
+              "titulo": "Paso 2: Escribir las razones pedidas",
+              "expresion": "$$\\sin\\theta = \\frac{12}{13}, \\qquad \\tan\\theta = \\frac{12}{5}$$",
+              "explicacion": "Sustituimos directamente en $\\text{CO}/H$ y $\\text{CO}/\\text{CA}$."
+            }
+          ],
+          "resultado_final": "$$\\sin\\theta = \\frac{12}{13}, \\quad \\tan\\theta = \\frac{12}{5}$$"
+        },
+        "trampas_examen": [
+          "Medir el ángulo de depresión respecto a la pared vertical en vez de respecto a la línea horizontal superior.",
+          "Confundir la recíproca de $\\sin\\theta$ con $\\sec\\theta$: la recíproca de $\\sin$ es $\\csc$, y la de $\\cos$ es $\\sec$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de razones recíprocas",
+        "enunciado_latex": "Si en un triángulo rectángulo se cumple que $\\tan\\theta = \\frac{3}{4}$ ($\\theta$ agudo), ¿cuánto vale $\\sec\\theta$?",
+        "opciones": [
+          "$\\frac{5}{4}$",
+          "$\\frac{5}{3}$",
+          "$\\frac{4}{3}$",
+          "$\\frac{4}{5}$"
+        ],
+        "respuesta_correcta": "$\\frac{5}{4}$",
+        "explicacion": "Con $\\text{CO}=3$ y $\\text{CA}=4$, la hipotenusa es $H = \\sqrt{3^2+4^2}=5$; luego $\\sec\\theta = \\frac{H}{\\text{CA}} = \\frac{5}{4}$."
+      },
+      "paso2_practica": {
+        "titulo": "Aplicación con ángulo de elevación",
+        "enunciado_latex": "Desde un punto en el suelo a $20\\text{ m}$ de la base de un árbol, el ángulo de elevación a su copa cumple $\\tan\\theta = 0.75$. ¿Cuál es la altura del árbol en metros?",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15",
+          "15 m"
+        ],
+        "pista": "$\\tan\\theta = \\frac{h}{20} = 0.75 \\implies h = 20 \\cdot 0.75$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Las 6 razones desde un dato trigonométrico",
+        "enunciado_latex": "Si $\\sin\\theta = \\frac{8}{17}$ para un ángulo agudo $\\theta$, dibuja el triángulo rectángulo en tu cuaderno, calcula el cateto faltante y escribe las $6$ razones trigonométricas de $\\theta$.",
+        "prerrequisito_evaluado": "Pitágoras para cateto y definición completa de las 6 razones.",
+        "instrucciones": "Etiqueta claramente $H$, $\\text{CO}$ y $\\text{CA}$ en el dibujo antes de listar las $6$ fracciones."
+      }
+    },
+    {
+      "id": "trig_angulos_notables",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 1: Razones Trigonométricas y Ángulos",
+      "nombre": "Valores Exactos de Ángulos Notables",
+      "area": "Razones Trigonométricas",
+      "prerrequisito_id": "trig_razones_rectangulo",
+      "xp": 95,
+      "tip_auxiliar": "Memoriza la regla de la raíz creciente para el seno de $0^\\circ, 30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$: $\\frac{\\sqrt{0}}{2}, \\frac{\\sqrt{1}}{2}, \\frac{\\sqrt{2}}{2}, \\frac{\\sqrt{3}}{2}, \\frac{\\sqrt{4}}{2}$. ¡El coseno va exactamente al revés!",
+      "guia_aprendizaje": {
+        "idea_clave": "Los ángulos de $30^\\circ$ ($\\pi/6$), $45^\\circ$ ($\\pi/4$) y $60^\\circ$ ($\\pi/3$), junto con los cuadrantales ($0^\\circ, 90^\\circ, 180^\\circ, 270^\\circ$), poseen valores exactos en radicales que provienen de dividir un triángulo equilátero y un cuadrado. Saber calcularlos sin calculadora es esencial para todo el álgebra trigonométrica.",
+        "formulas": [
+          {
+            "nombre": "Tabla de notables",
+            "latex": "$$\\sin 30^\\circ = \\frac{1}{2}, \\quad \\sin 45^\\circ = \\frac{\\sqrt{2}}{2}, \\quad \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$$"
+          },
+          {
+            "nombre": "Tangentes notables",
+            "latex": "$$\\tan 30^\\circ = \\frac{\\sqrt{3}}{3}, \\quad \\tan 45^\\circ = 1, \\quad \\tan 60^\\circ = \\sqrt{3}$$"
+          }
+        ],
+        "receta": [
+          "Si el ángulo viene en radianes ($\\pi/6, \\pi/4, \\pi/3$), recuerda: $\\pi/6 = 30^\\circ$, $\\pi/4 = 45^\\circ$, $\\pi/3 = 60^\\circ$.",
+          "Sustituye cada razón por su valor exacto en fracción o radical (sin decimales aproximados).",
+          "Recuerda que $\\tan 90^\\circ$ y $\\sec 90^\\circ$ son indefinidas porque dividen entre $\\cos 90^\\circ = 0$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el valor exacto de: $$E = \\sin^2(60^\\circ) + \\cos(60^\\circ) \\cdot \\tan(45^\\circ)$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Sustituir los valores notables exactos",
+              "expresion": "$$\\sin(60^\\circ) = \\frac{\\sqrt{3}}{2}, \\quad \\cos(60^\\circ) = \\frac{1}{2}, \\quad \\tan(45^\\circ) = 1$$",
+              "explicacion": "Reemplazamos sin usar aproximaciones decimales."
+            },
+            {
+              "titulo": "Paso 2: Elevar al cuadrado y sumar",
+              "expresion": "$$E = \\left(\\frac{\\sqrt{3}}{2}\\right)^2 + \\left(\\frac{1}{2}\\right)(1) = \\frac{3}{4} + \\frac{1}{2} = \\frac{5}{4}$$",
+              "explicacion": "Cuidamos que $\\sin^2(60^\\circ) = (\\sin 60^\\circ)^2 = 3/4$."
+            }
+          ],
+          "resultado_final": "$$E = \\frac{5}{4}$$"
+        },
+        "trampas_examen": [
+          "Intercambiar $\\sin 30^\\circ$ ($1/2$) con $\\cos 30^\\circ$ ($\\sqrt{3}/2$).",
+          "Escribir $\\sin^2(30^\\circ) = \\sin(900^\\circ)$: la notación $\\sin^2\\theta$ significa $(\\sin\\theta)^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Valores exactos de notables",
+        "enunciado_latex": "¿Cuál es el valor exacto de $\\cos\\left(\\frac{\\pi}{6}\\right) \\cdot \\tan\\left(\\frac{\\pi}{3}\\right)$?",
+        "opciones": [
+          "$\\frac{3}{2}$",
+          "$\\frac{\\sqrt{3}}{2}$",
+          "$\\frac{1}{2}$",
+          "$1$"
+        ],
+        "respuesta_correcta": "$\\frac{3}{2}$",
+        "explicacion": "$\\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}$ y $\\tan(60^\\circ) = \\sqrt{3}$; su producto es $\\frac{\\sqrt{3}\\cdot\\sqrt{3}}{2} = \\frac{3}{2}$."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación numérica exacta",
+        "enunciado_latex": "Calcula el valor exacto de $M = 4\\sin(30^\\circ) + \\sec^2(45^\\circ) - \\cos(0^\\circ)$.",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "+3"
+        ],
+        "pista": "$\\sin 30^\\circ = \\frac{1}{2}$, $\\sec 45^\\circ = \\sqrt{2}$ (así que $\\sec^2 45^\\circ = 2$) y $\\cos 0^\\circ = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Expresión con ángulos notables en papel",
+        "enunciado_latex": "Calcula el valor exacto sin calculadora simplificando radicales y fracciones:\n$$K = \\frac{2\\tan^2(30^\\circ) + \\sin(90^\\circ)}{\\cos^2(45^\\circ) + \\sin(30^\\circ)}$$",
+        "prerrequisito_evaluado": "Sustitución exacta de $30^\\circ, 45^\\circ, 90^\\circ$ y fracciones compuestas.",
+        "instrucciones": "Escribe el valor de cada razón por separado antes de sustituir en la fracción principal."
+      }
+    },
+    {
+      "id": "trig_circulo_unitario",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 2: Círculo Unitario, Gráficas e Inversas",
+      "nombre": "Círculo Unitario y Ángulos de Referencia",
+      "area": "Círculo Unitario",
+      "prerrequisito_id": "trig_angulos_notables",
+      "xp": 100,
+      "tip_auxiliar": "En el círculo unitario ($r = 1$), cualquier punto $(x, y)$ cumple **$x = \\cos\\theta$** y **$y = \\sin\\theta$**. El ángulo de referencia siempre se mide hacia el **eje horizontal $x$** más cercano.",
+      "guia_aprendizaje": {
+        "idea_clave": "El círculo unitario extiende las razones trigonométricas a cualquier ángulo real. Las coordenadas del punto terminal son $(\\cos\\theta, \\sin\\theta)$, lo que determina automáticamente el signo de cada función en los cuatro cuadrantes. Usando el ángulo agudo de referencia $\\theta_{\\text{ref}}$ respecto al eje $x$, cualquier ángulo se reduce al primer cuadrante.",
+        "formulas": [
+          {
+            "nombre": "Signos por cuadrante (Todas Sin Tacos)",
+            "latex": "$$\\text{I: todas } (+); \\quad \\text{II: } \\sin, \\csc (+); \\quad \\text{III: } \\tan, \\cot (+); \\quad \\text{IV: } \\cos, \\sec (+)$$"
+          },
+          {
+            "nombre": "Ángulo de referencia",
+            "latex": "$$\\text{II: } \\pi - \\theta; \\qquad \\text{III: } \\theta - \\pi; \\qquad \\text{IV: } 2\\pi - \\theta$$"
+          }
+        ],
+        "receta": [
+          "Ubica el cuadrante donde cae el ángulo $\\theta$ (si es mayor a $360^\\circ$ o negativo, pásalo primero a $[0, 360^\\circ)$).",
+          "Determina el signo ($+$ o $-$) de la función en ese cuadrante.",
+          "Calcula el ángulo de referencia agudo hacia el eje $x$ ($180^\\circ$ o $360^\\circ$) y evalúa la función en ese ángulo notable."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla el valor exacto de $\\cos(240^\\circ)$ y $\\sin\\left(\\frac{5\\pi}{4}\\right)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $\\cos(240^\\circ)$ en el Cuadrante III",
+              "expresion": "$$240^\\circ \\in \\text{III } (\\cos < 0), \\quad \\theta_{\\text{ref}} = 240^\\circ - 180^\\circ = 60^\\circ \\implies \\cos(240^\\circ) = -\\cos(60^\\circ) = -\\frac{1}{2}$$",
+              "explicacion": "En el tercer cuadrante $x < 0$, por eso el coseno es negativo."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $\\sin\\left(\\frac{5\\pi}{4}\\right)$ en el Cuadrante III",
+              "expresion": "$$\\frac{5\\pi}{4} = 225^\\circ \\in \\text{III } (\\sin < 0), \\quad \\theta_{\\text{ref}} = \\frac{5\\pi}{4} - \\pi = \\frac{\\pi}{4} \\implies \\sin\\left(\\frac{5\\pi}{4}\\right) = -\\frac{\\sqrt{2}}{2}$$",
+              "explicacion": "En el tercer cuadrante el seno también es negativo."
+            }
+          ],
+          "resultado_final": "$$-\\frac{1}{2} \\;\\text{ y }\\; -\\frac{\\sqrt{2}}{2}$$"
+        },
+        "trampas_examen": [
+          "Calcular el ángulo de referencia respecto al eje $y$ ($90^\\circ$ o $270^\\circ$) en lugar del eje $x$ ($180^\\circ$ o $360^\\circ$).",
+          "Olvidar el signo negativo en los cuadrantes II, III o IV."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Signos por cuadrante",
+        "enunciado_latex": "Si $\\sin\\theta < 0$ y $\\tan\\theta > 0$, ¿en qué cuadrante se encuentra el ángulo $\\theta$?",
+        "opciones": [
+          "Cuadrante III",
+          "Cuadrante II",
+          "Cuadrante IV",
+          "Cuadrante I"
+        ],
+        "respuesta_correcta": "Cuadrante III",
+        "explicacion": "La tangente es positiva en I y III, pero el seno es negativo solo en III y IV; la intersección es el Cuadrante III."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación exacta en cuadrante II",
+        "enunciado_latex": "Si $\\cos\\theta = -\\frac{3}{5}$ y $\\theta$ está en el **Cuadrante II**, ¿cuál es el valor exacto de $\\sin\\theta$ (en decimal o fracción)?",
+        "respuesta_correcta": "0.8",
+        "respuestas_aceptadas": [
+          "4/5",
+          "0.8",
+          "0,8"
+        ],
+        "pista": "Por Pitágoras el cateto opuesto es $4$, y en el Cuadrante II el seno es positivo ($+4/5$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reducción al primer cuadrante en cuaderno",
+        "enunciado_latex": "Calcula el valor exacto mostrando cuadrante, signo y ángulo de referencia:\n$$R = \\sin\\left(\\frac{2\\pi}{3}\\right) \\cdot \\cos(300^\\circ) - \\tan(135^\\circ)$$",
+        "prerrequisito_evaluado": "Ubicación por cuadrantes, ángulos de referencia respecto al eje $x$ y valores notables.",
+        "instrucciones": "Anota debajo de cada término su cuadrante y su ángulo de referencia antes de operar."
+      }
+    },
+    {
+      "id": "trig_graficas_sen_cos",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "89%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 2: Círculo Unitario, Gráficas e Inversas",
+      "nombre": "Gráficas de Seno y Coseno",
+      "area": "Funciones Trigonométricas",
+      "prerrequisito_id": "trig_circulo_unitario",
+      "xp": 105,
+      "tip_auxiliar": "En $y = A\\sin(B(x - C)) + D$, la **amplitud** es $|A|$, el **periodo** es $T = \\frac{2\\pi}{|B|}$ y, si el coeficiente $B$ está multiplicando dentro, factorízalo para leer el **desfase** $C$ correcto.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las gráficas de $\\sin x$ y $\\cos x$ son ondas periódicas suaves que oscilan entre $-1$ y $1$ cada $2\\pi$ unidades. Modificar sus parámetros $A, B, C, D$ estira la altura (amplitud), comprime o alarga el ciclo (periodo), traslada horizontalmente (desfase) y sube o baja la línea media (desplazamiento vertical).",
+        "formulas": [
+          {
+            "nombre": "Parámetros de onda",
+            "latex": "$$y = A\\sin(Bx - \\phi) + D \\implies \\text{Amplitud} = |A|, \\quad T = \\frac{2\\pi}{|B|}, \\quad \\text{Desfase} = \\frac{\\phi}{B}$$"
+          },
+          {
+            "nombre": "Rango de la función",
+            "latex": "$$y \\in [D - |A|, \\; D + |A|]$$"
+          }
+        ],
+        "receta": [
+          "Lee $|A|$ para conocer la amplitud (si $A < 0$, la onda se refleja verticalmente).",
+          "Calcula el periodo $T = \\frac{2\\pi}{|B|}$.",
+          "Iguala el argumento interior a cero ($Bx - \\phi = 0$) para encontrar el desfase exacto.",
+          "Suma y resta $|A|$ a $D$ para obtener los valores máximo y mínimo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina amplitud, periodo, desfase y rango de $f(x) = -3\\cos(2x - \\pi) + 1$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Amplitud y periodo",
+              "expresion": "$$\\text{Amplitud} = |-3| = 3, \\qquad T = \\frac{2\\pi}{2} = \\pi$$",
+              "explicacion": "La amplitud siempre es positiva ($3$) y $B=2$ reduce el periodo a la mitad."
+            },
+            {
+              "titulo": "Paso 2: Desfase y rango",
+              "expresion": "$$2x - \\pi = 0 \\implies x = \\frac{\\pi}{2}\\;(\\text{hacia la derecha}), \\qquad \\text{Rango} = [1 - 3, \\; 1 + 3] = [-2, 4]$$",
+              "explicacion": "La línea media sube a $D = 1$, oscilando $3$ unidades arriba y abajo."
+            }
+          ],
+          "resultado_final": "$$A = 3, \\; T = \\pi, \\; \\text{desfase } \\frac{\\pi}{2}, \\; \\text{rango } [-2, 4]$$"
+        },
+        "trampas_examen": [
+          "Reportar una amplitud negativa (ej. $-3$) cuando la amplitud es siempre $|A| \\ge 0$.",
+          "Leer el desfase de $\\sin(2x - \\pi)$ como $\\pi$ en lugar de $\\pi / 2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Periodo y amplitud",
+        "enunciado_latex": "¿Cuál es el periodo de la función $y = 4\\sin(3x) - 2$?",
+        "opciones": [
+          "$\\frac{2\\pi}{3}$",
+          "$3\\pi$",
+          "$4\\pi$",
+          "$\\frac{\\pi}{3}$"
+        ],
+        "respuesta_correcta": "$\\frac{2\\pi}{3}$",
+        "explicacion": "Con $B = 3$, el periodo es $T = \\frac{2\\pi}{3}$."
+      },
+      "paso2_practica": {
+        "titulo": "Valor máximo de una onda",
+        "enunciado_latex": "¿Cuál es el valor **máximo** que alcanza la función $f(x) = -5\\cos(4x) + 2$?",
+        "respuesta_correcta": "7",
+        "respuestas_aceptadas": [
+          "7",
+          "+7"
+        ],
+        "pista": "El máximo es $D + |A| = 2 + |-5| = 2 + 5$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Bosquejo de onda trigonométrica",
+        "enunciado_latex": "Para $g(x) = 2\\sin\\left(x - \\frac{\\pi}{4}\\right) + 1$, determina amplitud, periodo, desfase, rango y bosqueja un ciclo completo marcando los $5$ puntos clave (inicio, máximo, centro, mínimo, fin).",
+        "prerrequisito_evaluado": "Cálculo de parámetros y división del periodo en $4$ cuartos.",
+        "instrucciones": "Calcula el intervalo del ciclo desde $x = \\frac{\\pi}{4}$ hasta $\\frac{9\\pi}{4}$ y marca las coordenadas de los $5$ puntos clave."
+      }
+    },
+    {
+      "id": "trig_graficas_otras_inversas",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 2: Círculo Unitario, Gráficas e Inversas",
+      "nombre": "Tangente y Funciones Inversas Acotadas",
+      "area": "Funciones Trigonométricas",
+      "prerrequisito_id": "trig_graficas_sen_cos",
+      "xp": 110,
+      "tip_auxiliar": "El periodo de $\\tan(Bx)$ es **$\\frac{\\pi}{|B|}$** (no $2\\pi$). Y recuerda los rangos de las inversas: $\\arcsin$ y $\\arctan$ devuelven ángulos en $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$, mientras $\\arccos$ devuelve en **$[0, \\pi]$**.",
+      "guia_aprendizaje": {
+        "idea_clave": "La función $\\tan x = \\frac{\\sin x}{\\cos x}$ tiene periodo $\\pi$ y asíntotas verticales donde $\\cos x = 0$ ($\\pm\\frac{\\pi}{2}, \\pm\\frac{3\\pi}{2}, \\dots$). Para definir las funciones inversas ($\\arcsin, \\arccos, \\arctan$) se restringe el dominio de cada función original a un intervalo donde sea biyectiva.",
+        "formulas": [
+          {
+            "nombre": "Tangente",
+            "latex": "$$y = \\tan(Bx) \\implies T = \\frac{\\pi}{|B|}, \\quad \\text{Asíntotas: } Bx = \\frac{\\pi}{2} + k\\pi$$"
+          },
+          {
+            "nombre": "Rangos de funciones inversas",
+            "latex": "$$\\arcsin x \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right], \\quad \\arccos x \\in [0, \\pi], \\quad \\arctan x \\in \\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)$$"
+          }
+        ],
+        "receta": [
+          "Al evaluar $\\arcsin(-a)$ o $\\arctan(-a)$, devuelve el ángulo negativo en $(-\\frac{\\pi}{2}, 0)$ (Cuadrante IV negativo).",
+          "Al evaluar $\\arccos(-a)$, devuelve un ángulo obtuso en $(\\frac{\\pi}{2}, \\pi]$ (Cuadrante II).",
+          "Para composiciones como $\\sin(\\arccos(u))$, dibuja un triángulo rectángulo auxiliar con $\\cos\\theta = u$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Evalúa $\\arccos\\left(-\\frac{1}{2}\\right)$ y $\\arcsin\\left(-\\frac{\\sqrt{2}}{2}\\right)$ en radianes.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $\\arccos(-1/2)$ en $[0, \\pi]$",
+              "expresion": "$$\\cos\\theta = -\\frac{1}{2} \\;\\text{ con }\\; \\theta \\in [0, \\pi] \\implies \\theta = \\pi - \\frac{\\pi}{3} = \\frac{2\\pi}{3}$$",
+              "explicacion": "El coseno es negativo en el Cuadrante II, dentro de $[0, \\pi]$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $\\arcsin(-\\sqrt{2}/2)$ en $[-\\pi/2, \\pi/2]$",
+              "expresion": "$$\\sin\\theta = -\\frac{\\sqrt{2}}{2} \\;\\text{ con }\\; \\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] \\implies \\theta = -\\frac{\\pi}{4}$$",
+              "explicacion": "No se responde $\\frac{7\\pi}{4}$ porque queda fuera del rango principal $[-\\pi/2, \\pi/2]$."
+            }
+          ],
+          "resultado_final": "$$\\frac{2\\pi}{3} \\;\\text{ y }\\; -\\frac{\\pi}{4}$$"
+        },
+        "trampas_examen": [
+          "Responder $\\arccos(-1/2) = -\\frac{\\pi}{3}$ (falso: $\\cos(-\\pi/3) = +1/2$, y además no pertenece a $[0, \\pi]$).",
+          "Cancelar $\\arcsin(\\sin(5\\pi/6)) = 5\\pi/6$ sin revisar que $5\\pi/6 > \\pi/2$; la respuesta correcta es $\\pi/6$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Rango de las funciones inversas",
+        "enunciado_latex": "¿Cuál es el valor exacto de $\\arccos\\left(-\\frac{\\sqrt{3}}{2}\\right)$ en radianes?",
+        "opciones": [
+          "$\\frac{5\\pi}{6}$",
+          "$-\\frac{\\pi}{6}$",
+          "$\\frac{7\\pi}{6}$",
+          "$\\frac{\\pi}{6}$"
+        ],
+        "respuesta_correcta": "$\\frac{5\\pi}{6}$",
+        "explicacion": "$\\arccos$ devuelve ángulos en $[0, \\pi]$; en ese intervalo, $\\cos\\left(\\frac{5\\pi}{6}\\right) = -\\frac{\\sqrt{3}}{2}$."
+      },
+      "paso2_practica": {
+        "titulo": "Composición trigonométrica-inversa",
+        "enunciado_latex": "Calcula el valor exacto de $\\tan\\left(\\arcsin\\left(\\frac{3}{5}\\right)\\right)$ en decimal o fracción.",
+        "respuesta_correcta": "0.75",
+        "respuestas_aceptadas": [
+          "3/4",
+          "0.75",
+          "0,75"
+        ],
+        "pista": "Dibuja un triángulo rectángulo con $\\text{CO}=3$ y $H=5$; el cateto adyacente es $4$, así que $\\tan\\theta = 3/4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Asíntotas de tangente e inversas en cuaderno",
+        "enunciado_latex": "1) Indica el periodo y las dos primeras asíntotas positivas de $y = \\tan(2x)$.\n2) Calcula el valor exacto de $\\cos\\left(\\arctan\\left(\\frac{5}{12}\\right)\\right)$ usando un triángulo rectángulo auxiliar.",
+        "prerrequisito_evaluado": "Periodo $\\pi/|B|$ de la tangente y lectura geométrica de $\\arctan$.",
+        "instrucciones": "Resuelve $2x = \\frac{\\pi}{2}, \\frac{3\\pi}{2}$ para las asíntotas y dibuja el triángulo $(5, 12, 13)$ para el segundo punto."
+      }
+    },
+    {
+      "id": "trig_ley_senos",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 3: Triángulos Oblicuángulos y Componentes",
+      "nombre": "Ley de Senos y Caso Ambiguo",
+      "area": "Triángulos Oblicuángulos",
+      "prerrequisito_id": "trig_graficas_otras_inversas",
+      "xp": 110,
+      "tip_auxiliar": "La Ley de Senos funciona cuando conoces una **pareja completa** (un lado y su ángulo opuesto). En el caso LLA con ángulo agudo $A$, si $\\sin B < 1$, comprueba si el suplemento $180^\\circ - B$ también cabe sumando con $A < 180^\\circ$.",
+      "guia_aprendizaje": {
+        "idea_clave": "En cualquier triángulo (no necesariamente rectángulo), la razón entre cada lado y el seno de su ángulo opuesto es constante. Cuando se conocen dos lados y el ángulo opuesto a uno de ellos (caso LLA), puede haber $0$, $1$ o $2$ triángulos posibles (caso ambiguo), porque $\\sin B = \\sin(180^\\circ - B)$.",
         "formulas": [
           {
             "nombre": "Ley de Senos",
             "latex": "$$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$$"
           },
           {
-            "nombre": "Ley de Cosenos",
-            "latex": "$$c^2 = a^2 + b^2 - 2ab\\cos C$$"
-          },
-          {
-            "nombre": "Resultante de 2 vectores",
-            "latex": "$$R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}$$"
+            "nombre": "Verificación del segundo triángulo ($B_2$)",
+            "latex": "$$B_2 = 180^\\circ - B_1 \\quad (\\text{válido si } A + B_2 < 180^\\circ)$$"
           }
         ],
         "receta": [
-          "Dibuja el triángulo ubicando cada vértice opuesto al lado de la misma letra ($a$ frente a $A$).",
-          "Para suma de dos vectores que forman $\\theta$ entre sus colas, nota que el ángulo interno en el triángulo cabeza-cola es $180^\\circ - \\theta$ ($\\cos(180^\\circ - \\theta) = -\\cos\\theta$).",
-          "Aplica Ley de Cosenos para el lado desconocido o el coseno del ángulo buscado."
+          "Dibuja el triángulo etiquetando vértices $A, B, C$ opuestos a los lados $a, b, c$.",
+          "Arma una proporción usando la pareja conocida $(a, A)$ y la pareja donde falta un dato.",
+          "Si calculas un ángulo $B_1$ con $\\arcsin$, verifica si $\\sin B > 1$ (no existe triángulo) o si $A + (180^\\circ - B_1) < 180^\\circ$ (existen $2$ triángulos)."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Dos fuerzas $F_1 = 5\\text{ N}$ y $F_2 = 8\\text{ N}$ actúan sobre un punto formando un ángulo de $60^\\circ$ entre sí. Halla la magnitud exacta de la fuerza resultante $R$.",
+          "enunciado": "En $\\triangle ABC$, $A = 30^\\circ$, $B = 45^\\circ$ y $a = 6\\text{ cm}$. Halla el valor exacto de $b$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Identificar la fórmula de resultante entre dos vectores",
-              "expresion": "$$R^2 = F_1^2 + F_2^2 + 2F_1F_2\\cos\\theta$$",
-              "explicacion": "En el método del paralelogramo con $\\theta = 60^\\circ$ entre vectores concurrentes, el término mixto lleva signo $+$."
+              "titulo": "Paso 1: Plantear la Ley de Senos",
+              "expresion": "$$\\frac{b}{\\sin 45^\\circ} = \\frac{6}{\\sin 30^\\circ}$$",
+              "explicacion": "Usamos la pareja conocida $(a, A)$ para despejar $b$."
             },
             {
-              "titulo": "Paso 2: Sustituir valores exactos",
-              "expresion": "$$R^2 = 5^2 + 8^2 + 2(5)(8)\\cos 60^\\circ = 25 + 64 + 80\\left(\\frac{1}{2}\\right)$$",
-              "explicacion": "Sustituimos $\\cos 60^\\circ = 1/2$."
-            },
-            {
-              "titulo": "Paso 3: Calcular la raíz cuadrada",
-              "expresion": "$$R^2 = 25 + 64 + 40 = 129 \\implies R = \\sqrt{129}\\text{ N}$$",
-              "explicacion": "$129 = 3 \\times 43$, por lo que queda exacto como $\\sqrt{129}$."
+              "titulo": "Paso 2: Sustituir valores notables y despejar",
+              "expresion": "$$b = \\frac{6 \\cdot \\frac{\\sqrt{2}}{2}}{\\frac{1}{2}} = 6\\sqrt{2}\\text{ cm}$$",
+              "explicacion": "Los denominadores $2$ se cancelan directamente."
             }
           ],
-          "resultado_final": "$$R = \\sqrt{129}\\text{ N}$$"
+          "resultado_final": "$$b = 6\\sqrt{2}\\text{ cm}$$"
         },
         "trampas_examen": [
-          "Confundir el signo $+2AB\\cos\\theta$ (ángulo entre vectores cola-con-cola) con $-2ab\\cos C$ (ángulo interno de triángulo opuesto al lado $c$).",
-          "Olvidar sumar $F_1^2 + F_2^2$ como cuadrado antes de sumar el término del coseno."
+          "Aplicar Ley de Senos sin tener ninguna pareja lado-ángulo opuesto completa.",
+          "Descartar automáticamente la segunda solución obtusa $B_2 = 180^\\circ - B_1$ en un problema LLA."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Criterio de elección entre leyes",
-        "enunciado_latex": "En un triángulo cualquiera conoces exactamente $a = 7$, $b = 10$ y el ángulo comprendido $C = 60^\\circ$. ¿Qué ley te permite hallar el lado $c$ directamente?",
+        "titulo": "Detección de triángulo imposible en LLA",
+        "enunciado_latex": "En un triángulo se dan $A = 30^\\circ$, $a = 3$ y $b = 8$. Al aplicar Ley de Senos resulta $\\sin B = \\frac{8 \\cdot \\sin 30^\\circ}{3} = \\frac{4}{3}$. ¿Cuántos triángulos existen?",
         "opciones": [
-          "Solo Teorema de Pitágoras $c^2 = a^2 + b^2$",
-          "Ley de Cosenos: $c^2 = a^2 + b^2 - 2ab\\cos C$",
-          "Ley de Senos en un paso directo",
-          "Tangente del ángulo medio"
+          "$0$ triángulos (imposible)",
+          "$1$ triángulo",
+          "$2$ triángulos",
+          "Infinitos triángulos"
         ],
-        "respuesta_correcta": "Ley de Cosenos: $c^2 = a^2 + b^2 - 2ab\\cos C$",
-        "explicacion": "Cuando tienes dos lados y el ángulo entre ellos (LAL), falta un par lado-ángulo opuesto para usar Ley de Senos; corresponde Ley de Cosenos."
+        "respuesta_correcta": "$0$ triángulos (imposible)",
+        "explicacion": "Ningún ángulo real cumple $\\sin B = 4/3 > 1$, por lo que el lado $a=3$ es demasiado corto para cerrar."
       },
       "paso2_practica": {
-        "titulo": "Cálculo exacto con ángulo de $60^\\circ$",
-        "enunciado_latex": "En un triángulo con lados $a = 3$, $b = 8$ y ángulo $C = 60^\\circ$, calcula el valor entero del tercer lado $c$.",
+        "titulo": "Cálculo de lado por Ley de Senos",
+        "enunciado_latex": "En $\\triangle ABC$, $A = 30^\\circ$, $C = 105^\\circ$ y $a = 5\\text{ cm}$. Si $b = k\\sqrt{2}\\text{ cm}$, ¿cuánto vale $k$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "Primero halla $B = 180^\\circ - 30^\\circ - 105^\\circ = 45^\\circ$; luego $\\frac{b}{\\sin 45^\\circ} = \\frac{5}{\\sin 30^\\circ}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Análisis del caso ambiguo LLA",
+        "enunciado_latex": "En un triángulo con $A = 30^\\circ$, $a = 6$ y $b = 10$ (donde $\\sin B \\approx 0.833 \\implies B_1 \\approx 56.4^\\circ$), determina si existen $1$ o $2$ triángulos válidos y calcula los dos ángulos $C$ posibles.",
+        "prerrequisito_evaluado": "Comprobación de $B_2 = 180^\\circ - B_1$ y suma angular $A + B < 180^\\circ$.",
+        "instrucciones": "Calcula $B_2 = 180^\\circ - 56.4^\\circ$, verifica $30^\\circ + B_2 < 180^\\circ$ y halla $C_1$ y $C_2$."
+      }
+    },
+    {
+      "id": "trig_ley_cosenos",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 3: Triángulos Oblicuángulos y Componentes",
+      "nombre": "Ley de Cosenos y Área Trigonométrica",
+      "area": "Triángulos Oblicuángulos",
+      "prerrequisito_id": "trig_ley_senos",
+      "xp": 115,
+      "tip_auxiliar": "Usa **Ley de Cosenos** en los casos **LAL** (dos lados y el ángulo entre ellos) y **LLL** (tres lados). Además, $\\cos C < 0$ indica automáticamente que el ángulo $C$ es obtuso ($> 90^\\circ$).",
+      "guia_aprendizaje": {
+        "idea_clave": "La Ley de Cosenos generaliza el Teorema de Pitágoras a cualquier triángulo incorporando el término de corrección $-2ab\\cos C$. Conociendo dos lados y el ángulo comprendido, también puedes calcular inmediatamente el área del triángulo sin necesitar la altura perpendicular.",
+        "formulas": [
+          {
+            "nombre": "Ley de Cosenos",
+            "latex": "$$c^2 = a^2 + b^2 - 2ab\\cos C, \\qquad \\cos C = \\frac{a^2 + b^2 - c^2}{2ab}$$"
+          },
+          {
+            "nombre": "Área trigonométrica",
+            "latex": "$$A_{\\triangle} = \\frac{1}{2}ab\\sin C$$"
+          }
+        ],
+        "receta": [
+          "Si tienes LAL o LLL (ninguna pareja lado-ángulo opuesto completa), elige Ley de Cosenos.",
+          "Para hallar un lado $c$ en LAL, respeta la jerarquía: calcula $a^2 + b^2$ y réstale el bloque completo $2ab\\cos C$.",
+          "Si $C > 90^\\circ$, recuerda que $\\cos C$ es negativo, por lo que $-2ab\\cos C$ termina **sumando**."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un triángulo, $a = 5\\text{ cm}$, $b = 8\\text{ cm}$ y el ángulo comprendido es $C = 60^\\circ$. Calcula el lado $c$ y el área del triángulo.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar Ley de Cosenos para $c$",
+              "expresion": "$$c^2 = 5^2 + 8^2 - 2(5)(8)\\cos 60^\\circ = 25 + 64 - 80\\left(\\frac{1}{2}\\right) = 89 - 40 = 49 \\implies c = 7\\text{ cm}$$",
+              "explicacion": "Multiplicamos $80 \\cdot \\frac{1}{2} = 40$ antes de restar de $89$."
+            },
+            {
+              "titulo": "Paso 2: Calcular el área trigonométrica",
+              "expresion": "$$A = \\frac{1}{2}(5)(8)\\sin 60^\\circ = 20 \\cdot \\frac{\\sqrt{3}}{2} = 10\\sqrt{3}\\text{ cm}^2$$",
+              "explicacion": "Usamos los dos lados y el seno del ángulo comprendido."
+            }
+          ],
+          "resultado_final": "$$c = 7\\text{ cm}, \\quad A = 10\\sqrt{3}\\text{ cm}^2$$"
+        },
+        "trampas_examen": [
+          "Restar $a^2 + b^2 - 2ab$ antes de multiplicar por $\\cos C$ (violación grave de jerarquía operativa).",
+          "Olvidar el signo negativo de $\\cos 120^\\circ = -\\frac{1}{2}$, haciendo más corto el lado opuesto al ángulo obtuso."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elección entre Ley de Senos y Cosenos",
+        "enunciado_latex": "¿En cuál de los siguientes casos es **indispensable** iniciar con la **Ley de Cosenos** (y no con Ley de Senos)?",
+        "opciones": [
+          "Cuando conoces los tres lados $a, b, c$ (caso LLL)",
+          "Cuando conoces dos ángulos y un lado (caso ALA)",
+          "Cuando conoces un ángulo y su lado opuesto más otro ángulo (caso LAA)",
+          "En cualquier triángulo rectángulo conociendo un cateto y un ángulo"
+        ],
+        "respuesta_correcta": "Cuando conoces los tres lados $a, b, c$ (caso LLL)",
+        "explicacion": "En LLL (y en LAL) no hay ninguna pareja completa lado-ángulo opuesto para plantear Ley de Senos."
+      },
+      "paso2_practica": {
+        "titulo": "Lado opuesto a ángulo obtuso",
+        "enunciado_latex": "Dos lados de un triángulo miden $3\\text{ cm}$ y $5\\text{ cm}$ y forman un ángulo de $120^\\circ$. ¿Cuántos centímetros mide el tercer lado?",
         "respuesta_correcta": "7",
         "respuestas_aceptadas": [
           "7",
-          "7.0"
+          "7 cm"
         ],
-        "pista": "$c^2 = 3^2 + 8^2 - 2(3)(8)\\cos 60^\\circ = 9 + 64 - 24 = 49$."
+        "pista": "$c^2 = 3^2 + 5^2 - 2(3)(5)\\cos 120^\\circ = 9 + 25 - 30(-1/2) = 49$."
       },
       "paso3_reto_foto": {
-        "titulo": "Aplicación geométrica en papel",
-        "enunciado_latex": "Un triángulo tiene ángulos $A = 30^\\circ$, $B = 45^\\circ$ y lado $a = 6\\text{ cm}$. Calcula el valor exacto del lado $b$ usando Ley de Senos.",
-        "prerrequisito_evaluado": "Ley de Senos y racionalización del resultado.",
-        "instrucciones": "Plantea la proporción $\\frac{b}{\\sin 45^\\circ} = \\frac{6}{\\sin 30^\\circ}$ y expresa $b$ con radical simplificado."
+        "titulo": "Ley de Cosenos en caso LLL y área",
+        "enunciado_latex": "Un triángulo tiene lados $a = 7\\text{ cm}$, $b = 5\\text{ cm}$ y $c = 8\\text{ cm}$.\n1) Halla $\\cos B$ y el ángulo $B$.\n2) Calcula el área exacta del triángulo usando $\\frac{1}{2}ac\\sin B$.",
+        "prerrequisito_evaluado": "Despeje de $\\cos B = \\frac{a^2+c^2-b^2}{2ac}$ y área trigonométrica.",
+        "instrucciones": "Simplifica la fracción de $\\cos B$ (obtendrás $\\frac{1}{2}$, así que $B = 60^\\circ$) y calcula luego el área exacta con $\\sqrt{3}$."
       }
     },
     {
-      "id": "trig_03_identidades_pitagoricas",
-      "ranking_criticidad": 3,
-      "frecuencia_examen": "94%",
+      "id": "trig_descomposicion_vectorial",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "96%",
       "prioridad": "🔥 Tema Esencial",
-      "materia": "Trigonometría Aplicada",
-      "unidad": "Unidad 2: Identidades Pitagóricas, Ángulo Doble y Ecuaciones Trigonométricas",
-      "nombre": "Identidades Fundamentales y Pitagóricas",
-      "area": "Identidades Trigonométricas",
-      "prerrequisito_id": "trig_02_ley_senos_cosenos",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 3: Triángulos Oblicuángulos y Componentes",
+      "nombre": "Descomposición en Componentes Rectangulares",
+      "area": "Componentes y Rumbo",
+      "prerrequisito_id": "trig_ley_cosenos",
       "xp": 115,
-      "tip_auxiliar": "Cuando una demostración o integral trigonométrica se trabe, transforma $\\tan$, $\\cot$, $\\sec$ y $\\csc$ a $\\sin\\theta$ y $\\cos\\theta$, o busca $1 - \\cos^2\\theta = \\sin^2\\theta$.",
+      "tip_auxiliar": "Si $\\theta$ se mide desde el eje $+x$ en sentido antihorario, $A_x = A\\cos\\theta$ y $A_y = A\\sin\\theta$. Pero si el ángulo se da respecto a la **vertical** (eje $y$ o Norte/Sur), ¡cuidado: la componente horizontal usa $\\sin$ y la vertical usa $\\cos$!",
       "guia_aprendizaje": {
-        "idea_clave": "Simplificar expresiones trigonométricas usando $\\sin^2 x + \\cos^2 x = 1$ y $1 + \\tan^2 x = \\sec^2 x$ evita indeterminaciones en límites trigonométricos y permite integrar potencias y raíces.",
+        "idea_clave": "Todo segmento dirigido (desplazamiento o magnitud $A$ con ángulo $\\theta$) puede descomponerse en una componente horizontal $A_x$ y una vertical $A_y$. Sumar varios desplazamientos en 2D se reduce a sumar por separado las componentes $x$ y las componentes $y$, para luego reconstruir la magnitud resultante por Pitágoras.",
         "formulas": [
           {
-            "nombre": "Identidad pitagórica base",
-            "latex": "$$\\sin^2 x + \\cos^2 x = 1$$"
+            "nombre": "Componentes desde el eje $+x$",
+            "latex": "$$A_x = A\\cos\\theta, \\qquad A_y = A\\sin\\theta$$"
           },
           {
-            "nombre": "Derivadas de la pitagórica",
-            "latex": "$$1 + \\tan^2 x = \\sec^2 x, \\qquad 1 + \\cot^2 x = \\csc^2 x$$"
-          },
-          {
-            "nombre": "Cocientes y recíprocas",
-            "latex": "$$\\tan x = \\frac{\\sin x}{\\cos x}, \\quad \\sec x = \\frac{1}{\\cos x}, \\quad \\csc x = \\frac{1}{\\sin x}$$"
+            "nombre": "Resultante y dirección",
+            "latex": "$$R = \\sqrt{R_x^2 + R_y^2}, \\qquad \\tan\\alpha = \\frac{|R_y|}{|R_x|}$$"
           }
         ],
         "receta": [
-          "Trabaja sobre el lado más complejo de una identidad hasta igualarlo al otro.",
-          "Si hay fracciones como $\\frac{1}{1-\\cos x}$, considera multiplicar por el conjugado $1+\\cos x$ para formar $1-\\cos^2 x = \\sin^2 x$.",
-          "Reescribe $\\sec, \\csc, \\tan, \\cot$ en senos y cosenos y reduce a común denominador."
+          "Dibuja cada segmento desde el origen y revisa respecto a qué eje está medido el ángulo.",
+          "Asigna el signo ($+$ o $-$) de cada componente según el cuadrante hacia donde apunta.",
+          "Suma todas las componentes $x$ ($R_x = \\sum A_x$) y todas las $y$ ($R_y = \\sum A_y$).",
+          "Calcula la magnitud total con $R = \\sqrt{R_x^2 + R_y^2}$."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Simplifica la expresión para $\\sin x \\neq 0$ y $\\cos x \\neq 0$: $$E(x) = \\frac{\\sin x}{1 + \\cos x} + \\frac{1 + \\cos x}{\\sin x}$$",
+          "enunciado": "Un dron vuela $10\\text{ km}$ con ángulo $60^\\circ$ respecto al Este ($+x$) y luego $4\\text{ km}$ hacia el Oeste ($-x$). Halla sus componentes resultantes y su distancia al origen.",
           "pasos": [
             {
-              "titulo": "Paso 1: Obtener el común denominador",
-              "expresion": "$$E(x) = \\frac{\\sin^2 x + (1 + \\cos x)^2}{\\sin x(1 + \\cos x)}$$",
-              "explicacion": "Multiplicamos en cruz conservando el denominador factorizado."
+              "titulo": "Paso 1: Descomponer el primer tramo y sumar el segundo",
+              "expresion": "$$R_x = 10\\cos(60^\\circ) - 4 = 10(0.5) - 4 = 1\\text{ km}, \\qquad R_y = 10\\sin(60^\\circ) = 5\\sqrt{3}\\text{ km}$$",
+              "explicacion": "El segundo tramo apunta al Oeste, por lo que aporta $-4$ en $x$ y $0$ en $y$."
             },
             {
-              "titulo": "Paso 2: Desarrollar $(1+\\cos x)^2$ y aplicar $\\sin^2 x + \\cos^2 x = 1$",
-              "expresion": "$$E(x) = \\frac{(\\sin^2 x + \\cos^2 x) + 1 + 2\\cos x}{\\sin x(1 + \\cos x)} = \\frac{2 + 2\\cos x}{\\sin x(1 + \\cos x)}$$",
-              "explicacion": "Reemplazamos $\\sin^2 x + \\cos^2 x = 1$, sumando $1 + 1 = 2$."
-            },
-            {
-              "titulo": "Paso 3: Factorizar el $2$ y cancelar $(1 + \\cos x)$",
-              "expresion": "$$E(x) = \\frac{2(1 + \\cos x)}{\\sin x(1 + \\cos x)} = \\frac{2}{\\sin x} = 2\\csc x$$",
-              "explicacion": "Al factorizar el $2$ aparece el factor idéntico al denominador."
+              "titulo": "Paso 2: Calcular la distancia resultante",
+              "expresion": "$$R = \\sqrt{1^2 + (5\\sqrt{3})^2} = \\sqrt{1 + 75} = \\sqrt{76} = 2\\sqrt{19}\\text{ km}$$",
+              "explicacion": "Aplicamos Pitágoras a las componentes perpendiculares $R_x$ y $R_y$."
             }
           ],
-          "resultado_final": "$$E(x) = 2\\csc x$$"
+          "resultado_final": "$$(R_x, R_y) = (1, 5\\sqrt{3})\\text{ km}, \\quad R = 2\\sqrt{19}\\text{ km}$$"
         },
         "trampas_examen": [
-          "Escribir $1 - \\sin^2 x = 1 + \\cos^2 x$ o afirmar que $\\sin x + \\cos x = 1$ (solo vale al cuadrado!).",
-          "En Cálculo I, olvidar sustituir $1 - \\cos x$ por $\\frac{\\sin^2 x}{1 + \\cos x}$ en límites con $x \\to 0$."
+          "Usar siempre $A\\cos\\theta$ para $x$ aunque el ángulo esté medido desde el eje $y$ (Norte).",
+          "Olvidar el signo negativo de $x$ en el Cuadrante II/III o de $y$ en el Cuadrante III/IV."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Equivalencia de $1 - \\cos^2 x$ y $\\sec^2 x$",
-        "enunciado_latex": "¿A qué es igual la expresión $$\\sec^2 x - \\tan^2 x$$ siempre que $\\cos x \\neq 0$?",
+        "titulo": "Ángulo medido desde el eje vertical",
+        "enunciado_latex": "Un desplazamiento de magnitud $20\\text{ m}$ apunta $30^\\circ$ al Este del Norte (medido desde el eje $+y$). ¿Cuál es su componente **horizontal** ($x$)?",
         "opciones": [
-          "$0$",
+          "$20\\sin(30^\\circ) = 10\\text{ m}$",
+          "$20\\cos(30^\\circ) = 10\\sqrt{3}\\text{ m}$",
+          "$-20\\sin(30^\\circ) = -10\\text{ m}$",
+          "$20\\tan(30^\\circ)\\text{ m}$"
+        ],
+        "respuesta_correcta": "$20\\sin(30^\\circ) = 10\\text{ m}$",
+        "explicacion": "Como $30^\\circ$ está medido desde la vertical ($+y$), la componente horizontal es el cateto opuesto ($20\\sin 30^\\circ = 10\\text{ m}$)."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de componentes perpendiculares",
+        "enunciado_latex": "Un segmento tiene magnitud $10$ con ángulo $37^\\circ$ sobre $+x$ (usa $\\cos 37^\\circ \\approx 0.8, \\sin 37^\\circ \\approx 0.6$) y se combina con otro de $( -2, 0 )$. ¿Cuál es la **magnitud resultante**?",
+        "respuesta_correcta": "8.49",
+        "respuestas_aceptadas": [
+          "8.49",
+          "8,49",
+          "6sqrt(2)",
+          "8.5"
+        ],
+        "pista": "$R_x = 10(0.8) - 2 = 6$ y $R_y = 10(0.6) = 6$; luego $R = \\sqrt{6^2 + 6^2} \\approx 8.49$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Descomposición y resultante en cuaderno",
+        "enunciado_latex": "Un bote navega $8\\text{ km}$ a $150^\\circ$ (desde el eje $+x$) y luego $4\\sqrt{3}\\text{ km}$ hacia el Este ($0^\\circ$). Calcula $(R_x, R_y)$ exactos y la magnitud resultante $R$.",
+        "prerrequisito_evaluado": "Signos en Cuadrante II ($\\cos 150^\\circ = -\\frac{\\sqrt{3}}{2}$) y suma por componentes.",
+        "instrucciones": "Dibuja ambos tramos en el plano cartesiano, descompón con valores exactos y calcula $R = \\sqrt{R_x^2 + R_y^2}$."
+      }
+    },
+    {
+      "id": "trig_identidades_fundamentales",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 4: Identidades Trigonométricas",
+      "nombre": "Identidades Fundamentales y Pitagóricas",
+      "area": "Identidades",
+      "prerrequisito_id": "trig_descomposicion_vectorial",
+      "xp": 120,
+      "tip_auxiliar": "Cuando te atores simplificando o demostrando una identidad, convierte todo a **senos y cosenos** y busca reemplazar $1 - \\sin^2\\theta$ por $\\cos^2\\theta$ (o viceversa).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una identidad trigonométrica es una igualdad válida para todo ángulo donde las expresiones estén definidas. Las tres identidades pitagóricas derivan directamente de $x^2 + y^2 = 1$ en el círculo unitario y permiten transformar expresiones complejas en una sola función.",
+        "formulas": [
+          {
+            "nombre": "Cociente y recíprocas",
+            "latex": "$$\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}, \\quad \\cot\\theta = \\frac{\\cos\\theta}{\\sin\\theta}, \\quad \\sec\\theta = \\frac{1}{\\cos\\theta}, \\quad \\csc\\theta = \\frac{1}{\\sin\\theta}$$"
+          },
+          {
+            "nombre": "Identidades pitagóricas",
+            "latex": "$$\\sin^2\\theta + \\cos^2\\theta = 1, \\qquad 1 + \\tan^2\\theta = \\sec^2\\theta, \\qquad 1 + \\cot^2\\theta = \\csc^2\\theta$$"
+          }
+        ],
+        "receta": [
+          "Al demostrar una identidad, trabaja solo en el lado más complejo hasta igualarlo al otro (no cruces términos de lado).",
+          "Convierte $\\tan, \\cot, \\sec, \\csc$ a $\\sin$ y $\\cos$ y suma fracciones con común denominador.",
+          "Aplica $\\sin^2\\theta + \\cos^2\\theta = 1$ o factoriza diferencias de cuadrados como $1 - \\cos^2\\theta = \\sin^2\\theta$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Simplifica la expresión: $$E = (\\sec\\theta - \\tan\\theta)(\\sec\\theta + \\tan\\theta)$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar suma por diferencia",
+              "expresion": "$$E = \\sec^2\\theta - \\tan^2\\theta$$",
+              "explicacion": "$(a - b)(a + b) = a^2 - b^2$."
+            },
+            {
+              "titulo": "Paso 2: Usar la identidad pitagórica $1 + \\tan^2\\theta = \\sec^2\\theta$",
+              "expresion": "$$\\sec^2\\theta - \\tan^2\\theta = 1$$",
+              "explicacion": "Despejando $1$ de $1 + \\tan^2\\theta = \\sec^2\\theta$, el resultado es constante e igual a $1$."
+            }
+          ],
+          "resultado_final": "$$E = 1$$"
+        },
+        "trampas_examen": [
+          "Escribir $\\sin\\theta + \\cos\\theta = 1$ olvidando los cuadrados.",
+          "Pensar que $\\frac{1 + \\tan^2\\theta}{\\sec\\theta}$ se simplifica cancelando sin usar identidades."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Uso de pitagórica derivada",
+        "enunciado_latex": "¿A qué equivale la expresión $\\csc^2\\theta - \\cot^2\\theta$ (para $\\sin\\theta \\neq 0$)?",
+        "opciones": [
           "$1$",
-          "$\\sin^2 x$",
-          "$-1$"
+          "$-1$",
+          "$\\tan^2\\theta$",
+          "$0$"
         ],
         "respuesta_correcta": "$1$",
-        "explicacion": "De $1 + \\tan^2 x = \\sec^2 x$, al pasar $\\tan^2 x$ restando se obtiene $\\sec^2 x - \\tan^2 x = 1$."
+        "explicacion": "De $1 + \\cot^2\\theta = \\csc^2\\theta$, al pasar $\\cot^2\\theta$ a restar queda $\\csc^2\\theta - \\cot^2\\theta = 1$."
       },
       "paso2_practica": {
-        "titulo": "Reducción numérica con identidad",
-        "enunciado_latex": "Evalúa el valor constante de $$K = 3\\sin^2(17^\\circ) + 3\\cos^2(17^\\circ) + 2(\\sec^2 40^\\circ - \\tan^2 40^\\circ)$$",
-        "respuesta_correcta": "5",
+        "titulo": "Evaluación usando identidades",
+        "enunciado_latex": "Calcula el valor numérico de $\\frac{\\sin^2(35^\\circ) + \\cos^2(35^\\circ)}{\\sec^2(20^\\circ) - \\tan^2(20^\\circ)}$.",
+        "respuesta_correcta": "1",
         "respuestas_aceptadas": [
-          "5",
-          "5.0"
+          "1",
+          "+1"
         ],
-        "pista": "$3(\\sin^2 17^\\circ + \\cos^2 17^\\circ) = 3(1) = 3$, y $\\sec^2 40^\\circ - \\tan^2 40^\\circ = 1$."
+        "pista": "Tanto el numerador como el denominador valen $1$ por identidades pitagóricas."
       },
       "paso3_reto_foto": {
-        "titulo": "Demostración trigonométrica paso a paso",
-        "enunciado_latex": "Demuestra paso a paso que para $\\cos\\theta \\neq 0, \\pm 1$: $$(\\sec\\theta - \\tan\\theta)^2 = \\frac{1 - \\sin\\theta}{1 + \\sin\\theta}$$",
-        "prerrequisito_evaluado": "Conversión a senos/cosenos, diferencia de cuadrados y factorización.",
-        "instrucciones": "Expresa $\\sec\\theta - \\tan\\theta = \\frac{1 - \\sin\\theta}{\\cos\\theta}$, eleva al cuadrado y usa $\\cos^2\\theta = 1 - \\sin^2\\theta$."
+        "titulo": "Demostración de identidad en cuaderno",
+        "enunciado_latex": "Demuestra paso a paso partiendo del lado izquierdo:\n$$\\frac{\\cos\\theta}{1 - \\sin\\theta} - \\tan\\theta = \\sec\\theta$$",
+        "prerrequisito_evaluado": "Conversión $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$, MCD y uso de $\\sin^2\\theta + \\cos^2\\theta = 1$.",
+        "instrucciones": "Escribe $\\tan\\theta$ como $\\frac{\\sin\\theta}{\\cos\\theta}$, suma con denominador $\\cos\\theta(1 - \\sin\\theta)$ y simplifica el factor $(1 - \\sin\\theta)$."
       }
     },
     {
-      "id": "trig_04_angulo_doble_compuesto",
-      "ranking_criticidad": 4,
-      "frecuencia_examen": "92%",
+      "id": "trig_suma_resta_angulos",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "91%",
       "prioridad": "⭐ Muy frecuente",
-      "materia": "Trigonometría Aplicada",
-      "unidad": "Unidad 2: Identidades Pitagóricas, Ángulo Doble y Ecuaciones Trigonométricas",
-      "nombre": "Ángulo Compuesto, Doble y Mitad",
-      "area": "Identidades Trigonométricas",
-      "prerrequisito_id": "trig_03_identidades_pitagoricas",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 4: Identidades Trigonométricas",
+      "nombre": "Suma y Diferencia de Ángulos",
+      "area": "Identidades",
+      "prerrequisito_id": "trig_identidades_fundamentales",
       "xp": 120,
-      "tip_auxiliar": "La identidad de reducción de potencia $\\sin^2 x = \\frac{1 - \\cos 2x}{2}$ y $\\cos^2 x = \\frac{1 + \\cos 2x}{2}$ es obligatoria para resolver integrales de $\\sin^2$ y $\\cos^2$ en Cálculo I.",
+      "tip_auxiliar": "**Nunca** distribuyas $\\sin$ o $\\cos$ sobre una suma: $\\sin(A + B) \\neq \\sin A + \\sin B$. En el seno se alternan funciones y se **conserva** el signo; en el coseno van juntas y el signo se **invierte**.",
       "guia_aprendizaje": {
-        "idea_clave": "Permiten descomponer $\\sin(x+h)$ en derivadas por definición, integrar potencias pares mediante $\\cos 2x$ y factorizar límites trigonométricos.",
+        "idea_clave": "Las identidades de suma y diferencia permiten calcular valores exactos de ángulos no notables (como $15^\\circ = 45^\\circ - 30^\\circ$ o $75^\\circ = 45^\\circ + 30^\\circ$) combinando ángulos notables conocidos, así como deducir identidades de cofunción y reducción.",
         "formulas": [
           {
-            "nombre": "Seno y coseno de suma",
-            "latex": "$$\\sin(a \\pm b) = \\sin a\\cos b \\pm \\cos a\\sin b, \\quad \\cos(a \\pm b) = \\cos a\\cos b \\mp \\sin a\\sin b$$"
+            "nombre": "Seno de suma y resta",
+            "latex": "$$\\sin(\\alpha \\pm \\beta) = \\sin\\alpha\\cos\\beta \\pm \\cos\\alpha\\sin\\beta$$"
           },
+          {
+            "nombre": "Coseno de suma y resta",
+            "latex": "$$\\cos(\\alpha \\pm \\beta) = \\cos\\alpha\\cos\\beta \\mp \\sin\\alpha\\sin\\beta$$"
+          },
+          {
+            "nombre": "Tangente de suma y resta",
+            "latex": "$$\\tan(\\alpha \\pm \\beta) = \\frac{\\tan\\alpha \\pm \\tan\\beta}{1 \\mp \\tan\\alpha\\tan\\beta}$$"
+          }
+        ],
+        "receta": [
+          "Descompón el ángulo pedido como suma o resta de dos notables ($30^\\circ, 45^\\circ, 60^\\circ, 90^\\circ$).",
+          "Aplica la fórmula cuidando si el signo central se conserva (en $\\sin$) o se invierte (en $\\cos$).",
+          "Sustituye los valores exactos con radicales y agrupa bajo un mismo denominador."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el valor exacto de $\\cos(75^\\circ)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Expresar $75^\\circ = 45^\\circ + 30^\\circ$",
+              "expresion": "$$\\cos(45^\\circ + 30^\\circ) = \\cos 45^\\circ \\cos 30^\\circ - \\sin 45^\\circ \\sin 30^\\circ$$",
+              "explicacion": "En el coseno de una suma, el signo central cambia a resta ($-$)."
+            },
+            {
+              "titulo": "Paso 2: Sustituir valores notables",
+              "expresion": "$$= \\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{2} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}$$",
+              "explicacion": "Multiplicamos numeradores y unificamos bajo el denominador $4$."
+            }
+          ],
+          "resultado_final": "$$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$$"
+        },
+        "trampas_examen": [
+          "Escribir $\\cos(A + B) = \\cos A \\cos B + \\sin A \\sin B$ (signo invertido).",
+          "Cometer el error lineal $\\sin(45^\\circ + 30^\\circ) = \\sin 45^\\circ + \\sin 30^\\circ$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Reconocimiento inverso de suma de ángulos",
+        "enunciado_latex": "¿A qué única expresión equivale $\\sin(40^\\circ)\\cos(20^\\circ) + \\cos(40^\\circ)\\sin(20^\\circ)$?",
+        "opciones": [
+          "$\\sin(60^\\circ) = \\frac{\\sqrt{3}}{2}$",
+          "$\\cos(60^\\circ) = \\frac{1}{2}$",
+          "$\\sin(20^\\circ)$",
+          "$\\cos(20^\\circ)$"
+        ],
+        "respuesta_correcta": "$\\sin(60^\\circ) = \\frac{\\sqrt{3}}{2}$",
+        "explicacion": "Corresponde exactamente al desarrollo de $\\sin(40^\\circ + 20^\\circ) = \\sin(60^\\circ) = \\frac{\\sqrt{3}}{2}$."
+      },
+      "paso2_practica": {
+        "titulo": "Tangente de suma",
+        "enunciado_latex": "Si $\\tan\\alpha = 2$ y $\\tan\\beta = 3$, calcula el valor exacto de $\\tan(\\alpha + \\beta)$.",
+        "respuesta_correcta": "-1",
+        "respuestas_aceptadas": [
+          "-1"
+        ],
+        "pista": "$\\tan(\\alpha + \\beta) = \\frac{2 + 3}{1 - (2)(3)} = \\frac{5}{-5}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Valor exacto de $\\sin(15^\\circ)$ en cuaderno",
+        "enunciado_latex": "Calcula el valor exacto de $\\sin(15^\\circ)$ descomponiendo $15^\\circ = 45^\\circ - 30^\\circ$ y verifica numéricamente por qué $\\sin(15^\\circ) \\neq \\sin(45^\\circ) - \\sin(30^\\circ)$.",
+        "prerrequisito_evaluado": "Identidad $\\sin(\\alpha - \\beta)$ y producto de radicales.",
+        "instrucciones": "Desarrolla $\\sin(45^\\circ - 30^\\circ)$ paso a paso hasta llegar a $\\frac{\\sqrt{6} - \\sqrt{2}}{4}$."
+      }
+    },
+    {
+      "id": "trig_angulo_doble_mitad",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 4: Identidades Trigonométricas",
+      "nombre": "Ángulo Doble, Mitad y Reducción",
+      "area": "Identidades",
+      "prerrequisito_id": "trig_suma_resta_angulos",
+      "xp": 125,
+      "tip_auxiliar": "Las fórmulas de reducción de potencias $\\sin^2 x = \\frac{1 - \\cos(2x)}{2}$ y $\\cos^2 x = \\frac{1 + \\cos(2x)}{2}$ solo cambian en un signo ($-$ para seno, $+$ para coseno) y transforman potencias cuadradas en expresiones lineales.",
+      "guia_aprendizaje": {
+        "idea_clave": "Al hacer $\\alpha = \\beta$ en las identidades de suma nacen las fórmulas de ángulo doble. Despejando $\\sin^2 x$ y $\\cos^2 x$ de $\\cos(2x)$ obtenemos las identidades de reducción de potencias y de ángulo mitad, fundamentales para simplificar potencias pares.",
+        "formulas": [
           {
             "nombre": "Ángulo doble",
-            "latex": "$$\\sin 2x = 2\\sin x\\cos x, \\qquad \\cos 2x = \\cos^2 x - \\sin^2 x$$"
+            "latex": "$$\\sin(2x) = 2\\sin x\\cos x, \\qquad \\cos(2x) = \\cos^2 x - \\sin^2 x = 1 - 2\\sin^2 x = 2\\cos^2 x - 1$$"
           },
           {
-            "nombre": "Reducción de potencia",
-            "latex": "$$\\sin^2 x = \\frac{1 - \\cos 2x}{2}, \\qquad \\cos^2 x = \\frac{1 + \\cos 2x}{2}$$"
+            "nombre": "Reducción de potencias",
+            "latex": "$$\\sin^2 x = \\frac{1 - \\cos(2x)}{2}, \\qquad \\cos^2 x = \\frac{1 + \\cos(2x)}{2}$$"
           }
         ],
         "receta": [
-          "Para expandir $\\sin(x+h)$ en Cálculo, usa la fórmula de suma (nunca $\\sin x + \\sin h$).",
-          "Para eliminar cuadrados en integrales, reemplaza $\\sin^2 x$ o $\\cos^2 x$ por su forma con $\\cos 2x$.",
-          "En $\\cos 2x$, elige la forma que mejor cancele un $1$: $1 - 2\\sin^2 x$ o $2\\cos^2 x - 1$."
+          "Elige la forma de $\\cos(2x)$ que contenga la función que ya conoces (ej. $1 - 2\\sin^2 x$ si conoces $\\sin x$).",
+          "Si conoces $\\sin x$ o $\\cos x$ en un cuadrante específico, halla la otra función con $\\sin^2 x + \\cos^2 x = 1$ cuidando el signo del cuadrante.",
+          "Para reducir $\\sin^2 x$ o $\\cos^2 x$ a grado $1$, aplica directamente la fórmula de reducción con $2x$."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Simplifica completamente la expresión: $$M(x) = \\frac{1 - \\cos 2x}{\\sin 2x}$$",
+          "enunciado": "Si $\\sin x = \\frac{3}{5}$ y $x$ está en el Cuadrante II, calcula $\\sin(2x)$ y $\\cos(2x)$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Elegir la forma de $\\cos 2x$ que cancela al $1$",
-              "expresion": "$$1 - \\cos 2x = 1 - (1 - 2\\sin^2 x) = 2\\sin^2 x$$",
-              "explicacion": "Usamos $\\cos 2x = 1 - 2\\sin^2 x$ para eliminar la constante $1$."
+              "titulo": "Paso 1: Hallar $\\cos x$ cuidando el cuadrante II",
+              "expresion": "$$\\cos x = -\\sqrt{1 - \\left(\\frac{3}{5}\\right)^2} = -\\frac{4}{5}$$",
+              "explicacion": "En el Cuadrante II el coseno es negativo."
             },
             {
-              "titulo": "Paso 2: Sustituir $\\sin 2x = 2\\sin x\\cos x$",
-              "expresion": "$$M(x) = \\frac{2\\sin^2 x}{2\\sin x \\cos x}$$",
-              "explicacion": "Aplicamos la fórmula del seno del ángulo doble al denominador."
-            },
-            {
-              "titulo": "Paso 3: Simplificar factores comunes",
-              "expresion": "$$M(x) = \\frac{\\sin x}{\\cos x} = \\tan x$$",
-              "explicacion": "Cancelamos $2\\sin x$ asumiendo $\\sin x \\neq 0$ y $\\cos x \\neq 0$."
+              "titulo": "Paso 2: Aplicar fórmulas de ángulo doble",
+              "expresion": "$$\\sin(2x) = 2\\left(\\frac{3}{5}\\right)\\left(-\\frac{4}{5}\\right) = -\\frac{24}{25}, \\qquad \\cos(2x) = 1 - 2\\left(\\frac{3}{5}\\right)^2 = \\frac{7}{25}$$",
+              "explicacion": "Sustituimos ambos valores exactos."
             }
           ],
-          "resultado_final": "$$M(x) = \\tan x$$"
+          "resultado_final": "$$\\sin(2x) = -\\frac{24}{25}, \\quad \\cos(2x) = \\frac{7}{25}$$"
         },
         "trampas_examen": [
-          "Error fatal: escribir $\\sin(2x) = 2\\sin x$ o $\\cos(a + b) = \\cos a + \\cos b$.",
-          "En $\\cos(a + b)$, los signos van INVERTIDOS: lleva signo $-$ entre $\\cos a\\cos b$ y $\\sin a\\sin b$."
+          "Escribir $\\sin(2x) = 2\\sin x$ olvidando el factor $\\cos x$.",
+          "Intercambiar los signos de reducción: $\\sin^2 x$ lleva signo **menos** ($1 - \\cos 2x$) y $\\cos^2 x$ lleva **más** ($1 + \\cos 2x$)."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Identidad de reducción para integrar $\\cos^2 x$",
-        "enunciado_latex": "¿Qué identidad permite expresar $\\cos^2 x$ de manera lineal para integrarlo fácilmente?",
+        "titulo": "Identidad de ángulo doble",
+        "enunciado_latex": "¿Cuál de las siguientes expresiones es idéntica a $2\\sin(15^\\circ)\\cos(15^\\circ)$?",
         "opciones": [
-          "$\\cos^2 x = \\frac{1 - \\cos 2x}{2}$",
-          "$\\cos^2 x = \\frac{1 + \\cos 2x}{2}$",
-          "$\\cos^2 x = \\frac{\\cos 2x}{2}$",
-          "$\\cos^2 x = 2\\cos x$"
+          "$\\sin(30^\\circ) = \\frac{1}{2}$",
+          "$\\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}$",
+          "$\\sin(15^\\circ)$",
+          "$\\tan(30^\\circ)$"
         ],
-        "respuesta_correcta": "$\\cos^2 x = \\frac{1 + \\cos 2x}{2}$",
-        "explicacion": "De $\\cos 2x = 2\\cos^2 x - 1$, al despejar $\\cos^2 x$ se obtiene $\\frac{1 + \\cos 2x}{2}$."
+        "respuesta_correcta": "$\\sin(30^\\circ) = \\frac{1}{2}$",
+        "explicacion": "Por $\\sin(2x) = 2\\sin x\\cos x$ con $x = 15^\\circ$, resulta $\\sin(30^\\circ) = 1/2$."
       },
       "paso2_practica": {
-        "titulo": "Cálculo exacto de $\\sin 2\\theta$",
-        "enunciado_latex": "Si $\\sin\\theta = \\frac{3}{5}$ y $\\theta$ está en el primer cuadrante, calcula el valor decimal o fraccionario de $\\sin 2\\theta$.",
-        "respuesta_correcta": "0.96",
+        "titulo": "Coseno del ángulo doble",
+        "enunciado_latex": "Si $\\sin x = 0.6$, calcula el valor exacto de $\\cos(2x)$.",
+        "respuesta_correcta": "0.28",
         "respuestas_aceptadas": [
-          "24/25",
-          "0.96",
-          "0,96"
+          "0.28",
+          "0,28",
+          "7/25"
         ],
-        "pista": "En el cuadrante I, $\\cos\\theta = \\frac{4}{5}$, luego $\\sin 2\\theta = 2\\sin\\theta\\cos\\theta = 2\\cdot\\frac{3}{5}\\cdot\\frac{4}{5}$."
+        "pista": "Usa $\\cos(2x) = 1 - 2\\sin^2 x = 1 - 2(0.36)$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reducción con ángulo doble en hoja",
-        "enunciado_latex": "Demuestra paso a paso usando ángulo doble que: $$\\frac{\\sin 2x}{1 + \\cos 2x} = \\tan x$$",
-        "prerrequisito_evaluado": "Uso selectivo de $\\cos 2x = 2\\cos^2 x - 1$ y $\\sin 2x = 2\\sin x\\cos x$.",
-        "instrucciones": "Sustituye $\\cos 2x$ de modo que se cancele el $+1$ del denominador y simplifica."
+        "titulo": "Reducción de potencias y ángulo doble",
+        "enunciado_latex": "1) Usa la fórmula de ángulo mitad $\\cos^2(x/2) = \\frac{1 + \\cos x}{2}$ para hallar el valor exacto de $\\cos(22.5^\\circ)$.\n2) Simplifica $1 - 2\\sin^2(3\\theta)$ a una sola función trigonométrica.",
+        "prerrequisito_evaluado": "Identidades de ángulo mitad y $\\cos(2u) = 1 - 2\\sin^2 u$.",
+        "instrucciones": "En el primero usa $x = 45^\\circ$ y toma la raíz positiva porque $22.5^\\circ \\in \\text{I}$."
       }
     },
     {
-      "id": "trig_05_ecuaciones_trig",
-      "ranking_criticidad": 5,
-      "frecuencia_examen": "89%",
-      "prioridad": "📌 Base clave",
-      "materia": "Trigonometría Aplicada",
-      "unidad": "Unidad 2: Identidades Pitagóricas, Ángulo Doble y Ecuaciones Trigonométricas",
-      "nombre": "Ecuaciones Trigonométricas e Inversas Acotadas",
+      "id": "trig_ecuaciones_lineales",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 5: Ecuaciones Trigonométricas",
+      "nombre": "Ecuaciones Trigonométricas Lineales",
       "area": "Ecuaciones Trigonométricas",
-      "prerrequisito_id": "trig_04_angulo_doble_compuesto",
+      "prerrequisito_id": "trig_angulo_doble_mitad",
       "xp": 125,
-      "tip_auxiliar": "Una ecuación como $\\sin x = \\frac{1}{2}$ casi siempre tiene DOS soluciones en $[0, 2\\pi)$ (no solo la primera de la calculadora!).",
+      "tip_auxiliar": "Una ecuación como $\\sin x = \\frac{1}{2}$ en $[0, 2\\pi)$ casi siempre tiene **dos** soluciones (dos cuadrantes con el mismo signo). ¡No te quedes solo con la primera de la calculadora!",
       "guia_aprendizaje": {
-        "idea_clave": "Hallar intersecciones de curvas, puntos críticos ($f'(x) = 0$) en funciones periódicas y tiempos de alcance en tiro parabólico exige resolver ecuaciones trigonométricas sin olvidar ángulos coterminales y cuadrantes.",
+        "idea_clave": "Resolver una ecuación trigonométrica lineal consiste en despejar la función trigonométrica ($\\sin x = k$, $\\cos x = k$ o $\\tan x = k$) y luego ubicar todos los ángulos en $[0, 2\\pi)$ cuyo cuadrante y ángulo de referencia cumplan esa igualdad. Para la solución general se suma el periodo ($+2k\\pi$ para seno/coseno y $+k\\pi$ para tangente).",
         "formulas": [
           {
-            "nombre": "Solución para $\\sin x = k$",
-            "latex": "$$x = \\alpha \\quad \\text{y} \\quad x = \\pi - \\alpha \\quad (\\text{en } [0, 2\\pi))$$"
-          },
-          {
-            "nombre": "Solución para $\\cos x = k$",
-            "latex": "$$x = \\alpha \\quad \\text{y} \\quad x = 2\\pi - \\alpha \\quad (\\text{en } [0, 2\\pi))$$"
-          },
-          {
-            "nombre": "Rango acotado $|\\sin x| \\le 1$",
-            "latex": "$$-1 \\le \\sin x \\le 1, \\qquad -1 \\le \\cos x \\le 1$$"
+            "nombre": "Solución general",
+            "latex": "$$\\sin x = k \\implies x = \\theta_1 + 2k\\pi \\;\\lor\\; \\theta_2 + 2k\\pi; \\qquad \\tan x = k \\implies x = \\theta_1 + k\\pi \\;(k \\in \\mathbb{Z})$$"
           }
         ],
         "receta": [
-          "Reduce la ecuación a una sola función trigonométrica mediante identidades pitagóricas o de ángulo doble.",
-          "Lleva todo a un lado e iguala a $0$ para factorizar (NO dividas entre $\\sin x$ o $\\cos x$, pues pierdes soluciones donde valen $0$).",
-          "Descarta cualquier raíz fuera de $[-1, 1]$ para $\\sin$ o $\\cos$.",
-          "Encuentra todas las soluciones dentro del intervalo pedido (ej. $[0, 2\\pi)$) verificando los dos cuadrantes válidos."
+          "Despeja la función trigonométrica como en una ecuación lineal normal.",
+          "Verifica que $|k| \\le 1$ si es $\\sin$ o $\\cos$ (si $|k| > 1$, no hay solución).",
+          "Encuentra el ángulo de referencia positivo y ubícalo en los **dos** cuadrantes que correspondan al signo de $k$."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Resuelve en el intervalo $[0, 2\\pi)$: $$2\\cos^2 x - \\cos x - 1 = 0$$",
+          "enunciado": "Resuelve en $[0, 2\\pi)$: $$2\\cos x + \\sqrt{3} = 0$$",
           "pasos": [
             {
-              "titulo": "Paso 1: Factorizar como cuadrática en $u = \\cos x$",
-              "expresion": "$$(2\\cos x + 1)(\\cos x - 1) = 0$$",
-              "explicacion": "Factorizamos $2u^2 - u - 1 = (2u + 1)(u - 1)$ sin perder raíces."
+              "titulo": "Paso 1: Despejar $\\cos x$",
+              "expresion": "$$\\cos x = -\\frac{\\sqrt{3}}{2}$$",
+              "explicacion": "El coseno es negativo en los cuadrantes II y III."
             },
             {
-              "titulo": "Paso 2: Resolver $\\cos x = 1$ en $[0, 2\\pi)$",
-              "expresion": "$$\\cos x = 1 \\implies x = 0$$",
-              "explicacion": "Note que $2\\pi$ está abierto en $[0, 2\\pi)$, así que solo entra $x = 0$."
-            },
-            {
-              "titulo": "Paso 3: Resolver $\\cos x = -1/2$ en cuadrantes II y III",
-              "expresion": "$$\\cos x = -\\frac{1}{2} \\implies x = \\frac{2\\pi}{3}, \\quad x = \\frac{4\\pi}{3}$$",
-              "explicacion": "El ángulo de referencia es $\\pi/3$, y el coseno es negativo en Cuadrante II y III."
+              "titulo": "Paso 2: Usar ángulo de referencia $\\pi/6$ en II y III",
+              "expresion": "$$x_1 = \\pi - \\frac{\\pi}{6} = \\frac{5\\pi}{6}, \\qquad x_2 = \\pi + \\frac{\\pi}{6} = \\frac{7\\pi}{6}$$",
+              "explicacion": "Ambas soluciones pertenecen a $[0, 2\\pi)$."
             }
           ],
-          "resultado_final": "$$S = \\left\\{0,\\; \\frac{2\\pi}{3},\\; \\frac{4\\pi}{3}\\right\\}$$"
+          "resultado_final": "$$x \\in \\left\\{\\frac{5\\pi}{6}, \\; \\frac{7\\pi}{6}\\right\\}$$"
         },
         "trampas_examen": [
-          "Error típico: pasar dividiendo $\\sin x$ en $\\sin x \\cos x = \\sin x$, perdiendo todas las soluciones de $\\sin x = 0$.",
-          "Entregar solo $x = \\arcsin(k)$ sin revisar la segunda solución dentro de $[0, 2\\pi)$."
+          "Dar únicamente una solución ($x = \\pi/6$ en $\\sin x = 1/2$) olvidando la segunda solución del Cuadrante II ($5\\pi/6$).",
+          "Sumar $+2k\\pi$ a la tangente omitiendo soluciones intermedias cada $\\pi$ radianes."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Evitar perder soluciones al dividir",
-        "enunciado_latex": "¿Cuántas soluciones distintas en el intervalo $[0, 2\\pi)$ tiene la ecuación $$\\sin x \\cos x = 0$$?",
+        "titulo": "Número de soluciones en $[0, 2\\pi)$",
+        "enunciado_latex": "¿Cuántas soluciones tiene la ecuación $2\\sin x + 1 = 0$ en el intervalo $[0, 2\\pi)$?",
         "opciones": [
-          "$2$ soluciones",
-          "$3$ soluciones",
-          "$4$ soluciones",
-          "$1$ solución"
+          "$2$",
+          "$1$",
+          "$4$",
+          "$0$"
         ],
-        "respuesta_correcta": "$4$ soluciones",
-        "explicacion": "$\\sin x = 0$ da $0$ y $\\pi$; $\\cos x = 0$ da $\\frac{\\pi}{2}$ y $\\frac{3\\pi}{2}$. Son 4 soluciones en total."
+        "respuesta_correcta": "$2$",
+        "explicacion": "$\\sin x = -1/2$ tiene dos soluciones: una en el Cuadrante III ($7\\pi/6$) y otra en el IV ($11\\pi/6$)."
       },
       "paso2_practica": {
-        "titulo": "Suma de soluciones en $[0, 2\\pi)$",
-        "enunciado_latex": "¿Cuántas soluciones tiene la ecuación $2\\sin^2 x + 3\\sin x - 2 = 0$ dentro de $[0, 2\\pi)$?",
-        "respuesta_correcta": "2",
+        "titulo": "Mayor solución en grados",
+        "enunciado_latex": "Encuentra las soluciones de $\\sqrt{3}\\tan x - 1 = 0$ en $[0^\\circ, 360^\\circ)$ e indica la **mayor** de ellas en grados.",
+        "respuesta_correcta": "210",
         "respuestas_aceptadas": [
-          "2",
-          "2 soluciones"
+          "210",
+          "210°"
         ],
-        "pista": "$(2\\sin x - 1)(\\sin x + 2) = 0$. Como $\\sin x = -2$ es imposible, solo queda $\\sin x = 1/2$ ($\\pi/6$ y $5\\pi/6$)."
+        "pista": "$\\tan x = \\frac{1}{\\sqrt{3}}$ ocurre en $30^\\circ$ (I) y en $180^\\circ + 30^\\circ = 210^\\circ$ (III)."
       },
       "paso3_reto_foto": {
-        "titulo": "Ecuación trigonométrica cuadrática en cuaderno",
-        "enunciado_latex": "Halla todas las soluciones en $[0, 2\\pi)$ de: $$\\cos 2x + \\cos x = 0$$",
-        "prerrequisito_evaluado": "Sustitución $\\cos 2x = 2\\cos^2 x - 1$, factorización y cuadrantes válidos.",
-        "instrucciones": "Reemplaza $\\cos 2x = 2\\cos^2 x - 1$, factoriza el trinomio en $\\cos x$ y lista todas las raíces en radianes."
+        "titulo": "Ecuación trigonométrica lineal en cuaderno",
+        "enunciado_latex": "Resuelve en $[0, 2\\pi)$ y escribe también la solución general para $k \\in \\mathbb{Z}$:\n$$\\sqrt{2}\\sin x + 1 = 0$$",
+        "prerrequisito_evaluado": "Despeje de $\\sin x = -\\frac{\\sqrt{2}}{2}$, cuadrantes III y IV, y periodicidad $+2k\\pi$.",
+        "instrucciones": "Identifica primero el ángulo de referencia $\\pi/4$, luego halla las dos raíces en $[0, 2\\pi)$ y añade $+2k\\pi$."
+      }
+    },
+    {
+      "id": "trig_ecuaciones_factor_cuadraticas",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 5: Ecuaciones Trigonométricas",
+      "nombre": "Ecuaciones Cuadráticas y Factorizables",
+      "area": "Ecuaciones Trigonométricas",
+      "prerrequisito_id": "trig_ecuaciones_lineales",
+      "xp": 130,
+      "tip_auxiliar": "**Nunca** dividas una ecuación como $\\sin x \\cos x = \\sin x$ entre $\\sin x$: perderías las soluciones donde $\\sin x = 0$. Pasa todo a un lado y factoriza.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las ecuaciones trigonométricas de segundo grado o con productos de funciones se resuelven igualando a cero y factorizando igual que en álgebra (factor común, diferencia de cuadrados o trinomio en $u = \\sin x$), para luego resolver cada factor igualado a cero.",
+        "formulas": [
+          {
+            "nombre": "Factorización segura",
+            "latex": "$$\\sin x \\cos x - \\sin x = 0 \\implies \\sin x(\\cos x - 1) = 0$$"
+          }
+        ],
+        "receta": [
+          "Lleva todos los términos al miembro izquierdo igualando a $0$.",
+          "Si hay una sola función al cuadrado, usa el cambio $u = \\sin x$ (o $\\cos x$) y factoriza el trinomio.",
+          "Iguala cada factor a $0$ y resuelve en $[0, 2\\pi)$, descartando factores imposibles como $\\sin x = 2$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve en $[0, 2\\pi)$: $$2\\cos^2 x - \\cos x - 1 = 0$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Factorizar como trinomio en $\\cos x$",
+              "expresion": "$$(2\\cos x + 1)(\\cos x - 1) = 0$$",
+              "explicacion": "Pensando en $2u^2 - u - 1 = (2u + 1)(u - 1)$."
+            },
+            {
+              "titulo": "Paso 2: Resolver cada factor en $[0, 2\\pi)$",
+              "expresion": "$$\\cos x = -\\frac{1}{2} \\implies x = \\frac{2\\pi}{3}, \\frac{4\\pi}{3}; \\qquad \\cos x = 1 \\implies x = 0$$",
+              "explicacion": "Obtenemos $3$ soluciones en $[0, 2\\pi)$."
+            }
+          ],
+          "resultado_final": "$$x \\in \\left\\{0, \\; \\frac{2\\pi}{3}, \\; \\frac{4\\pi}{3}\\right\\}$$"
+        },
+        "trampas_examen": [
+          "Dividir entre $\\cos x$ o $\\sin x$ perdiendo las raíces donde esa función vale $0$.",
+          "Olvidar descartar una raíz del trinomio que quede fuera de $[-1, 1]$ (ej. $\\cos x = -3$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Factorización sin pérdida de raíces",
+        "enunciado_latex": "¿Cuántas soluciones tiene la ecuación $\\tan x \\sin x = \\tan x$ en el intervalo $[0, 2\\pi)$?",
+        "opciones": [
+          "$3$",
+          "$1$",
+          "$2$",
+          "$4$"
+        ],
+        "respuesta_correcta": "$3$",
+        "explicacion": "$\\tan x(\\sin x - 1) = 0 \\implies \\tan x = 0$ ($x=0, \\pi$) o $\\sin x = 1$ ($x=\\pi/2$). Total: $3$ soluciones."
+      },
+      "paso2_practica": {
+        "titulo": "Cuadrática trigonométrica con raíz imposible",
+        "enunciado_latex": "¿Cuántas soluciones en $[0, 2\\pi)$ tiene la ecuación $\\sin^2 x - 3\\sin x + 2 = 0$?",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "$(\\sin x - 1)(\\sin x - 2) = 0$; $\\sin x = 2$ es imposible y $\\sin x = 1$ solo ocurre en $x = \\pi/2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación cuadrática trigonométrica en cuaderno",
+        "enunciado_latex": "Resuelve completamente en $[0, 2\\pi)$:\n$$2\\sin^2 x + \\sin x - 1 = 0$$",
+        "prerrequisito_evaluado": "Factorización de trinomio cuadrático en $\\sin x$ y búsqueda en los 4 cuadrantes.",
+        "instrucciones": "Factoriza $(2\\sin x - 1)(\\sin x + 1) = 0$ y entrega todas las soluciones en radianes dentro de $[0, 2\\pi)$."
+      }
+    },
+    {
+      "id": "trig_ecuaciones_con_identidades",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Trigonometría",
+      "unidad": "Unidad 5: Ecuaciones Trigonométricas",
+      "nombre": "Ecuaciones con Identidades y Ángulo Múltiple",
+      "area": "Ecuaciones Trigonométricas",
+      "prerrequisito_id": "trig_ecuaciones_factor_cuadraticas",
+      "xp": 135,
+      "tip_auxiliar": "Si tienes $\\sin(nx) = k$ en $x \\in [0, 2\\pi)$, recuerda ampliar el intervalo del ángulo interior a **$nx \\in [0, 2n\\pi)$** antes de dividir entre $n$, o perderás soluciones.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando una ecuación mezcla funciones distintas (como $\\cos(2x)$ con $\\sin x$, o $\\sin^2 x$ con $\\cos x$), usamos identidades para unificar toda la ecuación a una sola función y un mismo ángulo. Y cuando aparece un ángulo múltiple $\\sin(nx) = k$, resolvemos primero para $u = nx$ en $n$ vueltas antes de dividir por $n$.",
+        "formulas": [
+          {
+            "nombre": "Unificación frecuente",
+            "latex": "$$\\cos(2x) = 1 - 2\\sin^2 x = 2\\cos^2 x - 1; \\qquad \\sin^2 x = 1 - \\cos^2 x$$"
+          },
+          {
+            "nombre": "Ángulo múltiple",
+            "latex": "$$x \\in [0, 2\\pi) \\implies nx \\in [0, 2n\\pi)$$"
+          }
+        ],
+        "receta": [
+          "Si hay funciones mezcladas, sustituye la cuadrática o el ángulo doble para dejar una sola función.",
+          "Si queda $\\sin(nx) = k$, encuentra todas las soluciones para $u = nx$ hasta $2n\\pi$ (es decir, $n$ vueltas).",
+          "Divide todas las soluciones de $u$ entre $n$ para obtener las raíces $x$ dentro de $[0, 2\\pi)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Resuelve en $[0, 2\\pi)$: $$\\cos(2x) + \\sin x = 0$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Sustituir $\\cos(2x) = 1 - 2\\sin^2 x$ para unificar en $\\sin x$",
+              "expresion": "$$(1 - 2\\sin^2 x) + \\sin x = 0 \\implies 2\\sin^2 x - \\sin x - 1 = 0$$",
+              "explicacion": "Elegimos $1 - 2\\sin^2 x$ porque el otro término ya está en $\\sin x$."
+            },
+            {
+              "titulo": "Paso 2: Factorizar y resolver",
+              "expresion": "$$(2\\sin x + 1)(\\sin x - 1) = 0 \\implies x \\in \\left\\{\\frac{\\pi}{2}, \\; \\frac{7\\pi}{6}, \\; \\frac{11\\pi}{6}\\right\\}$$",
+              "explicacion": "$\\sin x = -1/2$ da $7\\pi/6, 11\\pi/6$ y $\\sin x = 1$ da $\\pi/2$."
+            }
+          ],
+          "resultado_final": "$$x \\in \\left\\{\\frac{\\pi}{2}, \\; \\frac{7\\pi}{6}, \\; \\frac{11\\pi}{6}\\right\\}$$"
+        },
+        "trampas_examen": [
+          "En $\\sin(2x) = \\frac{1}{2}$ para $x \\in [0, 2\\pi)$, buscar $2x$ solo en $[0, 2\\pi)$ (obteniendo $2$ soluciones en vez de las $4$ reales).",
+          "Sustituir $\\cos(2x)$ por $2\\cos^2 x - 1$ cuando la ecuación tiene $\\sin x$ lineal."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cantidad de soluciones con ángulo múltiple",
+        "enunciado_latex": "¿Cuántas soluciones tiene la ecuación $\\cos(2x) = 0$ en el intervalo $[0, 2\\pi)$?",
+        "opciones": [
+          "$4$",
+          "$2$",
+          "$1$",
+          "$8$"
+        ],
+        "respuesta_correcta": "$4$",
+        "explicacion": "Para $2x \\in [0, 4\\pi)$, $\\cos(2x) = 0$ ocurre en $\\frac{\\pi}{2}, \\frac{3\\pi}{2}, \\frac{5\\pi}{2}, \\frac{7\\pi}{2}$, dando $4$ valores para $x$."
+      },
+      "paso2_practica": {
+        "titulo": "Menor solución positiva de ángulo doble",
+        "enunciado_latex": "¿Cuál es la **menor** solución positiva (en grados) de $\\sin(2x) = \\frac{\\sqrt{3}}{2}$?",
+        "respuesta_correcta": "30",
+        "respuestas_aceptadas": [
+          "30",
+          "30°"
+        ],
+        "pista": "El menor ángulo positivo con seno $\\frac{\\sqrt{3}}{2}$ es $2x = 60^\\circ \\implies x = 30^\\circ$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación con identidad pitagórica en cuaderno",
+        "enunciado_latex": "Unifica a una sola función trigonométrica y resuelve en $[0, 2\\pi)$:\n$$2\\cos^2 x + 3\\sin x - 3 = 0$$",
+        "prerrequisito_evaluado": "Sustitución $\\cos^2 x = 1 - \\sin^2 x$, factorización y obtención de todas las raíces en $[0, 2\\pi)$.",
+        "instrucciones": "Reemplaza $\\cos^2 x = 1 - \\sin^2 x$, ordena la cuadrática en $\\sin x$ y entrega las $3$ soluciones en radianes."
       }
     }
   ],
   "preguntas_examen": [
     {
-      "id": "exam_trig_1",
-      "skill_id": "trig_01_razones_circulo",
+      "id": "exam_trig_01",
+      "skill_id": "trig_radianes_grados",
       "nivel_nodo": 1,
-      "tema": "Círculo Trigonométrico",
-      "area": "Trigonometría Geométrica",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Calcula el valor exacto de $$\\sin\\left(\\frac{5\\pi}{6}\\right) + \\cos\\left(\\frac{2\\pi}{3}\\right)$$",
+      "area": "Medición Angular",
+      "tema": "Conversión Grados-Radianes",
+      "enunciado_latex": "¿Cuál es la medida en radianes de un ángulo de $240^\\circ$?",
       "opciones": [
-        "$0$",
-        "$1$",
-        "$\\sqrt{3}$",
-        "$-1$"
-      ],
-      "respuesta_correcta": "$0$",
-      "explicacion_breve": "$\\sin(150^\\circ) = 1/2$ y $\\cos(120^\\circ) = -1/2$, así que $1/2 - 1/2 = 0$."
-    },
-    {
-      "id": "exam_trig_2",
-      "skill_id": "trig_02_ley_senos_cosenos",
-      "nivel_nodo": 2,
-      "tema": "Ley de Cosenos",
-      "area": "Trigonometría Geométrica",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Dos fuerzas de $3\\text{ N}$ y $4\\text{ N}$ forman entre sí un ángulo $\\theta = 90^\\circ$; si en otro caso el ángulo pasa a ser $\\theta = 180^\\circ$, sus resultantes respectivas son:",
-      "opciones": [
-        "$5\\text{ N}$ y $1\\text{ N}$",
-        "$7\\text{ N}$ y $1\\text{ N}$",
-        "$5\\text{ N}$ y $7\\text{ N}$",
-        "$12\\text{ N}$ y $0\\text{ N}$"
-      ],
-      "respuesta_correcta": "$5\\text{ N}$ y $1\\text{ N}$",
-      "explicacion_breve": "Con $90^\\circ$: $\\sqrt{3^2+4^2}=5\\text{ N}$; con $180^\\circ$ son opuestos: $|4-3|=1\\text{ N}$."
-    },
-    {
-      "id": "exam_trig_3",
-      "skill_id": "trig_03_identidades_pitagoricas",
-      "nivel_nodo": 3,
-      "tema": "Identidades Pitagóricas",
-      "area": "Identidades Trigonométricas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Al simplificar la expresión $$\\frac{1 - \\cos^2 x}{\\tan x}$$ (donde está definida), se obtiene:",
-      "opciones": [
-        "$\\sin x \\cos x$",
-        "$\\frac{\\cos x}{\\sin x}$",
-        "$\\sec x$",
-        "$\\sin^2 x$"
-      ],
-      "respuesta_correcta": "$\\sin x \\cos x$",
-      "explicacion_breve": "$\\frac{\\sin^2 x}{\\sin x / \\cos x} = \\sin x \\cos x$."
-    },
-    {
-      "id": "exam_trig_4",
-      "skill_id": "trig_04_angulo_doble_compuesto",
-      "nivel_nodo": 4,
-      "tema": "Ángulo Doble",
-      "area": "Identidades Trigonométricas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "La expresión $1 - 2\\sin^2(3x)$ equivale exactamente a:",
-      "opciones": [
-        "$\\cos(6x)$",
-        "$\\sin(6x)$",
-        "$\\cos(3x)$",
-        "$2\\cos(6x)$"
-      ],
-      "respuesta_correcta": "$\\cos(6x)$",
-      "explicacion_breve": "Por coseno del ángulo doble: $\\cos(2u) = 1 - 2\\sin^2 u$ con $u = 3x$."
-    },
-    {
-      "id": "exam_trig_5",
-      "skill_id": "trig_05_ecuaciones_trig",
-      "nivel_nodo": 5,
-      "tema": "Ecuaciones Trigonométricas",
-      "area": "Ecuaciones Trigonométricas",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "¿Cuál de los siguientes valores satisface $\\tan x = -1$ en $(\\frac{\\pi}{2}, \\pi)$?",
-      "opciones": [
+        "$\\frac{4\\pi}{3}$",
         "$\\frac{3\\pi}{4}$",
-        "$\\frac{\\pi}{4}$",
-        "$\\frac{5\\pi}{4}$",
-        "$\\frac{7\\pi}{4}$"
+        "$\\frac{5\\pi}{3}$",
+        "$\\frac{2\\pi}{3}$"
       ],
-      "respuesta_correcta": "$\\frac{3\\pi}{4}$",
-      "explicacion_breve": "En el segundo cuadrante $(\\pi/2, \\pi)$, $\\pi - \\pi/4 = 3\\pi/4$ tiene tangente $-1$."
+      "respuesta_correcta": "$\\frac{4\\pi}{3}$",
+      "explicacion_breve": "$240^\\circ \\cdot \\frac{\\pi}{180^\\circ} = \\frac{4\\pi}{3}\\text{ rad}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_trig_02",
+      "skill_id": "trig_razones_rectangulo",
+      "nivel_nodo": 2,
+      "area": "Razones Trigonométricas",
+      "tema": "Razones en Triángulo Rectángulo",
+      "enunciado_latex": "En un triángulo rectángulo, $\\tan\\theta = \\frac{5}{12}$ ($\\theta$ agudo). ¿Cuánto vale $\\cos\\theta$?",
+      "opciones": [
+        "$\\frac{12}{13}$",
+        "$\\frac{5}{13}$",
+        "$\\frac{13}{12}$",
+        "$\\frac{12}{5}$"
+      ],
+      "respuesta_correcta": "$\\frac{12}{13}$",
+      "explicacion_breve": "Con $\\text{CO}=5$ y $\\text{CA}=12$, $H = \\sqrt{5^2+12^2}=13$, así que $\\cos\\theta = \\frac{12}{13}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_trig_03",
+      "skill_id": "trig_angulos_notables",
+      "nivel_nodo": 3,
+      "area": "Razones Trigonométricas",
+      "tema": "Ángulos Notables",
+      "enunciado_latex": "Calcula el valor exacto de $\\sin^2(45^\\circ) + \\cos(60^\\circ)$:",
+      "opciones": [
+        "$1$",
+        "$\\frac{\\sqrt{2}+1}{2}$",
+        "$\\frac{3}{4}$",
+        "$\\frac{\\sqrt{3}+1}{2}$"
+      ],
+      "respuesta_correcta": "$1$",
+      "explicacion_breve": "$\\left(\\frac{\\sqrt{2}}{2}\\right)^2 + \\frac{1}{2} = \\frac{1}{2} + \\frac{1}{2} = 1$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_trig_04",
+      "skill_id": "trig_angulos_notables",
+      "nivel_nodo": 3,
+      "area": "Razones Trigonométricas",
+      "tema": "Notación de Potencia Trigonométrica",
+      "enunciado_latex": "Un estudiante evaluó $\\cos^2(30^\\circ)$ así:\nPaso 1: $\\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}$\nPaso 2: $\\cos^2(30^\\circ) = \\frac{3}{2}$\n¿En qué falló el Paso 2?",
+      "opciones": [
+        "Olvidó elevar al cuadrado el denominador $2$; el valor real es $\\frac{3}{4}$",
+        "Debió evaluar $\\cos(900^\\circ)$",
+        "El valor de $\\cos(30^\\circ)$ es $\\frac{1}{2}$",
+        "El cálculo es correcto"
+      ],
+      "respuesta_correcta": "Olvidó elevar al cuadrado el denominador $2$; el valor real es $\\frac{3}{4}$",
+      "explicacion_breve": "$\\left(\\frac{\\sqrt{3}}{2}\\right)^2 = \\frac{3}{4}$, no $\\frac{3}{2}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_trig_05",
+      "skill_id": "trig_circulo_unitario",
+      "nivel_nodo": 4,
+      "area": "Círculo Unitario",
+      "tema": "Ángulos de Referencia y Signo",
+      "enunciado_latex": "¿Cuál es el valor exacto de $\\sin\\left(\\frac{4\\pi}{3}\\right)$?",
+      "opciones": [
+        "$-\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$-\\frac{1}{2}$",
+        "$\\frac{1}{2}$"
+      ],
+      "respuesta_correcta": "$-\\frac{\\sqrt{3}}{2}$",
+      "explicacion_breve": "$\\frac{4\\pi}{3}$ está en el Cuadrante III ($\\sin < 0$) con ángulo de referencia $\\frac{\\pi}{3}$, por lo que vale $-\\frac{\\sqrt{3}}{2}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_trig_06",
+      "skill_id": "trig_graficas_sen_cos",
+      "nivel_nodo": 5,
+      "area": "Funciones Trigonométricas",
+      "tema": "Parámetros de Onda",
+      "enunciado_latex": "Para la función $f(x) = -2\\sin(4x) + 3$, ¿cuáles son su **amplitud** y su **periodo**?",
+      "opciones": [
+        "Amplitud $2$ y periodo $\\frac{\\pi}{2}$",
+        "Amplitud $-2$ y periodo $\\frac{\\pi}{2}$",
+        "Amplitud $2$ y periodo $8\\pi$",
+        "Amplitud $3$ y periodo $\\frac{\\pi}{4}$"
+      ],
+      "respuesta_correcta": "Amplitud $2$ y periodo $\\frac{\\pi}{2}$",
+      "explicacion_breve": "Amplitud $= |-2| = 2$ y periodo $T = \\frac{2\\pi}{4} = \\frac{\\pi}{2}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_trig_07",
+      "skill_id": "trig_graficas_otras_inversas",
+      "nivel_nodo": 6,
+      "area": "Funciones Trigonométricas",
+      "tema": "Rango de Inversas",
+      "enunciado_latex": "Revisa el siguiente cálculo de $\\arccos\\left(-\\frac{\\sqrt{2}}{2}\\right)$:\nPaso 1: Como $\\cos\\left(\\frac{\\pi}{4}\\right) = \\frac{\\sqrt{2}}{2}$, el alumno respondió $-\\frac{\\pi}{4}$\n¿Por qué es incorrecto?",
+      "opciones": [
+        "El rango de $\\arccos$ es $[0, \\pi]$, así que la respuesta correcta es $\\frac{3\\pi}{4}$",
+        "Porque $\\cos\\left(-\\frac{\\pi}{4}\\right) = -\\frac{\\sqrt{2}}{2}$ pero fuera de $2\\pi$",
+        "Porque $\\arccos$ solo acepta valores positivos",
+        "El resultado $-\\frac{\\pi}{4}$ es correcto"
+      ],
+      "respuesta_correcta": "El rango de $\\arccos$ es $[0, \\pi]$, así que la respuesta correcta es $\\frac{3\\pi}{4}$",
+      "explicacion_breve": "$\\cos(-\\pi/4) = +\\sqrt{2}/2$. En $[0, \\pi]$, el ángulo con coseno $-\\sqrt{2}/2$ es $\\frac{3\\pi}{4}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_trig_08",
+      "skill_id": "trig_graficas_otras_inversas",
+      "nivel_nodo": 6,
+      "area": "Funciones Trigonométricas",
+      "tema": "Periodo de Tangente",
+      "enunciado_latex": "¿Cuál es el periodo de la función $y = \\tan(3x)$?",
+      "opciones": [
+        "$\\frac{\\pi}{3}$",
+        "$\\frac{2\\pi}{3}$",
+        "$3\\pi$",
+        "$\\pi$"
+      ],
+      "respuesta_correcta": "$\\frac{\\pi}{3}$",
+      "explicacion_breve": "La tangente tiene periodo base $\\pi$, por lo que $T = \\frac{\\pi}{3}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_trig_09",
+      "skill_id": "trig_ley_senos",
+      "nivel_nodo": 7,
+      "area": "Triángulos Oblicuángulos",
+      "tema": "Ley de Senos",
+      "enunciado_latex": "En un triángulo, $A = 45^\\circ$, $B = 30^\\circ$ y $b = 4\\text{ cm}$. ¿Cuánto mide el lado $a$?",
+      "opciones": [
+        "$4\\sqrt{2}\\text{ cm}$",
+        "$2\\sqrt{2}\\text{ cm}$",
+        "$8\\text{ cm}$",
+        "$4\\sqrt{3}\\text{ cm}$"
+      ],
+      "respuesta_correcta": "$4\\sqrt{2}\\text{ cm}$",
+      "explicacion_breve": "$a = \\frac{4\\sin 45^\\circ}{\\sin 30^\\circ} = \\frac{4(\\sqrt{2}/2)}{1/2} = 4\\sqrt{2}\\text{ cm}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_trig_10",
+      "skill_id": "trig_ley_cosenos",
+      "nivel_nodo": 8,
+      "area": "Triángulos Oblicuángulos",
+      "tema": "Ley de Cosenos",
+      "enunciado_latex": "En $\\triangle ABC$, $a = 6$, $b = 10$ y $C = 60^\\circ$. ¿Cuál es el valor exacto del lado $c$?",
+      "opciones": [
+        "$\\sqrt{76}$",
+        "$\\sqrt{196}$",
+        "$\\sqrt{136}$",
+        "$8$"
+      ],
+      "respuesta_correcta": "$\\sqrt{76}$",
+      "explicacion_breve": "$c^2 = 36 + 100 - 2(6)(10)(0.5) = 136 - 60 = 76 \\implies c = \\sqrt{76}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_trig_11",
+      "skill_id": "trig_ley_cosenos",
+      "nivel_nodo": 8,
+      "area": "Triángulos Oblicuángulos",
+      "tema": "Área Trigonométrica",
+      "enunciado_latex": "¿Cuál es el área de un triángulo con lados $8\\text{ cm}$ y $5\\text{ cm}$ que forman un ángulo de $30^\\circ$?",
+      "opciones": [
+        "$10\\text{ cm}^2$",
+        "$20\\text{ cm}^2$",
+        "$10\\sqrt{3}\\text{ cm}^2$",
+        "$40\\text{ cm}^2$"
+      ],
+      "respuesta_correcta": "$10\\text{ cm}^2$",
+      "explicacion_breve": "$A = \\frac{1}{2}(8)(5)\\sin 30^\\circ = 20 \\cdot \\frac{1}{2} = 10\\text{ cm}^2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_trig_12",
+      "skill_id": "trig_descomposicion_vectorial",
+      "nivel_nodo": 9,
+      "area": "Componentes y Rumbo",
+      "tema": "Descomposición Rectangular",
+      "enunciado_latex": "Un vector de magnitud $12$ forma un ángulo de $120^\\circ$ con el eje $+x$. ¿Cuáles son sus componentes $(A_x, A_y)$?",
+      "opciones": [
+        "$(-6, \\; 6\\sqrt{3})$",
+        "$(6, \\; 6\\sqrt{3})$",
+        "$(-6\\sqrt{3}, \\; 6)$",
+        "$(-6, \\; -6\\sqrt{3})$"
+      ],
+      "respuesta_correcta": "$(-6, \\; 6\\sqrt{3})$",
+      "explicacion_breve": "$A_x = 12\\cos 120^\\circ = -6$ y $A_y = 12\\sin 120^\\circ = 6\\sqrt{3}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_trig_13",
+      "skill_id": "trig_identidades_fundamentales",
+      "nivel_nodo": 10,
+      "area": "Identidades",
+      "tema": "Simplificación con Pitagóricas",
+      "enunciado_latex": "Simplifica la expresión $\\frac{1 - \\cos^2\\theta}{\\sin\\theta}$ ($\\sin\\theta \\neq 0$):",
+      "opciones": [
+        "$\\sin\\theta$",
+        "$\\cos\\theta$",
+        "$\\tan\\theta$",
+        "$1 - \\cos\\theta$"
+      ],
+      "respuesta_correcta": "$\\sin\\theta$",
+      "explicacion_breve": "$1 - \\cos^2\\theta = \\sin^2\\theta$, luego $\\frac{\\sin^2\\theta}{\\sin\\theta} = \\sin\\theta$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_trig_14",
+      "skill_id": "trig_suma_resta_angulos",
+      "nivel_nodo": 11,
+      "area": "Identidades",
+      "tema": "Error en Suma de Ángulos",
+      "enunciado_latex": "Al calcular $\\sin(45^\\circ + 30^\\circ)$, un alumno escribió:\nPaso 1: $\\sin(45^\\circ) + \\sin(30^\\circ)$\nPaso 2: $\\frac{\\sqrt{2} + 1}{2}$\n¿Cuál es el error?",
+      "opciones": [
+        "En el Paso 1 distribuyó el seno sobre una suma; debía aplicar $\\sin A\\cos B + \\cos A\\sin B$",
+        "En el Paso 2 sumó mal los radicales",
+        "El valor de $\\sin(30^\\circ)$ es $\\frac{\\sqrt{3}}{2}$",
+        "El desarrollo es correcto"
+      ],
+      "respuesta_correcta": "En el Paso 1 distribuyó el seno sobre una suma; debía aplicar $\\sin A\\cos B + \\cos A\\sin B$",
+      "explicacion_breve": "El seno no es lineal: $\\sin(45^\\circ + 30^\\circ) = \\frac{\\sqrt{6} + \\sqrt{2}}{4} \\neq \\frac{\\sqrt{2}+1}{2}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_trig_15",
+      "skill_id": "trig_suma_resta_angulos",
+      "nivel_nodo": 11,
+      "area": "Identidades",
+      "tema": "Coseno de Diferencia",
+      "enunciado_latex": "Simplifica la expresión $\\cos(50^\\circ)\\cos(20^\\circ) + \\sin(50^\\circ)\\sin(20^\\circ)$:",
+      "opciones": [
+        "$\\frac{\\sqrt{3}}{2}$",
+        "$\\frac{1}{2}$",
+        "$\\cos(70^\\circ)$",
+        "$\\sin(30^\\circ)$"
+      ],
+      "respuesta_correcta": "$\\frac{\\sqrt{3}}{2}$",
+      "explicacion_breve": "Es $\\cos(50^\\circ - 20^\\circ) = \\cos(30^\\circ) = \\frac{\\sqrt{3}}{2}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_trig_16",
+      "skill_id": "trig_angulo_doble_mitad",
+      "nivel_nodo": 12,
+      "area": "Identidades",
+      "tema": "Ángulo Doble y Reducción",
+      "enunciado_latex": "¿Cuál de las siguientes igualdades corresponde a la fórmula de reducción de $\\sin^2 x$?",
+      "opciones": [
+        "$\\frac{1 - \\cos(2x)}{2}$",
+        "$\\frac{1 + \\cos(2x)}{2}$",
+        "$1 - \\cos(2x)$",
+        "$\\frac{1 - \\sin(2x)}{2}$"
+      ],
+      "respuesta_correcta": "$\\frac{1 - \\cos(2x)}{2}$",
+      "explicacion_breve": "Despejando de $\\cos(2x) = 1 - 2\\sin^2 x$ se obtiene $\\sin^2 x = \\frac{1 - \\cos(2x)}{2}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_trig_17",
+      "skill_id": "trig_ecuaciones_lineales",
+      "nivel_nodo": 13,
+      "area": "Ecuaciones Trigonométricas",
+      "tema": "Ecuación Lineal en $[0, 2\\pi)$",
+      "enunciado_latex": "¿Cuál es el conjunto solución de $2\\cos x - 1 = 0$ en $[0, 2\\pi)$?",
+      "opciones": [
+        "$\\left\\{\\frac{\\pi}{3}, \\; \\frac{5\\pi}{3}\\right\\}$",
+        "$\\left\\{\\frac{\\pi}{6}, \\; \\frac{5\\pi}{6}\\right\\}$",
+        "$\\left\\{\\frac{\\pi}{3}, \\; \\frac{2\\pi}{3}\\right\\}$",
+        "$\\left\\{\\frac{\\pi}{3}\\right\\}$"
+      ],
+      "respuesta_correcta": "$\\left\\{\\frac{\\pi}{3}, \\; \\frac{5\\pi}{3}\\right\\}$",
+      "explicacion_breve": "$\\cos x = \\frac{1}{2}$ en el Cuadrante I ($\\frac{\\pi}{3}$) y en el Cuadrante IV ($2\\pi - \\frac{\\pi}{3} = \\frac{5\\pi}{3}$).",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_trig_18",
+      "skill_id": "trig_ecuaciones_factor_cuadraticas",
+      "nivel_nodo": 14,
+      "area": "Ecuaciones Trigonométricas",
+      "tema": "Error al Dividir por $\\sin x$",
+      "enunciado_latex": "Observa la resolución de $2\\sin x\\cos x = \\sin x$ en $[0, 2\\pi)$:\nPaso 1: Dividir entre $\\sin x \\implies 2\\cos x = 1$\nPaso 2: $x = \\frac{\\pi}{3}, \\frac{5\\pi}{3}$\n¿Qué error se cometió?",
+      "opciones": [
+        "Al dividir entre $\\sin x$ se perdieron las soluciones donde $\\sin x = 0$ ($x = 0, \\pi$)",
+        "Faltó dividir también el $1$ entre $2$",
+        "El coseno es positivo solo en el Cuadrante I",
+        "La resolución está completa y correcta"
+      ],
+      "respuesta_correcta": "Al dividir entre $\\sin x$ se perdieron las soluciones donde $\\sin x = 0$ ($x = 0, \\pi$)",
+      "explicacion_breve": "Factorizando $\\sin x(2\\cos x - 1) = 0$ se conservan tanto $\\sin x = 0$ ($0, \\pi$) como $\\cos x = 1/2$ ($\\pi/3, 5\\pi/3$).",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_trig_19",
+      "skill_id": "trig_ecuaciones_con_identidades",
+      "nivel_nodo": 15,
+      "area": "Ecuaciones Trigonométricas",
+      "tema": "Ángulo Múltiple",
+      "enunciado_latex": "¿Cuántas soluciones tiene $\\sin(3x) = \\frac{1}{2}$ en el intervalo $[0, 2\\pi)$?",
+      "opciones": [
+        "$6$",
+        "$2$",
+        "$3$",
+        "$4$"
+      ],
+      "respuesta_correcta": "$6$",
+      "explicacion_breve": "En $[0, 2\\pi)$ hay $2$ soluciones por vuelta; como $3x$ recorre $3$ vueltas hasta $6\\pi$, hay $2 \\times 3 = 6$ soluciones.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_trig_20",
+      "skill_id": "trig_ecuaciones_con_identidades",
+      "nivel_nodo": 15,
+      "area": "Ecuaciones Trigonométricas",
+      "tema": "Unificación con Identidad",
+      "enunciado_latex": "Para resolver $\\cos(2x) = \\cos x$ en $[0, 2\\pi)$, se sustituye $\\cos(2x) = 2\\cos^2 x - 1$ obteniendo $(2\\cos x + 1)(\\cos x - 1) = 0$. ¿Cuántas soluciones tiene en $[0, 2\\pi)$?",
+      "opciones": [
+        "$3$",
+        "$2$",
+        "$4$",
+        "$1$"
+      ],
+      "respuesta_correcta": "$3$",
+      "explicacion_breve": "$\\cos x = -1/2$ aporta $2\\pi/3$ y $4\\pi/3$; $\\cos x = 1$ aporta $0$. Total: $3$ soluciones.",
+      "tiempo_segundos": 65
     }
   ]
 }

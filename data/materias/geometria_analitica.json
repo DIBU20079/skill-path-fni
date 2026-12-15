@@ -19,8 +19,8 @@
           "nombre": "Lenguaje Algebraico y Evaluación Numérica"
         },
         {
-          "id": "trig_01_razones_circulo",
-          "nombre": "Razones, Círculo Trigonométrico y Descomposición Vectorial"
+          "id": "trig_razones_rectangulo",
+          "nombre": "Razones en Triángulo Rectángulo"
         }
       ],
       "nodos_ids": [

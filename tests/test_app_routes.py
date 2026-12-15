@@ -264,11 +264,11 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
         assert isinstance(red_mat.get("orden_en_grupo"), int) and red_mat["orden_en_grupo"] > 0
 
     assert data["pre_u"]["id"] == "pre_u"
-    assert len(data["pre_u"]["materias"]) == 6
+    assert len(data["pre_u"]["materias"]) == 5
     assert len(data["pre_u"]["diagnostico"]) > 0
 
     assert data["facultad"]["id"] == "facultad"
-    assert len(data["facultad"]["materias"]) == 3
+    assert len(data["facultad"]["materias"]) == 4
     assert len(data["facultad"]["diagnostico"]) > 0
 
 
