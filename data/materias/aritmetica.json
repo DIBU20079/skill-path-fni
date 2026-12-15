@@ -1,0 +1,1645 @@
+{
+  "id": "aritmetica",
+  "nombre": "Aritmética",
+  "codigo": "NIV-0 · ARI",
+  "nivel": 0,
+  "etapa": "pre_u",
+  "area": "matematicas",
+  "icono": "bi-calculator",
+  "color": "teal",
+  "descripcion": "Dominio numérico esencial desde cero: recta numérica, signos, jerarquía, divisibilidad, fracciones y decimales.",
+  "unidades": [
+    {
+      "id": "arit_u1",
+      "titulo": "Unidad 1: Sentido Numérico y Operaciones",
+      "descripcion": "Recta numérica con enteros cotidianos, valor absoluto, regla de signos y jerarquía con signos de agrupación.",
+      "bases_requeridas": [],
+      "nodos_ids": [
+        "arit_recta_enteros",
+        "arit_signos_enteros",
+        "arit_jerarquia_agrupacion"
+      ]
+    },
+    {
+      "id": "arit_u2",
+      "titulo": "Unidad 2: Divisibilidad y Factores",
+      "descripcion": "Múltiplos, divisores, criterios de divisibilidad, descomposición prima y problemas prácticos de MCD y MCM.",
+      "bases_requeridas": [
+        {
+          "id": "arit_recta_enteros",
+          "nombre": "Números Naturales, Enteros y Recta Numérica"
+        },
+        {
+          "id": "arit_signos_enteros",
+          "nombre": "Valor Absoluto y Regla de Signos en Enteros"
+        },
+        {
+          "id": "arit_jerarquia_agrupacion",
+          "nombre": "Jerarquía de Operaciones y Signos de Agrupación"
+        }
+      ],
+      "nodos_ids": [
+        "arit_divisibilidad",
+        "arit_factorizacion_prima",
+        "arit_mcd_mcm"
+      ]
+    },
+    {
+      "id": "arit_u3",
+      "titulo": "Unidad 3: Fracciones y Decimales",
+      "descripcion": "Fracciones equivalentes, suma y resta con MCM, fracciones complejas de dos niveles y conversión decimal.",
+      "bases_requeridas": [
+        {
+          "id": "arit_jerarquia_agrupacion",
+          "nombre": "Jerarquía de Operaciones y Signos de Agrupación"
+        },
+        {
+          "id": "arit_factorizacion_prima",
+          "nombre": "Números Primos y Descomposición en Factores Primos"
+        },
+        {
+          "id": "arit_mcd_mcm",
+          "nombre": "MCD y MCM en Problemas Prácticos"
+        }
+      ],
+      "nodos_ids": [
+        "arit_fracciones_equiv",
+        "arit_suma_resta_frac",
+        "arit_mult_div_complejas",
+        "arit_decimales_conversion"
+      ]
+    },
+    {
+      "id": "arit_u4",
+      "titulo": "Unidad 4: Potencias, Raíces y Escala",
+      "descripcion": "Leyes de exponentes enteros, estimación y simplificación de raíces por factores primos y notación científica.",
+      "bases_requeridas": [
+        {
+          "id": "arit_signos_enteros",
+          "nombre": "Valor Absoluto y Regla de Signos en Enteros"
+        },
+        {
+          "id": "arit_factorizacion_prima",
+          "nombre": "Números Primos y Descomposición en Factores Primos"
+        },
+        {
+          "id": "arit_decimales_conversion",
+          "nombre": "Decimales Exactos, Periódicos y Conversión"
+        }
+      ],
+      "nodos_ids": [
+        "arit_potencias_leyes",
+        "arit_raices_estimacion",
+        "arit_notacion_cientifica"
+      ]
+    },
+    {
+      "id": "arit_u5",
+      "titulo": "Unidad 5: Proporcionalidad Aplicada",
+      "descripcion": "Razones, proporciones, regla de tres directa e inversa, variaciones porcentuales sucesivas e interés simple.",
+      "bases_requeridas": [
+        {
+          "id": "arit_fracciones_equiv",
+          "nombre": "Fracciones Equivalentes, Simplificación y Comparación"
+        },
+        {
+          "id": "arit_mult_div_complejas",
+          "nombre": "Multiplicación, División y Fracciones Complejas"
+        },
+        {
+          "id": "arit_decimales_conversion",
+          "nombre": "Decimales Exactos, Periódicos y Conversión"
+        }
+      ],
+      "nodos_ids": [
+        "arit_razones_regla_tres",
+        "arit_porcentajes_variacion"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "arit_recta_enteros",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 1: Sentido Numérico y Operaciones",
+      "nombre": "Números Naturales, Enteros y Recta Numérica",
+      "area": "Sentido Numérico",
+      "prerrequisito_id": null,
+      "xp": 80,
+      "tip_auxiliar": "En la recta numérica, todo número ubicado más a la izquierda es siempre menor, incluso si su cifra sin signo parece más grande (por ejemplo, $-8 < -3$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Los números naturales ($1, 2, 3, \\dots$) sirven para contar, pero los enteros ($\\dots, -2, -1, 0, 1, 2, \\dots$) nacen para representar posiciones o cambios opuestos: pisos de sótano en un edificio, puntajes en contra o pasos atrás. En la recta numérica, sumar desplaza hacia la derecha y restar hacia la izquierda.",
+        "formulas": [
+          {
+            "nombre": "Orden en la recta",
+            "latex": "$$a < b \\iff a \\text{ está a la izquierda de } b$$"
+          },
+          {
+            "nombre": "Desplazamiento",
+            "latex": "$$\\text{Inicio} + \\text{avance} - \\text{retroceso} = \\text{Posición final}$$"
+          }
+        ],
+        "receta": [
+          "Ubica el punto de partida en la recta numérica (piso del edificio, puntaje o posición inicial).",
+          "Si el valor sube, avanza o suma puntos, muévete hacia la derecha (suma).",
+          "Si el valor baja, retrocede o resta puntos, muévete hacia la izquierda (resta)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un jugador comienza una partida con $-4$ puntos. En la primera ronda gana $9$ puntos y en la segunda ronda pierde $7$ puntos. ¿Cuál es su puntaje final?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Avanzar $9$ unidades desde $-4$",
+              "expresion": "$$-4 + 9 = 5$$",
+              "explicacion": "Desde $-4$ avanzamos $9$ lugares a la derecha: $4$ lugares para llegar a $0$ y $5$ lugares más hasta $+5$."
+            },
+            {
+              "titulo": "Paso 2: Retroceder $7$ unidades desde $5$",
+              "expresion": "$$5 - 7 = -2$$",
+              "explicacion": "Desde $5$ retrocedemos $7$ lugares a la izquierda: $5$ lugares hasta $0$ y $2$ lugares más hasta $-2$."
+            }
+          ],
+          "resultado_final": "$$-2\\text{ puntos}$$"
+        },
+        "trampas_examen": [
+          "Error típico: pensar que $-8$ es mayor que $-3$ porque $8 > 3$. En negativos, $-8$ está más lejos del cero hacia la izquierda, por lo que $-8 < -3$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Orden en la recta numérica",
+        "enunciado_latex": "Entre los números $-8$, $-3$, $0$ y $-1$, ¿cuál es el **menor** de todos en la recta numérica?",
+        "opciones": [
+          "$-8$",
+          "$-3$",
+          "$-1$",
+          "$0$"
+        ],
+        "respuesta_correcta": "$-8$",
+        "explicacion": "$-8$ se encuentra más a la izquierda en la recta numérica, por lo tanto es el menor ($-8 < -3 < -1 < 0$)."
+      },
+      "paso2_practica": {
+        "titulo": "Desplazamiento en ascensor",
+        "enunciado_latex": "Un ascensor parte del sótano $-3$, sube $7$ pisos y luego baja $2$ pisos. ¿En qué número de piso se detiene?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "+2",
+          "piso 2"
+        ],
+        "pista": "Calcula paso a paso: $-3 + 7 = 4$, y luego $4 - 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Recta numérica y saldo en cuaderno",
+        "enunciado_latex": "Dibuja en tu cuaderno una recta numérica del $-10$ al $10$ y resuelve paso a paso: una cuenta tiene un saldo inicial de $-\\$15$, recibe un depósito de $\\$40$ y luego paga un recibo de $\\$32$. ¿Cuál es el saldo final?",
+        "prerrequisito_evaluado": "Interpretación de desplazamientos positivos y negativos en enteros.",
+        "instrucciones": "Escribe la operación combinada de izquierda a derecha y muestra cada resultado intermedio."
+      }
+    },
+    {
+      "id": "arit_signos_enteros",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 1: Sentido Numérico y Operaciones",
+      "nombre": "Valor Absoluto y Regla de Signos en Enteros",
+      "area": "Sentido Numérico",
+      "prerrequisito_id": "arit_recta_enteros",
+      "xp": 85,
+      "tip_auxiliar": "Distingue siempre si estás sumando o multiplicando: $(-3) + (-2) = -5$ (se suman deudas), mientras que $(-3) \\cdot (-2) = +6$ (producto de signos iguales).",
+      "guia_aprendizaje": {
+        "idea_clave": "El valor absoluto $|a|$ mide la distancia de $a$ al cero, por lo que nunca es negativo. La confusión más común al operar enteros ocurre al mezclar la suma de números negativos (que mantiene el signo negativo) con la multiplicación o división de signos iguales (que da positivo).",
+        "formulas": [
+          {
+            "nombre": "Valor absoluto",
+            "latex": "$$|-a| = |a| = a \\quad (a \\ge 0)$$"
+          },
+          {
+            "nombre": "Suma de igual signo",
+            "latex": "$$(-a) + (-b) = -(a + b)$$"
+          },
+          {
+            "nombre": "Producto y cociente",
+            "latex": "$$(-) \\cdot (-) = (+), \\quad (+) \\cdot (-) = (-)$$"
+          }
+        ],
+        "receta": [
+          "Evalúa primero cualquier valor absoluto $|\\cdot|$ convirtiendo el contenido en su distancia no negativa.",
+          "En multiplicaciones o divisiones, aplica la ley de signos: signos iguales dan $+$, signos distintos dan $-$.",
+          "En sumas y restas, recuerda que restar un negativo equivale a sumar: $-(-a) = +a$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula paso a paso el valor de $$E = |-7| + (-5) - (-3) \\cdot (-2)$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar el valor absoluto y el producto",
+              "expresion": "$$|-7| = 7, \\qquad (-3) \\cdot (-2) = +6$$",
+              "explicacion": "La distancia de $-7$ al cero es $7$, y multiplicar dos negativos da positivo."
+            },
+            {
+              "titulo": "Paso 2: Sustituir y sumar/restar de izquierda a derecha",
+              "expresion": "$$E = 7 + (-5) - 6 = 2 - 6 = -4$$",
+              "explicacion": "Sumar $-5$ equivale a restar $5$; luego $2 - 6 = -4$."
+            }
+          ],
+          "resultado_final": "$$E = -4$$"
+        },
+        "trampas_examen": [
+          "Error típico: escribir $-6 + (-4) = +10$ aplicando erróneamente 'menos por menos da más' en una suma. ¡En sumas de negativos el resultado sigue siendo negativo!"
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Suma de negativos vs. producto de signos",
+        "enunciado_latex": "¿Cuál es el resultado correcto de la suma $-6 + (-4)$?",
+        "opciones": [
+          "$-10$",
+          "$+10$",
+          "$-2$",
+          "$+2$"
+        ],
+        "respuesta_correcta": "$-10$",
+        "explicacion": "Al sumar dos números negativos se suman sus magnitudes y se conserva el signo negativo: $-6 + (-4) = -10$. La regla 'menos por menos' solo aplica al multiplicar o dividir."
+      },
+      "paso2_practica": {
+        "titulo": "Operación combinada con valor absoluto",
+        "enunciado_latex": "Calcula el valor exacto de $$M = |-9| - (-4) + (-3) \\cdot 2$$",
+        "respuesta_correcta": "7",
+        "respuestas_aceptadas": [
+          "7",
+          "+7"
+        ],
+        "pista": "$|-9| = 9$, $-(-4) = +4$ y $(-3) \\cdot 2 = -6$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Auditoría de signos en cuaderno",
+        "enunciado_latex": "Resuelve en tu cuaderno mostrando cada paso sin omitir paréntesis: $$K = |-12| + (-8) \\cdot 2 - (-10) \\div (-2)$$",
+        "prerrequisito_evaluado": "Diferenciación entre suma de enteros, valor absoluto y ley de signos en producto/cociente.",
+        "instrucciones": "Resuelve primero el valor absoluto, luego el producto y la división, y finalmente suma y resta."
+      }
+    },
+    {
+      "id": "arit_jerarquia_agrupacion",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 1: Sentido Numérico y Operaciones",
+      "nombre": "Jerarquía de Operaciones y Signos de Agrupación",
+      "area": "Sentido Numérico",
+      "prerrequisito_id": "arit_signos_enteros",
+      "xp": 90,
+      "tip_auxiliar": "Un signo menos delante de un paréntesis o corchete multiplica por $-1$ a todo su resultado interior; nunca operes una resta externa antes que una multiplicación.",
+      "guia_aprendizaje": {
+        "idea_clave": "La jerarquía de operaciones garantiza que una expresión numérica tenga un único resultado universal: primero se resuelven signos de agrupación de adentro hacia afuera $(\\; ) \\to [\\; ] \\to \\{\\; \\}$, luego potencias y raíces, después multiplicaciones y divisiones de izquierda a derecha, y al final sumas y restas.",
+        "formulas": [
+          {
+            "nombre": "Orden de agrupación",
+            "latex": "$$(\\text{paréntesis}) \\longrightarrow [\\text{corchetes}] \\longrightarrow \\{\\text{llaves}\\}$$"
+          },
+          {
+            "nombre": "Menos ante agrupación",
+            "latex": "$$-(a - b) = -a + b$$"
+          }
+        ],
+        "receta": [
+          "Identifica el signo de agrupación más interno y resuelve su contenido respetando potencias, productos y sumas.",
+          "Antes de eliminar el paréntesis, fíjate en el número o signo que está inmediatamente delante multiplicándolo.",
+          "Nunca hagas $a - b \\cdot c$ restando $a - b$ primero; el producto $b \\cdot c$ siempre tiene prioridad."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Simplifica paso a paso la expresión $$A = 15 - 2 \\cdot [8 - (3 - 5)]$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Resolver el paréntesis más interno",
+              "expresion": "$$3 - 5 = -2 \\implies A = 15 - 2 \\cdot [8 - (-2)]$$",
+              "explicacion": "Calculamos primero $(3 - 5) = -2$ manteniendo el signo menos que precede al paréntesis."
+            },
+            {
+              "titulo": "Paso 2: Resolver el corchete cuidando el doble signo",
+              "expresion": "$$8 - (-2) = 8 + 2 = 10 \\implies A = 15 - 2 \\cdot 10$$",
+              "explicacion": "Restar $-2$ equivale a sumar $2$."
+            },
+            {
+              "titulo": "Paso 3: Multiplicar antes de restar",
+              "expresion": "$$A = 15 - 20 = -5$$",
+              "explicacion": "Efectuamos $2 \\cdot 10 = 20$ antes de restar de $15$."
+            }
+          ],
+          "resultado_final": "$$A = -5$$"
+        },
+        "trampas_examen": [
+          "Error típico: en $15 - 2 \\cdot [10]$, hacer primero $15 - 2 = 13$ y luego multiplicar $13 \\cdot 10 = 130$. ¡La multiplicación siempre va antes que la resta!"
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Prioridad de operaciones",
+        "enunciado_latex": "En la expresión $12 - 3 \\cdot (4 - 1)^2$, ¿qué operación debe realizarse **en primer lugar**?",
+        "opciones": [
+          "La resta dentro del paréntesis $(4 - 1)$",
+          "La resta externa $12 - 3$",
+          "La multiplicación $3 \\cdot 4$",
+          "Elevar $4$ al cuadrado"
+        ],
+        "respuesta_correcta": "La resta dentro del paréntesis $(4 - 1)$",
+        "explicacion": "Los signos de agrupación tienen la máxima prioridad: primero se evalúa $4 - 1 = 3$, luego la potencia $3^2 = 9$, después $3 \\cdot 9 = 27$ y al final $12 - 27 = -15$."
+      },
+      "paso2_practica": {
+        "titulo": "Evaluación con corchetes y paréntesis",
+        "enunciado_latex": "Calcula el valor numérico exacto de $$B = 20 - [4 + 3 \\cdot (6 - 2)]$$",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "+4"
+        ],
+        "pista": "Resuelve $(6 - 2) = 4$, multiplica por $3$, suma $4$ y finalmente resta el resultado de $20$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Agrupación en tres niveles",
+        "enunciado_latex": "Resuelve en tu cuaderno paso a paso de adentro hacia afuera: $$C = 18 - \\{5 + 2 \\cdot [9 - (4 + 7)]\\}$$",
+        "prerrequisito_evaluado": "Jerarquía estricta y eliminación ordenada de paréntesis, corchetes y llaves.",
+        "instrucciones": "Escribe una línea por cada signo de agrupación eliminado para verificar que no se pierda ningún signo negativo."
+      }
+    },
+    {
+      "id": "arit_divisibilidad",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "85%",
+      "prioridad": "📌 Base clave",
+      "materia": "Aritmética",
+      "unidad": "Unidad 2: Divisibilidad y Factores",
+      "nombre": "Múltiplos, Divisores y Criterios de Divisibilidad",
+      "area": "Divisibilidad",
+      "prerrequisito_id": "arit_jerarquia_agrupacion",
+      "xp": 90,
+      "tip_auxiliar": "Memoriza tres familias de criterios: terminación ($2, 5, 10$), últimas dos cifras ($4$) y suma de dígitos ($3, 9$); el $6$ combina los criterios de $2$ y $3$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un entero $a$ es divisible por $b$ ($b \\neq 0$) cuando la división $a \\div b$ es exacta (residuo $0$). Los criterios de divisibilidad permiten detectar factores al instante sin hacer divisiones largas, acelerando toda factorización y simplificación posterior.",
+        "formulas": [
+          {
+            "nombre": "Criterios por 2, 5 y 10",
+            "latex": "$$\\text{Por } 2: \\text{par} \\quad | \\quad \\text{Por } 5: \\text{termina en } 0 \\text{ o } 5 \\quad | \\quad \\text{Por } 10: \\text{termina en } 0$$"
+          },
+          {
+            "nombre": "Criterios por 3 y 9",
+            "latex": "$$\\text{Suma de cifras múltiplo de } 3 \\text{ (o de } 9\\text{)}$$"
+          },
+          {
+            "nombre": "Criterios por 4 y 6",
+            "latex": "$$\\text{Por } 4: \\text{últimas 2 cifras div. por } 4 \\quad | \\quad \\text{Por } 6: \\text{div. por } 2 \\text{ y } 3$$"
+          }
+        ],
+        "receta": [
+          "Revisa primero la última cifra para descartar o confirmar divisibilidad por $2$, $5$ y $10$.",
+          "Revisa las dos últimas cifras para verificar divisibilidad por $4$.",
+          "Suma todos los dígitos para evaluar divisibilidad por $3$ y $9$; si cumple por $2$ y por $3$, también es divisible por $6$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina por cuáles de los números $2, 3, 4, 5, 6, 9, 10$ es divisible el número $2\\,340$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Criterios de terminación ($2, 5, 10$) y últimas dos cifras ($4$)",
+              "expresion": "$$\\text{Termina en } 0 \\implies \\text{div. por } 2, 5, 10; \\qquad 40 \\div 4 = 10 \\implies \\text{div. por } 4$$",
+              "explicacion": "Al terminar en $0$ cumple para $2, 5$ y $10$; sus dos últimas cifras ($40$) son múltiplo de $4$."
+            },
+            {
+              "titulo": "Paso 2: Suma de cifras ($3, 9$) y criterio compuesto ($6$)",
+              "expresion": "$$2 + 3 + 4 + 0 = 9 \\implies \\text{div. por } 3 \\text{ y } 9; \\qquad \\text{por } 2 \\text{ y } 3 \\implies \\text{div. por } 6$$",
+              "explicacion": "Como la suma es $9$, es divisible por $3$ y por $9$. Al ser divisible por $2$ y $3$, también lo es por $6$."
+            }
+          ],
+          "resultado_final": "$$\\text{Es divisible por } 2, 3, 4, 5, 6, 9 \\text{ y } 10$$"
+        },
+        "trampas_examen": [
+          "Error típico: pensar que si la suma de cifras es múltiplo de $4$ entonces el número es divisible por $4$. ¡Falso! El criterio de suma de dígitos solo funciona para $3$ y $9$; para $4$ se miran las dos últimas cifras."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Aplicación simultánea de criterios",
+        "enunciado_latex": "¿Cuál de los siguientes números es divisible por $3$ y por $4$ al mismo tiempo?",
+        "opciones": [
+          "$132$",
+          "$124$",
+          "$135$",
+          "$118$"
+        ],
+        "respuesta_correcta": "$132$",
+        "explicacion": "En $132$, la suma de cifras es $1+3+2=6$ (múltiplo de $3$) y sus últimas dos cifras $32$ son divisibles por $4$ ($32 = 4 \\cdot 8$)."
+      },
+      "paso2_practica": {
+        "titulo": "Dígito faltante para divisibilidad por 9",
+        "enunciado_latex": "¿Qué dígito $d$ (del $0$ al $9$) hace que el número $4\\,7d2$ sea divisible por $9$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "Suma las cifras conocidas: $4 + 7 + 2 = 13$. ¿Cuánto falta para llegar al siguiente múltiplo de $9$?"
+      },
+      "paso3_reto_foto": {
+        "titulo": "Justificación de criterios en cuaderno",
+        "enunciado_latex": "Analiza el número $5\\,436$ en tu cuaderno e indica por cuáles de los valores $2, 3, 4, 5, 6, 9, 10$ es divisible, escribiendo la justificación breve de cada criterio.",
+        "prerrequisito_evaluado": "Uso correcto de los criterios de divisibilidad de 2, 3, 4, 5, 6, 9 y 10.",
+        "instrucciones": "Muestra explícitamente la suma de dígitos para 3 y 9, y la revisión de las últimas cifras para 4 y 5."
+      }
+    },
+    {
+      "id": "arit_factorizacion_prima",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "91%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Aritmética",
+      "unidad": "Unidad 2: Divisibilidad y Factores",
+      "nombre": "Números Primos y Descomposición en Factores Primos",
+      "area": "Divisibilidad",
+      "prerrequisito_id": "arit_divisibilidad",
+      "xp": 95,
+      "tip_auxiliar": "El $1$ NO es un número primo porque solo tiene un divisor; el primer primo (y el único par) es el $2$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un número primo tiene exactamente dos divisores positivos distintos: $1$ y él mismo ($2, 3, 5, 7, 11, 13, \\dots$). Todo entero mayor que $1$ puede escribirse de forma única como producto de potencias de números primos.",
+        "formulas": [
+          {
+            "nombre": "Factorización prima",
+            "latex": "$$N = p_1^{a_1} \\cdot p_2^{a_2} \\cdots p_k^{a_k}$$"
+          }
+        ],
+        "receta": [
+          "Divide el número sucesivamente entre el menor primo posible ($2$, luego $3$, luego $5$, luego $7$, etc.) hasta llegar a $1$.",
+          "Agrupa los primos repetidos usando exponentes (por ejemplo, $2 \\cdot 2 \\cdot 2 = 2^3$).",
+          "Verifica que ningún factor de la respuesta final sea un número compuesto (como $4, 6, 8$ o $9$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Descompón el número $360$ en factores primos.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Dividir entre $2$ mientras sea par",
+              "expresion": "$$360 \\div 2 = 180, \\quad 180 \\div 2 = 90, \\quad 90 \\div 2 = 45$$",
+              "explicacion": "Dividimos tres veces por $2$, obteniendo $2^3$ y un cociente impar $45$."
+            },
+            {
+              "titulo": "Paso 2: Dividir entre $3$ y $5$ hasta llegar a $1$",
+              "expresion": "$$45 \\div 3 = 15, \\quad 15 \\div 3 = 5, \\quad 5 \\div 5 = 1$$",
+              "explicacion": "Dividimos dos veces por $3$ ($3^2$) y una vez por $5$ ($5^1$)."
+            }
+          ],
+          "resultado_final": "$$360 = 2^3 \\cdot 3^2 \\cdot 5$$"
+        },
+        "trampas_examen": [
+          "Error típico: dejar factores compuestos en la respuesta, como escribir $72 = 8 \\cdot 9$ o $72 = 2^3 \\cdot 9$. Ni $8$ ni $9$ son primos."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de factorización prima válida",
+        "enunciado_latex": "¿Cuál de las siguientes expresiones muestra la descomposición correcta de $72$ en **factores primos**?",
+        "opciones": [
+          "$2^3 \\cdot 3^2$",
+          "$8 \\cdot 9$",
+          "$2^2 \\cdot 3^3$",
+          "$2^3 \\cdot 9$"
+        ],
+        "respuesta_correcta": "$2^3 \\cdot 3^2$",
+        "explicacion": "$2$ y $3$ son primos, y $2^3 \\cdot 3^2 = 8 \\cdot 9 = 72$. Las opciones con $8$ o $9$ contienen factores compuestos."
+      },
+      "paso2_practica": {
+        "titulo": "Suma de exponentes primos",
+        "enunciado_latex": "Al descomponer $180$ en factores primos se obtiene $2^a \\cdot 3^b \\cdot 5^c$. ¿Cuál es el valor de $a + b + c$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "$180 = 2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5 = 2^2 \\cdot 3^2 \\cdot 5^1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tabla de divisiones sucesivas",
+        "enunciado_latex": "Descompón en factores primos en tu cuaderno los números $252$ y $420$, mostrando las divisiones sucesivas y expresando el resultado final con potencias.",
+        "prerrequisito_evaluado": "Algoritmo de descomposición prima y notación exponencial.",
+        "instrucciones": "Traza la línea vertical de divisiones sucesivas para cada número y verifica multiplicando tus factores."
+      }
+    },
+    {
+      "id": "arit_mcd_mcm",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 2: Divisibilidad y Factores",
+      "nombre": "MCD y MCM en Problemas Prácticos",
+      "area": "Divisibilidad",
+      "prerrequisito_id": "arit_factorizacion_prima",
+      "xp": 100,
+      "tip_auxiliar": "Usa **MCD** cuando el problema pida repartir o cortar en partes iguales lo más grandes posible; usa **MCM** cuando eventos o ciclos deban coincidir en el tiempo.",
+      "guia_aprendizaje": {
+        "idea_clave": "El Máximo Común Divisor (MCD) es el mayor número que divide exactamente a todos los datos; el Mínimo Común Múltiplo (MCM) es el menor múltiplo positivo compartido. Con factorización prima: el MCD toma solo primos comunes con su menor exponente, y el MCM toma todos los primos (comunes y no comunes) con su mayor exponente.",
+        "formulas": [
+          {
+            "nombre": "Regla de exponentes",
+            "latex": "$$\\text{MCD}: \\text{comunes al menor exp.} \\qquad \\text{MCM}: \\text{todos al mayor exp.}$$"
+          }
+        ],
+        "receta": [
+          "Lee el contexto: ¿se divide/reparte un total en partes iguales máximas (MCD) o coinciden ciclos periódicos (MCM)?",
+          "Descompón cada número en factores primos.",
+          "Aplica la regla de exponentes correspondiente y multiplica."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dos semáforos cambian a verde cada $12\\text{ s}$ y $18\\text{ s}$. Si coinciden a las $08:00:00$, ¿cada cuántos segundos volverán a coincidir?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar que se trata de coincidencia de ciclos (MCM)",
+              "expresion": "$$12 = 2^2 \\cdot 3, \\qquad 18 = 2 \\cdot 3^2$$",
+              "explicacion": "Buscamos el menor tiempo futuro que sea múltiplo tanto de $12$ como de $18$."
+            },
+            {
+              "titulo": "Paso 2: Tomar todos los primos con su mayor exponente",
+              "expresion": "$$\\text{MCM}(12, 18) = 2^2 \\cdot 3^2 = 4 \\cdot 9 = 36$$",
+              "explicacion": "El mayor exponente de $2$ es $2$ y el de $3$ es $2$."
+            }
+          ],
+          "resultado_final": "$$\\text{Vuelven a coincidir cada } 36\\text{ segundos}$$"
+        },
+        "trampas_examen": [
+          "Error típico: intercambiar las reglas y usar el menor exponente para el MCM o tomar solo comunes para el MCM, obteniendo un número menor que los datos."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elegir entre MCD y MCM",
+        "enunciado_latex": "Se desean armar paquetes idénticos con $24$ cuadernos y $36$ lápices logrando la **mayor cantidad posible** de paquetes sin que sobre ninguno. ¿Qué herramienta resuelve el problema?",
+        "opciones": [
+          "El Máximo Común Divisor ($\\text{MCD}$)",
+          "El Mínimo Común Múltiplo ($\\text{MCM}$)",
+          "La suma directa $24 + 36$",
+          "La resta $36 - 24$"
+        ],
+        "respuesta_correcta": "El Máximo Común Divisor ($\\text{MCD}$)",
+        "explicacion": "Como se reparten cantidades fijas en grupos iguales buscando el máximo número de paquetes sin sobrantes, la cantidad de paquetes debe dividir exactamente a $24$ y $36$: es el $\\text{MCD}(24, 36) = 12$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo directo de MCM",
+        "enunciado_latex": "Calcula el Mínimo Común Múltiplo $\\text{MCM}(15, 20)$.",
+        "respuesta_correcta": "60",
+        "respuestas_aceptadas": [
+          "60"
+        ],
+        "pista": "$15 = 3 \\cdot 5$ y $20 = 2^2 \\cdot 5$. Toma todos los primos con su mayor exponente."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Problema práctico de corte óptimo",
+        "enunciado_latex": "Se tienen dos listones de madera de $48\\text{ cm}$ y $60\\text{ cm}$ y se quieren cortar en trozos iguales de la mayor longitud posible sin desperdiciar material. Calcula mediante factorización prima: (a) la longitud de cada trozo y (b) cuántos trozos se obtienen en total.",
+        "prerrequisito_evaluado": "Cálculo de MCD por descomposición prima e interpretación del cociente.",
+        "instrucciones": "Descompón $48$ y $60$ en primos, halla el MCD y luego divide cada listón entre esa medida."
+      }
+    },
+    {
+      "id": "arit_fracciones_equiv",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Aritmética",
+      "unidad": "Unidad 3: Fracciones y Decimales",
+      "nombre": "Fracciones Equivalentes, Simplificación y Comparación",
+      "area": "Fracciones",
+      "prerrequisito_id": "arit_mcd_mcm",
+      "xp": 95,
+      "tip_auxiliar": "Para simplificar de una sola vez hasta la fracción irreducible, divide numerador y denominador entre su MCD.",
+      "guia_aprendizaje": {
+        "idea_clave": "Dos fracciones representan la misma cantidad (son equivalentes) cuando se obtiene una de la otra multiplicando o dividiendo numerador y denominador por el mismo número distinto de cero. Simplificar mantiene el valor numérico intacto pero con números más pequeños.",
+        "formulas": [
+          {
+            "nombre": "Equivalencia",
+            "latex": "$$\\frac{a}{b} = \\frac{a \\cdot k}{b \\cdot k} \\quad (k \\neq 0)$$"
+          },
+          {
+            "nombre": "Comparación cruzada ($b, d > 0$)",
+            "latex": "$$\\frac{a}{b} < \\frac{c}{d} \\iff a \\cdot d < b \\cdot c$$"
+          }
+        ],
+        "receta": [
+          "Para simplificar, divide numerador y denominador entre factores comunes (o directamente entre su MCD).",
+          "Para comparar dos fracciones positivas, multiplica en cruz conservando el orden: $a \\cdot d$ a la izquierda y $b \\cdot c$ a la derecha."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Simplifica $\\frac{42}{56}$ hasta su forma irreducible y compárala con $\\frac{5}{7}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Simplificar dividiendo por el MCD",
+              "expresion": "$$\\text{MCD}(42, 56) = 14 \\implies \\frac{42 \\div 14}{56 \\div 14} = \\frac{3}{4}$$",
+              "explicacion": "Dividir ambos términos entre $14$ deja la fracción irreducible $\\frac{3}{4}$."
+            },
+            {
+              "titulo": "Paso 2: Comparar $\\frac{3}{4}$ y $\\frac{5}{7}$ por producto cruzado",
+              "expresion": "$$3 \\cdot 7 = 21 \\quad \\text{vs.} \\quad 4 \\cdot 5 = 20 \\implies 21 > 20 \\implies \\frac{3}{4} > \\frac{5}{7}$$",
+              "explicacion": "El producto del numerador izquierdo por el denominador derecho ($21$) supera a $4 \\cdot 5 = 20$."
+            }
+          ],
+          "resultado_final": "$$\\frac{42}{56} = \\frac{3}{4} > \\frac{5}{7}$$"
+        },
+        "trampas_examen": [
+          "Error típico: sumar el mismo número arriba y abajo pensando que da una fracción equivalente, por ejemplo decir que $\\frac{2}{3} = \\frac{2+1}{3+1} = \\frac{3}{4}$. ¡Solo multiplicar o dividir conserva la equivalencia!"
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Reconocimiento de fracciones equivalentes",
+        "enunciado_latex": "¿Cuál de las siguientes fracciones es equivalente a $\\frac{4}{6}$?",
+        "opciones": [
+          "$\\frac{10}{15}$",
+          "$\\frac{6}{8}$",
+          "$\\frac{8}{10}$",
+          "$\\frac{5}{7}$"
+        ],
+        "respuesta_correcta": "$\\frac{10}{15}$",
+        "explicacion": "Al simplificar $\\frac{4}{6}$ se obtiene $\\frac{2}{3}$, y al multiplicar $\\frac{2}{3}$ por $\\frac{5}{5}$ se obtiene $\\frac{10}{15}$."
+      },
+      "paso2_practica": {
+        "titulo": "Simplificación a fracción irreducible",
+        "enunciado_latex": "Simplifica completamente la fracción $\\frac{36}{48}$ y escríbela en formato `a/b`.",
+        "respuesta_correcta": "3/4",
+        "respuestas_aceptadas": [
+          "3/4",
+          "0.75"
+        ],
+        "pista": "$\\text{MCD}(36, 48) = 12$. Divide numerador y denominador entre $12$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Simplificación y comparación justificada",
+        "enunciado_latex": "En tu cuaderno: (a) simplifica $\\frac{45}{75}$ hasta su fracción irreducible usando el MCD, y (b) determina cuál es mayor entre $\\frac{5}{8}$ y $\\frac{7}{11}$ justificando con productos cruzados o denominador común.",
+        "prerrequisito_evaluado": "Uso de MCD para simplificación y comparación rigurosa de fracciones.",
+        "instrucciones": "Muestra las divisiones realizadas para simplificar y la desigualdad numérica al comparar."
+      }
+    },
+    {
+      "id": "arit_suma_resta_frac",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 3: Fracciones y Decimales",
+      "nombre": "Suma y Resta de Fracciones",
+      "area": "Fracciones",
+      "prerrequisito_id": "arit_fracciones_equiv",
+      "xp": 100,
+      "tip_auxiliar": "Jamás sumes denominadores entre sí. Convierte los números mixtos a fracción impropia y usa el MCM de los denominadores como denominador común.",
+      "guia_aprendizaje": {
+        "idea_clave": "Solo se pueden sumar o restar directamente porciones del mismo tamaño (igual denominador). Cuando los denominadores son distintos, se transforman las fracciones a un denominador común usando el MCM para igualar el tamaño de las partes.",
+        "formulas": [
+          {
+            "nombre": "Mismo denominador",
+            "latex": "$$\\frac{a}{c} \\pm \\frac{b}{c} = \\frac{a \\pm b}{c}$$"
+          },
+          {
+            "nombre": "Número mixto a impropia",
+            "latex": "$$E\\frac{a}{b} = \\frac{E \\cdot b + a}{b}$$"
+          }
+        ],
+        "receta": [
+          "Convierte cualquier número mixto a fracción impropia antes de operar.",
+          "Halla el MCM de todos los denominadores.",
+          "Amplifica cada numerador dividiendo el MCM entre su denominador y multiplicando por el numerador original.",
+          "Suma o resta los numeradores manteniendo el denominador común y simplifica al final."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula y simplifica $$S = \\frac{3}{4} - \\frac{5}{6} + 1\\frac{1}{2}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Convertir el número mixto y hallar el MCM",
+              "expresion": "$$1\\frac{1}{2} = \\frac{3}{2}, \\qquad \\text{MCM}(4, 6, 2) = 12$$",
+              "explicacion": "Expresamos $1\\frac{1}{2}$ como $\\frac{3}{2}$ y elegimos $12$ como denominador común."
+            },
+            {
+              "titulo": "Paso 2: Amplificar numeradores y operar",
+              "expresion": "$$S = \\frac{3 \\cdot 3 - 5 \\cdot 2 + 3 \\cdot 6}{12} = \\frac{9 - 10 + 18}{12} = \\frac{17}{12}$$",
+              "explicacion": "Dividimos $12$ entre cada denominador ($3, 2, 6$) y multiplicamos por su respectivo numerador."
+            }
+          ],
+          "resultado_final": "$$S = \\frac{17}{12}$$"
+        },
+        "trampas_examen": [
+          "Error típico: escribir $\\frac{2}{3} + \\frac{1}{4} = \\frac{2+1}{3+4} = \\frac{3}{7}$. Sumar denominadores cambia el tamaño de la unidad y es siempre incorrecto."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Error clásico al sumar fracciones",
+        "enunciado_latex": "Al calcular $\\frac{2}{3} + \\frac{1}{4}$, ¿por qué es **incorrecto** escribir $\\frac{2+1}{3+4} = \\frac{3}{7}$?",
+        "opciones": [
+          "Porque no se suman los denominadores; primero deben igualarse mediante el MCM",
+          "Porque solo se restan los denominadores",
+          "Porque $\\frac{2}{3}$ y $\\frac{1}{4}$ no se pueden sumar",
+          "Porque primero se multiplican los numeradores"
+        ],
+        "respuesta_correcta": "Porque no se suman los denominadores; primero deben igualarse mediante el MCM",
+        "explicacion": "Para sumar tercios y cuartos hay que convertir ambas fracciones a doceavos ($\\text{MCM}(3,4)=12$): $\\frac{8}{12} + \\frac{3}{12} = \\frac{11}{12}$."
+      },
+      "paso2_practica": {
+        "titulo": "Resta de fracciones heterogéneas",
+        "enunciado_latex": "Calcula y simplifica el resultado de $$\\frac{5}{6} - \\frac{1}{4}$$",
+        "respuesta_correcta": "7/12",
+        "respuestas_aceptadas": [
+          "7/12"
+        ],
+        "pista": "El $\\text{MCM}(6, 4)$ es $12$. Amplifica cada fracción a denominador $12$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Suma y resta con mixtos en cuaderno",
+        "enunciado_latex": "Resuelve paso a paso en tu cuaderno usando el MCM: $$R = 2\\frac{1}{3} - \\frac{3}{4} + \\frac{5}{6}$$",
+        "prerrequisito_evaluado": "Conversión de número mixto, denominador común por MCM y suma/resta exacta.",
+        "instrucciones": "Convierte primero $2\\frac{1}{3}$ a fracción impropia, muestra el MCM y simplifica si es posible."
+      }
+    },
+    {
+      "id": "arit_mult_div_complejas",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 3: Fracciones y Decimales",
+      "nombre": "Multiplicación, División y Fracciones Complejas",
+      "area": "Fracciones",
+      "prerrequisito_id": "arit_suma_resta_frac",
+      "xp": 105,
+      "tip_auxiliar": "Simplifica en cruz antes de multiplicar para no trabajar con números gigantes, y resuelve por separado el numerador y el denominador de una fracción compleja antes de dividir.",
+      "guia_aprendizaje": {
+        "idea_clave": "Multiplicar fracciones es directo (numerador por numerador, denominador por denominador), y dividir equivale a multiplicar por el recíproco del divisor. En una fracción compleja de dos niveles, primero se reduce la parte superior y la parte inferior a una sola fracción cada una.",
+        "formulas": [
+          {
+            "nombre": "Multiplicación y división",
+            "latex": "$$\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{ac}{bd}, \\qquad \\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\cdot \\frac{d}{c}$$"
+          },
+          {
+            "nombre": "Fracción compleja",
+            "latex": "$$\\frac{\\frac{a}{b}}{\\frac{c}{d}} = \\frac{a \\cdot d}{b \\cdot c}$$"
+          }
+        ],
+        "receta": [
+          "En multiplicaciones, simplifica factores comunes entre cualquier numerador y cualquier denominador antes de multiplicar.",
+          "En divisiones, invierte únicamente la segunda fracción (el divisor) y multiplica.",
+          "En fracciones complejas, calcula el numerador principal y el denominador principal por separado y al final divide extremos por medios."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Simplifica completamente la fracción compleja $$F = \\frac{\\frac{2}{3} + \\frac{1}{6}}{\\frac{5}{4} \\cdot \\frac{2}{3}}$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Reducir el numerador principal",
+              "expresion": "$$\\frac{2}{3} + \\frac{1}{6} = \\frac{4 + 1}{6} = \\frac{5}{6}$$",
+              "explicacion": "Usamos denominador común $6$ para sumar las fracciones de arriba."
+            },
+            {
+              "titulo": "Paso 2: Reducir el denominador principal",
+              "expresion": "$$\\frac{5}{4} \\cdot \\frac{2}{3} = \\frac{5 \\cdot 1}{2 \\cdot 3} = \\frac{5}{6}$$",
+              "explicacion": "Simplificamos $2$ y $4$ entre $2$ antes de multiplicar."
+            },
+            {
+              "titulo": "Paso 3: Dividir ambos resultados",
+              "expresion": "$$F = \\frac{\\frac{5}{6}}{\\frac{5}{6}} = \\frac{5}{6} \\cdot \\frac{6}{5} = 1$$",
+              "explicacion": "Multiplicamos por el recíproco del denominador (o notamos que numerador y denominador son iguales)."
+            }
+          ],
+          "resultado_final": "$$F = 1$$"
+        },
+        "trampas_examen": [
+          "Error típico: multiplicar en cruz al multiplicar fracciones, o invertir la primera fracción en lugar de la segunda al dividir."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Inverso multiplicativo en la división",
+        "enunciado_latex": "Dividir una fracción $\\frac{a}{b}$ entre $\\frac{3}{5}$ equivale exactamente a:",
+        "opciones": [
+          "Multiplicar $\\frac{a}{b}$ por $\\frac{5}{3}$",
+          "Multiplicar $\\frac{a}{b}$ por $\\frac{3}{5}$",
+          "Invertir $\\frac{a}{b}$ y multiplicar por $\\frac{3}{5}$",
+          "Restar $\\frac{3}{5}$ de $\\frac{a}{b}$"
+        ],
+        "respuesta_correcta": "Multiplicar $\\frac{a}{b}$ por $\\frac{5}{3}$",
+        "explicacion": "La división entre $\\frac{3}{5}$ se transforma en multiplicación por su recíproco $\\frac{5}{3}$."
+      },
+      "paso2_practica": {
+        "titulo": "División de fracciones simplificada",
+        "enunciado_latex": "Calcula el valor simplificado de $$\\frac{4}{9} \\div \\frac{8}{15}$$",
+        "respuesta_correcta": "5/6",
+        "respuestas_aceptadas": [
+          "5/6"
+        ],
+        "pista": "Escribe $\\frac{4}{9} \\cdot \\frac{15}{8}$ y simplifica $4$ con $8$, y $15$ con $9$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Fracción compleja de dos niveles",
+        "enunciado_latex": "Simplifica paso a paso en tu cuaderno la fracción compleja: $$G = \\frac{1 - \\frac{1}{4}}{\\frac{3}{2} \\cdot \\frac{1}{3}}$$",
+        "prerrequisito_evaluado": "Reducción independiente de numerador y denominador antes de aplicar producto de extremos y medios.",
+        "instrucciones": "Resuelve primero $1 - \\frac{1}{4}$ arriba y $\\frac{3}{2} \\cdot \\frac{1}{3}$ abajo, luego divide."
+      }
+    },
+    {
+      "id": "arit_decimales_conversion",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "89%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Aritmética",
+      "unidad": "Unidad 3: Fracciones y Decimales",
+      "nombre": "Decimales Exactos, Periódicos y Conversión",
+      "area": "Decimales",
+      "prerrequisito_id": "arit_mult_div_complejas",
+      "xp": 110,
+      "tip_auxiliar": "Cada cifra del período aporta un $9$ en el denominador y cada cifra decimal no periódica aporta un $0$ después de los nueves.",
+      "guia_aprendizaje": {
+        "idea_clave": "Todo decimal exacto o periódico representa un número racional y puede escribirse como fracción. Para evitar pérdidas de precisión al operar con decimales periódicos (como $0.\\overline{3}$ o $0.1\\overline{6}$), es obligatorio convertirlos primero a su fracción generatriz.",
+        "formulas": [
+          {
+            "nombre": "Decimal exacto",
+            "latex": "$$0.ab = \\frac{ab}{100}$$"
+          },
+          {
+            "nombre": "Periódico puro",
+            "latex": "$$0.\\overline{ab} = \\frac{ab}{99}$$"
+          },
+          {
+            "nombre": "Periódico mixto",
+            "latex": "$$0.a\\overline{b} = \\frac{ab - a}{90}$$"
+          }
+        ],
+        "receta": [
+          "Para pasar de fracción $\\frac{a}{b}$ a decimal, divide $a \\div b$.",
+          "Si el decimal es exacto, coloca las cifras decimales sobre $10, 100, 1000, \\dots$ y simplifica.",
+          "Si es periódico puro, divide el período entre tantos nueves ($9$) como cifras tenga el período.",
+          "Si es periódico mixto, resta al número decimal completo la parte no periódica y divide entre tantos $9$ como cifras periódicas seguidos de tantos $0$ como cifras del anteperíodo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Convierte a fracción irreducible los decimales $0.75$ y $0.\\overline{36}$, y expresa $\\frac{5}{8}$ como decimal.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Decimal exacto $0.75$",
+              "expresion": "$$0.75 = \\frac{75}{100} = \\frac{75 \\div 25}{100 \\div 25} = \\frac{3}{4}$$",
+              "explicacion": "Dos cifras decimales implican dividir entre $100$ y luego simplificar."
+            },
+            {
+              "titulo": "Paso 2: Periódico puro $0.\\overline{36}$ y fracción $\\frac{5}{8}$",
+              "expresion": "$$0.\\overline{36} = \\frac{36}{99} = \\frac{4}{11}, \\qquad \\frac{5}{8} = 5 \\div 8 = 0.625$$",
+              "explicacion": "Dos cifras en el período ponen $99$ en el denominador; dividiendo $5$ entre $8$ obtenemos $0.625$."
+            }
+          ],
+          "resultado_final": "$$0.75 = \\frac{3}{4}, \\quad 0.\\overline{36} = \\frac{4}{11}, \\quad \\frac{5}{8} = 0.625$$"
+        },
+        "trampas_examen": [
+          "Error típico: convertir $0.\\overline{3}$ en $\\frac{3}{10}$ o truncarlo a $0.33$. Al tener barra periódica infinita, su denominador lleva $9$, no $10$ ni $100$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Regla del decimal periódico mixto",
+        "enunciado_latex": "El número decimal periódico mixto $0.2\\overline{7}$ tiene anteperíodo $2$ y período $7$. ¿Cuál es su fracción generatriz correcta antes de simplificar?",
+        "opciones": [
+          "$\\frac{27 - 2}{90}$",
+          "$\\frac{27}{99}$",
+          "$\\frac{27}{100}$",
+          "$\\frac{27 - 2}{99}$"
+        ],
+        "respuesta_correcta": "$\\frac{27 - 2}{90}$",
+        "explicacion": "Se resta el anteperíodo ($27 - 2 = 25$) y se divide entre un $9$ (por una cifra periódica) y un $0$ (por una cifra no periódica): $\\frac{25}{90} = \\frac{5}{18}$."
+      },
+      "paso2_practica": {
+        "titulo": "Fracción generatriz de periódico puro",
+        "enunciado_latex": "Convierte el decimal periódico puro $0.\\overline{6}$ a su fracción irreducible (`a/b`).",
+        "respuesta_correcta": "2/3",
+        "respuestas_aceptadas": [
+          "2/3"
+        ],
+        "pista": "Una sola cifra periódica coloca un $9$ en el denominador: $\\frac{6}{9}$, luego simplifica."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Conversión de tres tipos de decimales",
+        "enunciado_latex": "Convierte a fracción irreducible en tu cuaderno mostrando cada procedimiento: (a) $0.35$, (b) $0.\\overline{18}$ y (c) $0.1\\overline{6}$.",
+        "prerrequisito_evaluado": "Diferenciación y conversión de decimal exacto, periódico puro y periódico mixto.",
+        "instrucciones": "Escribe la fracción inicial con base $10$, $9$ o $90$ según corresponda y luego simplifica hasta que sea irreducible."
+      }
+    },
+    {
+      "id": "arit_potencias_leyes",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 4: Potencias, Raíces y Escala",
+      "nombre": "Potenciación Entera y Leyes de Exponentes",
+      "area": "Potencias y Raíces",
+      "prerrequisito_id": "arit_decimales_conversion",
+      "xp": 110,
+      "tip_auxiliar": "Un exponente afecta únicamente a lo que está inmediatamente a su izquierda: $-3^2 = -(3^2) = -9$, mientras que $(-3)^2 = (-3)(-3) = 9$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La potenciación abrevia multiplicaciones repetidas de una misma base. Las leyes de exponentes permiten simplificar productos, cocientes y potencias anidadas sin expandir números enormes; todo exponente negativo indica el recíproco de la base ($a \\neq 0$).",
+        "formulas": [
+          {
+            "nombre": "Producto y cociente",
+            "latex": "$$a^m \\cdot a^n = a^{m+n}, \\qquad \\frac{a^m}{a^n} = a^{m-n}$$"
+          },
+          {
+            "nombre": "Potencia de potencia",
+            "latex": "$$(a^m)^n = a^{m \\cdot n}$$"
+          },
+          {
+            "nombre": "Exponente cero y negativo",
+            "latex": "$$a^0 = 1, \\qquad a^{-n} = \\frac{1}{a^n} \\quad (a \\neq 0)$$"
+          }
+        ],
+        "receta": [
+          "Revisa primero los paréntesis para saber si el signo negativo pertenece o no a la base.",
+          "Aplica $(a^m)^n = a^{m\\cdot n}$ antes de agrupar productos o cocientes de igual base.",
+          "Convierte cualquier exponente negativo $a^{-n}$ en $\\frac{1}{a^n}$ al final para entregar un resultado limpio."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Simplifica y calcula el valor exacto de $$E = \\frac{2^5 \\cdot 2^{-2}}{(2^2)^2} + (-3)^2 - 3^2$$",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Simplificar numerador y denominador de la fracción",
+              "expresion": "$$2^5 \\cdot 2^{-2} = 2^{5-2} = 2^3, \\qquad (2^2)^2 = 2^4$$",
+              "explicacion": "Sumamos exponentes en el producto y multiplicamos exponentes en potencia de potencia."
+            },
+            {
+              "titulo": "Paso 2: Dividir potencias y evaluar los términos cuadráticos",
+              "expresion": "$$\\frac{2^3}{2^4} = 2^{3-4} = 2^{-1} = \\frac{1}{2}, \\qquad (-3)^2 - 3^2 = 9 - 9 = 0$$",
+              "explicacion": "Observa que $(-3)^2 = +9$, pero $-3^2 = -9$ porque el signo menos está fuera de la potencia."
+            }
+          ],
+          "resultado_final": "$$E = \\frac{1}{2}$$"
+        },
+        "trampas_examen": [
+          "Error típico: escribir $-3^2 = 9$ o afirmar que $5^0 = 0$. Recuerda: sin paréntesis el signo queda afuera ($-3^2 = -9$), y toda base distinta de cero elevada a $0$ vale $1$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Signo dentro vs. fuera del paréntesis",
+        "enunciado_latex": "¿Cuál es el valor exacto de la expresión $-4^2 + (-4)^2$?",
+        "opciones": [
+          "$0$",
+          "$32$",
+          "$-32$",
+          "$16$"
+        ],
+        "respuesta_correcta": "$0$",
+        "explicacion": "$-4^2 = -(4^2) = -16$, mientras que $(-4)^2 = (-4)(-4) = +16$. Luego $-16 + 16 = 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Aplicación de leyes de exponentes",
+        "enunciado_latex": "Calcula el valor exacto en fracción (`a/b`) de $$\\frac{3^4 \\cdot 3^{-2}}{3^3} + 5^0$$",
+        "respuesta_correcta": "4/3",
+        "respuestas_aceptadas": [
+          "4/3"
+        ],
+        "pista": "$\\frac{3^2}{3^3} = 3^{-1} = \\frac{1}{3}$, y $5^0 = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Simplificación con exponentes en cuaderno",
+        "enunciado_latex": "Resuelve paso a paso en tu cuaderno sin dejar exponentes negativos: $$K = \\frac{(5^{-2} \\cdot 5^4)^2}{5^5} - (-2)^2 - 2^2$$",
+        "prerrequisito_evaluado": "Leyes de exponentes enteros y distinción estricta entre $-a^2$ y $(-a)^2$.",
+        "instrucciones": "Simplifica primero la fracción de potencias de $5$ y muestra por separado el signo de $(-2)^2$ y $-2^2$."
+      }
+    },
+    {
+      "id": "arit_raices_estimacion",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "91%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Aritmética",
+      "unidad": "Unidad 4: Potencias, Raíces y Escala",
+      "nombre": "Raíces Exactas, Simplificación y Estimación",
+      "area": "Potencias y Raíces",
+      "prerrequisito_id": "arit_potencias_leyes",
+      "xp": 115,
+      "tip_auxiliar": "La raíz se distribuye sobre productos y cocientes ($\\sqrt{a\\cdot b} = \\sqrt{a}\\cdot\\sqrt{b}$), pero **jamás** sobre sumas o restas.",
+      "guia_aprendizaje": {
+        "idea_clave": "La raíz $n$-ésima busca la base que elevada a $n$ produce el radicando. Cuando una raíz no es exacta, podemos simplificarla extrayendo factores primos con exponente múltiplo del índice o estimarla acotándola entre dos potencias perfectas consecutivas.",
+        "formulas": [
+          {
+            "nombre": "Propiedad multiplicativa ($a, b \\ge 0$)",
+            "latex": "$$\\sqrt[n]{a \\cdot b} = \\sqrt[n]{a} \\cdot \\sqrt[n]{b}$$"
+          },
+          {
+            "nombre": "Extracción de factor",
+            "latex": "$$\\sqrt[n]{a^n \\cdot b} = a\\sqrt[n]{b} \\quad (a \\ge 0)$$"
+          }
+        ],
+        "receta": [
+          "Para simplificar $\\sqrt{N}$ o $\\sqrt[3]{N}$, descompón $N$ en factores primos y agrupa en parejas (para $\\sqrt{\\;}$) o tríos (para $\\sqrt[3]{\\;}$).",
+          "Para estimar $\\sqrt{N}$, busca los dos cuadrados perfectos más cercanos por debajo y por encima de $N$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Simplifica $\\sqrt{72}$ usando factores primos y determina entre qué dos enteros consecutivos se encuentra $\\sqrt{50}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Simplificar $\\sqrt{72}$ por factorización prima",
+              "expresion": "$$72 = 2^3 \\cdot 3^2 = (2^2 \\cdot 3^2) \\cdot 2 \\implies \\sqrt{72} = 2 \\cdot 3 \\sqrt{2} = 6\\sqrt{2}$$",
+              "explicacion": "Salen de la raíz cuadrada los factores con exponente par ($2^2$ y $3^2$), quedando un $2$ dentro."
+            },
+            {
+              "titulo": "Paso 2: Acotar $\\sqrt{50}$ entre cuadrados perfectos",
+              "expresion": "$$7^2 = 49 < 50 < 64 = 8^2 \\implies 7 < \\sqrt{50} < 8$$",
+              "explicacion": "Como $50$ está entre $49$ y $64$, su raíz está entre $7$ y $8$."
+            }
+          ],
+          "resultado_final": "$$\\sqrt{72} = 6\\sqrt{2}, \\qquad 7 < \\sqrt{50} < 8$$"
+        },
+        "trampas_examen": [
+          "Error típico: escribir $\\sqrt{9 + 16} = \\sqrt{9} + \\sqrt{16} = 3 + 4 = 7$. Lo correcto es sumar primero: $\\sqrt{25} = 5$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Propiedades válidas de los radicales",
+        "enunciado_latex": "¿Cuál de las siguientes igualdades es **siempre verdadera**?",
+        "opciones": [
+          "$\\sqrt{9 \\cdot 16} = \\sqrt{9} \\cdot \\sqrt{16} = 12$",
+          "$\\sqrt{9 + 16} = \\sqrt{9} + \\sqrt{16} = 7$",
+          "$\\sqrt{25 - 9} = \\sqrt{25} - \\sqrt{9} = 2$",
+          "$\\sqrt[3]{-8} = 2$"
+        ],
+        "respuesta_correcta": "$\\sqrt{9 \\cdot 16} = \\sqrt{9} \\cdot \\sqrt{16} = 12$",
+        "explicacion": "La raíz se puede separar en una multiplicación, nunca en una suma o resta. Además, $\\sqrt[3]{-8} = -2$."
+      },
+      "paso2_practica": {
+        "titulo": "Estimación de raíz cuadrada",
+        "enunciado_latex": "El número $\\sqrt{75}$ se ubica entre dos enteros consecutivos $n$ y $n+1$. ¿Cuál es el valor del entero menor $n$?",
+        "respuesta_correcta": "8",
+        "respuestas_aceptadas": [
+          "8"
+        ],
+        "pista": "Compara $75$ con $8^2 = 64$ y $9^2 = 81$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Simplificación y acotación en cuaderno",
+        "enunciado_latex": "En tu cuaderno: (a) simplifica $\\sqrt{180}$ y $\\sqrt[3]{54}$ descomponiendo en factores primos, y (b) determina entre qué dos enteros consecutivos se ubica $\\sqrt{110}$ justificando con cuadrados perfectos.",
+        "prerrequisito_evaluado": "Extracción de factores primos en raíces cuadradas/cúbicas y acotación entera.",
+        "instrucciones": "Muestra la factorización prima de $180$ y $54$ antes de extraer los factores de cada raíz."
+      }
+    },
+    {
+      "id": "arit_notacion_cientifica",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "88%",
+      "prioridad": "📌 Base clave",
+      "materia": "Aritmética",
+      "unidad": "Unidad 4: Potencias, Raíces y Escala",
+      "nombre": "Notación Científica y Órdenes de Magnitud",
+      "area": "Escala y Potencias",
+      "prerrequisito_id": "arit_raices_estimacion",
+      "xp": 115,
+      "tip_auxiliar": "Verifica siempre que la mantisa $a$ cumpla $1 \\le |a| < 10$; si queda $12 \\times 10^3$, ajusta moviendo el punto a la izquierda: $1.2 \\times 10^4$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La notación científica expresa cantidades muy grandes o muy pequeñas como $a \\times 10^n$, donde $1 \\le |a| < 10$ y $n$ es un entero. Permite comparar escalas de un vistazo y multiplicar o dividir medidas físicas usando leyes de exponentes en base $10$.",
+        "formulas": [
+          {
+            "nombre": "Forma estándar",
+            "latex": "$$a \\times 10^n \\quad (1 \\le |a| < 10, \\; n \\in \\mathbb{Z})$$"
+          },
+          {
+            "nombre": "Producto y cociente",
+            "latex": "$$(a \\times 10^m)(b \\times 10^n) = (ab) \\times 10^{m+n}, \\qquad \\frac{a \\times 10^m}{b \\times 10^n} = \\frac{a}{b} \\times 10^{m-n}$$"
+          }
+        ],
+        "receta": [
+          "Mueve el punto decimal hasta dejar exactamente una cifra distinta de cero a la izquierda.",
+          "Si moviste el punto a la izquierda $k$ lugares, suma $+k$ al exponente; si lo moviste a la derecha, resta $-k$.",
+          "Al multiplicar o dividir, opera las mantisas por un lado y aplica leyes de exponentes a las potencias de $10$, normalizando al final."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Escribe $0.00045$ en notación científica y calcula la distancia que recorre la luz en $2 \\times 10^2\\text{ s}$ a una rapidez de $3 \\times 10^8\\text{ m/s}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Convertir $0.00045$ a notación científica",
+              "expresion": "$$0.00045 = 4.5 \\times 10^{-4}$$",
+              "explicacion": "Movemos el punto decimal $4$ lugares a la derecha para obtener $4.5$, por lo que el exponente es $-4$."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar las medidas",
+              "expresion": "$$(3 \\times 10^8) \\cdot (2 \\times 10^2) = (3 \\cdot 2) \\times 10^{8+2} = 6 \\times 10^{10}\\text{ m}$$",
+              "explicacion": "Multiplicamos las mantisas ($3 \\cdot 2 = 6$) y sumamos exponentes ($8 + 2 = 10$)."
+            }
+          ],
+          "resultado_final": "$$4.5 \\times 10^{-4} \\quad \\text{y} \\quad 6 \\times 10^{10}\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Error típico: dejar $12 \\times 10^3$ o $0.5 \\times 10^{-2}$ como respuesta final sin ajustar la mantisa al intervalo $[1, 10)$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Formato válido de notación científica",
+        "enunciado_latex": "¿Cuál de las siguientes cantidades está escrita correctamente en **notación científica**?",
+        "opciones": [
+          "$4.8 \\times 10^{-5}$",
+          "$48 \\times 10^{-6}$",
+          "$0.48 \\times 10^{-4}$",
+          "$4.8 \\times 100^{-2}$"
+        ],
+        "respuesta_correcta": "$4.8 \\times 10^{-5}$",
+        "explicacion": "La mantisa $4.8$ cumple $1 \\le 4.8 < 10$ y la base es $10$ con exponente entero $-5$."
+      },
+      "paso2_practica": {
+        "titulo": "Exponente normalizado en un producto",
+        "enunciado_latex": "Al calcular $(4 \\times 10^5) \\cdot (3 \\times 10^{-2})$ y expresar el resultado en notación científica $a \\times 10^n$ con $1 \\le a < 10$, ¿cuál es el exponente $n$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "+4"
+        ],
+        "pista": "$(4 \\cdot 3) \\times 10^{5-2} = 12 \\times 10^3$. Ahora mueve el punto de $12$ un lugar a la izquierda."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Operación combinada en notación científica",
+        "enunciado_latex": "Calcula y expresa el resultado final en notación científica normalizada en tu cuaderno: $$M = \\frac{(6 \\times 10^7) \\cdot (4 \\times 10^{-3})}{8 \\times 10^2}$$",
+        "prerrequisito_evaluado": "Operaciones con mantisas, leyes de potencias de 10 y normalización.",
+        "instrucciones": "Agrupa primero las mantisas y las potencias de $10$ por separado antes de dividir."
+      }
+    },
+    {
+      "id": "arit_razones_regla_tres",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 5: Proporcionalidad Aplicada",
+      "nombre": "Razones, Proporciones y Regla de Tres",
+      "area": "Proporcionalidad",
+      "prerrequisito_id": "arit_notacion_cientifica",
+      "xp": 120,
+      "tip_auxiliar": "Antes de multiplicar en cruz, pregúntate: si una magnitud aumenta, ¿la otra también aumenta (directa) o disminuye (inversa)?",
+      "guia_aprendizaje": {
+        "idea_clave": "Una razón $\\frac{a}{b}$ compara dos cantidades por cociente, y una proporción iguala dos razones. En proporcionalidad directa el cociente es constante; en proporcionalidad inversa el producto de las magnitudes es constante ($x_1 \\cdot y_1 = x_2 \\cdot y_2$).",
+        "formulas": [
+          {
+            "nombre": "Proporcionalidad directa",
+            "latex": "$$\\frac{x_1}{y_1} = \\frac{x_2}{y_2} \\implies y_2 = \\frac{x_2 \\cdot y_1}{x_1}$$"
+          },
+          {
+            "nombre": "Proporcionalidad inversa",
+            "latex": "$$x_1 \\cdot y_1 = x_2 \\cdot y_2 \\implies y_2 = \\frac{x_1 \\cdot y_1}{x_2}$$"
+          }
+        ],
+        "receta": [
+          "Ordena los datos en dos columnas con las mismas unidades.",
+          "Analiza el sentido físico: si más causa más, es directa (multiplica en cruz); si más causa menos, es inversa (multiplica en línea).",
+          "Verifica que la magnitud del resultado tenga sentido lógico respecto al dato inicial."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Si $6$ pintores tardan $12$ días en completar un muro, ¿cuántos días tardarán $9$ pintores trabajando al mismo ritmo?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Determinar el tipo de proporcionalidad",
+              "expresion": "$$\\text{Más pintores} \\implies \\text{Menos días} \\quad (\\text{Inversa})$$",
+              "explicacion": "Al aumentar el número de trabajadores, el tiempo requerido disminuye en la misma proporción."
+            },
+            {
+              "titulo": "Paso 2: Plantear el producto constante y despejar",
+              "expresion": "$$6 \\cdot 12 = 9 \\cdot x \\implies x = \\frac{72}{9} = 8$$",
+              "explicacion": "El trabajo total equivale a $72$ días-pintor, que repartidos entre $9$ pintores toman $8$ días."
+            }
+          ],
+          "resultado_final": "$$8\\text{ días}$$"
+        },
+        "trampas_examen": [
+          "Error típico: aplicar regla de tres directa en un problema inverso (decir que $9$ pintores tardarán $\\frac{9 \\cdot 12}{6} = 18$ días, ¡más tiempo con más gente!)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de proporcionalidad inversa",
+        "enunciado_latex": "Para recorrer una distancia fija, la relación entre la **rapidez** de un vehículo y el **tiempo** que tarda en llegar es:",
+        "opciones": [
+          "Inversamente proporcional: a mayor rapidez, menor tiempo",
+          "Directamente proporcional: a mayor rapidez, mayor tiempo",
+          "No proporcional: el tiempo nunca cambia",
+          "Inversamente proporcional: el cociente rapidez/tiempo es constante"
+        ],
+        "respuesta_correcta": "Inversamente proporcional: a mayor rapidez, menor tiempo",
+        "explicacion": "Como $\\text{distancia} = \\text{rapidez} \\times \\text{tiempo}$ es constante, si duplicas la rapidez, el tiempo se reduce a la mitad."
+      },
+      "paso2_practica": {
+        "titulo": "Regla de tres inversa",
+        "enunciado_latex": "Cuatro bombas idénticas vacían una cisterna en $15$ horas. ¿Cuántas horas tardarán $6$ bombas iguales en vaciarla?",
+        "respuesta_correcta": "10",
+        "respuestas_aceptadas": [
+          "10",
+          "10 horas"
+        ],
+        "pista": "Más bombas tardan menos tiempo (inversa): $4 \\cdot 15 = 6 \\cdot x$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Planteamiento directo vs. inverso en cuaderno",
+        "enunciado_latex": "Resuelve en tu cuaderno indicando en cada inciso si es proporcionalidad directa o inversa: (a) Si $5\\text{ kg}$ de harina cuestan $\\$35$, ¿cuánto cuestan $8\\text{ kg}$? (b) Un grifo de $12\\text{ L/min}$ llena un tanque en $20\\text{ min}$; ¿cuánto tardará si su caudal sube a $15\\text{ L/min}$?",
+        "prerrequisito_evaluado": "Distinción rigurosa entre regla de tres directa e inversa.",
+        "instrucciones": "Escribe la tabla de datos y la ecuación correspondiente en cada inciso antes de calcular."
+      }
+    },
+    {
+      "id": "arit_porcentajes_variacion",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Fijo en Parcial",
+      "materia": "Aritmética",
+      "unidad": "Unidad 5: Proporcionalidad Aplicada",
+      "nombre": "Porcentajes, Variaciones Sucesivas e Interés Simple",
+      "area": "Proporcionalidad",
+      "prerrequisito_id": "arit_razones_regla_tres",
+      "xp": 125,
+      "tip_auxiliar": "Nunca sumes o restes porcentajes sucesivos entre sí: multiplica sus factores ($+20\\% \\to \\times 1.20$, $-20\\% \\to \\times 0.80$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Un porcentaje expresa una fracción de denominador $100$. Cuando una cantidad sufre aumentos o descuentos sucesivos, cada porcentaje se aplica sobre el nuevo valor acumulado, por eso las variaciones se multiplican como factores. En el interés simple, la ganancia es proporcional al capital inicial, la tasa y el tiempo.",
+        "formulas": [
+          {
+            "nombre": "Factor de variación",
+            "latex": "$$\\text{Aumento } p\\%: \\times\\left(1 + \\frac{p}{100}\\right), \\qquad \\text{Descuento } p\\%: \\times\\left(1 - \\frac{p}{100}\\right)$$"
+          },
+          {
+            "nombre": "Interés simple",
+            "latex": "$$I = C \\cdot r \\cdot t \\quad (r \\text{ en decimal, mismo período que } t)$$"
+          }
+        ],
+        "receta": [
+          "Convierte cada porcentaje a factor decimal multiplicativo ($1 + r$ o $1 - r$).",
+          "Para variaciones sucesivas, multiplica todos los factores en cadena sobre el valor inicial.",
+          "En interés simple, verifica que la tasa $r$ y el tiempo $t$ estén en la misma unidad (por ejemplo, tasa anual y tiempo en años)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un artículo cuesta $\\$200$. Primero sube un $20\\%$ y luego baja un $20\\%$. ¿Cuál es su precio final?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar el aumento del $20\\%$",
+              "expresion": "$$200 \\cdot 1.20 = 240$$",
+              "explicacion": "Subir $20\\%$ equivale a multiplicar por $1 + 0.20 = 1.20$."
+            },
+            {
+              "titulo": "Paso 2: Aplicar el descuento del $20\\%$ sobre el nuevo precio",
+              "expresion": "$$240 \\cdot 0.80 = 192$$",
+              "explicacion": "Bajar $20\\%$ equivale a multiplicar por $1 - 0.20 = 0.80$. El factor combinado es $1.20 \\cdot 0.80 = 0.96$ ($4\\%$ menos que al inicio)."
+            }
+          ],
+          "resultado_final": "$$\\$192$$"
+        },
+        "trampas_examen": [
+          "Error típico: pensar que subir $20\\%$ y bajar $20\\%$ deja el precio intacto ($+20\\% - 20\\% = 0\\%$). La base cambia en el segundo paso, produciendo siempre una caída neta del $4\\%$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Porcentajes sucesivos sobre bases distintas",
+        "enunciado_latex": "Si un producto sube un $20\\%$ y luego baja un $20\\%$, el precio final respecto al original es:",
+        "opciones": [
+          "$4\\%$ menor que el original",
+          "Igual al precio original",
+          "$4\\%$ mayor que el original",
+          "$20\\%$ menor que el original"
+        ],
+        "respuesta_correcta": "$4\\%$ menor que el original",
+        "explicacion": "El factor neto es $1.20 \\cdot 0.80 = 0.96$, que representa el $96\\%$ del valor inicial (una disminución neta del $4\\%$)."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de interés simple",
+        "enunciado_latex": "Un capital de $\\$500$ se invierte al $6\\%$ de interés simple anual durante $3$ años. ¿Cuál es el interés $I$ total generado (en dólares)?",
+        "respuesta_correcta": "90",
+        "respuestas_aceptadas": [
+          "90",
+          "$90"
+        ],
+        "pista": "Usa $I = C \\cdot r \\cdot t$ con $C = 500$, $r = 0.06$ y $t = 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Problema integrador de variación porcentual",
+        "enunciado_latex": "Resuelve paso a paso en tu cuaderno: una computadora cuesta $\\$800$, recibe primero un descuento del $15\\%$ y luego se le suma un impuesto del $10\\%$ sobre el precio rebajado. Calcula el precio final a pagar y el porcentaje neto de variación respecto a $\\$800$.",
+        "prerrequisito_evaluado": "Aplicación encadenada de factores porcentuales y cálculo de variación relativa.",
+        "instrucciones": "Muestra cada factor multiplicativo ($0.85$ y $1.10$) y compara el precio final con $\\$800$ para hallar el porcentaje neto."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_arit_1",
+      "skill_id": "arit_recta_enteros",
+      "nivel_nodo": 1,
+      "tema": "Recta Numérica y Enteros",
+      "area": "Sentido Numérico",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "Un buzo está a $-12\\text{ m}$ respecto al nivel del mar, sube $5\\text{ m}$ y luego desciende $4\\text{ m}$. ¿A qué profundidad se encuentra?",
+      "opciones": [
+        "$-11\\text{ m}$",
+        "$-3\\text{ m}$",
+        "$-21\\text{ m}$",
+        "$11\\text{ m}$"
+      ],
+      "respuesta_correcta": "$-11\\text{ m}$",
+      "explicacion_breve": "$-12 + 5 - 4 = -7 - 4 = -11\\text{ m}$."
+    },
+    {
+      "id": "exam_arit_2",
+      "skill_id": "arit_signos_enteros",
+      "nivel_nodo": 2,
+      "tema": "Regla de Signos en Enteros",
+      "area": "Sentido Numérico",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "Calcula el valor exacto de $$-5 + (-3) - (-2) \\cdot 4$$",
+      "opciones": [
+        "$0$",
+        "$16$",
+        "$-16$",
+        "$10$"
+      ],
+      "respuesta_correcta": "$0$",
+      "explicacion_breve": "$-(-2)\\cdot 4 = +8$, entonces $-5 - 3 + 8 = -8 + 8 = 0$."
+    },
+    {
+      "id": "exam_arit_3",
+      "skill_id": "arit_jerarquia_agrupacion",
+      "nivel_nodo": 3,
+      "tema": "Jerarquía y Signos de Agrupación",
+      "area": "Sentido Numérico",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Un estudiante resolvió $10 - 2 \\cdot (3 + 1)$ así:<br>Paso 1: $10 - 2 \\cdot (4)$<br>Paso 2: $8 \\cdot (4)$<br>Paso 3: $32$<br>¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque restó $10 - 2$ antes de multiplicar $2 \\cdot 4$",
+        "En el Paso 1, porque $(3 + 1)$ debía sumarse al final",
+        "En el Paso 3, porque $8 \\cdot 4$ es $24$",
+        "No cometió ningún error, la respuesta es $32$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque restó $10 - 2$ antes de multiplicar $2 \\cdot 4$",
+      "explicacion_breve": "Por jerarquía, primero se multiplica $2 \\cdot 4 = 8$ y luego se resta: $10 - 8 = 2$."
+    },
+    {
+      "id": "exam_arit_4b_u1",
+      "skill_id": "arit_signos_enteros",
+      "nivel_nodo": 2,
+      "tema": "Valor Absoluto y Signos",
+      "area": "Sentido Numérico",
+      "tiempo_segundos": 55,
+      "enunciado_latex": "Calcula el valor exacto de $$|-8| - (-3) \\cdot 2 + (-5)$$",
+      "opciones": [
+        "$9$",
+        "$-3$",
+        "$19$",
+        "$-19$"
+      ],
+      "respuesta_correcta": "$9$",
+      "explicacion_breve": "$|-8| = 8$ y $-(-3)\\cdot 2 = +6$, entonces $8 + 6 - 5 = 9$."
+    },
+    {
+      "id": "exam_arit_4",
+      "skill_id": "arit_divisibilidad",
+      "nivel_nodo": 4,
+      "tema": "Criterios de Divisibilidad",
+      "area": "Divisibilidad",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "¿Cuál de los siguientes números es divisible por $6$ y por $9$ simultáneamente?",
+      "opciones": [
+        "$162$",
+        "$154$",
+        "$135$",
+        "$144$ no, solo $126$"
+      ],
+      "respuesta_correcta": "$162$",
+      "explicacion_breve": "$162$ es par (divisible por $2$) y $1+6+2=9$ (divisible por $3$ y por $9$), luego cumple por $6$ y por $9$."
+    },
+    {
+      "id": "exam_arit_5",
+      "skill_id": "arit_factorizacion_prima",
+      "nivel_nodo": 5,
+      "tema": "Factorización Prima",
+      "area": "Divisibilidad",
+      "tiempo_segundos": 55,
+      "enunciado_latex": "¿Cuál es la descomposición en factores primos de $120$?",
+      "opciones": [
+        "$2^3 \\cdot 3 \\cdot 5$",
+        "$2^2 \\cdot 3 \\cdot 10$",
+        "$4 \\cdot 3 \\cdot 10$",
+        "$2^2 \\cdot 3^2 \\cdot 5$"
+      ],
+      "respuesta_correcta": "$2^3 \\cdot 3 \\cdot 5$",
+      "explicacion_breve": "$120 = 8 \\cdot 3 \\cdot 5 = 2^3 \\cdot 3 \\cdot 5$, todos factores primos."
+    },
+    {
+      "id": "exam_arit_6",
+      "skill_id": "arit_mcd_mcm",
+      "nivel_nodo": 6,
+      "tema": "MCD y MCM",
+      "area": "Divisibilidad",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Dos autobuses salen juntos de una terminal. Uno pasa cada $18$ minutos y el otro cada $24$ minutos. ¿En cuántos minutos volverán a coincidir?",
+      "opciones": [
+        "$72$ minutos",
+        "$6$ minutos",
+        "$42$ minutos",
+        "$36$ minutos"
+      ],
+      "respuesta_correcta": "$72$ minutos",
+      "explicacion_breve": "Se busca $\\text{MCM}(18, 24)$: $18 = 2 \\cdot 3^2$ y $24 = 2^3 \\cdot 3 \\implies 2^3 \\cdot 3^2 = 72$."
+    },
+    {
+      "id": "exam_arit_6b_u2",
+      "skill_id": "arit_mcd_mcm",
+      "nivel_nodo": 6,
+      "tema": "MCD en Reparto Equitativo",
+      "area": "Divisibilidad",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Se quieren empacar $36$ cuadernos y $54$ lápices en cajas idénticas con la **mayor** cantidad posible de cajas sin que sobre nada. ¿Cuántas cajas se pueden armar?",
+      "opciones": [
+        "$18$ cajas",
+        "$108$ cajas",
+        "$9$ cajas",
+        "$6$ cajas"
+      ],
+      "respuesta_correcta": "$18$ cajas",
+      "explicacion_breve": "Se calcula $\\text{MCD}(36, 54)$: $36 = 2^2 \\cdot 3^2$ y $54 = 2 \\cdot 3^3 \\implies 2 \\cdot 3^2 = 18$ cajas."
+    },
+    {
+      "id": "exam_arit_7",
+      "skill_id": "arit_fracciones_equiv",
+      "nivel_nodo": 7,
+      "tema": "Fracciones Equivalentes",
+      "area": "Fracciones",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "¿Cuál de las siguientes desigualdades es **verdadera**?",
+      "opciones": [
+        "$\\frac{5}{6} > \\frac{7}{9}$",
+        "$\\frac{3}{4} < \\frac{5}{8}$",
+        "$\\frac{2}{5} > \\frac{1}{2}$",
+        "$\\frac{4}{7} = \\frac{5}{8}$"
+      ],
+      "respuesta_correcta": "$\\frac{5}{6} > \\frac{7}{9}$",
+      "explicacion_breve": "Por producto cruzado: $5 \\cdot 9 = 45$ y $6 \\cdot 7 = 42$; como $45 > 42$, entonces $\\frac{5}{6} > \\frac{7}{9}$."
+    },
+    {
+      "id": "exam_arit_8",
+      "skill_id": "arit_suma_resta_frac",
+      "nivel_nodo": 8,
+      "tema": "Suma y Resta de Fracciones",
+      "area": "Fracciones",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Observa este procedimiento para calcular $\\frac{3}{4} + \\frac{1}{6}$:<br>Paso 1: $\\frac{3+1}{4+6}$<br>Paso 2: $\\frac{4}{10}$<br>Paso 3: $\\frac{2}{5}$<br>¿En qué paso se cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque se sumaron numeradores y denominadores directamente sin usar MCM",
+        "En el Paso 2, porque $4 + 6 = 24$",
+        "En el Paso 3, porque $\\frac{4}{10}$ no se puede simplificar",
+        "No hay error, $\\frac{3}{4} + \\frac{1}{6} = \\frac{2}{5}$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque se sumaron numeradores y denominadores directamente sin usar MCM",
+      "explicacion_breve": "El $\\text{MCM}(4, 6) = 12$: $\\frac{9}{12} + \\frac{2}{12} = \\frac{11}{12}$, nunca se suman denominadores."
+    },
+    {
+      "id": "exam_arit_9",
+      "skill_id": "arit_mult_div_complejas",
+      "nivel_nodo": 9,
+      "tema": "Fracciones Complejas",
+      "area": "Fracciones",
+      "tiempo_segundos": 65,
+      "enunciado_latex": "Simplifica la fracción compleja $$\\frac{\\frac{3}{4}}{1 - \\frac{1}{2}}$$",
+      "opciones": [
+        "$\\frac{3}{2}$",
+        "$\\frac{3}{8}$",
+        "$\\frac{2}{3}$",
+        "$\\frac{1}{4}$"
+      ],
+      "respuesta_correcta": "$\\frac{3}{2}$",
+      "explicacion_breve": "El denominador es $1 - \\frac{1}{2} = \\frac{1}{2}$; luego $\\frac{3/4}{1/2} = \\frac{3}{4} \\cdot 2 = \\frac{3}{2}$."
+    },
+    {
+      "id": "exam_arit_10",
+      "skill_id": "arit_decimales_conversion",
+      "nivel_nodo": 10,
+      "tema": "Conversión de Decimales",
+      "area": "Decimales",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "¿Cuál es la fracción irreducible equivalente al decimal periódico $0.1\\overline{6}$?",
+      "opciones": [
+        "$\\frac{1}{6}$",
+        "$\\frac{16}{99}$",
+        "$\\frac{4}{25}$",
+        "$\\frac{15}{99}$"
+      ],
+      "respuesta_correcta": "$\\frac{1}{6}$",
+      "explicacion_breve": "$0.1\\overline{6} = \\frac{16 - 1}{90} = \\frac{15}{90} = \\frac{1}{6}$."
+    },
+    {
+      "id": "exam_arit_11",
+      "skill_id": "arit_potencias_leyes",
+      "nivel_nodo": 11,
+      "tema": "Potenciación Entera",
+      "area": "Potencias y Raíces",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "Calcula el valor exacto de $$(-2)^3 + 4^0$$",
+      "opciones": [
+        "$-7$",
+        "$-8$",
+        "$9$",
+        "$-4$"
+      ],
+      "respuesta_correcta": "$-7$",
+      "explicacion_breve": "$(-2)^3 = -8$ y $4^0 = 1$, por lo que $-8 + 1 = -7$."
+    },
+    {
+      "id": "exam_arit_13",
+      "skill_id": "arit_notacion_cientifica",
+      "nivel_nodo": 13,
+      "tema": "Notación Científica",
+      "area": "Escala y Potencias",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "¿Cómo se expresa el número $0.000032$ en notación científica?",
+      "opciones": [
+        "$3.2 \\times 10^{-5}$",
+        "$3.2 \\times 10^{-4}$",
+        "$32 \\times 10^{-6}$",
+        "$3.2 \\times 10^{5}$"
+      ],
+      "respuesta_correcta": "$3.2 \\times 10^{-5}$",
+      "explicacion_breve": "El punto decimal se desplaza $5$ lugares hacia la derecha para obtener $3.2$, dando exponente $-5$."
+    },
+    {
+      "id": "exam_arit_14",
+      "skill_id": "arit_potencias_leyes",
+      "nivel_nodo": 11,
+      "tema": "Leyes de Exponentes y Signos",
+      "area": "Potencias y Raíces",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Un estudiante evaluó $-3^2 + 2^{-1}$ así:<br>Paso 1: $9 + 2^{-1}$<br>Paso 2: $9 + \\frac{1}{2}$<br>Paso 3: $\\frac{19}{2}$<br>¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque $-3^2 = -9$ (el signo menos queda fuera de la potencia)",
+        "En el Paso 2, porque $2^{-1}$ equivale a $-2$",
+        "En el Paso 3, porque $9 + \\frac{1}{2} = \\frac{10}{2}$",
+        "No cometió ningún error, la respuesta es $\\frac{19}{2}$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque $-3^2 = -9$ (el signo menos queda fuera de la potencia)",
+      "explicacion_breve": "Sin paréntesis, $-3^2 = -(3^2) = -9$, luego $-9 + \\frac{1}{2} = -\\frac{17}{2}$."
+    },
+    {
+      "id": "exam_arit_15",
+      "skill_id": "arit_razones_regla_tres",
+      "nivel_nodo": 14,
+      "tema": "Regla de Tres Inversa",
+      "area": "Proporcionalidad",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Ocho máquinas idénticas completan un pedido en $15$ horas. ¿Cuántas horas tardarán $12$ máquinas iguales en hacer el mismo pedido?",
+      "opciones": [
+        "$10$ horas",
+        "$22.5$ horas",
+        "$11$ horas",
+        "$9$ horas"
+      ],
+      "respuesta_correcta": "$10$ horas",
+      "explicacion_breve": "Es proporcionalidad inversa: $8 \\cdot 15 = 12 \\cdot x \\implies x = \\frac{120}{12} = 10$ horas."
+    },
+    {
+      "id": "exam_arit_16",
+      "skill_id": "arit_porcentajes_variacion",
+      "nivel_nodo": 15,
+      "tema": "Variaciones Porcentuales Sucesivas",
+      "area": "Proporcionalidad",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Un artículo cuesta $\\$150$. Si primero sube un $10\\%$ y luego baja un $10\\%$, ¿cuál es su precio final?",
+      "opciones": [
+        "$\\$148.50$",
+        "$\\$150.00$",
+        "$\\$147.00$",
+        "$\\$151.50$"
+      ],
+      "respuesta_correcta": "$\\$148.50$",
+      "explicacion_breve": "$150 \\cdot 1.10 = 165$, y luego $165 \\cdot 0.90 = \\$148.50$."
+    },
+    {
+      "id": "exam_arit_18",
+      "skill_id": "arit_raices_estimacion",
+      "nivel_nodo": 12,
+      "tema": "Propiedades de Radicales",
+      "area": "Potencias y Raíces",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Observa este cálculo para $\\sqrt{9 + 16} - 2^3$:<br>Paso 1: $\\sqrt{9} + \\sqrt{16} - 2^3$<br>Paso 2: $3 + 4 - 8$<br>Paso 3: $-1$<br>¿En qué paso se cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque la raíz cuadrada no se distribuye sobre una suma",
+        "En el Paso 2, porque $2^3 = 6$",
+        "En el Paso 3, porque $7 - 8 = 1$",
+        "No hay error, el resultado es $-1$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque la raíz cuadrada no se distribuye sobre una suma",
+      "explicacion_breve": "Primero se suma dentro de la raíz: $\\sqrt{25} - 8 = 5 - 8 = -3$."
+    },
+    {
+      "id": "exam_arit_19",
+      "skill_id": "arit_razones_regla_tres",
+      "nivel_nodo": 14,
+      "tema": "Escalas y Proporciones",
+      "area": "Proporcionalidad",
+      "tiempo_segundos": 70,
+      "enunciado_latex": "Un mapa está dibujado a escala $1 : 250\\,000$. Si dos ciudades están separadas por $4.5\\text{ cm}$ en el mapa, ¿cuál es su distancia real en kilómetros?",
+      "opciones": [
+        "$11.25\\text{ km}$",
+        "$112.5\\text{ km}$",
+        "$1.125\\text{ km}$",
+        "$25.45\\text{ km}$"
+      ],
+      "respuesta_correcta": "$11.25\\text{ km}$",
+      "explicacion_breve": "$4.5 \\cdot 250\\,000\\text{ cm} = 1\\,125\\,000\\text{ cm}$. Dividiendo entre $100\\,000\\text{ cm/km}$ se obtienen $11.25\\text{ km}$."
+    },
+    {
+      "id": "exam_arit_20",
+      "skill_id": "arit_porcentajes_variacion",
+      "nivel_nodo": 15,
+      "tema": "Interés Simple Integrador",
+      "area": "Proporcionalidad",
+      "tiempo_segundos": 70,
+      "enunciado_latex": "Un capital de $\\$1\\,200$ se invierte al $5\\%$ de interés simple anual. ¿Cuál será el **monto total** (capital más interés) al cabo de $2\\text{ años y } 6\\text{ meses}$?",
+      "opciones": [
+        "$\\$1\\,350$",
+        "$\\$150$",
+        "$\\$1\\,320$",
+        "$\\$1\\,500$"
+      ],
+      "respuesta_correcta": "$\\$1\\,350$",
+      "explicacion_breve": "$t = 2.5\\text{ años}$, $I = 1\\,200 \\cdot 0.05 \\cdot 2.5 = \\$150$. El monto total es $1\\,200 + 150 = \\$1\\,350$."
+    }
+  ]
+}

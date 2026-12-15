@@ -1,6 +1,16 @@
 {
   "materias": [
     {
+      "id": "aritmetica",
+      "nombre": "Aritmética",
+      "codigo": "NIV-0 · ARI",
+      "nivel": 0,
+      "etapa": "pre_u",
+      "area": "matematicas",
+      "archivo": "aritmetica.json",
+      "descripcion": "Dominio numérico esencial desde cero: recta numérica, signos, jerarquía, divisibilidad, fracciones y decimales."
+    },
+    {
       "id": "algebra_base",
       "nombre": "Álgebra de Supervivencia",
       "codigo": "NIV-0 · ALG",
@@ -52,6 +62,51 @@
     }
   ],
   "conexiones": [
+    {
+      "id": "conn_arit_alg",
+      "origen": "aritmetica",
+      "destino": "algebra_base",
+      "tipo": "prerrequisito",
+      "etiqueta": "Signos, jerarquía y fracciones numéricas",
+      "descripcion": "Dominar enteros, signos de agrupación y fracciones numéricas evita errores de signo y cancelación en expresiones algebraicas.",
+      "temas_clave": [
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_signos_enteros",
+          "nombre": "Valor Absoluto y Regla de Signos en Enteros"
+        },
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_jerarquia_agrupacion",
+          "nombre": "Jerarquía de Operaciones y Signos de Agrupación"
+        },
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_mult_div_complejas",
+          "nombre": "Multiplicación, División y Fracciones Complejas"
+        }
+      ]
+    },
+    {
+      "id": "conn_arit_fis1",
+      "origen": "aritmetica",
+      "destino": "fisica_1",
+      "tipo": "prerrequisito",
+      "etiqueta": "Escala científica y proporcionalidad en magnitudes",
+      "descripcion": "La conversión de unidades, potencias de 10 y relaciones directas o inversas sustentan cada cálculo de cinemática y dinámica.",
+      "temas_clave": [
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_notacion_cientifica",
+          "nombre": "Notación Científica y Órdenes de Magnitud"
+        },
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_razones_regla_tres",
+          "nombre": "Razones, Proporciones y Regla de Tres"
+        }
+      ]
+    },
     {
       "id": "conn_alg_geo",
       "origen": "algebra_base",
