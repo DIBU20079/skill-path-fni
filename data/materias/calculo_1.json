@@ -1,38 +1,27 @@
 {
   "id": "calculo_1",
-  "nombre": "Cálculo I",
+  "nombre": "Cálculo Diferencial",
   "codigo": "NIV-1 · CAL",
   "nivel": 1,
   "etapa": "facultad",
   "area": "matematicas",
   "icono": "bi-infinity",
   "color": "blue",
-  "descripcion": "Domina Cálculo I por Unidades: inecuaciones, dominios, límites, derivación, optimización e integrales.",
+  "descripcion": "Domina el cálculo diferencial paso a paso: límites, continuidad, reglas y técnicas de derivación, regla de L'Hôpital, análisis de curvas, razones de cambio, optimización y diferenciales.",
   "unidades": [
     {
       "id": "calc1_u1",
-      "titulo": "Unidad 1: Funciones y Dominios",
-      "descripcion": "Inecuaciones, valor absoluto, composición de funciones y dominio máximo real.",
+      "titulo": "Unidad 1: Límites y Continuidad",
+      "descripcion": "Noción intuitiva y límites laterales, indeterminaciones 0/0, límites trigonométricos y al infinito, continuidad y Teorema del Valor Intermedio.",
       "bases_requeridas": [
         {
-          "id": "alg1_frac_simplificacion",
-          "nombre": "Dominio y Simplificación de Fracciones"
+          "id": "prec_funcion_evaluacion",
+          "nombre": "Concepto de Función y Evaluación Simbólica"
         },
         {
-          "id": "alg1_leyes_exponentes",
-          "nombre": "Leyes de Exponentes Enteros"
-        }
-      ],
-      "nodos_ids": [
-        "fac_cal_01_inecuaciones_func",
-        "fac_cal_01b_funciones_dominios"
-      ]
-    },
-    {
-      "id": "calc1_u2",
-      "titulo": "Unidad 2: Límites y Continuidad",
-      "descripcion": "Indeterminaciones 0/0 e infinito, límites trigonométricos, continuidad y asíntotas.",
-      "bases_requeridas": [
+          "id": "alg1_factor_diferencias_ruffini",
+          "nombre": "Diferencia de Cuadrados, Cubos y Ruffini"
+        },
         {
           "id": "alg1_radicales_algebraicos",
           "nombre": "Radicales Algebraicos y Racionalización"
@@ -40,427 +29,1025 @@
         {
           "id": "trig_identidades_fundamentales",
           "nombre": "Identidades Fundamentales y Pitagóricas"
-        },
-        {
-          "id": "fac_cal_01_inecuaciones_func",
-          "nombre": "Inecuaciones y Valor Absoluto"
-        },
-        {
-          "id": "fac_cal_01b_funciones_dominios",
-          "nombre": "Funciones, Composición y Dominios"
         }
       ],
       "nodos_ids": [
-        "fac_cal_02_limites_alg",
-        "fac_cal_03_limites_trig",
-        "fac_cal_03b_continuidad"
+        "calcd_limites_intuicion_laterales",
+        "calcd_limites_algebraicos",
+        "calcd_limites_trig_infinito",
+        "calcd_continuidad_discontinuidades"
+      ]
+    },
+    {
+      "id": "calc1_u2",
+      "titulo": "Unidad 2: Fundamentos y Reglas de Derivación",
+      "descripcion": "Derivada por definición como límite del cociente incremental, pendiente tangente, reglas básicas, producto, cociente y funciones trascendentes.",
+      "bases_requeridas": [
+        {
+          "id": "calcd_limites_algebraicos",
+          "nombre": "Límites Algebraicos e Indeterminaciones 0/0"
+        },
+        {
+          "id": "calcd_continuidad_discontinuidades",
+          "nombre": "Continuidad, Discontinuidades y TVI"
+        },
+        {
+          "id": "geoa_paralelas_perpendiculares",
+          "nombre": "Paralelismo, Perpendicularidad y Normales"
+        }
+      ],
+      "nodos_ids": [
+        "calcd_derivada_definicion",
+        "calcd_reglas_basicas_producto",
+        "calcd_derivadas_trascendentes"
       ]
     },
     {
       "id": "calc1_u3",
-      "titulo": "Unidad 3: Derivadas y Aplicaciones",
-      "descripcion": "Regla de la cadena, derivación implícita/logarítmica y problemas de optimización universitaria.",
+      "titulo": "Unidad 3: Técnicas Avanzadas de Derivación",
+      "descripcion": "Regla de la cadena en funciones compuestas, derivación implícita, derivadas trigonométricas inversas, derivación logarítmica y orden superior.",
       "bases_requeridas": [
         {
-          "id": "geoa_paralelas_perpendiculares",
-          "nombre": "Paralelismo, Perpendicularidad y Normales"
+          "id": "calcd_reglas_basicas_producto",
+          "nombre": "Reglas Básicas, Producto y Cociente"
         },
         {
-          "id": "geoa_parabola_trasladada",
-          "nombre": "Parábola Trasladada y Forma General"
+          "id": "calcd_derivadas_trascendentes",
+          "nombre": "Derivadas Trigonométricas, Exponenciales y Logarítmicas"
         },
         {
-          "id": "fac_cal_01b_funciones_dominios",
-          "nombre": "Funciones, Composición y Dominios"
-        },
-        {
-          "id": "fac_cal_02_limites_alg",
-          "nombre": "Límites Algebraicos e Infinitos"
-        },
-        {
-          "id": "fac_cal_03_limites_trig",
-          "nombre": "Límites Trigonométricos y Exponenciales"
-        },
-        {
-          "id": "fac_cal_03b_continuidad",
-          "nombre": "Continuidad y Asíntotas"
+          "id": "prec_operaciones_composicion",
+          "nombre": "Álgebra y Composición de Funciones"
         }
       ],
       "nodos_ids": [
-        "fac_cal_04_derivadas",
-        "fac_cal_04b_deriv_implicita_log",
-        "fac_cal_05_optimizacion"
+        "calcd_regla_cadena",
+        "calcd_derivacion_implicita_inversas",
+        "calcd_derivacion_logaritmica_superior"
       ]
     },
     {
       "id": "calc1_u4",
-      "titulo": "Unidad 4: Integrales Básicas",
-      "descripcion": "Antiderivadas inmediatas, cambio de variable u-du e integrales trigonométricas.",
+      "titulo": "Unidad 4: L'Hôpital y Análisis de Curvas",
+      "descripcion": "Regla de L'Hôpital en formas indeterminadas, Teorema del Valor Medio, monotonía, extremos locales/absolutos, concavidad y trazado completo.",
       "bases_requeridas": [
         {
-          "id": "trig_angulo_doble_mitad",
-          "nombre": "Ángulo Doble, Mitad y Reducción"
+          "id": "calcd_limites_trig_infinito",
+          "nombre": "Límites Trigonométricos y al Infinito"
         },
         {
-          "id": "alg1_factor_trinomios",
-          "nombre": "Factorización de Trinomios"
+          "id": "calcd_regla_cadena",
+          "nombre": "Regla de la Cadena"
         },
         {
-          "id": "fac_cal_02_limites_alg",
-          "nombre": "Límites Algebraicos e Infinitos"
-        },
-        {
-          "id": "fac_cal_04_derivadas",
-          "nombre": "Derivadas por Regla de la Cadena"
-        },
-        {
-          "id": "fac_cal_04b_deriv_implicita_log",
-          "nombre": "Derivación Implícita y Logarítmica"
+          "id": "alg2_inecuaciones_cuadraticas",
+          "nombre": "Inecuaciones Cuadráticas y Tabla de Signos"
         }
       ],
       "nodos_ids": [
-        "fac_cal_06_integrales_basicas"
+        "calcd_regla_lhopital",
+        "calcd_monotonia_extremos",
+        "calcd_concavidad_trazado"
+      ]
+    },
+    {
+      "id": "calc1_u5",
+      "titulo": "Unidad 5: Aplicaciones de la Derivada",
+      "descripcion": "Razones de cambio relacionadas en el tiempo, optimización aplicada con restricciones y aproximación lineal mediante diferenciales.",
+      "bases_requeridas": [
+        {
+          "id": "calcd_derivacion_implicita_inversas",
+          "nombre": "Derivación Implícita y Trigonométricas Inversas"
+        },
+        {
+          "id": "calcd_monotonia_extremos",
+          "nombre": "Monotonía, TVM y Extremos"
+        },
+        {
+          "id": "prec_modelado_funcional",
+          "nombre": "Modelado Funcional en Una Variable"
+        },
+        {
+          "id": "geop_piramides_conos",
+          "nombre": "Pirámides Rectas y Conos"
+        }
+      ],
+      "nodos_ids": [
+        "calcd_razones_cambio_relacionadas",
+        "calcd_optimizacion_aplicada",
+        "calcd_aproximacion_lineal_diferenciales"
       ]
     }
   ],
   "skills": [
     {
-      "id": "fac_cal_01_inecuaciones_func",
+      "id": "calcd_limites_intuicion_laterales",
       "ranking_criticidad": 1,
-      "frecuencia_examen": "97%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 1: Funciones y Dominios",
-      "nombre": "Inecuaciones y Valor Absoluto",
-      "area": "Álgebra y Trig.",
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 1: Límites y Continuidad",
+      "nombre": "Noción de Límite y Límites Laterales",
+      "area": "Límites y Continuidad",
       "prerrequisito_id": null,
-      "xp": 120,
-      "tip_auxiliar": "Un factor con potencia par como $(x - 2)^2$ no cambia de signo al cruzar $x = 2$, y nunca pases multiplicando un denominador con $x$ en una inecuación.",
+      "xp": 90,
+      "tip_auxiliar": "El límite $\\lim_{x\\to a} f(x)$ estudia a qué valor se acerca $f(x)$ cerca de $a$, sin importar cuánto valga $f(a)$ o si siquiera existe en $x = a$.",
       "guia_aprendizaje": {
-        "idea_clave": "Las inecuaciones racionales y con valor absoluto determinan intervalos de validez en $\\mathbb{R}$. En Cálculo I son la base obligatoria para hallar dominios, signos de derivadas y asíntotas sin perder restricciones.",
+        "idea_clave": "Decimos que $\\lim_{x \\to a} f(x) = L$ si y solo si los límites por la izquierda ($x \\to a^-$) y por la derecha ($x \\to a^+$) existen y son iguales a $L$. En funciones por tramos o con valor absoluto, siempre evalúa ambos límites laterales por separado.",
         "formulas": [
           {
-            "nombre": "Valor absoluto menor",
-            "latex": "$$|u| \\le a \\iff -a \\le u \\le a \\quad (a \\ge 0)$$"
+            "nombre": "Criterio de existencia",
+            "latex": "$$\\lim_{x \\to a} f(x) = L \\iff \\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L$$"
           },
           {
-            "nombre": "Valor absoluto mayor",
-            "latex": "$$|u| \\ge a \\iff u \\le -a \\;\\lor\\; u \\ge a$$"
-          },
-          {
-            "nombre": "Raíz cuadrada real",
-            "latex": "$$\\sqrt{u^2} = |u|$$"
+            "nombre": "Valor absoluto cerca de $a$",
+            "latex": "$$\\frac{|x - a|}{x - a} = \\begin{cases} 1, & x > a \\\\ -1, & x < a \\end{cases}$$"
           }
         ],
         "receta": [
-          "Lleva todos los términos al lado izquierdo dejando $0$ a la derecha y expresa todo en una sola fracción factorizada.",
-          "Halla los puntos críticos igualando a cero cada factor del numerador y del denominador (los del denominador siempre son abiertos).",
-          "Arma la tabla de signos considerando que factores de potencia par no cambian el signo al cruzar su raíz.",
-          "Para $|P(x)| < a$ usa doble desigualdad; si aparece $|x - c|$ en ecuaciones mixtas, analiza por casos según $x \\ge c$ y $x < c$."
+          "1. Identifica si la función cambia de regla en $x = a$ (tramos, valor absoluto o parte entera).",
+          "2. Calcula el límite lateral izquierdo ($x < a$) y el derecho ($x > a$).",
+          "3. Si ambos coinciden en un número finito $L$, el límite existe y vale $L$; si difieren, el límite no existe."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Halla el conjunto solución real de la inecuación racional: $$\\frac{x^2 - 4}{x - 1} \\ge 0$$",
+          "enunciado": "Analiza la existencia de $\\lim_{x \\to 2} f(x)$ para $f(x) = \\begin{cases} x^2 + 1, & x < 2 \\\\ 7 - x, & x > 2 \\end{cases}$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Factorizar completamente",
-              "expresion": "$$\\frac{(x - 2)(x + 2)}{x - 1} \\ge 0, \\quad x \\neq 1$$",
-              "explicacion": "Aplicamos diferencia de cuadrados al numerador para identificar todas las raíces lineales y excluimos el cero del denominador."
+              "titulo": "Paso 1: Límite lateral izquierdo ($x \\to 2^-$)",
+              "expresion": "$$\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} (x^2 + 1) = 2^2 + 1 = 5$$",
+              "explicacion": "Para valores menores que $2$ usamos la primera rama."
             },
             {
-              "titulo": "Paso 2: Ubicar puntos críticos en la recta real",
-              "expresion": "$$x_1 = -2 \\;(\\text{cerrado}), \\quad x_2 = 1 \\;(\\text{abierto}), \\quad x_3 = 2 \\;(\\text{cerrado})$$",
-              "explicacion": "Los ceros del numerador se incluyen por el signo $\\ge$, mientras que $x = 1$ permanece abierto porque anula el denominador."
+              "titulo": "Paso 2: Límite lateral derecho ($x \\to 2^+$)",
+              "expresion": "$$\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} (7 - x) = 7 - 2 = 5$$",
+              "explicacion": "Para valores mayores que $2$ usamos la segunda rama."
             },
             {
-              "titulo": "Paso 3: Evaluar signos en cada subintervalo",
-              "expresion": "$$(-\\infty,-2): - \\;\\big|\\; [-2,1): + \\;\\big|\\; (1,2): - \\;\\big|\\; [2,\\infty): +$$",
-              "explicacion": "Al tener tres factores impares distintos, el signo alterna desde la derecha ($+$ para $x > 2$)."
+              "titulo": "Paso 3: Comparar ambos laterales",
+              "expresion": "$$\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^+} f(x) = 5 \\implies \\lim_{x \\to 2} f(x) = 5$$",
+              "explicacion": "Aunque $f(2)$ no está definido, ambos laterales coinciden en $5$."
             }
           ],
-          "resultado_final": "$$x \\in [-2, 1) \\cup [2, +\\infty)$$"
+          "resultado_final": "$$\\lim_{x \\to 2} f(x) = 5$$"
         },
         "trampas_examen": [
-          "Pasar multiplicando $(x - 1)$ al otro lado borra el cambio de sentido cuando $x - 1 < 0$.",
-          "Incluir $x = 1$ con corchete por ver el signo $\\ge$: todo cero del denominador siempre va abierto.",
-          "Olvidar excluir puntos aislados con multiplicidad par como $(x - 2)^2$ cuando la desigualdad es estricta ($>$ o $<$)."
+          "Concluir que $\\lim_{x\\to a} f(x)$ no existe solo porque $f(a)$ no está definido o tiene un hueco.",
+          "Evaluar únicamente una rama en una función por tramos sin revisar el otro lado."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Multiplicidad par en inecuaciones",
-        "enunciado_latex": "Al analizar los signos de $\\frac{(x - 2)^2(x + 1)}{x - 4} > 0$, ¿qué ocurre en $x = 2$?",
+        "titulo": "Límites laterales con valor absoluto",
+        "enunciado_latex": "¿Cuál es el valor de $\\lim_{x \\to 3^-} \\frac{|x - 3|}{x - 3}$?",
         "opciones": [
-          "No cambia de signo en $x = 2$, pero el punto $x = 2$ queda excluido por ser $>$ estricto",
-          "Cambia de positivo a negativo obligatoriamente",
-          "El punto $x = 2$ se incluye porque $(x - 2)^2 \\ge 0$",
-          "Se cancela $(x - 2)^2$ sin excluir $x = 2$"
+          "$-1$",
+          "$1$",
+          "$0$",
+          "No existe"
         ],
-        "respuesta_correcta": "No cambia de signo en $x = 2$, pero el punto $x = 2$ queda excluido por ser $>$ estricto",
-        "explicacion": "Todo factor cuadrado es positivo a ambos lados de su raíz, pero en $x = 2$ vale $0$ y no cumple la desigualdad estricta."
+        "respuesta_correcta": "$-1$",
+        "explicacion": "Cuando $x \\to 3^-$, se cumple $x < 3$, por lo que $x - 3 < 0$ y $|x - 3| = -(x - 3)$; el cociente vale $-1$."
       },
       "paso2_practica": {
-        "titulo": "Enteros con valor absoluto",
-        "enunciado_latex": "¿Cuántos números enteros satisfacen la inecuación $|x - 3| \\le 2$?",
-        "respuesta_correcta": "5",
+        "titulo": "Existencia en función por tramos",
+        "enunciado_latex": "Si $f(x) = \\begin{cases} 2x + k, & x < 1 \\\\ x^2 + 4, & x \\ge 1 \\end{cases}$, ¿qué valor debe tener $k$ para que exista $\\lim_{x \\to 1} f(x)$?",
+        "respuesta_correcta": "3",
         "respuestas_aceptadas": [
-          "5",
-          "5.0"
+          "3",
+          "k = 3",
+          "k=3"
         ],
-        "pista": "Reescribe como $-2 \\le x - 3 \\le 2$, despeja $x$ y cuenta los enteros del intervalo cerrado $[1, 5]$."
+        "pista": "Iguala el límite izquierdo $2(1) + k$ con el límite derecho $1^2 + 4$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reto de examen: Inecuación racional con multiplicidad par",
-        "enunciado_latex": "Halla analíticamente el conjunto solución en intervalos de: $$\\frac{(x - 1)^2 (x + 3)}{x^2 - 4} \\le 0$$",
-        "prerrequisito_evaluado": "Factorización de diferencia de cuadrados, regla de multiplicidad par y exclusión de raíces del denominador.",
-        "instrucciones": "Factoriza $x^2 - 4$, marca qué puntos van cerrados y cuáles abiertos, elabora la tabla de signos en tu cuaderno y revisa si $x = 1$ satisface $\\le 0$."
-      },
-      "prioridad": "🔥 Tema Esencial"
+        "titulo": "Reto en cuaderno: Análisis completo de límites laterales",
+        "enunciado_latex": "Dada $g(x) = \\begin{cases} \\frac{x^2 - 9}{x - 3}, & x < 3 \\\\ 2x, & x > 3 \\end{cases}$, calcula por separado $\\lim_{x \\to 3^-} g(x)$ y $\\lim_{x \\to 3^+} g(x)$, y concluye si existe $\\lim_{x \\to 3} g(x)$.",
+        "prerrequisito_evaluado": "Diferencia de cuadrados y evaluación de funciones por tramos",
+        "instrucciones": "Simplifica la rama izquierda antes de evaluar $x \\to 3^-$, calcula la rama derecha y compara ambos resultados."
+      }
     },
     {
-      "id": "fac_cal_01b_funciones_dominios",
+      "id": "calcd_limites_algebraicos",
       "ranking_criticidad": 2,
-      "frecuencia_examen": "95%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 1: Funciones y Dominios",
-      "nombre": "Funciones, Composición y Dominios",
-      "area": "Álgebra y Trig.",
-      "prerrequisito_id": "fac_cal_01_inecuaciones_func",
-      "xp": 130,
-      "tip_auxiliar": "En logaritmos dentro de un denominador, además de pedir argumento $> 0$, recuerda excluir el valor donde $\\ln(u) = 0$ (es decir, $u = 1$).",
-      "guia_aprendizaje": {
-        "idea_clave": "El dominio máximo real $\\text{Dom}(f)$ es el conjunto de valores de $x$ donde todas las operaciones de $f(x)$ están definidas simultáneamente. La composición $(f \\circ g)(x) = f(g(x))$ exige además que $g(x)$ caiga dentro del dominio de $f$.",
-        "formulas": [
-          {
-            "nombre": "Cociente real",
-            "latex": "$$\\frac{P(x)}{Q(x)} \\implies Q(x) \\neq 0$$"
-          },
-          {
-            "nombre": "Radical de índice par",
-            "latex": "$$\\sqrt[2n]{A(x)} \\implies A(x) \\ge 0$$"
-          },
-          {
-            "nombre": "Logaritmo real",
-            "latex": "$$\\ln(B(x)) \\implies B(x) > 0$$"
-          },
-          {
-            "nombre": "Arcoseno / Arcocoseno",
-            "latex": "$$\\arcsin(u), \\arccos(u) \\implies -1 \\le u \\le 1$$"
-          }
-        ],
-        "receta": [
-          "Identifica cada restricción presente en la expresión: denominadores, raíces pares, logaritmos y funciones trigonométricas inversas.",
-          "Plantea la inecuación o condición correspondiente a cada candado por separado.",
-          "Si una raíz par o un logaritmo está en el denominador, combina las condiciones ($A(x) > 0$ o $B(x) > 0 \\land B(x) \\neq 1$).",
-          "Intersecta todos los intervalos solución en la recta real para obtener $\\text{Dom}(f)$."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Determina el dominio máximo real de: $$f(x) = \\frac{\\sqrt{x + 3}}{\\ln(5 - x)}$$",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Restricción del radical en el numerador",
-              "expresion": "$$x + 3 \\ge 0 \\implies x \\in [-3, +\\infty)$$",
-              "explicacion": "La raíz cuadrada permite que el radicando sea cero o positivo."
-            },
-            {
-              "titulo": "Paso 2: Existencia del logaritmo y denominador distinto de cero",
-              "expresion": "$$5 - x > 0 \\implies x < 5; \\qquad \\ln(5 - x) \\neq 0 \\implies 5 - x \\neq 1 \\implies x \\neq 4$$",
-              "explicacion": "El argumento del logaritmo debe ser estrictamente positivo y no puede valer $1$ porque $\\ln(1) = 0$ anularía el denominador."
-            },
-            {
-              "titulo": "Paso 3: Intersectar los conjuntos obtenidos",
-              "expresion": "$$[-3, +\\infty) \\cap (-\\infty, 5) \\setminus \\{4\\} = [-3, 4) \\cup (4, 5)$$",
-              "explicacion": "Unimos todas las condiciones simultáneas sobre la recta real."
-            }
-          ],
-          "resultado_final": "$$\\text{Dom}(f) = [-3, 4) \\cup (4, 5)$$"
-        },
-        "trampas_examen": [
-          "Olvidar que $\\ln(1) = 0$ cuando el logaritmo divide en el denominador.",
-          "Escribir $B(x) \\ge 0$ para un logaritmo: $\\ln(0)$ no existe en $\\mathbb{R}$, siempre es estricto $> 0$.",
-          "En funciones compuestas $(f \\circ g)(x)$, evaluar el dominio solo en la fórmula simplificada sin respetar el dominio interno de $g(x)$."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Logaritmo en el denominador",
-        "enunciado_latex": "Para que $f(x) = \\frac{1}{\\ln(x - 1)}$ esté definida en los reales, ¿qué condiciones debe cumplir $x$?",
-        "opciones": [
-          "$x > 1$ y $x \\neq 2$",
-          "$x \\ge 1$ y $x \\neq 2$",
-          "$x > 1$ únicamente",
-          "$x \\neq 2$ únicamente"
-        ],
-        "respuesta_correcta": "$x > 1$ y $x \\neq 2$",
-        "explicacion": "El argumento exige $x - 1 > 0$ ($x > 1$), y como está en el denominador, $\\ln(x - 1) \\neq 0 \\implies x \\neq 2$."
-      },
-      "paso2_practica": {
-        "titulo": "Suma de enteros en un dominio",
-        "enunciado_latex": "Si $f(x) = \\sqrt{4 - x^2}$, ¿cuántos números enteros pertenecen a $\\text{Dom}(f)$?",
-        "respuesta_correcta": "5",
-        "respuestas_aceptadas": [
-          "5",
-          "5.0"
-        ],
-        "pista": "Resuelve $4 - x^2 \\ge 0 \\implies x \\in [-2, 2]$ y cuenta $-2, -1, 0, 1, 2$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Dominio con radical y logaritmo",
-        "enunciado_latex": "Halla analíticamente el dominio máximo real en intervalos de: $$f(x) = \\frac{\\sqrt{16 - x^2}}{\\ln(x + 2)}$$",
-        "prerrequisito_evaluado": "Inecuaciones cuadráticas, existencia del logaritmo, exclusión de ceros del denominador e intersección de intervalos.",
-        "instrucciones": "Plantea cada restricción en tu cuaderno, resuelve las desigualdades e intersecta los intervalos en la recta real antes de subir tu foto."
-      },
-      "prioridad": "🔥 Tema Esencial"
-    },
-    {
-      "id": "fac_cal_02_limites_alg",
-      "ranking_criticidad": 3,
       "frecuencia_examen": "96%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 2: Límites y Continuidad",
-      "nombre": "Límites Algebraicos e Infinitos",
-      "area": "Cálculo I",
-      "prerrequisito_id": "fac_cal_01b_funciones_dominios",
-      "xp": 140,
-      "tip_auxiliar": "Ante límites $\\frac{0}{0}$ con raíces y polinomios mixtos, racionaliza la raíz y factoriza el polinomio por separado antes de cancelar.",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 1: Límites y Continuidad",
+      "nombre": "Límites Algebraicos e Indeterminaciones 0/0",
+      "area": "Límites y Continuidad",
+      "prerrequisito_id": "calcd_limites_intuicion_laterales",
+      "xp": 100,
+      "tip_auxiliar": "Si al sustituir $x = a$ en una fracción obtienes $0/0$, entonces $(x - a)$ es factor tanto del numerador como del denominador: encuéntralo y cancélalo.",
       "guia_aprendizaje": {
-        "idea_clave": "Los límites algebraicos eliminan formas indeterminadas como $\\frac{0}{0}$, $\\frac{\\infty}{\\infty}$ o $\\infty - \\infty$ mediante transformaciones algebraicas válidas fuera del punto límite (factorización, racionalización y división por la mayor potencia).",
+        "idea_clave": "Cuando la sustitución directa produce la forma indeterminada $\\frac{0}{0}$, no significa que el límite no exista sino que hay un factor que anula arriba y abajo. Se elimina factorizando (trinomios, diferencia de cuadrados/cubos o Ruffini) o multiplicando por el conjugado cuando hay raíces.",
         "formulas": [
           {
             "nombre": "Conjugado cuadrático",
             "latex": "$$(\\sqrt{A} - \\sqrt{B})(\\sqrt{A} + \\sqrt{B}) = A - B$$"
           },
           {
-            "nombre": "Conjugado cúbico",
-            "latex": "$$(a - b)(a^2 + ab + b^2) = a^3 - b^3$$"
-          },
-          {
-            "nombre": "Límite al infinito",
-            "latex": "$$\\lim_{x \\to \\infty} \\frac{c}{x^n} = 0 \\quad (n > 0)$$"
+            "nombre": "Diferencia de cubos",
+            "latex": "$$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$$"
           }
         ],
         "receta": [
-          "Evalúa directamente el valor al que tiende $x$ para identificar el tipo de indeterminación.",
-          "Si es $\\frac{0}{0}$ con polinomios, factoriza buscando $(x - a)$; si hay raíces, multiplica y divide por el conjugado adecuado.",
-          "Si es $\\infty - \\infty$ con radicales, racionaliza primero para convertirla en $\\frac{\\infty}{\\infty}$.",
-          "En $\\frac{\\infty}{\\infty}$, divide numerador y denominador por la mayor potencia de $x$, cuidando que $\\sqrt{x^2} = |x| = -x$ cuando $x \\to -\\infty$."
+          "1. Evalúa por sustitución directa primero: si no da $0/0$, ya terminaste.",
+          "2. Si da $0/0$ con polinomios, factoriza ambos (o aplica Ruffini con raíz $x = a$) y cancela $(x - a)$.",
+          "3. Si da $0/0$ con raíces cuadradas, multiplica numerador y denominador por el conjugado sin expandir el término que ya no tiene raíz."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Calcula el valor exacto del límite: $$\\lim_{x \\to 3} \\frac{\\sqrt{x + 1} - 2}{x^2 - 9}$$",
+          "enunciado": "Calcula $\\lim_{x \\to 4} \\frac{\\sqrt{x} - 2}{x^2 - 16}$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Verificar la indeterminación 0/0",
-              "expresion": "$$\\frac{\\sqrt{3 + 1} - 2}{3^2 - 9} = \\frac{0}{0}$$",
-              "explicacion": "Al sustituir $x = 3$ numerador y denominador se anulan, por lo que debemos racionalizar y factorizar."
+              "titulo": "Paso 1: Verificar la indeterminación",
+              "expresion": "$$\\frac{\\sqrt{4} - 2}{4^2 - 16} = \\frac{0}{0}$$",
+              "explicacion": "Confirmamos que es $0/0$ y multiplicamos por el conjugado $\\sqrt{x} + 2$."
             },
             {
-              "titulo": "Paso 2: Racionalizar el numerador y factorizar el denominador",
-              "expresion": "$$\\lim_{x \\to 3} \\frac{(\\sqrt{x + 1} - 2)(\\sqrt{x + 1} + 2)}{(x - 3)(x + 3)(\\sqrt{x + 1} + 2)} = \\lim_{x \\to 3} \\frac{x - 3}{(x - 3)(x + 3)(\\sqrt{x + 1} + 2)}$$",
-              "explicacion": "La suma por diferencia elimina la raíz: $(\\sqrt{x+1})^2 - 4 = x - 3$, dejando listo el factor común."
+              "titulo": "Paso 2: Racionalizar y factorizar",
+              "expresion": "$$\\lim_{x \\to 4} \\frac{(\\sqrt{x} - 2)(\\sqrt{x} + 2)}{(x - 4)(x + 4)(\\sqrt{x} + 2)} = \\lim_{x \\to 4} \\frac{x - 4}{(x - 4)(x + 4)(\\sqrt{x} + 2)}$$",
+              "explicacion": "Aparece el factor común $(x - 4)$ en numerador y denominador."
             },
             {
-              "titulo": "Paso 3: Simplificar (x - 3) y evaluar",
-              "expresion": "$$\\lim_{x \\to 3} \\frac{1}{(x + 3)(\\sqrt{x + 1} + 2)} = \\frac{1}{(6)(2 + 2)} = \\frac{1}{24}$$",
-              "explicacion": "Como $x \\to 3$ implica $x \\neq 3$, cancelamos $(x - 3)$ y evaluamos sin indeterminación."
+              "titulo": "Paso 3: Cancelar $(x - 4)$ y evaluar",
+              "expresion": "$$\\lim_{x \\to 4} \\frac{1}{(x + 4)(\\sqrt{x} + 2)} = \\frac{1}{(4 + 4)(2 + 2)} = \\frac{1}{32}$$",
+              "explicacion": "Ya no hay división por cero, así que sustituimos $x = 4$."
             }
           ],
-          "resultado_final": "$$\\frac{1}{24}$$"
+          "resultado_final": "$$\\frac{1}{32}$$"
         },
         "trampas_examen": [
-          "Expandir el producto $(x-3)(\\sqrt{x+1}+2)$ en el denominador impide ver la simplificación de $(x-3)$.",
-          "Cuando $x \\to -\\infty$, reemplazar $\\sqrt{x^2}$ por $x$ en vez de $-x$ cambia el signo de toda la respuesta.",
-          "Aplicar conjugado con signo incorrecto dentro del radicando."
+          "Escribir $\\frac{0}{0} = 0$ o $\\frac{0}{0} = 1$ sin cancelar el factor común.",
+          "Expandir el denominador $(x - 4)(\\sqrt{x} + 2)$ al racionalizar, ocultando el factor $(x - 4)$ que se debía cancelar."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Indeterminación infinito menos infinito",
-        "enunciado_latex": "Para resolver $\\lim_{x \\to \\infty} \\left(\\sqrt{x^2 + bx} - x\\right)$ (forma $\\infty - \\infty$), ¿cuál es el paso estándar?",
+        "titulo": "Indeterminación $0/0$ por factorización",
+        "enunciado_latex": "¿Cuál es el valor de $\\lim_{x \\to 2} \\frac{x^3 - 8}{x^2 - 4}$?",
         "opciones": [
-          "Multiplicar y dividir por el conjugado $\\sqrt{x^2 + bx} + x$ para pasar a forma $\\frac{\\infty}{\\infty}$",
-          "Sustituir $\\sqrt{x^2 + bx}$ directamente por $x$",
-          "Evaluar $x = \\infty$ dentro del radical",
-          "Elevar al cuadrado sin dividir"
+          "$3$",
+          "$0$",
+          "$2$",
+          "No existe"
         ],
-        "respuesta_correcta": "Multiplicar y dividir por el conjugado $\\sqrt{x^2 + bx} + x$ para pasar a forma $\\frac{\\infty}{\\infty}$",
-        "explicacion": "El conjugado transforma la resta de raíces en un cociente racionalizable entre términos de igual orden."
+        "respuesta_correcta": "$3$",
+        "explicacion": "$\\frac{(x-2)(x^2+2x+4)}{(x-2)(x+2)} = \\frac{x^2+2x+4}{x+2}$; al evaluar en $x = 2$ da $\\frac{12}{4} = 3$."
       },
       "paso2_practica": {
-        "titulo": "Límite racional al infinito",
-        "enunciado_latex": "Calcula el valor exacto de $$\\lim_{x \\to \\infty} \\frac{6x^2 - 3x + 1}{2x^2 + 5}$$",
-        "respuesta_correcta": "3",
+        "titulo": "Límite con conjugado",
+        "enunciado_latex": "Calcula el valor exacto de $\\lim_{x \\to 0} \\frac{\\sqrt{x + 9} - 3}{x}$ (en fracción).",
+        "respuesta_correcta": "1/6",
         "respuestas_aceptadas": [
-          "3",
-          "3.0"
+          "1/6",
+          "\\frac{1}{6}"
         ],
-        "pista": "Divide numerador y denominador entre $x^2$."
+        "pista": "Multiplica arriba y abajo por $\\sqrt{x + 9} + 3$ para cancelar $x$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reto de examen: Racionalización y factorización simultánea",
-        "enunciado_latex": "Calcula paso a paso el valor exacto del límite: $$\\lim_{x \\to 1} \\frac{\\sqrt{x + 3} - 2}{x^2 - 1}$$",
-        "prerrequisito_evaluado": "Racionalización por conjugado, diferencia de cuadrados $x^2 - 1$ y simplificación de $(x - 1)$.",
-        "instrucciones": "Verifica la indeterminación $0/0$, multiplica por el conjugado del numerador, factoriza $x^2 - 1$, simplifica y evalúa en $x = 1$."
-      },
-      "prioridad": "🔥 Tema Esencial"
+        "titulo": "Reto en cuaderno: Ruffini y racionalización en límites",
+        "enunciado_latex": "Resuelve paso a paso: $\\lim_{x \\to 1} \\frac{\\sqrt{x + 3} - 2}{x^2 + 2x - 3}$.",
+        "prerrequisito_evaluado": "Factorización de trinomios y racionalización por conjugado",
+        "instrucciones": "Comprueba primero que da $0/0$, multiplica por el conjugado del numerador, factoriza el denominador y cancela $(x - 1)$."
+      }
     },
     {
-      "id": "fac_cal_03_limites_trig",
-      "ranking_criticidad": 4,
-      "frecuencia_examen": "93%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 2: Límites y Continuidad",
-      "nombre": "Límites Trigonométricos y Exponenciales",
-      "area": "Cálculo I",
-      "prerrequisito_id": "fac_cal_02_limites_alg",
-      "xp": 160,
-      "tip_auxiliar": "Cuando veas $1 - \\cos(kx)$ cuando $x \\to 0$, usa $1 - \\cos(kx) = 2\\sin^2(kx/2)$ o multiplica por su conjugado $1 + \\cos(kx)$; en $1^\\infty$ pasa a base $e$.",
+      "id": "calcd_limites_trig_infinito",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 1: Límites y Continuidad",
+      "nombre": "Límites Trigonométricos y al Infinito",
+      "area": "Límites y Continuidad",
+      "prerrequisito_id": "calcd_limites_algebraicos",
+      "xp": 105,
+      "tip_auxiliar": "En $\\lim_{x\\to 0}\\frac{\\sin(kx)}{kx} = 1$, el argumento del seno y el denominador deben ser exactamente iguales ($x$ en radianes). En $x \\to -\\infty$, recuerda que $\\sqrt{x^2} = |x| = -x$.",
       "guia_aprendizaje": {
-        "idea_clave": "Los límites trascendentes combinan razones trigonométricas con formas $\\frac{0}{0}$ y potencias exponenciales con forma $1^\\infty$. Se resuelven reduciendo cada factor a límites notables estándar mediante identidades y cambios de variable.",
+        "idea_clave": "Los límites trigonométricos notables ($\\lim_{u\\to 0}\\frac{\\sin u}{u}=1$ y $\\lim_{u\\to 0}\\frac{1-\\cos u}{u}=0$) permiten resolver formas $0/0$ con funciones circulares. Por otro lado, los límites cuando $x \\to \\pm\\infty$ determinan las asíntotas horizontales dividiendo numerador y denominador por la mayor potencia de $x$.",
         "formulas": [
           {
-            "nombre": "Límite notable del seno",
-            "latex": "$$\\lim_{u \\to 0} \\frac{\\sin(u)}{u} = 1, \\qquad \\lim_{u \\to 0} \\frac{\\tan(u)}{u} = 1$$"
+            "nombre": "Límites trigonométricos fundamentales",
+            "latex": "$$\\lim_{u \\to 0} \\frac{\\sin u}{u} = 1, \\qquad \\lim_{u \\to 0} \\frac{1 - \\cos u}{u} = 0$$"
           },
           {
-            "nombre": "Límite notable del coseno",
-            "latex": "$$\\lim_{u \\to 0} \\frac{1 - \\cos(u)}{u} = 0, \\qquad \\lim_{u \\to 0} \\frac{1 - \\cos(u)}{u^2} = \\frac{1}{2}$$"
-          },
-          {
-            "nombre": "Definición de e",
-            "latex": "$$\\lim_{u \\to 0} (1 + u)^{1/u} = e, \\qquad \\lim_{u \\to 0} \\frac{e^u - 1}{u} = 1$$"
+            "nombre": "Límite al infinito básico",
+            "latex": "$$\\lim_{x \\to \\pm\\infty} \\frac{c}{x^p} = 0 \\quad (p > 0)$$"
           }
         ],
         "receta": [
-          "Si $x \\to a \\neq 0$ en un límite trigonométrico, aplica primero el cambio $u = x - a$ para que $u \\to 0$.",
-          "Reescribe $\\tan$, $\\cot$, $\\sec$ en términos de $\\sin$ y $\\cos$ y usa $1 - \\cos(kx)$ con su conjugado o ángulo mitad.",
-          "Agrupa fracciones buscando $\\frac{\\sin(kx)}{kx} \\to 1$ compensando con constantes fuera.",
-          "Para formas $1^\\infty$ del tipo $f(x)^{g(x)}$, aplica $\\exp\\left(\\lim g(x)[f(x) - 1]\\right)$."
+          "1. En límites trigonométricos cuando $x \\to 0$, transforma $\\tan, \\sec$ a $\\sin, \\cos$ y ajusta coeficientes para formar $\\frac{\\sin(kx)}{kx}$.",
+          "2. En límites cuando $x \\to \\pm\\infty$ de cocientes, divide cada término entre $x^n$ (mayor potencia del denominador).",
+          "3. Si $x \\to -\\infty$ y metes $x$ dentro de una raíz cuadrada, recuerda que $x = -\\sqrt{x^2}$."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Calcula paso a paso: $$\\lim_{x \\to 0} \\frac{1 - \\cos(4x)}{x^2}$$",
+          "enunciado": "Calcula $\\lim_{x \\to 0} \\frac{\\sin(5x)}{\\tan(2x)}$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Multiplicar por el conjugado trigonométrico",
-              "expresion": "$$\\lim_{x \\to 0} \\frac{(1 - \\cos(4x))(1 + \\cos(4x))}{x^2 (1 + \\cos(4x))} = \\lim_{x \\to 0} \\frac{\\sin^2(4x)}{x^2 (1 + \\cos(4x))}$$",
-              "explicacion": "Usamos $1 - \\cos^2(4x) = \\sin^2(4x)$ para obtener potencias de seno."
+              "titulo": "Paso 1: Reescribir $\\tan(2x)$ en senos y cosenos",
+              "expresion": "$$\\frac{\\sin(5x)}{\\frac{\\sin(2x)}{\\cos(2x)}} = \\frac{\\sin(5x)}{\\sin(2x)} \\cdot \\cos(2x)$$",
+              "explicacion": "Expresamos todo en términos de $\\sin$ y $\\cos$."
             },
             {
-              "titulo": "Paso 2: Ajustar el argumento dentro del cuadrado",
-              "expresion": "$$\\lim_{x \\to 0} 16 \\left(\\frac{\\sin(4x)}{4x}\\right)^2 \\cdot \\frac{1}{1 + \\cos(4x)}$$",
-              "explicacion": "Para formar $(4x)^2 = 16x^2$ en el denominador multiplicamos y dividimos por $16$."
+              "titulo": "Paso 2: Formar los cocientes notables",
+              "expresion": "$$\\lim_{x \\to 0} \\left( \\frac{\\sin(5x)}{5x} \\cdot \\frac{2x}{\\sin(2x)} \\cdot \\frac{5}{2} \\cos(2x) \\right)$$",
+              "explicacion": "Multiplicamos y dividimos por $5x$ y $2x$ para emparejar cada argumento."
             },
             {
               "titulo": "Paso 3: Evaluar los límites notables",
-              "expresion": "$$16 \\cdot (1)^2 \\cdot \\frac{1}{1 + \\cos(0)} = 16 \\cdot \\frac{1}{2} = 8$$",
-              "explicacion": "Como $\\frac{\\sin(4x)}{4x} \\to 1$ y $\\cos(0) = 1$, evaluamos directamente."
+              "expresion": "$$1 \\cdot 1 \\cdot \\frac{5}{2} \\cdot \\cos(0) = \\frac{5}{2}$$",
+              "explicacion": "Como $\\cos(0) = 1$, el límite vale $\\frac{5}{2}$."
             }
           ],
-          "resultado_final": "$$8$$"
+          "resultado_final": "$$\\frac{5}{2}$$"
         },
         "trampas_examen": [
-          "Asumir que $\\lim_{x \\to \\infty} \\frac{\\sin(x)}{x} = 1$: ese notable SOLO vale cuando $x \\to 0$ (al infinito da $0$).",
-          "Olvidar elevar al cuadrado la constante $k$ al ajustar $\\frac{\\sin^2(kx)}{x^2} = k^2 \\left(\\frac{\\sin(kx)}{kx}\\right)^2$.",
-          "Evaluar formas $1^\\infty$ directamente como $1$ sin pasar a base $e$."
+          "Olvidar que el argumento de $\\sin(kx)$ necesita $kx$ (no solo $x$) en el denominador.",
+          "En $\\lim_{x\\to -\\infty} \\frac{\\sqrt{4x^2 + 1}}{x}$, dividir entre $x$ y escribir $\\sqrt{4 + 1/x^2}$ positivo en vez de $-\\sqrt{4 + 1/x^2}$."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Límite notable con coseno cuadrático",
-        "enunciado_latex": "¿Cuál es el valor exacto del límite trigonométrico notable $$\\lim_{x \\to 0} \\frac{1 - \\cos(x)}{x^2}$$",
+        "titulo": "Límite trigonométrico notable",
+        "enunciado_latex": "¿Cuál es el valor de $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$?",
+        "opciones": [
+          "$\\frac{1}{2}$",
+          "$0$",
+          "$1$",
+          "$2$"
+        ],
+        "respuesta_correcta": "$\\frac{1}{2}$",
+        "explicacion": "Multiplicando por $(1+\\cos x)$ se obtiene $\\frac{\\sin^2 x}{x^2(1+\\cos x)} \\to 1^2 \\cdot \\frac{1}{2} = \\frac{1}{2}$."
+      },
+      "paso2_practica": {
+        "titulo": "Límite al infinito con radical",
+        "enunciado_latex": "Calcula $\\lim_{x \\to -\\infty} \\frac{6x}{\\sqrt{9x^2 + 5}}$.",
+        "respuesta_correcta": "-2",
+        "respuestas_aceptadas": [
+          "-2"
+        ],
+        "pista": "Para $x < 0$, $\\sqrt{9x^2 + 5} = |x|\\sqrt{9 + 5/x^2} = -x\\sqrt{9 + 5/x^2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Trigonométrico y asíntota al infinito",
+        "enunciado_latex": "Calcula ambos límites mostrando cada paso: (a) $\\lim_{x \\to 0} \\frac{\\sin(3x) + 2x}{5x}$, y (b) $\\lim_{x \\to \\infty} \\frac{4x^2 - 3x}{2x^2 + 7}$.",
+        "prerrequisito_evaluado": "Identidades trigonométricas y leyes de límites",
+        "instrucciones": "En (a) separa la fracción en dos términos y ajusta el coeficiente $3$; en (b) divide entre $x^2$."
+      }
+    },
+    {
+      "id": "calcd_continuidad_discontinuidades",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 1: Límites y Continuidad",
+      "nombre": "Continuidad, Discontinuidades y TVI",
+      "area": "Límites y Continuidad",
+      "prerrequisito_id": "calcd_limites_trig_infinito",
+      "xp": 105,
+      "tip_auxiliar": "Una función es continua en $x = c$ solo si cumple las 3 condiciones: $f(c)$ existe, $\\lim_{x\\to c}f(x)$ existe y ambos valores coinciden.",
+      "guia_aprendizaje": {
+        "idea_clave": "La continuidad en $x = c$ significa que la gráfica no tiene huecos, saltos ni asíntotas verticales en $c$. Si el límite existe pero $f(c)$ falta o difiere, la discontinuidad es evitable; si los límites laterales son finitos pero distintos, es de salto; si algún lateral tiende a $\\pm\\infty$, es infinita. El Teorema del Valor Intermedio (TVI) garantiza al menos una raíz en $(a, b)$ si $f$ es continua en $[a, b]$ y $f(a), f(b)$ tienen signos opuestos.",
+        "formulas": [
+          {
+            "nombre": "Las 3 condiciones de continuidad",
+            "latex": "$$1)\\; f(c)\\text{ existe}, \\quad 2)\\; \\lim_{x\\to c} f(x)\\text{ existe}, \\quad 3)\\; \\lim_{x\\to c} f(x) = f(c)$$"
+          },
+          {
+            "nombre": "Teorema del Valor Intermedio (raíces)",
+            "latex": "$$f\\text{ continua en }[a, b]\\text{ y } f(a)\\cdot f(b) < 0 \\implies \\exists\\, c \\in (a, b): f(c) = 0$$"
+          }
+        ],
+        "receta": [
+          "1. Evalúa $f(c)$ y calcula $\\lim_{x\\to c^-} f(x)$ y $\\lim_{x\\to c^+} f(x)$.",
+          "2. Clasifica: si el límite existe pero $\\neq f(c)$ (o falta $f(c)$) $\\to$ evitable; si laterales finitos $\\neq$ $\\to$ salto; si $\\pm\\infty$ $\\to$ infinita.",
+          "3. Para hacer continua una función por tramos, iguala lateral izquierdo, lateral derecho y $f(c)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Clasifica las discontinuidades de $f(x) = \\frac{x - 3}{x^2 - 9}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Factorizar y hallar puntos excluidos",
+              "expresion": "$$f(x) = \\frac{x - 3}{(x - 3)(x + 3)} = \\frac{1}{x + 3}, \\quad x \\neq 3, \\; x \\neq -3$$",
+              "explicacion": "La función no está definida en $x = 3$ ni en $x = -3$."
+            },
+            {
+              "titulo": "Paso 2: Analizar $x = 3$",
+              "expresion": "$$\\lim_{x \\to 3} f(x) = \\frac{1}{3 + 3} = \\frac{1}{6}$$",
+              "explicacion": "El límite existe y es finito, por lo que en $x = 3$ hay una discontinuidad evitable (hueco)."
+            },
+            {
+              "titulo": "Paso 3: Analizar $x = -3$",
+              "expresion": "$$\\lim_{x \\to -3^+} \\frac{1}{x + 3} = +\\infty, \\quad \\lim_{x \\to -3^-} \\frac{1}{x + 3} = -\\infty$$",
+              "explicacion": "Como diverge a $\\pm\\infty$, en $x = -3$ hay discontinuidad infinita (asíntota vertical)."
+            }
+          ],
+          "resultado_final": "$$x = 3\\text{: evitable}; \\quad x = -3\\text{: infinita}$$"
+        },
+        "trampas_examen": [
+          "Llamar 'evitable' a una discontinuidad de salto o infinita.",
+          "Aplicar el TVI sin verificar primero que la función sea continua en todo el intervalo cerrado $[a, b]$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Clasificación de discontinuidades",
+        "enunciado_latex": "Si $\\lim_{x \\to 4^-} f(x) = 2$, $\\lim_{x \\to 4^+} f(x) = 5$ y $f(4) = 2$, ¿qué tipo de discontinuidad presenta $f$ en $x = 4$?",
+        "opciones": [
+          "Discontinuidad de salto",
+          "Discontinuidad evitable",
+          "Discontinuidad infinita",
+          "Es continua en $x = 4$"
+        ],
+        "respuesta_correcta": "Discontinuidad de salto",
+        "explicacion": "Ambos límites laterales son finitos pero distintos ($2 \\neq 5$), lo cual define una discontinuidad de salto."
+      },
+      "paso2_practica": {
+        "titulo": "Parámetro para continuidad",
+        "enunciado_latex": "Determina el valor de $a$ que hace continua en todo $\\mathbb{R}$ a $f(x) = \\begin{cases} a x^2 + 1, & x \\le 2 \\\\ 3x - 1, & x > 2 \\end{cases}$.",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1",
+          "a = 1",
+          "a=1"
+        ],
+        "pista": "Iguala $f(2) = 4a + 1$ con $\\lim_{x\\to 2^+} (3x - 1) = 5$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Continuidad y Teorema del Valor Intermedio",
+        "enunciado_latex": "Usa el Teorema del Valor Intermedio para demostrar que la ecuación $x^3 + 2x - 5 = 0$ tiene al menos una raíz real en el intervalo $[1, 2]$, explicando cada condición que verificas.",
+        "prerrequisito_evaluado": "Polinomios y evaluación de funciones",
+        "instrucciones": "Define $f(x) = x^3 + 2x - 5$, justifica su continuidad en $[1, 2]$, calcula $f(1)$ y $f(2)$ y concluye con el TVI."
+      }
+    },
+    {
+      "id": "calcd_derivada_definicion",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 2: Fundamentos y Reglas de Derivación",
+      "nombre": "Derivada por Definición y Recta Tangente",
+      "area": "Fundamentos de Derivación",
+      "prerrequisito_id": "calcd_continuidad_discontinuidades",
+      "xp": 100,
+      "tip_auxiliar": "Recuerda que $f'(a)$ es un NÚMERO (la pendiente en $x = a$), mientras que $f'(x)$ es una FUNCIÓN. Para la recta tangente, usa $y - f(a) = f'(a)(x - a)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La razón de cambio promedio en $[a, a+h]$ es la pendiente de la recta secante. Al hacer $h \\to 0$, la secante se convierte en la recta tangente y su pendiente es la derivada $f'(a) = \\lim_{h \\to 0} \\frac{f(a+h) - f(a)}{h}$, que mide la razón de cambio instantánea.",
+        "formulas": [
+          {
+            "nombre": "Definición de derivada",
+            "latex": "$$f'(x) = \\lim_{h \\to 0} \\frac{f(x+h) - f(x)}{h}$$"
+          },
+          {
+            "nombre": "Recta tangente en $(a, f(a))$",
+            "latex": "$$y - f(a) = f'(a)(x - a)$$"
+          }
+        ],
+        "receta": [
+          "1. Escribe $f(x+h)$ sustituyendo cada $x$ por $(x+h)$.",
+          "2. Resta $f(x)$, simplifica términos y factoriza $h$ en el numerador para cancelar la $h$ del denominador.",
+          "3. Toma el límite $h \\to 0$ para hallar $f'(x)$ y evalúa en $x = a$ para armar la recta tangente."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Usa la definición de derivada para hallar $f'(x)$ si $f(x) = x^2 - 4x$ y escribe la recta tangente en $x = 3$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear el límite del cociente incremental",
+              "expresion": "$$f'(x) = \\lim_{h \\to 0} \\frac{\\bigl((x+h)^2 - 4(x+h)\\bigr) - (x^2 - 4x)}{h}$$",
+              "explicacion": "Sustituimos $x+h$ en toda la función."
+            },
+            {
+              "titulo": "Paso 2: Desarrollar, cancelar $h$ y tomar límite",
+              "expresion": "$$f'(x) = \\lim_{h \\to 0} \\frac{2xh + h^2 - 4h}{h} = \\lim_{h \\to 0} (2x + h - 4) = 2x - 4$$",
+              "explicacion": "Al cancelar $h$ y hacer $h \\to 0$ obtenemos $f'(x) = 2x - 4$."
+            },
+            {
+              "titulo": "Paso 3: Ecuación de la recta tangente en $x = 3$",
+              "expresion": "$$f(3) = -3, \\; m = f'(3) = 2 \\implies y - (-3) = 2(x - 3) \\implies y = 2x - 9$$",
+              "explicacion": "Usamos punto-pendiente con $(3, -3)$ y $m = 2$."
+            }
+          ],
+          "resultado_final": "$$f'(x) = 2x - 4; \\quad \\text{Tangente: } y = 2x - 9$$"
+        },
+        "trampas_examen": [
+          "Usar la fórmula de derivada $f'(x)$ como si fuera la recta tangente en lugar de evaluarla en $x = a$ para obtener una pendiente numérica $m$.",
+          "Olvidar que si una función tiene un pico (como $|x|$ en $x=0$) o discontinuidad, no es derivable allí."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación del límite del cociente incremental",
+        "enunciado_latex": "¿Qué representa el límite $\\lim_{h \\to 0} \\frac{\\sqrt{9 + h} - 3}{h}$?",
+        "opciones": [
+          "La derivada de $f(x) = \\sqrt{x}$ evaluada en $x = 9$",
+          "La derivada de $f(x) = \\sqrt{x}$ evaluada en $x = 3$",
+          "La razón de cambio promedio de $\\sqrt{x}$ en $[0, 9]$",
+          "El límite de $\\sqrt{x}$ cuando $x \\to 9$"
+        ],
+        "respuesta_correcta": "La derivada de $f(x) = \\sqrt{x}$ evaluada en $x = 9$",
+        "explicacion": "Tiene exactamente la forma $\\lim_{h\\to 0}\\frac{f(a+h)-f(a)}{h}$ con $f(x)=\\sqrt{x}$ y $a=9$ (pues $f(9)=3$)."
+      },
+      "paso2_practica": {
+        "titulo": "Pendiente de la recta tangente",
+        "enunciado_latex": "Si $f(x) = x^2 + 3x$, calcula la pendiente de la recta tangente a la curva en $x = 2$ usando la definición de derivada.",
+        "respuesta_correcta": "7",
+        "respuestas_aceptadas": [
+          "7",
+          "m = 7",
+          "m=7"
+        ],
+        "pista": "El límite da $f'(x) = 2x + 3$; evalúalo en $x = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Derivada por definición con raíz o fracción",
+        "enunciado_latex": "Halla $f'(x)$ usando exclusivamente la definición por límite para $f(x) = \\frac{1}{x + 1}$ y luego encuentra la ecuación de la recta tangente en $x = 1$.",
+        "prerrequisito_evaluado": "Límites algebraicos con fracciones complejas",
+        "instrucciones": "Resta las fracciones $\\frac{1}{x+h+1} - \\frac{1}{x+1}$ con común denominador, cancela $h$, toma $h\\to 0$ y construye la tangente."
+      }
+    },
+    {
+      "id": "calcd_reglas_basicas_producto",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 2: Fundamentos y Reglas de Derivación",
+      "nombre": "Reglas Básicas, Producto y Cociente",
+      "area": "Reglas de Derivación",
+      "prerrequisito_id": "calcd_derivada_definicion",
+      "xp": 100,
+      "tip_auxiliar": "La derivada de un producto NO es $f'\\cdot g'$ y la de un cociente NO es $f'/g'$. En el cociente, el orden del numerador es fijo: $(f'g - fg') / g^2$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las reglas algebraicas de derivación evitan calcular límites cada vez. Antes de derivar raíces o potencias en el denominador, conviene reescribirlas como exponentes fraccionarios o negativos ($\\frac{1}{x^n} = x^{-n}$, $\\sqrt[n]{x^m} = x^{m/n}$) para aplicar directamente la regla de la potencia.",
+        "formulas": [
+          {
+            "nombre": "Regla de la potencia",
+            "latex": "$$\\frac{d}{dx}(x^n) = n x^{n-1}$$"
+          },
+          {
+            "nombre": "Regla del producto",
+            "latex": "$$(f\\cdot g)' = f'g + fg'$$"
+          },
+          {
+            "nombre": "Regla del cociente",
+            "latex": "$$\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$$"
+          }
+        ],
+        "receta": [
+          "1. Reescribe radicales como $x^{m/n}$ y denominadores monomiales como $x^{-n}$ antes de derivar.",
+          "2. Si hay un producto que no conviene expandir, aplica $f'g + fg'$.",
+          "3. Si hay un cociente con denominador de varios términos, aplica $\\frac{f'g - fg'}{g^2}$ cuidando los paréntesis tras el signo menos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Deriva $h(x) = \\frac{x^2 + 1}{x - 3}$ usando la regla del cociente.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar $f, g$ y sus derivadas",
+              "expresion": "$$f = x^2 + 1 \\implies f' = 2x; \\qquad g = x - 3 \\implies g' = 1$$",
+              "explicacion": "Calculamos por separado las derivadas de numerador y denominador."
+            },
+            {
+              "titulo": "Paso 2: Aplicar $\\frac{f'g - fg'}{g^2}$",
+              "expresion": "$$h'(x) = \\frac{(2x)(x - 3) - (x^2 + 1)(1)}{(x - 3)^2}$$",
+              "explicacion": "Mantenemos $(x^2 + 1)$ entre paréntesis tras la resta."
+            },
+            {
+              "titulo": "Paso 3: Simplificar el numerador",
+              "expresion": "$$h'(x) = \\frac{2x^2 - 6x - x^2 - 1}{(x - 3)^2} = \\frac{x^2 - 6x - 1}{(x - 3)^2}$$",
+              "explicacion": "El denominador se deja factorizado como $(x - 3)^2$."
+            }
+          ],
+          "resultado_final": "$$h'(x) = \\frac{x^2 - 6x - 1}{(x - 3)^2}$$"
+        },
+        "trampas_examen": [
+          "Derivar $(x^2 + 1)(x - 3)$ como $(2x)(1) = 2x$ olvidando la regla del producto.",
+          "Invertir el orden en la regla del cociente poniendo $fg' - f'g$, lo que cambia el signo completo de la derivada."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Regla del cociente en un punto",
+        "enunciado_latex": "Si $f(2) = 3$, $f'(2) = -1$, $g(2) = 5$ y $g'(2) = 4$, ¿cuánto vale $\\left(\\frac{f}{g}\\right)'(2)$?",
+        "opciones": [
+          "$-\\frac{17}{25}$",
+          "$\\frac{17}{25}$",
+          "$-\\frac{1}{4}$",
+          "$-\\frac{7}{25}$"
+        ],
+        "respuesta_correcta": "$-\\frac{17}{25}$",
+        "explicacion": "$\\frac{f'(2)g(2) - f(2)g'(2)}{[g(2)]^2} = \\frac{(-1)(5) - (3)(4)}{5^2} = \\frac{-5 - 12}{25} = -\\frac{17}{25}$."
+      },
+      "paso2_practica": {
+        "titulo": "Potencias negativas y fraccionarias",
+        "enunciado_latex": "Dada $f(x) = 4\\sqrt{x} + \\frac{6}{x}$, calcula $f'(1)$.",
+        "respuesta_correcta": "-4",
+        "respuestas_aceptadas": [
+          "-4"
+        ],
+        "pista": "Reescribe $f(x) = 4x^{1/2} + 6x^{-1}$, deriva y evalúa en $x = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Producto, cociente y normal",
+        "enunciado_latex": "Deriva y simplifica $f(x) = \\frac{x^3 - 2x}{x^2 + 1}$ y halla la pendiente de la recta normal a la gráfica en $x = 1$.",
+        "prerrequisito_evaluado": "Rectas perpendiculares y simplificación algebraica",
+        "instrucciones": "Aplica la regla del cociente, simplifica el numerador, evalúa $m_t = f'(1)$ y calcula $m_n = -1/m_t$."
+      }
+    },
+    {
+      "id": "calcd_derivadas_trascendentes",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 2: Fundamentos y Reglas de Derivación",
+      "nombre": "Derivadas Trigonométricas, Exponenciales y Logarítmicas",
+      "area": "Reglas de Derivación",
+      "prerrequisito_id": "calcd_reglas_basicas_producto",
+      "xp": 105,
+      "tip_auxiliar": "Todas las cofunciones trigonométricas (coseno, cotangente, cosecante) llevan signo NEGATIVO al derivarse.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las funciones trascendentes tienen derivadas elementales indispensables: $e^x$ es su propia derivada, $\\ln x$ da $\\frac{1}{x}$, y las bases generales $a^x$ y $\\log_a x$ añaden el factor $\\ln a$. Combinadas con las reglas de producto y cociente permiten derivar una gran variedad de modelos.",
+        "formulas": [
+          {
+            "nombre": "Exponenciales y logaritmos",
+            "latex": "$$(e^x)' = e^x, \\quad (a^x)' = a^x \\ln a, \\quad (\\ln x)' = \\frac{1}{x}, \\quad (\\log_a x)' = \\frac{1}{x \\ln a}$$"
+          },
+          {
+            "nombre": "Trigonométricas principales",
+            "latex": "$$(\\sin x)' = \\cos x, \\quad (\\cos x)' = -\\sin x, \\quad (\\tan x)' = \\sec^2 x$$"
+          },
+          {
+            "nombre": "Trigonométricas recíprocas",
+            "latex": "$$(\\cot x)' = -\\csc^2 x, \\quad (\\sec x)' = \\sec x\\tan x, \\quad (\\csc x)' = -\\csc x\\cot x$$"
+          }
+        ],
+        "receta": [
+          "1. Memoriza el signo negativo en $(\\cos x)'$, $(\\cot x)'$ y $(\\csc x)'$.",
+          "2. Distingue $x^a$ (regla de potencia $a x^{a-1}$) de $a^x$ (exponencial $a^x \\ln a$).",
+          "3. Si aparecen productos como $x^2 e^x$ o $e^x \\sin x$, combina estas fórmulas con la regla del producto."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Deriva $f(x) = e^x (\\sin x + 2\\cos x)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar regla del producto",
+              "expresion": "$$f'(x) = (e^x)'(\\sin x + 2\\cos x) + e^x(\\sin x + 2\\cos x)'$$",
+              "explicacion": "Derivamos el primer factor y luego el segundo."
+            },
+            {
+              "titulo": "Paso 2: Derivar cada función trascendente",
+              "expresion": "$$f'(x) = e^x(\\sin x + 2\\cos x) + e^x(\\cos x - 2\\sin x)$$",
+              "explicacion": "$(\\sin x)' = \\cos x$ y $(\\cos x)' = -\\sin x$."
+            },
+            {
+              "titulo": "Paso 3: Factorizar $e^x$ y agrupar",
+              "expresion": "$$f'(x) = e^x(3\\cos x - \\sin x)$$",
+              "explicacion": "Sumamos términos semejantes en $\\sin x$ y $\\cos x$."
+            }
+          ],
+          "resultado_final": "$$e^x(3\\cos x - \\sin x)$$"
+        },
+        "trampas_examen": [
+          "Derivar $2^x$ como $x\\cdot 2^{x-1}$ en lugar de $2^x \\ln 2$.",
+          "Poner signo positivo a $(\\cos x)'$ o negativo a $(\\sin x)'$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Derivada de exponencial de base general y logaritmo",
+        "enunciado_latex": "¿Cuál es la derivada de $f(x) = 3^x - 2\\ln x$?",
+        "opciones": [
+          "$3^x \\ln 3 - \\frac{2}{x}$",
+          "$x\\cdot 3^{x-1} - \\frac{2}{x}$",
+          "$3^x - \\frac{2}{x\\ln 2}$",
+          "$\\frac{3^x}{\\ln 3} - \\frac{2}{x}$"
+        ],
+        "respuesta_correcta": "$3^x \\ln 3 - \\frac{2}{x}$",
+        "explicacion": "La derivada de $a^x$ es $a^x \\ln a$ y la de $\\ln x$ es $1/x$."
+      },
+      "paso2_practica": {
+        "titulo": "Producto con $\\ln x$",
+        "enunciado_latex": "Si $g(x) = x^2 \\ln x$, calcula el valor de $g'(1)$.",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "$g'(x) = 2x\\ln x + x^2\\cdot\\frac{1}{x} = 2x\\ln x + x$; evalúa en $x = 1$ ($\\ln 1 = 0$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Cociente trigonométrico y exponencial",
+        "enunciado_latex": "Deriva y simplifica usando identidades pitagóricas: (a) $f(x) = \\frac{\\sin x}{1 + \\cos x}$, y (b) $g(x) = x e^x - e^x$.",
+        "prerrequisito_evaluado": "Regla del cociente e identidad $\\sin^2 x + \\cos^2 x = 1$",
+        "instrucciones": "En (a) aplica la regla del cociente y simplifica hasta $\\frac{1}{1 + \\cos x}$; en (b) aplica la regla del producto."
+      }
+    },
+    {
+      "id": "calcd_regla_cadena",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "99%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 3: Técnicas Avanzadas de Derivación",
+      "nombre": "Regla de la Cadena",
+      "area": "Técnicas de Derivación",
+      "prerrequisito_id": "calcd_derivadas_trascendentes",
+      "xp": 115,
+      "tip_auxiliar": "Deriva como pelando una cebolla, de afuera hacia adentro: deriva la capa exterior manteniendo intacto lo de adentro, y multiplica por la derivada de la capa siguiente.",
+      "guia_aprendizaje": {
+        "idea_clave": "La regla de la cadena permite derivar cualquier función compuesta $f(g(x))$ multiplicando la derivada de la función externa (evaluada en $g(x)$) por la derivada interna $g'(x)$. Si hay tres o más capas anidadas, el producto continúa hasta derivar la variable $x$.",
+        "formulas": [
+          {
+            "nombre": "Regla de la cadena",
+            "latex": "$$\\frac{d}{dx}\\bigl[f(g(x))\\bigr] = f'(g(x)) \\cdot g'(x)$$"
+          },
+          {
+            "nombre": "Potencia y exponencial compuestas",
+            "latex": "$$([u(x)]^n)' = n[u(x)]^{n-1}u'(x), \\quad (e^{u(x)})' = e^{u(x)}u'(x), \\quad (\\ln u(x))' = \\frac{u'(x)}{u(x)}$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica las capas de composición desde la más externa hasta la más interna.",
+          "2. Deriva la capa externa dejando el argumento interior sin tocar.",
+          "3. Multiplica por la derivada del argumento interior (repitiendo si está anidada)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Deriva $y = \\sin^3(4x^2 + 1) = \\bigl[\\sin(4x^2 + 1)\\bigr]^3$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Derivar la potencia exterior $(\\cdot)^3$",
+              "expresion": "$$3\\bigl[\\sin(4x^2 + 1)\\bigr]^2 \\cdot \\frac{d}{dx}\\bigl[\\sin(4x^2 + 1)\\bigr]$$",
+              "explicacion": "La capa más externa es elevar al cubo."
+            },
+            {
+              "titulo": "Paso 2: Derivar la capa trigonométrica $\\sin(\\cdot)$",
+              "expresion": "$$3\\sin^2(4x^2 + 1) \\cdot \\cos(4x^2 + 1) \\cdot \\frac{d}{dx}(4x^2 + 1)$$",
+              "explicacion": "Derivamos $\\sin$ como $\\cos$ manteniendo $(4x^2 + 1)$."
+            },
+            {
+              "titulo": "Paso 3: Derivar el argumento polinómico final",
+              "expresion": "$$y' = 3\\sin^2(4x^2 + 1) \\cos(4x^2 + 1) \\cdot (8x) = 24x\\sin^2(4x^2 + 1)\\cos(4x^2 + 1)$$",
+              "explicacion": "Multiplicamos todos los factores resultantes."
+            }
+          ],
+          "resultado_final": "$$24x\\sin^2(4x^2 + 1)\\cos(4x^2 + 1)$$"
+        },
+        "trampas_examen": [
+          "Olvidar multiplicar por la derivada interna $g'(x)$ (por ejemplo escribir $(e^{3x})' = e^{3x}$ en vez de $3e^{3x}$).",
+          "Sustituir $g'(x)$ dentro de $f'$ en lugar de mantener $g(x)$ dentro y multiplicar afuera por $g'(x)$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Derivada de función compuesta anidada",
+        "enunciado_latex": "¿Cuál es la derivada de $f(x) = \\ln(\\cos(2x))$?",
+        "opciones": [
+          "$-2\\tan(2x)$",
+          "$\\frac{1}{\\cos(2x)}$",
+          "$2\\tan(2x)$",
+          "$-\\tan(2x)$"
+        ],
+        "respuesta_correcta": "$-2\\tan(2x)$",
+        "explicacion": "$f'(x) = \\frac{1}{\\cos(2x)} \\cdot (-\\sin(2x)) \\cdot 2 = -2\\tan(2x)$."
+      },
+      "paso2_practica": {
+        "titulo": "Cadena con raíz cuadrada",
+        "enunciado_latex": "Si $h(x) = \\sqrt{x^2 + 7}$, calcula el valor de $h'(3)$ (en fracción).",
+        "respuesta_correcta": "3/4",
+        "respuestas_aceptadas": [
+          "3/4",
+          "0.75",
+          "\\frac{3}{4}"
+        ],
+        "pista": "$h'(x) = \\frac{2x}{2\\sqrt{x^2 + 7}} = \\frac{x}{\\sqrt{x^2 + 7}}$; evalúa en $x = 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Cadena combinada con producto",
+        "enunciado_latex": "Deriva y factoriza al máximo: $f(x) = x^2 (3x - 1)^4 + e^{\\sin(2x)}$.",
+        "prerrequisito_evaluado": "Regla del producto y composición de funciones",
+        "instrucciones": "Aplica regla del producto + cadena al primer término (factorizando $x(3x-1)^3$) y doble cadena al segundo término."
+      }
+    },
+    {
+      "id": "calcd_derivacion_implicita_inversas",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 3: Técnicas Avanzadas de Derivación",
+      "nombre": "Derivación Implícita y Trigonométricas Inversas",
+      "area": "Técnicas de Derivación",
+      "prerrequisito_id": "calcd_regla_cadena",
+      "xp": 115,
+      "tip_auxiliar": "En derivación implícita, $y$ es función de $x$: cada vez que derives un término que contenga $y$, aplica regla de la cadena multiplicando por $y'$ (o $\\frac{dy}{dx}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando una curva está dada por una ecuación $F(x, y) = 0$ donde no es fácil despejar $y$, derivamos ambos lados respecto a $x$ usando la regla de la cadena en $y$ y luego despejamos $y'$. Este mismo principio justifica las derivadas de las funciones trigonométricas inversas.",
+        "formulas": [
+          {
+            "nombre": "Derivación implícita",
+            "latex": "$$\\frac{d}{dx}[g(y)] = g'(y)\\cdot y'$$"
+          },
+          {
+            "nombre": "Trigonométricas inversas",
+            "latex": "$$(\\arcsin u)' = \\frac{u'}{\\sqrt{1 - u^2}}, \\quad (\\arccos u)' = \\frac{-u'}{\\sqrt{1 - u^2}}, \\quad (\\arctan u)' = \\frac{u'}{1 + u^2}$$"
+          }
+        ],
+        "receta": [
+          "1. Deriva todos los términos de ambos miembros respecto a $x$ (no olvides que la derivada de una constante es $0$).",
+          "2. Aplica regla del producto si aparece $xy$ o $x^2 y$, y multiplica por $y'$ al derivar cualquier expresión en $y$.",
+          "3. Agrupa los términos con $y'$ de un lado, factoriza $y'$ y despeja."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla $\\frac{dy}{dx}$ en la curva $x^2 + xy + y^3 = 7$ y evalúala en el punto $(1, 2)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Derivar término a término respecto a $x$",
+              "expresion": "$$2x + (1\\cdot y + x\\cdot y') + 3y^2 y' = 0$$",
+              "explicacion": "Usamos regla del producto en $xy$, regla de la cadena en $y^3$ y derivada de $7$ igual a $0$."
+            },
+            {
+              "titulo": "Paso 2: Agrupar y despejar $y'$",
+              "expresion": "$$y'(x + 3y^2) = -2x - y \\implies y' = -\\frac{2x + y}{x + 3y^2}$$",
+              "explicacion": "Pasamos los términos sin $y'$ al otro lado y factorizamos $y'$."
+            },
+            {
+              "titulo": "Paso 3: Evaluar en $(1, 2)$",
+              "expresion": "$$y'(1, 2) = -\\frac{2(1) + 2}{1 + 3(2)^2} = -\\frac{4}{13}$$",
+              "explicacion": "Sustituimos $x = 1$ e $y = 2$."
+            }
+          ],
+          "resultado_final": "$$y' = -\\frac{2x + y}{x + 3y^2}; \\quad y'(1, 2) = -\\frac{4}{13}$$"
+        },
+        "trampas_examen": [
+          "Derivar $y^3$ como $3y^2$ olvidando el factor $y'$.",
+          "Olvidar que $\\frac{d}{dx}(C) = 0$ en el lado derecho de la ecuación."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Derivada de $\\arctan$ compuesta",
+        "enunciado_latex": "¿Cuál es la derivada de $f(x) = \\arctan(3x)$?",
+        "opciones": [
+          "$\\frac{3}{1 + 9x^2}$",
+          "$\\frac{1}{1 + 9x^2}$",
+          "$\\frac{3}{1 + 3x^2}$",
+          "$\\frac{3}{\\sqrt{1 - 9x^2}}$"
+        ],
+        "respuesta_correcta": "$\\frac{3}{1 + 9x^2}$",
+        "explicacion": "Con $u = 3x$, $(\\arctan u)' = \\frac{u'}{1 + u^2} = \\frac{3}{1 + (3x)^2} = \\frac{3}{1 + 9x^2}$."
+      },
+      "paso2_practica": {
+        "titulo": "Pendiente implícita en un punto",
+        "enunciado_latex": "Para la circunferencia $x^2 + y^2 = 25$, calcula el valor de $y'$ en el punto $(3, 4)$ (en fracción).",
+        "respuesta_correcta": "-3/4",
+        "respuestas_aceptadas": [
+          "-3/4",
+          "-0.75",
+          "-\\frac{3}{4}"
+        ],
+        "pista": "$2x + 2yy' = 0 \\implies y' = -\\frac{x}{y}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Tangente implícita y $\\arcsin$",
+        "enunciado_latex": "(a) Halla la ecuación de la recta tangente a $x^3 + y^3 = 6xy$ en el punto $(3, 3)$. (b) Deriva $g(x) = \\arcsin(x^2)$.",
+        "prerrequisito_evaluado": "Regla del producto, cadena y recta tangente",
+        "instrucciones": "En (a) deriva ambos lados aplicando regla del producto en $6xy$, evalúa $y'(3,3)$ y arma la recta; en (b) aplica la fórmula de $\\arcsin u$."
+      }
+    },
+    {
+      "id": "calcd_derivacion_logaritmica_superior",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 3: Técnicas Avanzadas de Derivación",
+      "nombre": "Derivación Logarítmica y Orden Superior",
+      "area": "Técnicas de Derivación",
+      "prerrequisito_id": "calcd_derivacion_implicita_inversas",
+      "xp": 115,
+      "tip_auxiliar": "Cuando la variable $x$ aparece tanto en la base como en el exponente ($f(x)^{g(x)}$), NO aplican ni la regla de potencia ni la exponencial simple: toma $\\ln$ en ambos lados primero.",
+      "guia_aprendizaje": {
+        "idea_clave": "La derivación logarítmica aplica $\\ln$ en ambos lados de $y = f(x)$ para convertir potencias variables $u(x)^{v(x)}$ en productos $v(x)\\ln u(x)$ (o cocientes complejos en sumas/restas) antes de derivar implícitamente. Además, derivar repetidamente genera las derivadas de orden superior $f''(x), f'''(x), \\dots, f^{(n)}(x)$.",
+        "formulas": [
+          {
+            "nombre": "Esquema de derivación logarítmica",
+            "latex": "$$y = u(x)^{v(x)} \\implies \\ln y = v(x)\\ln u(x) \\implies \\frac{y'}{y} = \\bigl[v(x)\\ln u(x)\\bigr]'$$"
+          },
+          {
+            "nombre": "Derivadas sucesivas",
+            "latex": "$$f''(x) = \\frac{d}{dx}[f'(x)], \\qquad f^{(n)}(x) = \\frac{d}{dx}[f^{(n-1)}(x)]$$"
+          }
+        ],
+        "receta": [
+          "1. Aplica $\\ln$ a ambos miembros de $y = \\dots$ y usa leyes de logaritmos para bajar exponentes o separar productos/cocientes.",
+          "2. Deriva ambos lados respecto a $x$: el izquierdo siempre da $\\frac{y'}{y}$.",
+          "3. Despeja $y'$ multiplicando todo el lado derecho por la expresión original de $y$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla $y'$ por derivación logarítmica para $y = x^{\\sin x}$ ($x > 0$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar $\\ln$ y bajar el exponente",
+              "expresion": "$$\\ln y = \\ln(x^{\\sin x}) = \\sin x \\cdot \\ln x$$",
+              "explicacion": "Transformamos la potencia variable en un producto."
+            },
+            {
+              "titulo": "Paso 2: Derivar implícitamente respecto a $x$",
+              "expresion": "$$\\frac{y'}{y} = \\cos x \\cdot \\ln x + \\sin x \\cdot \\frac{1}{x}$$",
+              "explicacion": "Aplicamos regla del producto en el miembro derecho."
+            },
+            {
+              "titulo": "Paso 3: Multiplicar por $y = x^{\\sin x}$",
+              "expresion": "$$y' = x^{\\sin x}\\left(\\cos x \\ln x + \\frac{\\sin x}{x}\\right)$$",
+              "explicacion": "Expresamos $y'$ únicamente en función de $x$."
+            }
+          ],
+          "resultado_final": "$$x^{\\sin x}\\left(\\cos x \\ln x + \\frac{\\sin x}{x}\\right)$$"
+        },
+        "trampas_examen": [
+          "Derivar $x^x$ como $x\\cdot x^{x-1} = x^x$ (regla de potencia falsa) o como $x^x \\ln x$ (exponencial falsa).",
+          "Olvidar multiplicar por $y$ al final tras obtener $\\frac{y'}{y}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Derivada de $x^x$",
+        "enunciado_latex": "¿Cuál es la derivada de $y = x^x$ ($x > 0$)?",
+        "opciones": [
+          "$x^x(\\ln x + 1)$",
+          "$x\\cdot x^{x-1}$",
+          "$x^x \\ln x$",
+          "$\\frac{x^x}{x}$"
+        ],
+        "respuesta_correcta": "$x^x(\\ln x + 1)$",
+        "explicacion": "De $\\ln y = x\\ln x$ se obtiene $\\frac{y'}{y} = 1\\cdot\\ln x + x\\cdot\\frac{1}{x} = \\ln x + 1$, luego $y' = x^x(\\ln x + 1)$."
+      },
+      "paso2_practica": {
+        "titulo": "Segunda derivada en un punto",
+        "enunciado_latex": "Si $f(x) = e^{2x} + x^3$, calcula el valor de $f''(0)$.",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4"
+        ],
+        "pista": "$f'(x) = 2e^{2x} + 3x^2$, $f''(x) = 4e^{2x} + 6x$; evalúa en $x = 0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Derivación logarítmica de cociente complejo",
+        "enunciado_latex": "Usa derivación logarítmica para hallar $y'$ de $y = \\frac{(x + 1)^3 \\sqrt{x - 2}}{(2x + 5)^4}$ ($x > 2$), y calcula también $g'''(x)$ para $g(x) = \\cos(2x)$.",
+        "prerrequisito_evaluado": "Leyes de logaritmos y regla de la cadena",
+        "instrucciones": "Expande $\\ln y$ en sumas y restas bajando los exponentes $3$, $1/2$ y $4$, deriva $\\frac{y'}{y}$ y multiplica por $y$."
+      }
+    },
+    {
+      "id": "calcd_regla_lhopital",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 4: L'Hôpital y Análisis de Curvas",
+      "nombre": "Regla de L'Hôpital y Formas Indeterminadas",
+      "area": "Análisis de Curvas",
+      "prerrequisito_id": "calcd_derivacion_logaritmica_superior",
+      "xp": 115,
+      "tip_auxiliar": "Verifica SIEMPRE que el límite sea $0/0$ o $\\infty/\\infty$ antes de derivar numerador y denominador por separado; si el denominador no tiende a $0$ ni a $\\infty$, L'Hôpital NO aplica.",
+      "guia_aprendizaje": {
+        "idea_clave": "La Regla de L'Hôpital establece que si $\\lim \\frac{f(x)}{g(x)}$ tiene forma $0/0$ o $\\infty/\\infty$, entonces coincide con $\\lim \\frac{f'(x)}{g'(x)}$ (si este existe). Otras formas indeterminadas como $0\\cdot\\infty$ o $\\infty - \\infty$ se reescriben como cociente, y las potencias $1^\\infty, 0^0, \\infty^0$ se resuelven tomando $\\ln L$.",
+        "formulas": [
+          {
+            "nombre": "Regla de L'Hôpital",
+            "latex": "$$\\lim_{x\\to a}\\frac{f(x)}{g(x)} \\;\\left(\\frac{0}{0} \\text{ o } \\frac{\\infty}{\\infty}\\right) = \\lim_{x\\to a}\\frac{f'(x)}{g'(x)}$$"
+          },
+          {
+            "nombre": "Potencia indeterminada",
+            "latex": "$$L = \\lim [u(x)]^{v(x)} \\implies \\ln L = \\lim v(x)\\ln u(x) \\implies L = e^{\\lim v(x)\\ln u(x)}$$"
+          }
+        ],
+        "receta": [
+          "1. Evalúa el límite primero para confirmar que es $0/0$ o $\\infty/\\infty$.",
+          "2. Deriva numerador y denominador INDEPENDIENTEMENTE (no uses la regla del cociente).",
+          "3. Para $1^\\infty$, toma $\\ln L$, reescribe $v\\ln u$ como $\\frac{\\ln u}{1/v}$, aplica L'Hôpital y devuelve $e^{\\text{resultado}}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\lim_{x \\to \\infty} \\left(1 + \\frac{3}{x}\\right)^x$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar forma $1^\\infty$ y tomar $\\ln L$",
+              "expresion": "$$L = \\lim_{x \\to \\infty} \\left(1 + \\frac{3}{x}\\right)^x \\implies \\ln L = \\lim_{x \\to \\infty} x\\ln\\!\\left(1 + \\frac{3}{x}\\right)$$",
+              "explicacion": "La forma es $1^\\infty$, que pasa a $\\infty \\cdot 0$ al aplicar logaritmo."
+            },
+            {
+              "titulo": "Paso 2: Reescribir como $0/0$ y aplicar L'Hôpital",
+              "expresion": "$$\\ln L = \\lim_{x \\to \\infty} \\frac{\\ln(1 + 3/x)}{1/x} \\stackrel{\\text{L'H}}{=} \\lim_{x \\to \\infty} \\frac{\\frac{-3/x^2}{1 + 3/x}}{-1/x^2} = \\lim_{x \\to \\infty} \\frac{3}{1 + 3/x} = 3$$",
+              "explicacion": "Cancelamos $-1/x^2$ y evaluamos cuando $x \\to \\infty$."
+            },
+            {
+              "titulo": "Paso 3: Despejar $L$",
+              "expresion": "$$\\ln L = 3 \\implies L = e^3$$",
+              "explicacion": "No olvidamos exponenciar el resultado de $\\ln L$."
+            }
+          ],
+          "resultado_final": "$$e^3$$"
+        },
+        "trampas_examen": [
+          "Aplicar L'Hôpital a un límite que da $\\frac{2}{5}$ o $\\frac{0}{3}$ (no indeterminado), obteniendo un resultado falso.",
+          "Usar la regla del cociente $\\frac{f'g-fg'}{g^2}$ en lugar de derivar $f'$ y $g'$ por separado.",
+          "Olvidar elevar $e$ al resultado cuando se tomó $\\ln L$ en una forma $1^\\infty$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Cuándo aplica L'Hôpital",
+        "enunciado_latex": "¿Cuál es el valor de $\\lim_{x \\to 0} \\frac{e^x - 1 - x}{x^2}$?",
         "opciones": [
           "$\\frac{1}{2}$",
           "$1$",
@@ -468,625 +1055,781 @@
           "$2$"
         ],
         "respuesta_correcta": "$\\frac{1}{2}$",
-        "explicacion": "Multiplicando por $1 + \\cos(x)$ resulta $\\left(\\frac{\\sin(x)}{x}\\right)^2 \\cdot \\frac{1}{1 + \\cos(x)} \\to 1 \\cdot \\frac{1}{2} = \\frac{1}{2}$."
+        "explicacion": "Es $0/0$; aplicando L'Hôpital una vez da $\\lim_{x\\to 0}\\frac{e^x - 1}{2x}$ (aún $0/0$), y por segunda vez da $\\lim_{x\\to 0}\\frac{e^x}{2} = \\frac{1}{2}$."
       },
       "paso2_practica": {
-        "titulo": "Límite notable con tangente",
-        "enunciado_latex": "Calcula el valor exacto de $$\\lim_{x \\to 0} \\frac{\\tan(4x)}{x}$$",
-        "respuesta_correcta": "4",
+        "titulo": "L'Hôpital en forma $\\infty/\\infty$",
+        "enunciado_latex": "Calcula $\\lim_{x \\to \\infty} \\frac{\\ln x}{\\sqrt{x}}$.",
+        "respuesta_correcta": "0",
         "respuestas_aceptadas": [
-          "4",
-          "4.0"
+          "0"
         ],
-        "pista": "Reescribe $\\tan(4x) = \\frac{\\sin(4x)}{\\cos(4x)}$ y ajusta el denominador a $4x$."
+        "pista": "Es $\\infty/\\infty$; deriva arriba ($1/x$) y abajo ($\\frac{1}{2\\sqrt{x}}$) y simplifica $\\frac{2}{\\sqrt{x}}$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reto de examen: Límite trigonométrico mixto",
-        "enunciado_latex": "Calcula paso a paso el valor exacto del límite: $$\\lim_{x \\to 0} \\frac{1 - \\cos(2x)}{x \\sin(3x)}$$",
-        "prerrequisito_evaluado": "Identidades trigonométricas y límites notables $\\lim_{u \\to 0} \\frac{\\sin(u)}{u} = 1$.",
-        "instrucciones": "Transforma $1 - \\cos(2x)$, agrupa factores de la forma $\\frac{\\sin(kx)}{kx}$ y simplifica el valor exacto en tu hoja."
-      },
-      "prioridad": "⭐ Muy frecuente"
+        "titulo": "Reto en cuaderno: Forma $0\\cdot\\infty$ y $1^\\infty$",
+        "enunciado_latex": "Resuelve usando L'Hôpital: (a) $\\lim_{x \\to 0^+} x \\ln x$, y (b) $\\lim_{x \\to 0} (1 + 2x)^{1/x}$.",
+        "prerrequisito_evaluado": "Derivadas de logaritmos y regla de la cadena",
+        "instrucciones": "En (a) reescribe como $\\frac{\\ln x}{1/x}$; en (b) toma $\\ln L$, aplica L'Hôpital y despeja $L = e^{\\dots}$."
+      }
     },
     {
-      "id": "fac_cal_03b_continuidad",
-      "ranking_criticidad": 5,
-      "frecuencia_examen": "89%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 2: Límites y Continuidad",
-      "nombre": "Continuidad y Asíntotas",
-      "area": "Cálculo I",
-      "prerrequisito_id": "fac_cal_03_limites_trig",
-      "xp": 160,
-      "tip_auxiliar": "Para probar continuidad en $x = c$ SIEMPRE verifica las 3 condiciones en orden: 1) $f(c)$ existe, 2) $\\lim_{x \\to c^-} f = \\lim_{x \\to c^+} f$, 3) el límite iguala a $f(c)$.",
+      "id": "calcd_monotonia_extremos",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 4: L'Hôpital y Análisis de Curvas",
+      "nombre": "TVM, Monotonía y Extremos",
+      "area": "Análisis de Curvas",
+      "prerrequisito_id": "calcd_regla_lhopital",
+      "xp": 115,
+      "tip_auxiliar": "Para hallar extremos ABSOLUTOS en un intervalo cerrado $[a, b]$, evalúa $f$ tanto en los números críticos dentro de $(a, b)$ como en los extremos $a$ y $b$.",
       "guia_aprendizaje": {
-        "idea_clave": "Una función es continua en $x = c$ si su gráfica no tiene saltos, huecos ni asíntotas en ese punto. En funciones por tramos de examen suelen pedir hallar parámetros $a, b$ para garantizar continuidad en todo $\\mathbb{R}$ y clasificar discontinuidades.",
+        "idea_clave": "El Teorema del Valor Medio (TVM) garantiza un punto $c$ donde la tangente es paralela a la secante. El signo de $f'(x)$ determina la monotonía ($f' > 0$ creciente, $f' < 0$ decreciente). Los números críticos ($f'(c) = 0$ o $f'(c)$ no existe en el dominio) son los candidatos a máximos y mínimos locales mediante el criterio de la primera derivada.",
         "formulas": [
           {
-            "nombre": "Condición de continuidad",
-            "latex": "$$\\lim_{x \\to c^-} f(x) = \\lim_{x \\to c^+} f(x) = f(c)$$"
+            "nombre": "Teorema del Valor Medio (TVM)",
+            "latex": "$$f'(c) = \\frac{f(b) - f(a)}{b - a}, \\quad c \\in (a, b)$$"
           },
           {
-            "nombre": "Asíntota vertical",
-            "latex": "$$\\lim_{x \\to a^\\pm} f(x) = \\pm\\infty$$"
-          },
-          {
-            "nombre": "Asíntota oblicua y = mx + b",
-            "latex": "$$m = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}, \\qquad b = \\lim_{x \\to \\pm\\infty} [f(x) - mx]$$"
+            "nombre": "Criterio de la primera derivada",
+            "latex": "$$f': + \\to - \\text{ (máximo local)}; \\qquad f': - \\to + \\text{ (mínimo local)}$$"
           }
         ],
         "receta": [
-          "Verifica $f(c)$ evaluando exactamente en el tramo que contiene la igualdad ($\\le$, $=$ o $\\ge$).",
-          "Calcula los límites laterales izquierdo ($x \\to c^-$) y derecho ($x \\to c^+$) usando las fórmulas de cada tramo.",
-          "Iguala ambos laterales con $f(c)$ para construir el sistema lineal de ecuaciones para $a, b$.",
-          "En funciones racionales simplificadas, ceros del denominador que no se cancelan producen asíntotas verticales; si $\\deg(P) = \\deg(Q)+1$, existe asíntota oblicua."
+          "1. Calcula $f'(x)$ y halla los números críticos: puntos del dominio donde $f'(x) = 0$ o $f'(x)$ no existe.",
+          "2. Construye una tabla de signos de $f'(x)$ para determinar intervalos de crecimiento y decrecimiento.",
+          "3. Identifica máximos/mínimos locales por cambio de signo, o evalúa en $[a, b]$ si buscas extremos absolutos."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Halla el valor de $k$ para que $f(x)$ sea continua en $x = 2$: $$f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x - 2}, & x < 2 \\\\ kx - 1, & x \\ge 2 \\end{cases}$$",
+          "enunciado": "Halla los intervalos de monotonía y los extremos locales de $f(x) = x^3 - 3x^2 - 9x + 5$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Evaluar la función y el límite derecho",
-              "expresion": "$$f(2) = \\lim_{x \\to 2^+} (kx - 1) = 2k - 1$$",
-              "explicacion": "El segundo tramo incluye $x = 2$ y valores mayores que $2$."
+              "titulo": "Paso 1: Derivar y hallar números críticos",
+              "expresion": "$$f'(x) = 3x^2 - 6x - 9 = 3(x - 3)(x + 1) = 0 \\implies x = -1, \\; x = 3$$",
+              "explicacion": "Dividimos el dominio en $(-\\infty, -1)$, $(-1, 3)$ y $(3, \\infty)$."
             },
             {
-              "titulo": "Paso 2: Calcular el límite lateral izquierdo",
-              "expresion": "$$\\lim_{x \\to 2^-} \\frac{(x - 2)(x + 2)}{x - 2} = \\lim_{x \\to 2^-} (x + 2) = 4$$",
-              "explicacion": "Para $x < 2$ tenemos $x \\neq 2$, por lo que podemos factorizar y cancelar $(x - 2)$."
+              "titulo": "Paso 2: Analizar el signo de $f'(x)$",
+              "expresion": "$$f'(-2) > 0 \\; (\\nearrow), \\quad f'(0) < 0 \\; (\\searrow), \\quad f'(4) > 0 \\; (\\nearrow)$$",
+              "explicacion": "$f$ crece en $(-\\infty, -1) \\cup (3, \\infty)$ y decrece en $(-1, 3)$."
             },
             {
-              "titulo": "Paso 3: Igualar laterales y despejar k",
-              "expresion": "$$2k - 1 = 4 \\implies 2k = 5 \\implies k = \\frac{5}{2}$$",
-              "explicacion": "La existencia del límite exige igualdad de ambos límites laterales y de $f(2)$."
+              "titulo": "Paso 3: Clasificar extremos locales",
+              "expresion": "$$\\text{Máximo local en } x = -1 \\; (f(-1) = 10); \\qquad \\text{Mínimo local en } x = 3 \\; (f(3) = -22)$$",
+              "explicacion": "En $-1$ cambia de $+$ a $-$, y en $3$ cambia de $-$ a $+$."
             }
           ],
-          "resultado_final": "$$k = \\frac{5}{2}$$"
+          "resultado_final": "$$\\text{Crece } (-\\infty,-1)\\cup(3,\\infty), \\; \\text{Decrece } (-1,3); \\; \\text{Máx } (-1,10), \\; \\text{Mín } (3,-22)$$"
         },
         "trampas_examen": [
-          "Creer que todo cero del denominador es asíntota vertical: si el factor $(x - c)$ se simplifica con el numerador, es discontinuidad evitable (hueco).",
-          "Usar la misma rama para ambos límites laterales cuando hay valor absoluto $|x - c|$ en un cociente."
+          "Asumir que todo punto donde $f'(c) = 0$ es automáticamente un extremo (como $f(x) = x^3$ en $x = 0$, donde no hay cambio de signo).",
+          "Olvidar evaluar los extremos del intervalo $a$ y $b$ al buscar el máximo o mínimo absoluto en $[a, b]$."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Tipos de discontinuidad",
-        "enunciado_latex": "Si $\\lim_{x \\to 3} f(x) = 7$ existe y es finito, pero $f(3) = 1$, ¿qué tipo de discontinuidad presenta $f$ en $x = 3$?",
+        "titulo": "Criterio de la primera derivada",
+        "enunciado_latex": "Si $f'(x) = (x - 2)^2(x + 1)$, ¿qué ocurre en los números críticos $x = -1$ y $x = 2$?",
         "opciones": [
-          "Discontinuidad evitable (o removible)",
-          "Discontinuidad esencial de salto finito",
-          "Asíntota vertical en $x = 3$",
-          "La función es continua en $x = 3$"
+          "Mínimo local en $x = -1$ y ningún extremo en $x = 2$",
+          "Máximo local en $x = -1$ y mínimo local en $x = 2$",
+          "Mínimo local en $x = -1$ y máximo local en $x = 2$",
+          "Máximo local en $x = -1$ y ningún extremo en $x = 2$"
         ],
-        "respuesta_correcta": "Discontinuidad evitable (o removible)",
-        "explicacion": "Existe el límite bilateral finito pero no coincide con $f(3)$; basta redefinir $f(3) = 7$ para hacerla continua."
+        "respuesta_correcta": "Mínimo local en $x = -1$ y ningún extremo en $x = 2$",
+        "explicacion": "$(x - 2)^2 \\ge 0$ siempre, así que $f'$ cambia de $-$ a $+$ en $x = -1$ (mínimo local) y se mantiene $+$ antes y después de $x = 2$."
       },
       "paso2_practica": {
-        "titulo": "Parámetro de continuidad en función por tramos",
-        "enunciado_latex": "Halla el valor numérico de $a$ para que sea continua en $x = 1$: $$f(x) = \\begin{cases} 3x^2 + a, & x < 1 \\\\ 7x - 2, & x \\ge 1 \\end{cases}$$",
-        "respuesta_correcta": "2",
+        "titulo": "Valor $c$ del Teorema del Valor Medio",
+        "enunciado_latex": "Para $f(x) = x^2$ en el intervalo $[1, 5]$, encuentra el valor $c \\in (1, 5)$ garantizado por el Teorema del Valor Medio.",
+        "respuesta_correcta": "3",
         "respuestas_aceptadas": [
-          "2",
-          "2.0"
+          "3",
+          "c = 3",
+          "c=3"
         ],
-        "pista": "Iguala el lateral izquierdo $3(1)^2 + a$ con el valor derecho $7(1) - 2$."
+        "pista": "Iguala $f'(c) = 2c$ con $\\frac{25 - 1}{5 - 1} = 6$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reto de examen: Continuidad con doble parámetro",
-        "enunciado_latex": "Determina los valores exactos de $a$ y $b$ para que la función sea continua en todo $\\mathbb{R}$: $$f(x) = \\begin{cases} x + 2, & x \\le -1 \\\\ ax + b, & -1 < x < 3 \\\\ x^2 - 5, & x \\ge 3 \\end{cases}$$",
-        "prerrequisito_evaluado": "Límites laterales en múltiples empalmes y resolución de sistemas $2 \\times 2$.",
-        "instrucciones": "Plantea la igualdad de límites laterales y valor de la función en $x = -1$ y en $x = 3$, resuelve el sistema lineal paso a paso y sube tu foto."
-      },
-      "prioridad": "📌 Base clave"
+        "titulo": "Reto en cuaderno: Extremos absolutos en intervalo cerrado",
+        "enunciado_latex": "Determina el máximo absoluto y el mínimo absoluto de $f(x) = x^3 - 12x + 1$ en el intervalo cerrado $[-3, 5]$.",
+        "prerrequisito_evaluado": "Ecuaciones cuadráticas y evaluación polinómica",
+        "instrucciones": "Halla los números críticos dentro de $(-3, 5)$, evalúa $f$ en ellos y en los extremos $-3$ y $5$, y compara los valores."
+      }
     },
     {
-      "id": "fac_cal_04_derivadas",
-      "ranking_criticidad": 6,
-      "frecuencia_examen": "96%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 3: Derivadas y Aplicaciones",
-      "nombre": "Derivadas por Regla de la Cadena",
-      "area": "Cálculo I",
-      "prerrequisito_id": "fac_cal_03b_continuidad",
-      "xp": 180,
-      "tip_auxiliar": "Deriva de afuera hacia adentro como capas de cebolla: primero la función exterior evaluada en lo de adentro, luego multiplica por la derivada de lo de adentro.",
+      "id": "calcd_concavidad_trazado",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 4: L'Hôpital y Análisis de Curvas",
+      "nombre": "Concavidad, Inflexión y Trazado de Curvas",
+      "area": "Análisis de Curvas",
+      "prerrequisito_id": "calcd_monotonia_extremos",
+      "xp": 120,
+      "tip_auxiliar": "Un punto de inflexión exige que $f$ sea continua en $c$ y que $f''(x)$ CAMBIE de signo al cruzar $c$; no basta con que $f''(c) = 0$.",
       "guia_aprendizaje": {
-        "idea_clave": "La derivada mide la razón de cambio instantánea y la pendiente de la recta tangente. La regla de la cadena permite derivar funciones compuestas multiplicando sucesivamente las derivadas desde la capa externa hasta la variable $x$.",
+        "idea_clave": "La segunda derivada $f''(x)$ mide la concavidad: si $f'' > 0$, la gráfica es cóncava hacia arriba ($\\cup$); si $f'' < 0$, es cóncava hacia abajo ($\\cap$). Donde $f''$ cambia de signo ocurre un punto de inflexión. Además, si $f'(c)=0$ y $f''(c)>0$ hay mínimo local (criterio de la segunda derivada).",
         "formulas": [
           {
-            "nombre": "Regla del producto y cociente",
-            "latex": "$$(uv)' = u'v + uv', \\qquad \\left(\\frac{u}{v}\\right)' = \\frac{u'v - uv'}{v^2}$$"
+            "nombre": "Concavidad",
+            "latex": "$$f''(x) > 0 \\implies \\text{cóncava arriba } (\\cup); \\qquad f''(x) < 0 \\implies \\text{cóncava abajo } (\\cap)$$"
           },
           {
-            "nombre": "Regla de la cadena",
-            "latex": "$$\\frac{d}{dx}\\big[f(g(x))\\big] = f'(g(x)) \\cdot g'(x)$$"
-          },
-          {
-            "nombre": "Compuestas clásicas",
-            "latex": "$$(e^u)' = e^u u', \\quad (\\ln u)' = \\frac{u'}{u}, \\quad (\\sin u)' = \\cos(u)\\,u'$$"
+            "nombre": "Criterio de la segunda derivada",
+            "latex": "$$f'(c) = 0 \\text{ y } f''(c) > 0 \\implies \\text{mínimo}; \\qquad f'(c) = 0 \\text{ y } f''(c) < 0 \\implies \\text{máximo}$$"
           }
         ],
         "receta": [
-          "Identifica la operación principal externa (producto, cociente o composición) antes de derivar.",
-          "Aplica la fórmula de la capa exterior dejando INTACTO el argumento interno $u$.",
-          "Multiplica por $u'$ y repite el proceso si $u$ contiene otra función compuesta.",
-          "Factoriza potencias comunes para dejar la derivada simplificada y evaluar pendientes fácilmente."
+          "1. Determina dominio, interceptos y asíntotas (si es racional o exponencial).",
+          "2. Usa $f'(x)$ para hallar números críticos, monotonía y extremos.",
+          "3. Usa $f''(x)$ para hallar intervalos de concavidad y puntos de inflexión (verificando cambio de signo) y traza la curva."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Deriva respecto a $x$ la función compuesta: $$f(x) = \\ln\\big(\\cos(3x^2 + 1)\\big)$$",
+          "enunciado": "Halla los intervalos de concavidad y puntos de inflexión de $f(x) = x^4 - 6x^2 + 2$.",
           "pasos": [
             {
-              "titulo": "Paso 1: Derivar la capa externa (logaritmo)",
-              "expresion": "$$f'(x) = \\frac{1}{\\cos(3x^2 + 1)} \\cdot \\frac{d}{dx}\\big[\\cos(3x^2 + 1)\\big]$$",
-              "explicacion": "La derivada de $\\ln(u)$ es $1/u$ multiplicado por la derivada del argumento interno."
+              "titulo": "Paso 1: Calcular $f'(x)$ y $f''(x)$",
+              "expresion": "$$f'(x) = 4x^3 - 12x, \\qquad f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1)$$",
+              "explicacion": "Derivamos dos veces e igualamos $f''(x) = 0$."
             },
             {
-              "titulo": "Paso 2: Derivar las capas intermedias e interna",
-              "expresion": "$$f'(x) = \\frac{1}{\\cos(3x^2 + 1)} \\cdot \\big(-\\sin(3x^2 + 1)\\big) \\cdot (6x)$$",
-              "explicacion": "La derivada de $\\cos(v)$ es $-\\sin(v)\\,v'$, con $v' = 6x$."
+              "titulo": "Paso 2: Estudiar el signo de $f''(x)$",
+              "expresion": "$$f''(-2) > 0 \\; (\\cup), \\quad f''(0) < 0 \\; (\\cap), \\quad f''(2) > 0 \\; (\\cup)$$",
+              "explicacion": "Cóncava arriba en $(-\\infty, -1)\\cup(1, \\infty)$ y abajo en $(-1, 1)$."
             },
             {
-              "titulo": "Paso 3: Reordenar usando tangente",
-              "expresion": "$$f'(x) = -6x \\tan(3x^2 + 1)$$",
-              "explicacion": "Agrupamos $-\\sin/\\cos = -\\tan$ manteniendo el ángulo intacto."
+              "titulo": "Paso 3: Coordenadas de los puntos de inflexión",
+              "expresion": "$$f(-1) = 1 - 6 + 2 = -3, \\quad f(1) = -3 \\implies (-1, -3) \\text{ y } (1, -3)$$",
+              "explicacion": "En ambos puntos cambia la concavidad."
             }
           ],
-          "resultado_final": "$$f'(x) = -6x \\tan(3x^2 + 1)$$"
+          "resultado_final": "$$\\cup: (-\\infty,-1)\\cup(1,\\infty), \\; \\cap: (-1,1); \\; \\text{Inflexión: } (-1,-3), (1,-3)$$"
         },
         "trampas_examen": [
-          "Derivar dentro del argumento antes de sacar la derivada externa, por ejemplo escribir $(\\cos(x^2))' = -\\sin(2x)$ olvidando multiplicar por $2x$ fuera.",
-          "Invertir el orden de la resta en la regla del cociente: siempre es $u'v - uv'$.",
-          "Confundir $(a^x)' = a^x \\ln(a)$ con la regla de potencias $x^a$."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Cadena en potencia trigonométrica",
-        "enunciado_latex": "Al derivar $y = \\sin^3(2x)$ respecto a $x$, ¿cuál es el resultado correcto?",
-        "opciones": [
-          "$6\\sin^2(2x)\\cos(2x)$",
-          "$3\\sin^2(2x)$",
-          "$3\\cos^2(2x)$",
-          "$2\\sin^2(2x)\\cos(2x)$"
-        ],
-        "respuesta_correcta": "$6\\sin^2(2x)\\cos(2x)$",
-        "explicacion": "Son tres capas: potencia $3\\sin^2(2x)$, seno $\\cos(2x)$ y argumento $2$, resultando $6\\sin^2(2x)\\cos(2x)$."
-      },
-      "paso2_practica": {
-        "titulo": "Regla de la cadena exponencial",
-        "enunciado_latex": "Si $f(x) = e^{3x^2 - 3}$, calcula el valor exacto de $f'(1)$.",
-        "respuesta_correcta": "6",
-        "respuestas_aceptadas": [
-          "6",
-          "6.0"
-        ],
-        "pista": "Deriva como $e^u \\cdot u'$ con $u = 3x^2 - 3$ y sustituye $x = 1$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Producto con radical y recta tangente",
-        "enunciado_latex": "Calcula la derivada simplificada $f'(x)$ de $$f(x) = x\\sqrt{5 - x^2}$$ y encuentra la ecuación de la recta tangente en el punto donde $x = 1$.",
-        "prerrequisito_evaluado": "Regla del producto, regla de la cadena para potencias fraccionarias y suma de fracciones algebraicas.",
-        "instrucciones": "Deriva aplicando producto + cadena, unifica en un solo cociente simplificado, halla la pendiente $m = f'(1)$ y escribe la recta tangente $y - y_0 = m(x - x_0)$."
-      },
-      "prioridad": "🔥 Tema Esencial"
-    },
-    {
-      "id": "fac_cal_04b_deriv_implicita_log",
-      "ranking_criticidad": 7,
-      "frecuencia_examen": "92%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 3: Derivadas y Aplicaciones",
-      "nombre": "Derivación Implícita y Logarítmica",
-      "area": "Cálculo I",
-      "prerrequisito_id": "fac_cal_04_derivadas",
-      "xp": 190,
-      "tip_auxiliar": "Cada vez que derives un término con $y$ respecto a $x$, multiplica por $y' = \\frac{dy}{dx}$. Si tienes una variable elevada a otra variable ($x^x$), aplica $\\ln$ primero.",
-      "guia_aprendizaje": {
-        "idea_clave": "La derivación implícita permite hallar $\\frac{dy}{dx}$ en ecuaciones donde $y$ no está despejada (como $x^2 y + y^3 = 10$). La derivación logarítmica transforma productos complejos y potencias $f(x)^{g(x)}$ en sumas y productos simples usando $\\ln$.",
-        "formulas": [
-          {
-            "nombre": "Cadena sobre y(x)",
-            "latex": "$$\\frac{d}{dx}\\big[h(y)\\big] = h'(y)\\,\\frac{dy}{dx}$$"
-          },
-          {
-            "nombre": "Derivación logarítmica",
-            "latex": "$$y = u(x)^{v(x)} \\implies \\ln(y) = v(x)\\ln(u(x))$$"
-          },
-          {
-            "nombre": "Resultado despejado",
-            "latex": "$$\\frac{y'}{y} = \\frac{d}{dx}\\big[\\ln(y)\\big] \\implies y' = y \\cdot \\frac{d}{dx}\\big[\\ln(y)\\big]$$"
-          }
-        ],
-        "receta": [
-          "En implícita: deriva ambos miembros término a término respecto a $x$, multiplicando por $\\frac{dy}{dx}$ cada término derivado en $y$.",
-          "Agrupa todos los términos con $\\frac{dy}{dx}$ en el lado izquierdo y pasa el resto a la derecha.",
-          "Factoriza $\\frac{dy}{dx}$ y despeja; si piden la pendiente en $(x_0, y_0)$, evalúa directamente.",
-          "En potencias $u(x)^{v(x)}$: aplica $\\ln$ en ambos lados, baja el exponente $v(x)$, deriva implícitamente y multiplica al final por $y = u(x)^{v(x)}$."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Halla $\\frac{dy}{dx}$ para la función exponencial variable: $$y = x^{\\sin(x)} \\quad (x > 0)$$",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Aplicar logaritmo natural en ambos miembros",
-              "expresion": "$$\\ln(y) = \\ln\\big(x^{\\sin(x)}\\big) = \\sin(x)\\ln(x)$$",
-              "explicacion": "Usamos la propiedad $\\ln(a^b) = b\\ln(a)$ para transformar la potencia en un producto."
-            },
-            {
-              "titulo": "Paso 2: Derivar implícitamente ambos lados respecto a x",
-              "expresion": "$$\\frac{1}{y}\\frac{dy}{dx} = \\cos(x)\\ln(x) + \\sin(x)\\cdot\\frac{1}{x}$$",
-              "explicacion": "A la izquierda derivamos $\\ln(y)$ con regla de la cadena; a la derecha aplicamos regla del producto."
-            },
-            {
-              "titulo": "Paso 3: Despejar dy/dx sustituyendo y",
-              "expresion": "$$\\frac{dy}{dx} = x^{\\sin(x)}\\left(\\cos(x)\\ln(x) + \\frac{\\sin(x)}{x}\\right)$$",
-              "explicacion": "Multiplicamos ambos miembros por $y$ para dejar la derivada expresada solo en $x$."
-            }
-          ],
-          "resultado_final": "$$\\frac{dy}{dx} = x^{\\sin(x)}\\left(\\cos(x)\\ln(x) + \\frac{\\sin(x)}{x}\\right)$$"
-        },
-        "trampas_examen": [
-          "Tratar la derivada de una constante al otro lado del igual (ej. $10$) como $10$ en vez de $0$.",
-          "Olvidar la regla del producto en términos mixtos como $x^2 y$ o $\\sin(xy)$.",
-          "En $y = x^x$, aplicar $x \\cdot x^{x-1} = x^x$ como si el exponente fuera constante."
-        ]
-      },
-      "paso1_concepto": {
-        "titulo": "Derivada implícita de un producto",
-        "enunciado_latex": "Si $y = y(x)$ es derivable respecto a $x$, ¿cuál es la derivada correcta de $\\frac{d}{dx}(x^2 y^3)$?",
-        "opciones": [
-          "$2x y^3 + 3x^2 y^2 \\frac{dy}{dx}$",
-          "$2x y^3 + 3x^2 y^2$",
-          "$6x y^2 \\frac{dy}{dx}$",
-          "$2x y^3 + x^2 y^3 \\frac{dy}{dx}$"
-        ],
-        "respuesta_correcta": "$2x y^3 + 3x^2 y^2 \\frac{dy}{dx}$",
-        "explicacion": "Por regla del producto y cadena: $(x^2)'y^3 + x^2(y^3)' = 2xy^3 + 3x^2 y^2 \\frac{dy}{dx}$."
-      },
-      "paso2_practica": {
-        "titulo": "Evaluación de derivada logarítmica",
-        "enunciado_latex": "Si $y = x^{2x}$ ($x > 0$), calcula el valor numérico exacto de $y'(1)$.",
-        "respuesta_correcta": "2",
-        "respuestas_aceptadas": [
-          "2",
-          "2.0"
-        ],
-        "pista": "Usa $\\ln(y) = 2x\\ln(x)$, deriva $\\frac{y'}{y} = 2\\ln(x) + 2$, multiplica por $y$ y evalúa en $x = 1$."
-      },
-      "paso3_reto_foto": {
-        "titulo": "Reto de examen: Recta tangente por derivación implícita",
-        "enunciado_latex": "Dada la curva implícita $$x^2 y + y^3 = 10$$ halla $\\frac{dy}{dx}$ por derivación implícita y calcula la pendiente de la recta tangente en $(1, 2)$.",
-        "prerrequisito_evaluado": "Regla del producto, regla de la cadena para $y(x)$ y despeje algebraico de $\\frac{dy}{dx}$.",
-        "instrucciones": "Deriva ambos lados respecto a $x$, agrupa los términos con $\\frac{dy}{dx}$, despeja y evalúa en $(1, 2)$."
-      },
-      "prioridad": "⭐ Muy frecuente"
-    },
-    {
-      "id": "fac_cal_05_optimizacion",
-      "ranking_criticidad": 8,
-      "frecuencia_examen": "91%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 3: Derivadas y Aplicaciones",
-      "nombre": "Optimización y Máximos/Mínimos",
-      "area": "Cálculo I",
-      "prerrequisito_id": "fac_cal_04b_deriv_implicita_log",
-      "xp": 200,
-      "tip_auxiliar": "Todo problema de optimización usa dos ecuaciones: restricción (para despejar una variable) y objetivo (la que derivas). Justifica siempre con $f''(c)$.",
-      "guia_aprendizaje": {
-        "idea_clave": "La optimización busca el valor máximo o mínimo de una magnitud (área, costo, volumen, distancia) sujeta a una restricción geométrica o física. Los puntos críticos donde $f'(c) = 0$ se clasifican mediante el criterio de la primera o segunda derivada.",
-        "formulas": [
-          {
-            "nombre": "Puntos críticos",
-            "latex": "$$f'(c) = 0 \\quad \\text{ó} \\quad \\nexists f'(c)$$"
-          },
-          {
-            "nombre": "Criterio de la 2.ª derivada",
-            "latex": "$$f'(c)=0 \\land f''(c)<0 \\implies \\text{Máx}; \\qquad f'(c)=0 \\land f''(c)>0 \\implies \\text{Mín}$$"
-          }
-        ],
-        "receta": [
-          "Haz un esquema con variables y escribe la ecuación objetivo (lo que deseas maximizar o minimizar).",
-          "Identifica la ecuación de restricción con el dato numérico fijo y despeja una variable para dejar la función objetivo con una sola incógnita.",
-          "Determina el dominio físico del problema (ej. $x > 0$), deriva $f'(x) = 0$ y resuelve los puntos críticos.",
-          "Verifica mediante $f''(c)$ o cambio de signo de $f'$ que sea efectivamente máximo o mínimo y responde las dimensiones pedidas."
-        ],
-        "ejemplo_guiado": {
-          "enunciado": "Un granjero tiene $120\\text{ m}$ de malla para cercar un terreno rectangular pegado a un río recto (el río no necesita malla). Halla las dimensiones para obtener el área máxima.",
-          "pasos": [
-            {
-              "titulo": "Paso 1: Plantear objetivo y restricción",
-              "expresion": "$$A = x \\cdot y, \\qquad 2x + y = 120 \\implies y = 120 - 2x$$",
-              "explicacion": "Solo se cercan dos anchos $x$ y un largo $y$; despejamos $y$ para expresar $A(x)$ en una variable."
-            },
-            {
-              "titulo": "Paso 2: Expresar A(x) y hallar el punto crítico",
-              "expresion": "$$A(x) = x(120 - 2x) = 120x - 2x^2 \\implies A'(x) = 120 - 4x = 0 \\implies x = 30\\text{ m}$$",
-              "explicacion": "Derivamos respecto a $x$ e igualamos a cero dentro del intervalo útil $x \\in (0, 60)$."
-            },
-            {
-              "titulo": "Paso 3: Verificar máximo y hallar y",
-              "expresion": "$$A''(30) = -4 < 0 \\implies \\text{Máximo}; \\qquad y = 120 - 2(30) = 60\\text{ m}$$",
-              "explicacion": "Como $A''(30)$ es negativa, aseguramos área máxima de $30 \\times 60 = 1800\\text{ m}^2$."
-            }
-          ],
-          "resultado_final": "$$x = 30\\text{ m}, \\quad y = 60\\text{ m} \\quad (A_{\\max} = 1800\\text{ m}^2)$$"
-        },
-        "trampas_examen": [
-          "Derivar la ecuación de restricción en lugar de la función objetivo.",
-          "Olvidar demostrar con $f''(c)$ que el punto crítico corresponde a máximo o mínimo.",
-          "Entregar solo $x$ cuando el enunciado pide ambas dimensiones o el valor óptimo de la función."
+          "Declarar un punto de inflexión en $x = 0$ para $f(x) = x^4$ solo porque $f''(0) = 0$, aunque $f''(x) = 12x^2 \\ge 0$ nunca cambia de signo.",
+          "Confundir puntos críticos ($f' = 0$) con puntos de inflexión ($f''$ cambia de signo)."
         ]
       },
       "paso1_concepto": {
         "titulo": "Criterio de la segunda derivada",
-        "enunciado_latex": "Si $f'(c) = 0$ y $f''(c) < 0$, ¿qué garantiza el criterio de la segunda derivada en $x = c$?",
+        "enunciado_latex": "Si $f'(2) = 0$ y $f''(2) = -5$, ¿qué se puede asegurar sobre $f$ en $x = 2$?",
         "opciones": [
-          "Un máximo relativo en $x = c$",
-          "Un mínimo relativo en $x = c$",
-          "Un punto de inflexión obligatorio",
-          "Que la función crece en $x = c$"
+          "Tiene un máximo local en $x = 2$",
+          "Tiene un mínimo local en $x = 2$",
+          "Tiene un punto de inflexión en $x = 2$",
+          "La función es creciente en $x = 2$"
         ],
-        "respuesta_correcta": "Un máximo relativo en $x = c$",
-        "explicacion": "Pendiente horizontal ($f'(c)=0$) con concavidad hacia abajo ($f''(c)<0$) indica máximo local."
+        "respuesta_correcta": "Tiene un máximo local en $x = 2$",
+        "explicacion": "Con $f'(2) = 0$ y $f''(2) < 0$ la gráfica es cóncava hacia abajo en una tangente horizontal, formando un máximo local."
       },
       "paso2_practica": {
-        "titulo": "Abscisa del mínimo local",
-        "enunciado_latex": "Halla la coordenada $x > 0$ donde $f(x) = x^3 - 12x + 5$ alcanza un mínimo relativo.",
-        "respuesta_correcta": "2",
+        "titulo": "Coordenada $x$ del punto de inflexión",
+        "enunciado_latex": "Determina el valor de $x$ donde $f(x) = x^3 - 9x^2 + 15x - 4$ tiene su punto de inflexión.",
+        "respuesta_correcta": "3",
         "respuestas_aceptadas": [
-          "2",
-          "2.0"
+          "3",
+          "x = 3",
+          "x=3"
         ],
-        "pista": "Resuelve $f'(x) = 3x^2 - 12 = 0$ y verifica $f''(x) = 6x > 0$."
+        "pista": "$f''(x) = 6x - 18$; verifica que cambia de signo en $x = 3$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reto de examen: Optimización de caja abierta",
-        "enunciado_latex": "Se construye una caja abierta por arriba de base cuadrada de lado $x$ y altura $h$ con volumen fijo $V = 32\\text{ cm}^3$. Plantea el área superficial $A(x)$, halla las dimensiones óptimas $x, h$ y justifica con $A''(x)$.",
-        "prerrequisito_evaluado": "Modelado geométrico, derivación de potencias negativas y criterio de la segunda derivada.",
-        "instrucciones": "Despeja $h = 32/x^2$, sustituye en $A = x^2 + 4xh$, deriva $A(x)$, iguala a cero y verifica $A''(x) > 0$ en tu hoja."
-      },
-      "prioridad": "⭐ Muy frecuente"
+        "titulo": "Reto en cuaderno: Trazado completo de curva",
+        "enunciado_latex": "Realiza el análisis completo y bosqueja la gráfica de $f(x) = x^3 - 3x + 2$: intercepto $y$, números críticos, monotonía, extremos locales, concavidad y punto de inflexión.",
+        "prerrequisito_evaluado": "Tabla de signos y derivadas sucesivas",
+        "instrucciones": "Organiza en bloques: $f'(x)$ (extremos), $f''(x)$ (concavidad/inflexión) y gráfica final etiquetada."
+      }
     },
     {
-      "id": "fac_cal_06_integrales_basicas",
-      "ranking_criticidad": 9,
-      "frecuencia_examen": "88%",
-      "materia": "Cálculo I",
-      "unidad": "Unidad 4: Integrales Básicas",
-      "nombre": "Integrales Indefinidas y Sustitución",
-      "area": "Cálculo I",
-      "prerrequisito_id": "fac_cal_05_optimizacion",
-      "xp": 220,
-      "tip_auxiliar": "Nunca olvides la constante de integración $+C$ ni regresar a la variable original $x$ después de integrar por sustitución $u$.",
+      "id": "calcd_razones_cambio_relacionadas",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "89%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 5: Aplicaciones de la Derivada",
+      "nombre": "Razones de Cambio Relacionadas",
+      "area": "Aplicaciones de la Derivada",
+      "prerrequisito_id": "calcd_concavidad_trazado",
+      "xp": 120,
+      "tip_auxiliar": "NUNCA sustituyas el valor instantáneo de una variable móvil antes de derivar respecto al tiempo $t$; primero deriva la relación general, luego evalúa.",
       "guia_aprendizaje": {
-        "idea_clave": "La integración indefinida busca la familia de antiderivadas $F(x) + C$ cuya derivada es el integrando $f(x)$. El método de sustitución (cambio de variable $u = g(x)$) revierte la regla de la cadena.",
+        "idea_clave": "Cuando dos o más cantidades cambian con el tiempo $t$ ligadas por una ecuación geométrica (Pitágoras, semejanza de triángulos, volumen de esfera o cono), derivamos implícitamente toda la ecuación respecto a $t$ para relacionar sus tasas $\\frac{dx}{dt}, \\frac{dy}{dt}, \\frac{dV}{dt}$.",
         "formulas": [
           {
-            "nombre": "Potencia y logaritmo",
-            "latex": "$$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\;(n \\neq -1), \\qquad \\int \\frac{dx}{x} = \\ln|x| + C$$"
+            "nombre": "Derivación respecto al tiempo $t$",
+            "latex": "$$\\frac{d}{dt}[g(u)] = g'(u)\\frac{du}{dt}$$"
           },
           {
-            "nombre": "Exponencial y trigonométricas",
-            "latex": "$$\\int e^u\\,du = e^u + C, \\qquad \\int \\sin(u)\\,du = -\\cos(u) + C, \\qquad \\int \\cos(u)\\,du = \\sin(u) + C$$"
-          },
-          {
-            "nombre": "Cambio de variable",
-            "latex": "$$\\int f(g(x))\\,g'(x)\\,dx = \\int f(u)\\,du$$"
+            "nombre": "Relaciones frecuentes",
+            "latex": "$$x^2 + y^2 = L^2, \\qquad V_{\\text{esfera}} = \\frac{4}{3}\\pi r^3, \\qquad V_{\\text{cono}} = \\frac{1}{3}\\pi r^2 h$$"
           }
         ],
         "receta": [
-          "Reescribe raíces y potencias en el denominador como exponentes fraccionarios o negativos antes de integrar (ej. $1/\\sqrt{x} = x^{-1/2}$).",
-          "No existe regla del cociente ni del producto para integrales: distribuye multiplicaciones o busca $u = g(x)$ tal que $du = g'(x)\\,dx$ aparezca multiplicando.",
-          "Despeja los factores constantes entre $dx$ y $du$, integra en $u$ usando tablas inmediatas y suma $+C$.",
-          "Vuelve obligatoriamente a la variable $x$ y comprueba mentalmente derivando tu resultado."
+          "1. Haz un dibujo, etiqueta las magnitudes variables y anota las tasas dadas (con signo $-$ si disminuyen) y la tasa buscada.",
+          "2. Escribe la ecuación geométrica general que conecta las variables (elimina variables extra por semejanza si hace falta).",
+          "3. Deriva ambos lados respecto a $t$ y SOLO AL FINAL sustituye los valores numéricos del instante pedido."
         ],
         "ejemplo_guiado": {
-          "enunciado": "Resuelve la integral indefinida por sustitución: $$\\int x\\sqrt{x^2 + 5}\\,dx$$",
+          "enunciado": "Una escalera de $5\\text{ m}$ se apoya contra una pared vertical. Si la base se desliza alejándose de la pared a $0.6\\text{ m/s}$, ¿a qué velocidad baja la parte superior cuando la base está a $3\\text{ m}$ de la pared?",
           "pasos": [
             {
-              "titulo": "Paso 1: Elegir el cambio de variable y hallar du",
-              "expresion": "$$u = x^2 + 5 \\implies du = 2x\\,dx \\implies x\\,dx = \\frac{du}{2}$$",
-              "explicacion": "La derivada de lo que está dentro de la raíz ($2x$) coincide con el factor $x\\,dx$ salvo la constante $2$."
+              "titulo": "Paso 1: Ecuación geométrica y datos",
+              "expresion": "$$x^2 + y^2 = 5^2 = 25; \\qquad x = 3 \\implies y = \\sqrt{25 - 9} = 4\\text{ m}, \\quad \\frac{dx}{dt} = 0.6$$",
+              "explicacion": "La longitud $5\\text{ m}$ es constante; $x$ e $y$ dependen de $t$."
             },
             {
-              "titulo": "Paso 2: Reescribir toda la integral en u e integrar",
-              "expresion": "$$\\int u^{1/2}\\,\\frac{du}{2} = \\frac{1}{2} \\cdot \\frac{u^{3/2}}{3/2} + C = \\frac{1}{3}u^{3/2} + C$$",
-              "explicacion": "Aplicamos la regla de la potencia sumando $1$ al exponente ($1/2 + 1 = 3/2$)."
+              "titulo": "Paso 2: Derivar implícitamente respecto a $t$",
+              "expresion": "$$2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0 \\implies x\\frac{dx}{dt} + y\\frac{dy}{dt} = 0$$",
+              "explicacion": "Derivamos cada variable multiplicando por su tasa respecto a $t$."
             },
             {
-              "titulo": "Paso 3: Retornar a la variable original x",
-              "expresion": "$$\\frac{1}{3}(x^2 + 5)^{3/2} + C$$",
-              "explicacion": "Reemplazamos $u = x^2 + 5$ manteniendo la constante arbitraria $+C$."
+              "titulo": "Paso 3: Sustituir valores del instante y despejar $\\frac{dy}{dt}$",
+              "expresion": "$$3(0.6) + 4\\frac{dy}{dt} = 0 \\implies \\frac{dy}{dt} = -\\frac{1.8}{4} = -0.45\\text{ m/s}$$",
+              "explicacion": "El signo negativo confirma que la altura $y$ disminuye."
             }
           ],
-          "resultado_final": "$$\\frac{1}{3}(x^2 + 5)^{3/2} + C$$"
+          "resultado_final": "$$-0.45\\text{ m/s (baja a } 0.45\\text{ m/s)}$$"
         },
         "trampas_examen": [
-          "Integrar numerador y denominador por separado como si $\\int (u/v) = (\\int u)/(\\int v)$.",
-          "Confundir $\\int \\cos(x)\\,dx = \\sin(x) + C$ con $-\\sin(x)$ o $\\int \\sin(x)\\,dx = -\\cos(x)$.",
-          "Olvidar devolver la sustitución en términos de $x$ u omitir $+C$."
+          "Sustituir $x = 3$ antes de derivar, obteniendo $9 + y^2 = 25 \\implies \\frac{dy}{dt} = 0$.",
+          "Olvidar el signo negativo cuando una cantidad disminuye (como agua que sale o distancia que se acorta)."
         ]
       },
       "paso1_concepto": {
-        "titulo": "Caso especial n = -1 y potencias",
-        "enunciado_latex": "¿Por qué la fórmula $\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C$ no aplica cuando $n = -1$, y cuál es entonces $\\int \\frac{1}{x}\\,dx$?",
+        "titulo": "Tasa de cambio en una esfera",
+        "enunciado_latex": "El radio de un globo esférico aumenta a razón de $2\\text{ cm/s}$. ¿A qué razón aumenta su volumen ($V = \\frac{4}{3}\\pi r^3$) cuando $r = 3\\text{ cm}$?",
         "opciones": [
-          "Porque dividiría entre cero; su antiderivada es $\\ln|x| + C$",
-          "Sí aplica y da $\\frac{x^0}{0} + C = 1$",
-          "Su antiderivada es $-\\frac{1}{x^2} + C$",
-          "Su antiderivada es $e^{-x} + C$"
+          "$72\\pi\\text{ cm}^3/\\text{s}$",
+          "$36\\pi\\text{ cm}^3/\\text{s}$",
+          "$24\\pi\\text{ cm}^3/\\text{s}$",
+          "$108\\pi\\text{ cm}^3/\\text{s}$"
         ],
-        "respuesta_correcta": "Porque dividiría entre cero; su antiderivada es $\\ln|x| + C$",
-        "explicacion": "Para $x \\neq 0$, la derivada de $\\ln|x|$ es $\\frac{1}{x}$, cubriendo tanto $x > 0$ como $x < 0$."
+        "respuesta_correcta": "$72\\pi\\text{ cm}^3/\\text{s}$",
+        "explicacion": "$\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt} = 4\\pi(3)^2(2) = 72\\pi\\text{ cm}^3/\\text{s}$."
       },
       "paso2_practica": {
-        "titulo": "Constante de integración con condición inicial",
-        "enunciado_latex": "Si $F'(x) = 6x^2 + 2x$ y se sabe que $F(1) = 8$, calcula el valor numérico exacto de $F(0)$.",
-        "respuesta_correcta": "5",
+        "titulo": "Tasa de cambio del área de un cuadrado",
+        "enunciado_latex": "El lado $L$ de una placa cuadrada crece a razón de $3\\text{ cm/s}$. ¿A qué razón (en $\\text{cm}^2/\\text{s}$) crece su área cuando $L = 5\\text{ cm}$?",
+        "respuesta_correcta": "30",
         "respuestas_aceptadas": [
-          "5",
-          "5.0"
+          "30"
         ],
-        "pista": "Integra para obtener $F(x) = 2x^3 + x^2 + C$, halla $C$ con $F(1) = 8$ y luego evalúa en $x = 0$."
+        "pista": "$A = L^2 \\implies \\frac{dA}{dt} = 2L\\frac{dL}{dt}$."
       },
       "paso3_reto_foto": {
-        "titulo": "Reto de examen: Integral por sustitución",
-        "enunciado_latex": "Calcula paso a paso la siguiente integral indefinida mediante cambio de variable: $$\\int \\frac{4x + 2}{\\sqrt{x^2 + x + 3}}\\,dx$$",
-        "prerrequisito_evaluado": "Reescritura de exponentes negativos fraccionarios, diferencial $du$ y retorno a la variable $x$.",
-        "instrucciones": "Define $u = x^2 + x + 3$, calcula $du$, factoriza el $2$ en el numerador, integra la potencia $u^{-1/2}$ en tu cuaderno y devuelve el resultado en función de $x$."
+        "titulo": "Reto en cuaderno: Tanque cónico",
+        "enunciado_latex": "Un depósito cónico invertido tiene radio superior $R = 4\\text{ m}$ y altura $H = 8\\text{ m}$. Entra agua a razón de $2\\text{ m}^3/\\text{min}$. ¿Con qué rapidez sube el nivel $h$ del agua cuando $h = 4\\text{ m}$?",
+        "prerrequisito_evaluado": "Semejanza de triángulos y volumen de cono",
+        "instrucciones": "Usa semejanza $\\frac{r}{h} = \\frac{4}{8}$ para escribir $V$ solo en función de $h$, deriva respecto a $t$ y despeja $\\frac{dh}{dt}$."
+      }
+    },
+    {
+      "id": "calcd_optimizacion_aplicada",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 5: Aplicaciones de la Derivada",
+      "nombre": "Optimización Aplicada",
+      "area": "Aplicaciones de la Derivada",
+      "prerrequisito_id": "calcd_razones_cambio_relacionadas",
+      "xp": 125,
+      "tip_auxiliar": "Toda optimización necesita: función objetivo, ecuación de restricción para reducir a 1 variable, derivada igualada a cero y verificación (con $f''$ o signos) de que realmente es máximo o mínimo.",
+      "guia_aprendizaje": {
+        "idea_clave": "Optimizar consiste en encontrar el valor máximo o mínimo de una magnitud (área, volumen, ganancia o costo) sujeto a una restricción física. Una vez expresada la función objetivo $F(x)$ en una sola variable y acotado su dominio factible, derivamos $F'(x) = 0$ y comprobamos la naturaleza del extremo.",
+        "formulas": [
+          {
+            "nombre": "Condición de optimalidad",
+            "latex": "$$F'(x^*) = 0 \\quad \\text{con} \\quad F''(x^*) < 0 \\text{ (máximo)} \\;\\text{o}\\; F''(x^*) > 0 \\text{ (mínimo)}$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica qué magnitud debes maximizar o minimizar y escribe su fórmula.",
+          "2. Usa el dato de restricción para despejar una variable y sustituirla, dejando $F(x)$ en una variable.",
+          "3. Deriva $F'(x) = 0$, resuelve para $x$ dentro del dominio factible y verifica con $F''(x)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se quiere fabricar un recipiente cilíndrico abierto por arriba de volumen $V = 27\\pi\\text{ cm}^3$ usando la mínima cantidad de lámina posible. Halla el radio $r$ óptimo.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Objetivo y restricción",
+              "expresion": "$$S = \\pi r^2 + 2\\pi r h, \\qquad \\pi r^2 h = 27\\pi \\implies h = \\frac{27}{r^2}$$",
+              "explicacion": "Minimizamos el área superficial $S$ (una base + pared lateral)."
+            },
+            {
+              "titulo": "Paso 2: Expresar $S(r)$ y derivar",
+              "expresion": "$$S(r) = \\pi r^2 + \\frac{54\\pi}{r} \\implies S'(r) = 2\\pi r - \\frac{54\\pi}{r^2} = 0$$",
+              "explicacion": "Sustituimos $h$ y derivamos respecto a $r > 0$."
+            },
+            {
+              "titulo": "Paso 3: Resolver y verificar mínimo",
+              "expresion": "$$r^3 = 27 \\implies r = 3\\text{ cm}; \\qquad S''(3) = 2\\pi + \\frac{108\\pi}{27} = 6\\pi > 0 \\; (\\text{mínimo})$$",
+              "explicacion": "Como $S''(3) > 0$, se garantiza área mínima."
+            }
+          ],
+          "resultado_final": "$$r = 3\\text{ cm} \\; (h = 3\\text{ cm})$$"
+        },
+        "trampas_examen": [
+          "Responder solo el valor de $x$ sin revisar si el problema pregunta las dimensiones completas o el valor máximo/mínimo de $F(x)$.",
+          "No verificar que el punto crítico corresponda a un mínimo (en lugar de máximo) o esté fuera del dominio físico."
+        ]
       },
-      "prioridad": "📌 Base clave"
+      "paso1_concepto": {
+        "titulo": "Optimización de área con perímetro fijo",
+        "enunciado_latex": "Con $120\\text{ m}$ de cerca se delimita un corral rectangular aprovechando un muro largo en uno de sus lados ($2x + y = 120$). ¿Qué dimensiones $(x, y)$ maximizan el área?",
+        "opciones": [
+          "$x = 30\\text{ m}, \\; y = 60\\text{ m}$",
+          "$x = 40\\text{ m}, \\; y = 40\\text{ m}$",
+          "$x = 20\\text{ m}, \\; y = 80\\text{ m}$",
+          "$x = 30\\text{ m}, \\; y = 30\\text{ m}$"
+        ],
+        "respuesta_correcta": "$x = 30\\text{ m}, \\; y = 60\\text{ m}$",
+        "explicacion": "$A(x) = x(120 - 2x) = 120x - 2x^2 \\implies A'(x) = 120 - 4x = 0 \\implies x = 30$, $y = 60$."
+      },
+      "paso2_practica": {
+        "titulo": "Mínima suma con producto fijo",
+        "enunciado_latex": "Encuentra el valor mínimo de la suma $S = x + \\frac{36}{x}$ para $x > 0$.",
+        "respuesta_correcta": "12",
+        "respuestas_aceptadas": [
+          "12"
+        ],
+        "pista": "$S'(x) = 1 - \\frac{36}{x^2} = 0 \\implies x = 6$; calcula $S(6)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Caja abierta de volumen máximo",
+        "enunciado_latex": "De un cartón rectangular de $16\\text{ cm}$ por $10\\text{ cm}$ se recortan cuadrados de lado $x$ en cada esquina para doblar una caja sin tapa. Encuentra el valor exacto de $x$ que maximiza el volumen y verifica con $V''(x)$.",
+        "prerrequisito_evaluado": "Modelado funcional y fórmula cuadrática",
+        "instrucciones": "Escribe $V(x) = x(16-2x)(10-2x)$ con dominio $(0, 5)$, deriva, resuelve $V'(x)=0$ y descarta la raíz fuera de $(0,5)$."
+      }
+    },
+    {
+      "id": "calcd_aproximacion_lineal_diferenciales",
+      "ranking_criticidad": 16,
+      "frecuencia_examen": "82%",
+      "prioridad": "📌 Base clave",
+      "materia": "Cálculo Diferencial",
+      "unidad": "Unidad 5: Aplicaciones de la Derivada",
+      "nombre": "Aproximación Lineal y Diferenciales",
+      "area": "Aplicaciones de la Derivada",
+      "prerrequisito_id": "calcd_optimizacion_aplicada",
+      "xp": 115,
+      "tip_auxiliar": "Elige siempre un punto base $a$ cercano a $x$ donde $f(a)$ y $f'(a)$ sean exactos y fáciles de calcular sin calculadora.",
+      "guia_aprendizaje": {
+        "idea_clave": "Muy cerca de $x = a$, cualquier función derivable se parece a su recta tangente $L(x) = f(a) + f'(a)(x - a)$. En lenguaje de diferenciales, un cambio pequeño $dx = \\Delta x$ produce un cambio aproximado $dy = f'(a)\\,dx$, útil para estimar raíces, potencias y propagación de errores de medición.",
+        "formulas": [
+          {
+            "nombre": "Linealización",
+            "latex": "$$L(x) = f(a) + f'(a)(x - a) \\approx f(x)$$"
+          },
+          {
+            "nombre": "Diferencial y error relativo",
+            "latex": "$$dy = f'(x)\\,dx, \\qquad \\text{Error relativo} \\approx \\frac{dy}{y}$$"
+          }
+        ],
+        "receta": [
+          "1. Define la función $f(x)$ y elige un punto cercano $a$ con valor exacto, calculando $\\Delta x = dx = x - a$.",
+          "2. Calcula $f(a)$ y $f'(a)$, y arma $f(a + dx) \\approx f(a) + f'(a)\\,dx$.",
+          "3. Para propagación de errores, calcula $dy = f'(a)\\,dx$ y divide entre $f(a)$ (o multiplica por $100\\%$ para error porcentual)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Usa aproximación lineal para estimar $\\sqrt{25.4}$ sin calculadora.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir $f(x)$, punto base $a$ y $dx$",
+              "expresion": "$$f(x) = \\sqrt{x}, \\quad a = 25, \\quad dx = 25.4 - 25 = 0.4$$",
+              "explicacion": "$25$ tiene raíz cuadrada exacta cercana a $25.4$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $f(25)$ y $f'(25)$",
+              "expresion": "$$f(25) = 5, \\qquad f'(x) = \\frac{1}{2\\sqrt{x}} \\implies f'(25) = \\frac{1}{10} = 0.1$$",
+              "explicacion": "Calculamos valor y pendiente en $a = 25$."
+            },
+            {
+              "titulo": "Paso 3: Aplicar $L(25.4) = f(25) + f'(25)\\,dx$",
+              "expresion": "$$\\sqrt{25.4} \\approx 5 + (0.1)(0.4) = 5.04$$",
+              "explicacion": "La aproximación es $5.04$ (valor real $\\approx 5.0398$)."
+            }
+          ],
+          "resultado_final": "$$\\sqrt{25.4} \\approx 5.04$$"
+        },
+        "trampas_examen": [
+          "Usar $x - a$ con el signo invertido (por ejemplo $dx = +0.2$ al aproximar $\\sqrt{15.8}$ desde $a = 16$, cuando es $dx = -0.2$).",
+          "Confundir el incremento $dy$ con el valor total aproximado $f(a) + dy$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Linealización de una función",
+        "enunciado_latex": "¿Cuál es la aproximación lineal $L(x)$ de $f(x) = \\ln(x)$ en $a = 1$?",
+        "opciones": [
+          "$L(x) = x - 1$",
+          "$L(x) = x + 1$",
+          "$L(x) = 1 - x$",
+          "$L(x) = x$"
+        ],
+        "respuesta_correcta": "$L(x) = x - 1$",
+        "explicacion": "$f(1) = \\ln 1 = 0$ y $f'(1) = 1/1 = 1$, por lo que $L(x) = 0 + 1(x - 1) = x - 1$."
+      },
+      "paso2_practica": {
+        "titulo": "Estimación con diferenciales",
+        "enunciado_latex": "Estima $\\sqrt[3]{8.12}$ usando aproximación lineal desde $a = 8$ (escribe el resultado decimal exacto).",
+        "respuesta_correcta": "2.01",
+        "respuestas_aceptadas": [
+          "2.01",
+          "2,01"
+        ],
+        "pista": "$f(x) = x^{1/3} \\implies f'(8) = \\frac{1}{3(8)^{2/3}} = \\frac{1}{12}$; suma $2 + \\frac{0.12}{12}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Propagación de error en volumen",
+        "enunciado_latex": "El radio de un disco circular mide $r = 10\\text{ cm}$ con un posible error de medición de $dr = \\pm 0.05\\text{ cm}$. Usa diferenciales para estimar el error máximo $dA$ en el área ($A = \\pi r^2$), el error relativo y el error porcentual.",
+        "prerrequisito_evaluado": "Diferenciales y porcentajes",
+        "instrucciones": "Calcula $dA = 2\\pi r\\,dr$, evalúa $\\frac{dA}{A}$ y exprésalo como porcentaje."
+      }
     }
   ],
   "preguntas_examen": [
     {
-      "id": "exam_fac_cal_1",
-      "skill_id": "fac_cal_01_inecuaciones_func",
+      "id": "exam_calcd_01",
+      "skill_id": "calcd_limites_intuicion_laterales",
       "nivel_nodo": 1,
-      "tema": "Inecuaciones y Valor Absoluto",
-      "area": "Álgebra y Trig.",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Determina el conjunto solución real de la inecuación con valor absoluto $$|2x - 1| < 5$$",
-      "opciones": [
-        "$(-2, 3)$",
-        "$[-2, 3]$",
-        "$(-\\infty, -2) \\cup (3, \\infty)$",
-        "$(-3, 2)$"
-      ],
-      "respuesta_correcta": "$(-2, 3)$",
-      "explicacion_breve": "Reescribimos $-5 < 2x - 1 < 5 \\implies -4 < 2x < 6 \\implies -2 < x < 3$."
-    },
-    {
-      "id": "exam_fac_cal_2",
-      "skill_id": "fac_cal_01b_funciones_dominios",
-      "nivel_nodo": 2,
-      "tema": "Funciones, Composición y Dominios",
-      "area": "Álgebra y Trig.",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Halla el dominio real de la función logarítmica $$f(x) = \\ln(9 - x^2)$$",
-      "opciones": [
-        "$(-3, 3)$",
-        "$[-3, 3]$",
-        "$(-\\infty, -3) \\cup (3, \\infty)$",
-        "$(0, 3)$"
-      ],
-      "respuesta_correcta": "$(-3, 3)$",
-      "explicacion_breve": "El argumento del logaritmo natural debe ser estrictamente positivo: $9 - x^2 > 0 \\iff x \\in (-3, 3)$."
-    },
-    {
-      "id": "exam_fac_cal_3",
-      "skill_id": "fac_cal_02_limites_alg",
-      "nivel_nodo": 3,
-      "tema": "Límites Algebraicos e Infinitos",
-      "area": "Cálculo I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Evalúa el límite con radicales $$\\lim_{x \\to 4} \\frac{\\sqrt{x} - 2}{x - 4}$$",
-      "opciones": [
-        "$\\frac{1}{4}$",
-        "$\\frac{1}{2}$",
-        "$4$",
-        "$0$"
-      ],
-      "respuesta_correcta": "$\\frac{1}{4}$",
-      "explicacion_breve": "Factorizando $x - 4 = (\\sqrt{x} - 2)(\\sqrt{x} + 2)$, queda $\\lim_{x \\to 4} \\frac{1}{\\sqrt{x} + 2} = \\frac{1}{4}$."
-    },
-    {
-      "id": "exam_fac_cal_4",
-      "skill_id": "fac_cal_03_limites_trig",
-      "nivel_nodo": 4,
-      "tema": "Límites Trigonométricos y Exponenciales",
-      "area": "Cálculo I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Calcula el límite trigonométrico fundamental $$\\lim_{x \\to 0} \\frac{\\sin(5x)}{2x}$$",
-      "opciones": [
-        "$\\frac{5}{2}$",
-        "$\\frac{2}{5}$",
-        "$1$",
-        "$0$"
-      ],
-      "respuesta_correcta": "$\\frac{5}{2}$",
-      "explicacion_breve": "Reescribiendo $\\frac{5}{2} \\cdot \\frac{\\sin(5x)}{5x}$ se obtiene $\\frac{5}{2}$."
-    },
-    {
-      "id": "exam_fac_cal_5",
-      "skill_id": "fac_cal_03b_continuidad",
-      "nivel_nodo": 5,
-      "tema": "Continuidad y Asíntotas",
-      "area": "Cálculo I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "¿Qué valor debe tomar $k$ para que $f(x) = \\begin{cases} x^2 + 3, & x \\le 1 \\\\ kx - 1, & x > 1 \\end{cases}$ sea continua en $x = 1$?",
+      "area": "Límites y Continuidad",
+      "tema": "Límites Laterales",
+      "enunciado_latex": "Sea $f(x) = \\begin{cases} 3x - 1, & x < 2 \\\\ x^2 + 1, & x \\ge 2 \\end{cases}$. ¿Cuál es el valor de $\\lim_{x \\to 2^+} f(x)$?",
       "opciones": [
         "$5$",
-        "$4$",
-        "$3$",
-        "$-3$"
+        "$6$",
+        "$7$",
+        "No existe"
       ],
       "respuesta_correcta": "$5$",
-      "explicacion_breve": "Igualando el lateral izquierdo $1^2 + 3 = 4$ con el derecho $k(1) - 1 = 4 \\implies k = 5$."
+      "explicacion_breve": "Cuando $x \\to 2^+$, se cumple $x > 2$, por lo que usamos $x^2 + 1$: $2^2 + 1 = 5$.",
+      "tiempo_segundos": 45
     },
     {
-      "id": "exam_fac_cal_6",
-      "skill_id": "fac_cal_04_derivadas",
-      "nivel_nodo": 6,
-      "tema": "Derivadas por Regla de la Cadena",
-      "area": "Cálculo I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Aplica la regla de la cadena para hallar $f'(x)$ de $$f(x) = \\ln(3x^2 + 1)$$",
+      "id": "exam_calcd_02",
+      "skill_id": "calcd_limites_algebraicos",
+      "nivel_nodo": 2,
+      "area": "Límites y Continuidad",
+      "tema": "Indeterminación 0/0",
+      "enunciado_latex": "¿Cuál es el valor de $\\lim_{x \\to 3} \\frac{x^2 - 9}{x^2 - x - 6}$?",
       "opciones": [
-        "$\\frac{6x}{3x^2 + 1}$",
-        "$\\frac{1}{3x^2 + 1}$",
-        "$\\frac{3x}{3x^2 + 1}$",
-        "$\\frac{6x}{(3x^2 + 1)^2}$"
+        "$\\frac{6}{5}$",
+        "$\\frac{3}{2}$",
+        "$0$",
+        "No existe"
       ],
-      "respuesta_correcta": "$\\frac{6x}{3x^2 + 1}$",
-      "explicacion_breve": "La derivada de $\\ln(u)$ es $\\frac{u'}{u}$, por lo tanto $f'(x) = \\frac{6x}{3x^2 + 1}$."
+      "respuesta_correcta": "$\\frac{6}{5}$",
+      "explicacion_breve": "$\\frac{(x-3)(x+3)}{(x-3)(x+2)} = \\frac{x+3}{x+2}$; en $x=3$ da $\\frac{6}{5}$.",
+      "tiempo_segundos": 60
     },
     {
-      "id": "exam_fac_cal_7",
-      "skill_id": "fac_cal_04b_deriv_implicita_log",
-      "nivel_nodo": 7,
-      "tema": "Derivación Implícita y Logarítmica",
-      "area": "Cálculo I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Dada la circunferencia $x^2 + y^2 = 25$, ¿cuál es la expresión de $\\frac{dy}{dx}$ ($y \\neq 0$)?",
+      "id": "exam_calcd_03",
+      "skill_id": "calcd_limites_trig_infinito",
+      "nivel_nodo": 2,
+      "area": "Límites y Continuidad",
+      "tema": "Límites Trigonométricos",
+      "enunciado_latex": "¿Cuál es el valor de $\\lim_{x \\to 0} \\frac{\\sin(6x)}{2x}$?",
       "opciones": [
-        "$-\\frac{x}{y}$",
-        "$\\frac{x}{y}$",
-        "$-\\frac{y}{x}$",
-        "$\\frac{25 - x}{y}$"
+        "$3$",
+        "$6$",
+        "$\\frac{1}{3}$",
+        "$1$"
       ],
-      "respuesta_correcta": "$-\\frac{x}{y}$",
-      "explicacion_breve": "Derivando implícitamente: $2x + 2y\\frac{dy}{dx} = 0 \\implies \\frac{dy}{dx} = -\\frac{x}{y}$."
+      "respuesta_correcta": "$3$",
+      "explicacion_breve": "$\\frac{\\sin(6x)}{2x} = 3 \\cdot \\frac{\\sin(6x)}{6x} \\to 3 \\cdot 1 = 3$.",
+      "tiempo_segundos": 45
     },
     {
-      "id": "exam_fac_cal_8",
-      "skill_id": "fac_cal_05_optimizacion",
-      "nivel_nodo": 8,
-      "tema": "Optimización y Máximos/Mínimos",
-      "area": "Cálculo I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "¿En qué valor de $x$ alcanza su máximo absoluto la función cuadrática $$f(x) = -2x^2 + 12x - 7$$?",
+      "id": "exam_calcd_04",
+      "skill_id": "calcd_continuidad_discontinuidades",
+      "nivel_nodo": 2,
+      "area": "Límites y Continuidad",
+      "tema": "Continuidad y Discontinuidades",
+      "enunciado_latex": "Para $f(x) = \\frac{x - 1}{x^2 - 1}$, ¿qué tipo de discontinuidad presenta en $x = 1$ y en $x = -1$?",
       "opciones": [
-        "$x = 3$",
-        "$x = -3$",
-        "$x = 6$",
-        "$x = 11$"
+        "Evitable en $x = 1$ e infinita en $x = -1$",
+        "Infinita en $x = 1$ y en $x = -1$",
+        "De salto en $x = 1$ y evitable en $x = -1$",
+        "Evitable en $x = 1$ y en $x = -1$"
       ],
-      "respuesta_correcta": "$x = 3$",
-      "explicacion_breve": "$f'(x) = -4x + 12 = 0 \\implies x = 3$, con $f''(x) = -4 < 0$ (máximo)."
+      "respuesta_correcta": "Evitable en $x = 1$ e infinita en $x = -1$",
+      "explicacion_breve": "Se simplifica a $\\frac{1}{x+1}$ ($x\\neq 1$), luego en $x=1$ el límite es finito ($1/2$, evitable) y en $x=-1$ diverge (infinita).",
+      "tiempo_segundos": 60
     },
     {
-      "id": "exam_fac_cal_9",
-      "skill_id": "fac_cal_06_integrales_basicas",
-      "nivel_nodo": 9,
-      "tema": "Integrales Indefinidas y Sustitución",
-      "area": "Cálculo I",
-      "tiempo_segundos": 60,
-      "enunciado_latex": "Halla la antiderivada general de $$\\int (6x^2 + e^{2x})\\,dx$$",
+      "id": "exam_calcd_05",
+      "skill_id": "calcd_derivada_definicion",
+      "nivel_nodo": 2,
+      "area": "Fundamentos de Derivación",
+      "tema": "Recta Tangente",
+      "enunciado_latex": "¿Cuál es la ecuación de la recta tangente a $f(x) = x^2 + 1$ en el punto $(2, 5)$?",
       "opciones": [
-        "$2x^3 + \\frac{1}{2}e^{2x} + C$",
-        "$2x^3 + 2e^{2x} + C$",
-        "$12x + \\frac{1}{2}e^{2x} + C$",
-        "$3x^3 + e^{2x} + C$"
+        "$y = 4x - 3$",
+        "$y = 2x + 1$",
+        "$y = 4x + 5$",
+        "$y = 2x(x - 2) + 5$"
       ],
-      "respuesta_correcta": "$2x^3 + \\frac{1}{2}e^{2x} + C$",
-      "explicacion_breve": "$\\int 6x^2\\,dx = 2x^3$ y con $u = 2x$, $\\int e^{2x}\\,dx = \\frac{1}{2}e^{2x}$, más $+C$."
+      "respuesta_correcta": "$y = 4x - 3$",
+      "explicacion_breve": "$f'(x) = 2x$, así que $m = f'(2) = 4$; luego $y - 5 = 4(x - 2) \\implies y = 4x - 3$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcd_06",
+      "skill_id": "calcd_reglas_basicas_producto",
+      "nivel_nodo": 2,
+      "area": "Fundamentos de Derivación",
+      "tema": "Regla del Producto",
+      "enunciado_latex": "Un estudiante derivó $h(x) = x^3 \\sin x$ así:\nPaso 1: Identificó $f(x) = x^3$ y $g(x) = \\sin x$\nPaso 2: Calculó $f'(x) = 3x^2$ y $g'(x) = \\cos x$\nPaso 3: Concluyó $h'(x) = 3x^2 \\cos x$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 3, porque aplicó $(fg)' = f'g'$ en lugar de $f'g + fg'$",
+        "En el Paso 2, porque $(\\sin x)' = -\\cos x$",
+        "En el Paso 1, porque debía aplicar la regla del cociente",
+        "No hay error, $h'(x) = 3x^2\\cos x$"
+      ],
+      "respuesta_correcta": "En el Paso 3, porque aplicó $(fg)' = f'g'$ en lugar de $f'g + fg'$",
+      "explicacion_breve": "La regla del producto exige $h'(x) = 3x^2\\sin x + x^3\\cos x$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calcd_07",
+      "skill_id": "calcd_derivadas_trascendentes",
+      "nivel_nodo": 1,
+      "area": "Fundamentos de Derivación",
+      "tema": "Derivadas Trascendentes",
+      "enunciado_latex": "¿Cuál es la derivada de $f(x) = 5e^x - 4\\cos x + \\ln x$?",
+      "opciones": [
+        "$5e^x + 4\\sin x + \\frac{1}{x}$",
+        "$5e^x - 4\\sin x + \\frac{1}{x}$",
+        "$5x e^{x-1} + 4\\sin x + \\frac{1}{x}$",
+        "$5e^x + 4\\sin x + e^x$"
+      ],
+      "respuesta_correcta": "$5e^x + 4\\sin x + \\frac{1}{x}$",
+      "explicacion_breve": "Como $(\\cos x)' = -\\sin x$, $-4(-\\sin x) = +4\\sin x$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcd_08",
+      "skill_id": "calcd_derivadas_trascendentes",
+      "nivel_nodo": 2,
+      "area": "Fundamentos de Derivación",
+      "tema": "Cociente Trascendente",
+      "enunciado_latex": "Dada $f(x) = \\frac{e^x}{x}$, ¿cuál es el valor de $f'(1)$?",
+      "opciones": [
+        "$0$",
+        "$e$",
+        "$2e$",
+        "$-e$"
+      ],
+      "respuesta_correcta": "$0$",
+      "explicacion_breve": "$f'(x) = \\frac{e^x \\cdot x - e^x \\cdot 1}{x^2} = \\frac{e^x(x - 1)}{x^2}$; en $x = 1$ resulta $0$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcd_09",
+      "skill_id": "calcd_regla_cadena",
+      "nivel_nodo": 2,
+      "area": "Técnicas de Derivación",
+      "tema": "Regla de la Cadena",
+      "enunciado_latex": "Un estudiante derivó $f(x) = e^{x^2 + 3x}$ así:\nPaso 1: Identificó función externa $e^u$ e interna $u = x^2 + 3x$\nPaso 2: Escribió $f'(x) = e^{x^2 + 3x}$\nPaso 3: Evaluó $f'(0) = 1$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, al olvidar multiplicar por la derivada interna $u' = 2x + 3$",
+        "En el Paso 1, porque $e^u$ es la función interna",
+        "En el Paso 3, porque $e^0 = 0$",
+        "No hay error, $f'(x) = e^{x^2+3x}$"
+      ],
+      "respuesta_correcta": "En el Paso 2, al olvidar multiplicar por la derivada interna $u' = 2x + 3$",
+      "explicacion_breve": "Por regla de la cadena, $(e^u)' = e^u u' = (2x + 3)e^{x^2 + 3x}$, por lo que $f'(0) = 3$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calcd_10",
+      "skill_id": "calcd_regla_cadena",
+      "nivel_nodo": 2,
+      "area": "Técnicas de Derivación",
+      "tema": "Cadena Compuesta",
+      "enunciado_latex": "¿Cuál es la derivada de $g(x) = (2x^3 - 5)^4$?",
+      "opciones": [
+        "$24x^2(2x^3 - 5)^3$",
+        "$4(2x^3 - 5)^3$",
+        "$4(6x^2)^3$",
+        "$6x^2(2x^3 - 5)^3$"
+      ],
+      "respuesta_correcta": "$24x^2(2x^3 - 5)^3$",
+      "explicacion_breve": "$g'(x) = 4(2x^3 - 5)^3 \\cdot 6x^2 = 24x^2(2x^3 - 5)^3$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcd_11",
+      "skill_id": "calcd_derivacion_implicita_inversas",
+      "nivel_nodo": 3,
+      "area": "Técnicas de Derivación",
+      "tema": "Derivación Implícita",
+      "enunciado_latex": "Un estudiante derivó implícitamente $x^2 + y^2 = 10$ así:\nPaso 1: $\\frac{d}{dx}(x^2) = 2x$\nPaso 2: $\\frac{d}{dx}(y^2) = 2y$\nPaso 3: $2x + 2y = 0$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, al olvidar multiplicar $2y$ por $y'$ por regla de la cadena",
+        "En el Paso 1, porque debía escribir $2x\\cdot x'$",
+        "En el Paso 3, porque $\\frac{d}{dx}(10) = 10$",
+        "No hay error, la ecuación derivada es $2x + 2y = 0$"
+      ],
+      "respuesta_correcta": "En el Paso 2, al olvidar multiplicar $2y$ por $y'$ por regla de la cadena",
+      "explicacion_breve": "Como $y$ depende de $x$, $\\frac{d}{dx}(y^2) = 2y\\,y'$, dando $y' = -\\frac{x}{y}$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calcd_12",
+      "skill_id": "calcd_derivacion_logaritmica_superior",
+      "nivel_nodo": 3,
+      "area": "Técnicas de Derivación",
+      "tema": "Derivación Logarítmica",
+      "enunciado_latex": "¿Cuál es la derivada de $y = x^{\\ln x}$ para $x > 0$?",
+      "opciones": [
+        "$x^{\\ln x} \\cdot \\frac{2\\ln x}{x}$",
+        "$\\ln x \\cdot x^{\\ln x - 1}$",
+        "$x^{\\ln x} \\cdot \\frac{1}{x}$",
+        "$2\\ln x \\cdot x^{\\ln x}$"
+      ],
+      "respuesta_correcta": "$x^{\\ln x} \\cdot \\frac{2\\ln x}{x}$",
+      "explicacion_breve": "$\\ln y = (\\ln x)^2 \\implies \\frac{y'}{y} = 2\\ln x \\cdot \\frac{1}{x}$, luego $y' = x^{\\ln x}\\frac{2\\ln x}{x}$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calcd_13",
+      "skill_id": "calcd_regla_lhopital",
+      "nivel_nodo": 3,
+      "area": "Análisis de Curvas",
+      "tema": "Validez de L'Hôpital",
+      "enunciado_latex": "Un estudiante calculó $\\lim_{x \\to 0} \\frac{x + 2}{x + 1}$ así:\nPaso 1: Aplicó L'Hôpital derivando arriba y abajo\nPaso 2: Obtuvo $\\lim_{x \\to 0} \\frac{1}{1}$\nPaso 3: Concluyó que el límite vale $1$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque en $x = 0$ da $\\frac{2}{1}$ (no es indeterminado) y L'Hôpital no aplica",
+        "En el Paso 2, porque la derivada de $x + 2$ es $2$",
+        "En el Paso 3, porque $\\frac{1}{1} = 0$",
+        "No hay error, el límite es $1$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque en $x = 0$ da $\\frac{2}{1}$ (no es indeterminado) y L'Hôpital no aplica",
+      "explicacion_breve": "Sustitución directa da $\\frac{0+2}{0+1} = 2$; aplicar L'Hôpital sin forma $0/0$ o $\\infty/\\infty$ produce un resultado erróneo.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calcd_14",
+      "skill_id": "calcd_regla_lhopital",
+      "nivel_nodo": 2,
+      "area": "Análisis de Curvas",
+      "tema": "Forma Indeterminada $1^\\infty$",
+      "enunciado_latex": "¿Cuál es el valor de $\\lim_{x \\to \\infty} \\left(1 + \\frac{5}{x}\\right)^x$?",
+      "opciones": [
+        "$e^5$",
+        "$1$",
+        "$5$",
+        "$e^{1/5}$"
+      ],
+      "respuesta_correcta": "$e^5$",
+      "explicacion_breve": "Tomando $\\ln L = \\lim_{x\\to\\infty} \\frac{\\ln(1+5/x)}{1/x} = 5$ por L'Hôpital, resulta $L = e^5$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcd_15",
+      "skill_id": "calcd_monotonia_extremos",
+      "nivel_nodo": 2,
+      "area": "Análisis de Curvas",
+      "tema": "Monotonía y Extremos",
+      "enunciado_latex": "Dada $f(x) = x^3 - 12x$, ¿en qué intervalo es decreciente $f$?",
+      "opciones": [
+        "$(-2, 2)$",
+        "$(-\\infty, -2) \\cup (2, \\infty)$",
+        "$(0, 2)$",
+        "$(-\\infty, 0)$"
+      ],
+      "respuesta_correcta": "$(-2, 2)$",
+      "explicacion_breve": "$f'(x) = 3x^2 - 12 = 3(x-2)(x+2) < 0$ precisamente en $(-2, 2)$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcd_16",
+      "skill_id": "calcd_concavidad_trazado",
+      "nivel_nodo": 2,
+      "area": "Análisis de Curvas",
+      "tema": "Puntos de Inflexión",
+      "enunciado_latex": "Si $f(x) = x^4$, en $x = 0$ se cumple $f'(0) = 0$ y $f''(0) = 0$. ¿Qué ocurre en $x = 0$?",
+      "opciones": [
+        "Es un mínimo local, no un punto de inflexión",
+        "Es un punto de inflexión porque $f''(0) = 0$",
+        "Es un máximo local",
+        "La función es discontinua en $x = 0$"
+      ],
+      "respuesta_correcta": "Es un mínimo local, no un punto de inflexión",
+      "explicacion_breve": "$f''(x) = 12x^2 \\ge 0$ no cambia de signo en $0$ (no hay inflexión), mientras $f'(x) = 4x^3$ cambia de $-$ a $+$ (mínimo local).",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcd_17",
+      "skill_id": "calcd_razones_cambio_relacionadas",
+      "nivel_nodo": 3,
+      "area": "Aplicaciones de la Derivada",
+      "tema": "Razones de Cambio Relacionadas",
+      "enunciado_latex": "El lado de un cubo aumenta a razón de $2\\text{ cm/s}$. ¿Con qué rapidez aumenta su volumen ($V = x^3$) cuando la arista mide $x = 3\\text{ cm}$?",
+      "opciones": [
+        "$54\\text{ cm}^3/\\text{s}$",
+        "$27\\text{ cm}^3/\\text{s}$",
+        "$18\\text{ cm}^3/\\text{s}$",
+        "$108\\text{ cm}^3/\\text{s}$"
+      ],
+      "respuesta_correcta": "$54\\text{ cm}^3/\\text{s}$",
+      "explicacion_breve": "$\\frac{dV}{dt} = 3x^2 \\frac{dx}{dt} = 3(3)^2(2) = 54\\text{ cm}^3/\\text{s}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcd_18",
+      "skill_id": "calcd_optimizacion_aplicada",
+      "nivel_nodo": 3,
+      "area": "Aplicaciones de la Derivada",
+      "tema": "Optimización Aplicada",
+      "enunciado_latex": "Dos números positivos cumplen $x + y = 24$. ¿Cuál es el valor máximo del producto $P = xy$?",
+      "opciones": [
+        "$144$",
+        "$12$",
+        "$128$",
+        "$288$"
+      ],
+      "respuesta_correcta": "$144$",
+      "explicacion_breve": "$P(x) = x(24 - x) = 24x - x^2 \\implies P'(x) = 24 - 2x = 0 \\implies x = 12, y = 12$, luego $P_{\\text{máx}} = 144$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calcd_19",
+      "skill_id": "calcd_optimizacion_aplicada",
+      "nivel_nodo": 2,
+      "area": "Aplicaciones de la Derivada",
+      "tema": "Criterio de Optimización",
+      "enunciado_latex": "Al minimizar el costo promedio $C(x) = x + \\frac{100}{x}$ ($x > 0$), ¿qué valor de $x$ produce el costo mínimo?",
+      "opciones": [
+        "$x = 10$",
+        "$x = 20$",
+        "$x = 50$",
+        "$x = 100$"
+      ],
+      "respuesta_correcta": "$x = 10$",
+      "explicacion_breve": "$C'(x) = 1 - \\frac{100}{x^2} = 0 \\implies x = 10$ (con $C''(10) = \\frac{200}{1000} > 0$, mínimo).",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calcd_20",
+      "skill_id": "calcd_aproximacion_lineal_diferenciales",
+      "nivel_nodo": 2,
+      "area": "Aplicaciones de la Derivada",
+      "tema": "Aproximación Lineal",
+      "enunciado_latex": "Usando aproximación lineal desde $a = 16$, ¿cuál es la estimación de $\\sqrt{16.8}$?",
+      "opciones": [
+        "$4.1$",
+        "$4.2$",
+        "$4.05$",
+        "$4.8$"
+      ],
+      "respuesta_correcta": "$4.1$",
+      "explicacion_breve": "$f(16) = 4$, $f'(16) = \\frac{1}{2\\sqrt{16}} = \\frac{1}{8} = 0.125$; $4 + 0.125(0.8) = 4.1$.",
+      "tiempo_segundos": 60
     }
   ]
 }
