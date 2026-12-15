@@ -413,6 +413,7 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         "calculo_integral": ("calculo", 3),
         "calculo_series": ("calculo", 4),
         "calculo_multivariable": ("calculo", 5),
+        "ecuaciones_diferenciales": ("calculo", 6),
         "fisica_1": ("fisica", 1),
         "fisica_dinamica": ("fisica", 2),
     }

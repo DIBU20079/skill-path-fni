@@ -207,6 +207,18 @@
       "descripcion": "Funciones de varias variables, derivadas parciales, gradiente, optimización con Hessiano y Lagrange, integrales múltiples y teoremas de Green, Stokes y Gauss."
     },
     {
+      "id": "ecuaciones_diferenciales",
+      "nombre": "Ecuaciones Diferenciales",
+      "codigo": "NIV-3 · EDO",
+      "nivel": 3,
+      "etapa": "facultad",
+      "area": "matematicas",
+      "grupo_id": "calculo",
+      "orden_en_grupo": 6,
+      "archivo": "ecuaciones_diferenciales.json",
+      "descripcion": "EDO de primer y segundo orden, modelado dinámico, transformada de Laplace, sistemas lineales y soluciones en series de potencias."
+    },
+    {
       "id": "fisica_1",
       "nombre": "Física I: Medición, Vectores y Cinemática",
       "codigo": "NIV-1 · FIS",
@@ -959,6 +971,71 @@
           "materia_id": "algebra_lineal",
           "nodo_id": "algl_determinantes_cofactores",
           "nombre": "Determinantes: Sarrus y Cofactores"
+        }
+      ]
+    },
+    {
+      "id": "conn_cali_edo",
+      "origen": "calculo_integral",
+      "destino": "ecuaciones_diferenciales",
+      "tipo": "prerrequisito",
+      "etiqueta": "Integración, fracciones parciales e integrales impropias para EDO y Laplace",
+      "descripcion": "Las EDO separables, el factor integrante, las fracciones parciales en Laplace inversa y la definición integral de la Transformada de Laplace se apoyan directamente en Cálculo Integral.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_integracion_partes",
+          "nombre": "Integración por Partes (ILATE y Tabular)"
+        },
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_fracciones_parciales_cuadraticas",
+          "nombre": "Fracciones Parciales: Cuadráticos Irreducibles"
+        },
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_integrales_impropias",
+          "nombre": "Integrales Impropias (Tipo I y Tipo II)"
+        }
+      ]
+    },
+    {
+      "id": "conn_calm_edo",
+      "origen": "calculo_multivariable",
+      "destino": "ecuaciones_diferenciales",
+      "tipo": "prerrequisito",
+      "etiqueta": "Derivadas parciales y funciones potenciales para EDO exactas",
+      "descripcion": "El criterio de exactitud M_y = N_x y la reconstrucción de la función potencial F(x,y) = C extienden las derivadas parciales y campos conservativos.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_multivariable",
+          "nodo_id": "calcm_derivadas_parciales",
+          "nombre": "Derivadas Parciales y Teorema de Clairaut"
+        },
+        {
+          "materia_id": "calculo_multivariable",
+          "nodo_id": "calcm_campos_conservativos_green",
+          "nombre": "Campos Conservativos y Teorema de Green"
+        }
+      ]
+    },
+    {
+      "id": "conn_algl_edo",
+      "origen": "algebra_lineal",
+      "destino": "ecuaciones_diferenciales",
+      "tipo": "prerrequisito",
+      "etiqueta": "Determinantes, Wronskiano y valores propios para sistemas de EDO",
+      "descripcion": "La independencia lineal mediante Wronskiano, la variación de parámetros y la resolución de sistemas x' = Ax dependen de determinantes y eigenvalores/eigenvectores.",
+      "temas_clave": [
+        {
+          "materia_id": "algebra_lineal",
+          "nodo_id": "algl_determinantes_cofactores",
+          "nombre": "Determinantes: Sarrus y Cofactores"
+        },
+        {
+          "materia_id": "algebra_lineal",
+          "nodo_id": "algl_valores_vectores_propios",
+          "nombre": "Valores, Vectores Propios y Diagonalización"
         }
       ]
     }
