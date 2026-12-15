@@ -54,12 +54,14 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 │   ├── __init__.py
 │   ├── ai_client.py              # Cliente Gemini compartido, timeout y fallback de modelos
 │   ├── ai_auditor.py             # Auditoría socrática por foto/texto (8 claves)
-│   ├── ai_generator.py           # Ejercicios 3 pasos (base/parcial_fni), ejemplo análogo, reto de error y guía paso a paso
+│   ├── ai_generator.py           # Ejercicios 3 pasos (base/desafio), ejemplo análogo, reto de error y guía paso a paso
 │   ├── limiter.py                # Flask-Limiter compartido (`limiter`) sin importar `app`; clave por `user:<username>` o IP
 │   └── db_cloud.py               # Cliente HTTPS Supabase REST (`usuarios`) + respaldo data/usuarios_fallback.json
 ├── data/
-│   ├── red_conocimientos.json    # Grafo de conexiones prerrequisito/correquisito y temas_clave entre las 5 materias
-│   └── materias/                 # Catálogo unificado modular de 5 materias completas (Nivel 0 y Nivel 1)
+│   ├── red_conocimientos.json    # Grafo de conexiones prerrequisito/correquisito y temas_clave entre las 7 materias
+│   └── materias/                 # Catálogo unificado modular de 7 materias completas (Nivel 0 y Nivel 1)
+│       ├── aritmetica_inicial.json
+│       ├── aritmetica.json
 │       ├── algebra_base.json
 │       ├── trigonometria.json
 │       ├── geometria_analitica.json
@@ -156,7 +158,7 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
   - Llama a `auditar_resolucion(...)` (`services/ai_auditor.py`) y devuelve HTTP `200` con el JSON de 8 claves.
   - Errores devuelven JSON claro (`400` validación, `413` imagen > 10 MB, `502` fallo de proveedor IA, `500` error interno).
 - **`POST /api/generar-ejercicio` (`routes/api_ai.py`)**:
-  - Acepta JSON (o `form-data`) con `materia` (obligatorio), `tema` (obligatorio), `historial_errores` (opcional) y `dificultad` (`"base"` por defecto o `"parcial_fni"`).
+  - Acepta JSON (o `form-data`) con `materia` (obligatorio), `tema` (obligatorio), `historial_errores` (opcional) y `dificultad` (`"base"` por defecto o `"desafio"`, aceptando `"parcial_fni"` como alias normalizado a `"desafio"`).
   - Llama a `generar_ejercicio_dinamico(...)` (`services/ai_generator.py`, `response_mime_type="application/json"`) y devuelve HTTP `200` con un ejercicio inédito de 3 pasos (`paso1_concepto`, `paso2_practica`, `paso3_reto_foto`) + `"dificultad"` en LaTeX.
   - Si falla la IA, el frontend conserva el respaldo estático del currículo sin errores rotos.
 - **`POST /api/ejemplo-analogo` (`routes/api_ai.py`)**:
@@ -177,13 +179,14 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 
 ## 5. Contrato Curricular (`data/materias/*.json`, `data/red_conocimientos.json`) y Flujo UI
 
-- **Catálogo Unificado de 5 Materias Activas** (acceso libre para todos los usuarios; `etapa` solo sugiere punto de partida):
-  - **Nivel 0 · Fundamentos (`nivel: 0`, `etapa: "pre_u"`)**: **Álgebra de Supervivencia** (`algebra_base`, 6 temas, 3 unidades), **Trigonometría Aplicada** (`trigonometria`, 5 temas, 2 unidades) y **Geometría Analítica** (`geometria_analitica`, 5 temas, 2 unidades).
+- **Catálogo Unificado de 7 Materias Activas** (acceso libre para todos los usuarios; `etapa` solo sugiere punto de partida):
+  - **Nivel 0 · Fundamentos (`nivel: 0`, `etapa: "pre_u"`)**: **Aritmética Inicial** (`aritmetica_inicial`, 12 temas, 4 unidades), **Aritmética** (`aritmetica`, 15 temas, 5 unidades), **Álgebra de Supervivencia** (`algebra_base`, 6 temas, 3 unidades), **Trigonometría Aplicada** (`trigonometria`, 5 temas, 2 unidades) y **Geometría Analítica** (`geometria_analitica`, 5 temas, 2 unidades).
   - **Nivel 1 · Ciencias Básicas I (`nivel: 1`, `etapa: "facultad"`)**: **Cálculo I** (`calculo_1`, 9 temas, 4 unidades) y **Física I** (`fisica_1`, 6 temas, 3 unidades).
+- **Activación automática del primer nodo**: `ensureMateriaFirstNodeActive` en `static/js/state.js` (invocada al hidratar sesión, cambiar de materia o renderizar Camino) garantiza que cualquier materia sin nodos `"active"`, `"unlocked"` ni `"blocker"` active automáticamente `skills[0].id` en `"active"` (con `nodos_pasos[id] = 0`), respetando intacto cualquier progreso previo.
 - **Red de Conocimientos (`data/red_conocimientos.json` + `static/js/network.js`)**: grafo interactivo con **Cytoscape.js + Dagre** (`LR` en escritorio, `TB` en móvil `<768px`, `userZoomingEnabled: false` para proteger el scroll) con nodos coloreados por área (`matematicas` / `fisica`), anillo de progreso dinámico, botones flotantes (`+`, `-`, `🎯 Centrar`, `Ver todo`), resaltado de prerrequisitos/correquisitos y **Panel Inspector** con `temas_clave` y botón **`Ir al tema`** hacia ese nodo en Camino.
 - Cada materia contiene `id`, `nombre`, `codigo`, `nivel`, `etapa`, `area`, `icono`, `color`, `descripcion`, `unidades` (`id`, `titulo`, `descripcion`, `bases_requeridas: [{ id, nombre }]`, `nodos_ids`), `preguntas_examen` (preguntas de opción múltiple en LaTeX vinculadas por `skill_id` y `nivel_nodo` de básico a avanzado) y `skills` ordenados por `ranking_criticidad` y encadenados por `prerrequisito_id`.
 - Campos obligatorios de cada skill:
-  - `id`, `ranking_criticidad`, `prioridad` (`"Fijo en Parcial"` / `"Muy frecuente"` / `"Base clave"`), `frecuencia_examen`, `materia`, **`unidad`** (ej. `"Unidad 1: Funciones y Dominios"`), `nombre`, `area`, `prerrequisito_id`, `xp`, `tip_auxiliar`.
+  - `id`, `ranking_criticidad`, `prioridad` (`"🔥 Tema Esencial"` / `"⭐ Muy frecuente"` / `"📌 Base clave"`), `frecuencia_examen`, `materia`, **`unidad`** (ej. `"Unidad 1: Funciones y Dominios"`), `nombre`, `area`, `prerrequisito_id`, `xp`, `tip_auxiliar`.
   - **`guia_aprendizaje`**:
     ```json
     {
@@ -208,20 +211,34 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 - **Cuenta Tester (`tester` / `1234`)**: sin botón de acceso rápido en `auth_welcome.html`; al iniciar sesión con `tester`/`1234`, `POST /api/login` auto-crea, actualiza o autentica la cuenta usando `construir_estado_tester()` (leyendo todas las materias y nodos actuales de `data/materias/*.json` con `is_tester: true`, `onboarding_completado: true`, `1500 XP`, `racha: 7`, mezcla de `unlocked`/`active`/`blocker`, métricas IA y Baúl). Cuando `state.is_tester === true`, permite probar cualquier nodo/unidad/simulacro sin bloqueos y habilita en **Perfil** el badge `🛠️ Modo Tester`, selector rápido **Nivel 0 / Nivel 1** y el botón **"Sincronizar / Desbloquear todo"** (`POST /api/tester/sync`).
 - **Modal de Tema en Dos Pestañas (`📖 Aprender` / `✍️ Practicar`)**:
   - **`📖 Aprender`**: Idea Clave, Formulario Esencial, Receta Rápida, Ejemplo Guiado interactivo paso a paso (`👁️ Ver Paso N`, `Mostrar todos`, botón **"❓ ¿Por qué pasó esto?"** vía `/api/explicar-paso` y **"🤖 Ver otro ejemplo guiado con IA"** vía `/api/generar-ejemplo-guiado`), Trampas Típicas de Examen y CTA **"Listo, ir a Practicar →"**. Se abre aquí por defecto para nodos `active` o `blocker`; desde el Baúl Activo (`abrirRetoSuperarError`) abre directo en **`✍️ Practicar`**.
-  - **`✍️ Practicar`**: Paso 1, Paso 2 y Paso 3 con botón desplegable **"🧾 Formulario del tema"**, selector de dificultad (**"🟢 Nivel Base"** / **"🔥 Nivel Parcial"** con valor técnico `parcial_fni` que suma **+35 XP extra** al aprobar), compresión de imagen (`1280px`, JPEG `0.78`), carga animada, ejemplo análogo gratuito tras 2 fallos y bonos XP.
+  - **`✍️ Practicar`**: Paso 1, Paso 2 y Paso 3 con botón desplegable **"🧾 Formulario del tema"**, selector de dificultad (**"🟢 Nivel Base"** / **"🔥 Nivel Desafío"** con valor técnico `desafio` que suma **+35 XP extra** al aprobar), compresión de imagen (`1280px`, JPEG `0.78`), carga animada, ejemplo análogo gratuito tras 2 fallos y bonos XP.
 - **Navegación estilo Duolingo y Barra Superior Minimalista**: barra lateral izquierda en escritorio y barra inferior fija (grid de 4 columnas, `padding-bottom: 88px` en `app-main`) en móvil (`<= 991.98px`). La barra superior mantiene una sola fila (`~54px`) con selector de materia (`📘 [Materia] ▾`), racha (`🔥`), XP (`⚡`) y botón táctil de tema claro/oscuro (`bi-moon-stars` / `bi-sun`), más una línea fina de `4px` sin textos de `"Faltan X temas"`:
-  - **Camino**: Ruta vertical por unidades sin caja de leyenda, con **"⚡ Adelantar unidad"** + modal **Check de Bases** (`#unitBasesModal`), **"🏆 Simulacro de Parcial"** y tarjeta lateral de **Temas Críticos** (oculta en `<= 991px`). En móvil (`<= 767.98px`) todo el Camino se renderiza en columna única centrada (cero zigzag, encabezado y banners apilados verticalmente) para evitar desbordamiento horizontal.
+  - **Camino**: Ruta vertical por unidades sin caja de leyenda, con **"⚡ Adelantar unidad"** + modal **Check de Bases** (`#unitBasesModal`), **"🏆 Evaluación Final"** y tarjeta lateral de **Temas Críticos** (oculta en `<= 991px`). En móvil (`<= 767.98px`) todo el Camino se renderiza en columna única centrada (cero zigzag, encabezado y banners apilados verticalmente) para evitar desbordamiento horizontal.
   - **Materias**: Selector entre **📋 Vista por Niveles** (vista por defecto con tarjetas minimalistas: nombre, código/nivel, descripción breve, progreso `0–100%` y un único botón sólido `"Entrar"`/`"Continuar"`) y **🕸️ Mapa de Conexiones** (Cytoscape + Dagre con paleta adaptable al tema activo + Panel Inspector con `"Abrir Camino de esta Materia"` y desplegable `<details>` cerrado por defecto para temas base recomendados).
-  - **Mis Skills**: Analítica 100% específica por materia sobre las **5 materias activas** (sin Medallas ni Rango). Incluye Selector de Materia, 4 KPIs (`col-6 col-md-3`: dominio real, temas completados, precisión en auditoría IA con `metricas_ia_materia` y alertas activas), Resumen Pre-Examen (Top 3 de la materia), Radar Chart.js dinámico con nombres cortos de los nodos reales y paleta adaptable al tema claro/oscuro (destruyendo la instancia previa antes de recrear), Desglose por Tema con acceso a "Practicar" / "Ver en Camino" y **Baúl de Errores Activo** con toggle `"Solo esta materia"` vs `"Todas las materias"`.
+  - **Mis Skills**: Analítica 100% específica por materia sobre las **7 materias activas** (sin Medallas ni Rango). Incluye Selector de Materia, 4 KPIs (`col-6 col-md-3`: dominio real, temas completados, precisión en auditoría IA con `metricas_ia_materia` y alertas activas), Resumen Pre-Examen (Top 3 de la materia), Radar Chart.js dinámico con nombres cortos de los nodos reales y paleta adaptable al tema claro/oscuro (destruyendo la instancia previa antes de recrear), Desglose por Tema con acceso a "Practicar" / "Ver en Camino" y **Baúl de Errores Activo** con toggle `"Solo esta materia"` vs `"Todas las materias"`.
   - **Perfil y Ajustes (`profile.html` + `settings_modal.html`)**: Perfil muestra una tarjeta Hero con botón táctil `⚙️ Ajustes`, avatar protagonista de Ony con degradado según etapa (`brote`/`bulbo`/`sabio`), identidad (`nombre`, `@username`, Rango y progreso de nivel), cuadrícula uniforme 2×2 (XP total, Racha actual, Temas dominados y Medallas), panel discreto **Modo Tester** (cuando `state.is_tester === true`), tarjeta **Evolución de Ony**, cuadrícula vertical compacta de **Medallas y Logros** y **Progreso por Materia**. La configuración de **Cuenta** (editar nombre y opciones futuras), **Preferencias** (Claro/Oscuro sincronizado con `data-theme` y `skillpath_theme`) y **Sesión** (**Cerrar Sesión**) vive en el modal dedicado `settings_modal.html`.
-- **Motor de examen reutilizable (`static/js/diagnostic.js`)**: Ubicación por materia, Validar bases y saltar de Unidad (`>= 75%`, `+60 XP`) y Simulacro de Parcial (`>= 60%` de nodos verdes, reloj global `05:00`, aprueba con `>= 51/100`, `+100 XP`).
+- **Motor de examen reutilizable (`static/js/diagnostic.js`)**: Ubicación por materia, Validar bases y saltar de Unidad (`>= 75%`, `+60 XP`) y Evaluación Final escalable (`>= 60%` de nodos verdes, selección balanceada por unidad de hasta 20 preguntas, temporizador proporcional de `60s` por pregunta acotado entre `05:00` y `25:00`, aprueba con `>= 51/100`, `+100 XP`).
 - **XP Permanente, Rangos, Medallas y Baúl Activo**: `state.xp` nunca se resta; 5 Rangos universales (`Explorador` → `Aprendiz` → `Analista` → `Estratega` → `Maestro`); 6 Medallas agnósticas; Baúl Activo con `id` y `superado` (**+30 XP**).
 - **Estado Rojo (`blocker`)**: Cuando `/api/evaluar` detecta `requiere_repetir_modulo: true`, el prerrequisito pasa a rojo para refuerzo guiado con retorno automático.
 - **Mascota Oficial "Ony" (`static/js/mascot.js`, `static/css/mascot.css`, `templates/partials/mascot_widget.html`)**:
   - Evolución permanente por XP vía `getMascotStage(xp)`: `brote` (`0–499 XP`), `bulbo` (`500–2499 XP`) y `sabio` (`2500+ XP`), con `getMascotProgress(xp)` para barra de progreso y desbloqueos en Perfil.
   - Punto único de renderizado `renderMascot(container, { stage, mood, size, animate, alt })` cargando `/static/img/mascot/${stage}/${mood}.png` (con fallback a `neutral.png`), animaciones CSS ligeras por estado (`neutral`, `active`, `mentor`, `warning`, `roast`, `celebrate`) respetando `prefers-reduced-motion` y adaptadas a `:root[data-theme="dark"]`.
   - Botón táctil de racha en `navbar.html` (`#btn-topbar-streak`) que abre/cierra `#mascot-popover` (con frases de humor ácido blanco 100% agnósticas de disciplina, tono aliado en `mentor`, estado diario con `ultima_practica` y botón `"Tocar a Ony"`), además de la tarjeta **Evolución de Ony** en `profile.html`.
-- **KaTeX**: Ejecutar `renderMathInElement` tras cada cambio de pestaña, paso revelado, formulario desplegable o respuesta IA; `.katex-display` mantiene `overflow-x: auto; max-width: 100%;`.
+- **KaTeX y texto enriquecido**: Usar `formatRichMathHtml` / `renderRichMath` (`static/js/state.js`) en bloques dinámicos: escapa HTML primero (`escapeHtml`), protege los delimitadores matemáticos (`$$...$$`, `$...$`, `\[...\]`, `\(...\)`) antes de transformar `**negrita**`, `` `código` `` y `\n` → `<br>`, restaura las fórmulas intactas y ejecuta `renderMathInElement`; `.katex-display` mantiene `overflow-x: auto; max-width: 100%;`.
+
+---
+
+## Estándar Curricular (Molde v2)
+
+Toda materia nueva o actualización curricular en `data/materias/*.json` debe cumplir el **Molde v2**:
+
+1. **Lenguaje y diseño agnóstico**: Prohibido usar términos exclusivos universitarios o de una institución/carrera (no usar `"parcial"`, `"parcial_fni"` ni `"FNI"`). Usar `"Evaluación Final"`, `"Nivel Desafío"` (`desafio`) y prioridades agnósticas (`🔥 Tema Esencial`, `⭐ Muy frecuente`, `📌 Base clave`).
+2. **Escalabilidad por submaterias**: Dividir disciplinas amplias en submaterias encadenadas en `data/red_conocimientos.json` de aproximadamente **12 a 18 nodos** (**3 a 5 unidades**) para cubrir métodos clave sin saturar el mapa en pantallas móviles.
+3. **Diseño atómico y progresivo**: 1 nodo = 1 habilidad o método concreto, encadenado por `prerrequisito_id` con dificultad creciente entre nodos y unidades.
+4. **Progresión interna por autonomía**: Dentro de cada nodo, `paso1_concepto`, `paso2_practica` y `paso3_reto_foto` mantienen la **misma complejidad matemática** y solo incrementan la autonomía del estudiante (concepto → práctica guiada → desarrollo completo en cuaderno); `guia_aprendizaje` explica desde primeros principios con ejemplo paso a paso y alerta de error típico.
+5. **Evaluación Final y Baúl de Errores**: `preguntas_examen` con banco mínimo de **20 preguntas** balanceadas por unidad, cubriendo todos los `skill_id` para alimentar el Baúl de Errores y las recomendaciones de refuerzo; la interfaz soporta selección balanceada por unidad (hasta 20 preguntas) y temporizador proporcional (`60s` por pregunta, mínimo 5 min y máximo 25 min).
+6. **Formato seguro en JSON**: Usar `\n` para saltos de línea (prohibido `<br>` literal), escapar correctamente KaTeX/LaTeX (`\\frac`, `\\times`, etc.) sin caracteres de control accidentales (`\b`, `\f`, `\t`) y renderizar en frontend mediante `formatRichMathHtml` / `renderRichMath`.
+7. **Moldes de referencia**: Usar [aritmetica_inicial.json](file:///c:/Users/HP/Documents/SISTEMAS/PROYECTOS/SKILL-PATH/data/materias/aritmetica_inicial.json) (Nivel 0 principiantes) y [aritmetica.json](file:///c:/Users/HP/Documents/SISTEMAS/PROYECTOS/SKILL-PATH/data/materias/aritmetica.json) (Nivel 0 general) como plantillas oficiales del Molde v2.
 
 ---
 
