@@ -59,11 +59,12 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 │   ├── limiter.py                # Flask-Limiter compartido (`limiter`) sin importar `app`; clave por `user:<username>` o IP
 │   └── db_cloud.py               # Cliente HTTPS Supabase REST (`usuarios`) + respaldo data/usuarios_fallback.json
 ├── data/
-│   ├── red_conocimientos.json    # Grafo de conexiones prerrequisito/correquisito y temas_clave entre las 7 materias
-│   └── materias/                 # Catálogo unificado modular de 7 materias completas (Nivel 0 y Nivel 1)
+│   ├── red_conocimientos.json    # Grafo de conexiones prerrequisito/correquisito y temas_clave entre las 8 materias
+│   └── materias/                 # Catálogo unificado modular de 8 materias completas (Nivel 0 y Nivel 1)
 │       ├── aritmetica_inicial.json
 │       ├── aritmetica.json
 │       ├── algebra_base.json
+│       ├── algebra_ecuaciones.json
 │       ├── trigonometria.json
 │       ├── geometria_analitica.json
 │       ├── calculo_1.json
@@ -180,10 +181,10 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 
 ## 5. Contrato Curricular (`data/materias/*.json`, `data/red_conocimientos.json`) y Flujo UI
 
-- **Catálogo Unificado de 7 Materias Activas y Agrupación en 6 Materias Grandes** (acceso libre para todos los usuarios; `etapa` solo sugiere punto de partida; arquitectura completa en `docs/MAPA_CURRICULAR.md`):
+- **Catálogo Unificado de 8 Materias Activas y Agrupación en 6 Materias Grandes** (acceso libre para todos los usuarios; `etapa` solo sugiere punto de partida; arquitectura completa en `docs/MAPA_CURRICULAR.md`):
   - **Contrato de grupos (`data/red_conocimientos.json`)**: arreglo raíz `grupos` (`id`, `nombre`, `descripcion`, `icono`, `color`, `orden`) con 6 Materias Grandes agnósticas (`aritmetica`, `algebra`, `geometria_trigonometria`, `calculo`, `fisica`, `probabilidad_estadistica`). Cada materia registrada en `red_conocimientos.json` incluye `grupo_id` válido y `orden_en_grupo` entero positivo; los grupos sin submaterias activas cargadas se ocultan automáticamente en UI.
-  - **Nivel 0 · Fundamentos (`nivel: 0`, `etapa: "pre_u"`)**: **Aritmética Inicial** (`aritmetica_inicial`, 12 temas, 4 unidades), **Aritmética** (`aritmetica`, 15 temas, 5 unidades), **Álgebra de Supervivencia** (`algebra_base`, 6 temas, 3 unidades), **Trigonometría Aplicada** (`trigonometria`, 5 temas, 2 unidades) y **Geometría Analítica** (`geometria_analitica`, 5 temas, 2 unidades).
-  - **Nivel 1 · Ciencias Básicas I (`nivel: 1`, `etapa: "facultad"`)**: **Cálculo I** (`calculo_1`, 9 temas, 4 unidades) y **Física I** (`fisica_1`, 6 temas, 3 unidades).
+  - **Nivel 0 · Fundamentos (`nivel: 0`, `etapa: "pre_u"`)**: **Aritmética Inicial** (`aritmetica_inicial`, 12 temas, 4 unidades), **Aritmética** (`aritmetica`, 15 temas, 5 unidades), **Álgebra I: Expresiones y Factorización** (`algebra_base`, 15 temas, 5 unidades), **Trigonometría Aplicada** (`trigonometria`, 5 temas, 2 unidades) y **Geometría Analítica** (`geometria_analitica`, 5 temas, 2 unidades).
+  - **Nivel 1 · Ciencias Básicas I (`nivel: 1`, `etapa: "facultad"` / `"pre_u"`)**: **Álgebra II: Ecuaciones, Inecuaciones y Sistemas** (`algebra_ecuaciones`, 15 temas, 5 unidades), **Cálculo I** (`calculo_1`, 9 temas, 4 unidades) y **Física I** (`fisica_1`, 6 temas, 3 unidades).
 - **Activación automática del primer nodo**: `ensureMateriaFirstNodeActive` en `static/js/state.js` (invocada al hidratar sesión, cambiar de materia o renderizar Camino) garantiza que cualquier materia sin nodos `"active"`, `"unlocked"` ni `"blocker"` active automáticamente `skills[0].id` en `"active"` (con `nodos_pasos[id] = 0`), respetando intacto cualquier progreso previo.
 - **Red de Conocimientos (`data/red_conocimientos.json` + `static/js/network.js`)**: grafo interactivo con **Cytoscape.js + Dagre** (`LR` en escritorio, `TB` en móvil `<768px`, `userZoomingEnabled: false` para proteger el scroll) con nodos coloreados por área (`matematicas` / `fisica`), anillo de progreso dinámico, botones flotantes (`+`, `-`, `🎯 Centrar`, `Ver todo`), resaltado de prerrequisitos/correquisitos y **Panel Inspector** con `temas_clave` y botón **`Ir al tema`** hacia ese nodo en Camino.
 - Cada materia contiene `id`, `nombre`, `codigo`, `nivel`, `etapa`, `area`, `icono`, `color`, `descripcion`, `unidades` (`id`, `titulo`, `descripcion`, `bases_requeridas: [{ id, nombre }]`, `nodos_ids`), `preguntas_examen` (preguntas de opción múltiple en LaTeX vinculadas por `skill_id` y `nivel_nodo` de básico a avanzado) y `skills` ordenados por `ranking_criticidad` y encadenados por `prerrequisito_id`.

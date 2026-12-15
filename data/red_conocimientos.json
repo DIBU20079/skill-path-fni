@@ -87,6 +87,18 @@
       "descripcion": "Expresiones algebraicas, exponentes y radicales, polinomios, regla de Ruffini, productos notables, factorización completa y fracciones algebraicas."
     },
     {
+      "id": "algebra_ecuaciones",
+      "nombre": "Álgebra II: Ecuaciones, Inecuaciones y Sistemas",
+      "codigo": "NIV-1 · ALG2",
+      "nivel": 1,
+      "etapa": "pre_u",
+      "area": "matematicas",
+      "grupo_id": "algebra",
+      "orden_en_grupo": 2,
+      "archivo": "algebra_ecuaciones.json",
+      "descripcion": "Ecuaciones lineales y despejes, cuadráticas con discriminante y complejos, ecuaciones especiales, inecuaciones con tabla de signos y sistemas."
+    },
+    {
       "id": "trigonometria",
       "nombre": "Trigonometría Aplicada",
       "codigo": "NIV-0 · TRIG",
@@ -203,6 +215,56 @@
           "materia_id": "aritmetica",
           "nodo_id": "arit_razones_regla_tres",
           "nombre": "Razones, Proporciones y Regla de Tres"
+        }
+      ]
+    },
+    {
+      "id": "conn_alg1_alg2",
+      "origen": "algebra_base",
+      "destino": "algebra_ecuaciones",
+      "tipo": "prerrequisito",
+      "etiqueta": "Factorización, Ruffini y fracciones para resolver ecuaciones",
+      "descripcion": "Despejar incógnitas, resolver cuadráticas o ecuaciones racionales e inecuaciones por tabla de signos exige factorización, Ruffini y fracciones algebraicas limpias.",
+      "temas_clave": [
+        {
+          "materia_id": "algebra_base",
+          "nodo_id": "alg1_factor_trinomios",
+          "nombre": "Factorización de Trinomios"
+        },
+        {
+          "materia_id": "algebra_base",
+          "nodo_id": "alg1_factor_diferencias_ruffini",
+          "nombre": "Diferencia de Cuadrados, Cubos y Ruffini"
+        },
+        {
+          "materia_id": "algebra_base",
+          "nodo_id": "alg1_frac_simplificacion",
+          "nombre": "Dominio y Simplificación de Fracciones"
+        }
+      ]
+    },
+    {
+      "id": "conn_alg2_cal1",
+      "origen": "algebra_ecuaciones",
+      "destino": "calculo_1",
+      "tipo": "prerrequisito",
+      "etiqueta": "Inecuaciones, tabla de signos y ecuaciones especiales",
+      "descripcion": "Determinar dominios reales, asíntotas, puntos críticos de derivadas y signos de crecimiento en Cálculo I depende directamente de inecuaciones y ecuaciones racionales o polinómicas.",
+      "temas_clave": [
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_ecuaciones_racionales",
+          "nombre": "Ecuaciones Racionales y Soluciones Extrañas"
+        },
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_inecuaciones_cuadraticas",
+          "nombre": "Inecuaciones Cuadráticas y Tabla de Signos"
+        },
+        {
+          "materia_id": "algebra_ecuaciones",
+          "nodo_id": "alg2_inecuaciones_racionales_abs",
+          "nombre": "Inecuaciones Racionales y Valor Absoluto"
         }
       ]
     },
