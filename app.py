@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import secrets
 from datetime import timedelta
@@ -28,17 +29,23 @@ def _es_produccion() -> bool:
 
 
 def init_sentry() -> bool:
-    """Inicializa Sentry solo cuando `SENTRY_DSN` tiene un valor no vacío."""
+    """Inicializa Sentry de forma segura solo cuando `SENTRY_DSN` tiene un valor no vacío."""
     dsn = (os.getenv("SENTRY_DSN") or "").strip()
     if not dsn:
         return False
-    sentry_sdk.init(
-        dsn=dsn,
-        integrations=[FlaskIntegration()],
-        send_default_pii=False,
-        traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
-        environment=os.getenv("SENTRY_ENVIRONMENT", "production"),
-    )
+    try:
+        sentry_sdk.init(
+            dsn=dsn,
+            integrations=[FlaskIntegration()],
+            traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0.1")),
+            environment=os.getenv("SENTRY_ENVIRONMENT", "production"),
+        )
+    except Exception as exc:
+        logging.warning(
+            "No se pudo inicializar Sentry; la aplicación continuará sin él: %s",
+            exc,
+        )
+        return False
     return True
 
 

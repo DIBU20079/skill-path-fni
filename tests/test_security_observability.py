@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import logging
 from pathlib import Path
 from typing import Any
 
@@ -112,7 +113,9 @@ def test_init_sentry_sin_dsn_no_inicializa(monkeypatch: pytest.MonkeyPatch) -> N
     assert llamadas == []
 
 
-def test_init_sentry_con_dsn_sin_pii(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_init_sentry_con_dsn_no_pasa_send_default_pii(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     llamadas: list[dict[str, Any]] = []
     monkeypatch.setattr(app_module.sentry_sdk, "init", lambda **kw: llamadas.append(kw))
     monkeypatch.setenv("SENTRY_DSN", "https://publica@example.invalid/1")
@@ -122,11 +125,33 @@ def test_init_sentry_con_dsn_sin_pii(monkeypatch: pytest.MonkeyPatch) -> None:
     assert app_module.init_sentry() is True
     assert len(llamadas) == 1
     config = llamadas[0]
-    assert config["send_default_pii"] is False
+    assert "send_default_pii" not in config
     assert config["traces_sample_rate"] == 0.25
     assert config["environment"] == "staging"
     assert config["dsn"] == "https://publica@example.invalid/1"
     assert len(config["integrations"]) == 1
+
+
+def test_init_sentry_captura_type_error_sin_romper_arranque(
+    client,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    def _fallar_init(**_kwargs: Any) -> None:
+        raise TypeError("Unknown option 'send_default_pii'")
+
+    monkeypatch.setattr(app_module.sentry_sdk, "init", _fallar_init)
+    monkeypatch.setenv("SENTRY_DSN", "https://publica@example.invalid/1")
+
+    with caplog.at_level(logging.WARNING):
+        resultado = app_module.init_sentry()
+
+    assert resultado is False
+    assert any(
+        record.levelno == logging.WARNING and "Sentry" in record.getMessage()
+        for record in caplog.records
+    )
+    assert client.get("/api/auth/status").status_code == 200
 
 
 def test_secret_key_obligatoria_en_produccion(monkeypatch: pytest.MonkeyPatch) -> None:
