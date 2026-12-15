@@ -1,0 +1,1742 @@
+{
+  "id": "calculo_integral",
+  "nombre": "Cálculo Integral",
+  "codigo": "NIV-2 · CALI",
+  "nivel": 2,
+  "etapa": "facultad",
+  "area": "matematicas",
+  "icono": "bi-bar-chart-steps",
+  "color": "teal",
+  "descripcion": "Domina el cálculo integral paso a paso: antiderivadas, sustitución, integración por partes, potencias y sustitución trigonométrica, fracciones parciales, Teorema Fundamental del Cálculo, áreas, volúmenes de revolución e integrales impropias.",
+  "unidades": [
+    {
+      "id": "calci_u1",
+      "titulo": "Unidad 1: Antiderivadas y Sustitución",
+      "descripcion": "Antiderivadas inmediatas con condición inicial, método de sustitución u-du y reescritura algebraica hacia formas logarítmicas e inversas trigonométricas.",
+      "bases_requeridas": [
+        {
+          "id": "calcd_reglas_basicas_producto",
+          "nombre": "Reglas Básicas, Producto y Cociente"
+        },
+        {
+          "id": "calcd_derivadas_trascendentes",
+          "nombre": "Derivadas Trigonométricas, Exponenciales y Logarítmicas"
+        },
+        {
+          "id": "calcd_regla_cadena",
+          "nombre": "Regla de la Cadena"
+        }
+      ],
+      "nodos_ids": [
+        "calci_antiderivadas_inmediatas",
+        "calci_sustitucion_u",
+        "calci_sustituciones_especiales"
+      ]
+    },
+    {
+      "id": "calci_u2",
+      "titulo": "Unidad 2: Técnicas Clásicas de Integración",
+      "descripcion": "Integración por partes (ILATE, tabular y cíclicas), potencias y productos trigonométricos, y sustitución trigonométrica con triángulo rectángulo.",
+      "bases_requeridas": [
+        {
+          "id": "calci_sustitucion_u",
+          "nombre": "Método de Sustitución (u-sustitución)"
+        },
+        {
+          "id": "trig_angulo_doble_mitad",
+          "nombre": "Ángulo Doble, Mitad y Reducción"
+        },
+        {
+          "id": "trig_identidades_fundamentales",
+          "nombre": "Identidades Fundamentales y Pitagóricas"
+        }
+      ],
+      "nodos_ids": [
+        "calci_integracion_partes",
+        "calci_potencias_trigonometricas",
+        "calci_sustitucion_trigonometrica"
+      ]
+    },
+    {
+      "id": "calci_u3",
+      "titulo": "Unidad 3: Fracciones Parciales y Estrategia",
+      "descripcion": "División polinómica previa, descomposición en fracciones parciales con factores lineales y cuadráticos irreducibles, y selección estratégica de métodos.",
+      "bases_requeridas": [
+        {
+          "id": "alg1_division_polinomios",
+          "nombre": "División Larga de Polinomios"
+        },
+        {
+          "id": "alg1_factor_trinomios",
+          "nombre": "Factorización de Trinomios"
+        },
+        {
+          "id": "calci_sustituciones_especiales",
+          "nombre": "Reescritura y Formas Especiales"
+        }
+      ],
+      "nodos_ids": [
+        "calci_fracciones_parciales_lineales",
+        "calci_fracciones_parciales_cuadraticas",
+        "calci_estrategia_integracion"
+      ]
+    },
+    {
+      "id": "calci_u4",
+      "titulo": "Unidad 4: Integral Definida y Teorema Fundamental",
+      "descripcion": "Sumas de Riemann, propiedades de la integral definida, Teorema Fundamental del Cálculo (Partes I y II), cambio de límites y atajos por simetría.",
+      "bases_requeridas": [
+        {
+          "id": "calci_antiderivadas_inmediatas",
+          "nombre": "Antiderivadas Inmediatas y Condición Inicial"
+        },
+        {
+          "id": "calcd_regla_cadena",
+          "nombre": "Regla de la Cadena"
+        },
+        {
+          "id": "prec_lectura_propiedades_graficas",
+          "nombre": "Lectura de Gráficas, Extremos y Simetría"
+        }
+      ],
+      "nodos_ids": [
+        "calci_sumas_riemann_definida",
+        "calci_teorema_fundamental",
+        "calci_definida_sustitucion_simetria"
+      ]
+    },
+    {
+      "id": "calci_u5",
+      "titulo": "Unidad 5: Aplicaciones e Integrales Impropias",
+      "descripcion": "Áreas entre curvas respecto a x o y, volúmenes de revolución por discos, arandelas y cascarones cilíndricos, e integrales impropias Tipo I y II.",
+      "bases_requeridas": [
+        {
+          "id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "id": "calci_definida_sustitucion_simetria",
+          "nombre": "Sustitución Definida, Partes y Simetría"
+        },
+        {
+          "id": "calcd_limites_trig_infinito",
+          "nombre": "Límites Trigonométricos y al Infinito"
+        }
+      ],
+      "nodos_ids": [
+        "calci_area_entre_curvas",
+        "calci_volumenes_revolucion",
+        "calci_integrales_impropias"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "calci_antiderivadas_inmediatas",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 1: Antiderivadas y Sustitución",
+      "nombre": "Antiderivadas Inmediatas y Condición Inicial",
+      "area": "Integración Indefinida",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "Siempre añade $+C$ en integrales indefinidas y comprueba tu resultado derivando mentalmente: la derivada de tu respuesta debe coincidir con el integrando.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una antiderivada $F(x)$ de $f(x)$ cumple $F'(x) = f(x)$. Como la derivada de toda constante es cero, la integral indefinida representa toda una familia de funciones $F(x) + C$. Si se conoce un punto inicial $F(a) = b$, podemos determinar el valor exacto de $C$.",
+        "formulas": [
+          {
+            "nombre": "Regla de la potencia ($n \\neq -1$)",
+            "latex": "$$\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C, \\qquad \\int \\frac{1}{x}\\,dx = \\ln|x| + C$$"
+          },
+          {
+            "nombre": "Exponenciales y trigonométricas básicas",
+            "latex": "$$\\int e^x\\,dx = e^x + C, \\quad \\int \\sin x\\,dx = -\\cos x + C, \\quad \\int \\cos x\\,dx = \\sin x + C$$"
+          }
+        ],
+        "receta": [
+          "1. Reescribe raíces como exponentes fraccionarios ($\\sqrt{x}=x^{1/2}$) y potencias en el denominador como negativas ($1/x^3 = x^{-3}$).",
+          "2. Separa sumas/restas y saca constantes multiplicativas fuera del signo integral.",
+          "3. Aplica las reglas inmediatas, suma $+C$ y, si hay condición inicial $F(x_0) = y_0$, sustituye para despejar $C$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla $f(x)$ sabiendo que $f'(x) = 6x^2 - \\frac{2}{x} + 3$ ($x > 0$) y $f(1) = 4$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Integrar término a término",
+              "expresion": "$$f(x) = \\int \\left(6x^2 - \\frac{2}{x} + 3\\right)\\,dx = 6\\cdot\\frac{x^3}{3} - 2\\ln|x| + 3x + C$$",
+              "explicacion": "Aplicamos la regla de la potencia, la de $1/x$ y la de la constante."
+            },
+            {
+              "titulo": "Paso 2: Simplificar y aplicar $f(1) = 4$",
+              "expresion": "$$f(1) = 2(1)^3 - 2\\ln(1) + 3(1) + C = 4 \\implies 2 - 0 + 3 + C = 4$$",
+              "explicacion": "Recordamos que $\\ln(1) = 0$."
+            },
+            {
+              "titulo": "Paso 3: Despejar $C$ y escribir $f(x)$",
+              "expresion": "$$C = -1 \\implies f(x) = 2x^3 - 2\\ln x + 3x - 1$$",
+              "explicacion": "Como $x > 0$, $|x| = x$."
+            }
+          ],
+          "resultado_final": "$$f(x) = 2x^3 - 2\\ln x + 3x - 1$$"
+        },
+        "trampas_examen": [
+          "Olvidar la constante $+C$ en integrales indefinidas.",
+          "Aplicar la regla de la potencia a $x^{-1}$ dividiendo entre $0$ en vez de usar $\\ln|x| + C$.",
+          "Confundir el signo de $\\int \\sin x\\,dx = -\\cos x + C$ con el de su derivada."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Antiderivadas y signos trigonométricos",
+        "enunciado_latex": "¿Cuál es la antiderivada general de $f(x) = 4x^{-3} + \\sin x$?",
+        "opciones": [
+          "$-2x^{-2} - \\cos x + C$",
+          "$-2x^{-2} + \\cos x + C$",
+          "$-12x^{-4} - \\cos x + C$",
+          "$2x^{-2} - \\cos x + C$"
+        ],
+        "respuesta_correcta": "$-2x^{-2} - \\cos x + C$",
+        "explicacion": "$\\int 4x^{-3}\\,dx = 4\\frac{x^{-2}}{-2} = -2x^{-2}$ y $\\int \\sin x\\,dx = -\\cos x + C$."
+      },
+      "paso2_practica": {
+        "titulo": "Condición inicial",
+        "enunciado_latex": "Si $F'(x) = 3x^2 + 2$ y $F(1) = 7$, calcula el valor de $F(2)$.",
+        "respuesta_correcta": "16",
+        "respuestas_aceptadas": [
+          "16"
+        ],
+        "pista": "$F(x) = x^3 + 2x + C$; con $F(1) = 1 + 2 + C = 7$ obtienes $C = 4$, luego evalúa $F(2)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Reescritura de potencias y condición inicial",
+        "enunciado_latex": "Encuentra $f(x)$ si $f'(x) = \\frac{x^2 + 3\\sqrt{x}}{x}$ ($x > 0$) y $f(1) = 5$.",
+        "prerrequisito_evaluado": "Leyes de exponentes y antiderivadas inmediatas",
+        "instrucciones": "Divide cada término del numerador entre $x$ antes de integrar, halla la antiderivada general con $+C$ y usa $f(1) = 5$ para determinar $C$."
+      }
+    },
+    {
+      "id": "calci_sustitucion_u",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 1: Antiderivadas y Sustitución",
+      "nombre": "Método de Sustitución (u-sustitución)",
+      "area": "Integración Indefinida",
+      "prerrequisito_id": "calci_antiderivadas_inmediatas",
+      "xp": 100,
+      "tip_auxiliar": "Elige $u$ como la expresión interior cuya derivada aparece multiplicando (salvo una constante). Nunca dejes mezcladas las variables $x$ y $u$ dentro de la integral.",
+      "guia_aprendizaje": {
+        "idea_clave": "La sustitución $u = g(x)$ revierte la regla de la cadena: convierte $\\int f(g(x))g'(x)\\,dx$ en $\\int f(u)\\,du$. Si falta o sobra un factor numérico constante en $du$, se ajusta fuera de la integral; al terminar, siempre vuelve a expresar el resultado en términos de $x$.",
+        "formulas": [
+          {
+            "nombre": "Esquema de sustitución",
+            "latex": "$$u = g(x), \\quad du = g'(x)\\,dx \\implies \\int f(g(x))g'(x)\\,dx = \\int f(u)\\,du$$"
+          },
+          {
+            "nombre": "Ajuste lineal frecuente",
+            "latex": "$$\\int f(ax + b)\\,dx = \\frac{1}{a} F(ax + b) + C \\quad (a \\neq 0)$$"
+          }
+        ],
+        "receta": [
+          "1. Elige $u = g(x)$ (argumento de raíz, potencia, exponencial, trigonométrica o denominador).",
+          "2. Calcula $du = g'(x)\\,dx$ y despeja el bloque con $dx$ para sustituir todo en términos de $u$.",
+          "3. Integra respecto a $u$, añade $+C$ y sustituye de regreso $u = g(x)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int x^2 \\sqrt{x^3 + 5}\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir $u$ y calcular $du$",
+              "expresion": "$$u = x^3 + 5 \\implies du = 3x^2\\,dx \\implies x^2\\,dx = \\frac{du}{3}$$",
+              "explicacion": "La derivada de $x^3 + 5$ es $3x^2$, que coincide con $x^2\\,dx$ salvo el factor $3$."
+            },
+            {
+              "titulo": "Paso 2: Reescribir e integrar en $u$",
+              "expresion": "$$\\int u^{1/2}\\,\\frac{du}{3} = \\frac{1}{3} \\cdot \\frac{u^{3/2}}{3/2} + C = \\frac{2}{9} u^{3/2} + C$$",
+              "explicacion": "Sacamos $\\frac{1}{3}$ y aplicamos regla de potencia."
+            },
+            {
+              "titulo": "Paso 3: Volver a la variable original $x$",
+              "expresion": "$$\\frac{2}{9}(x^3 + 5)^{3/2} + C$$",
+              "explicacion": "Reemplazamos $u$ por $x^3 + 5$."
+            }
+          ],
+          "resultado_final": "$$\\frac{2}{9}(x^3 + 5)^{3/2} + C$$"
+        },
+        "trampas_examen": [
+          "Olvidar dividir entre el factor constante $a$ de $du = a\\,dx$ (ej. integrar $e^{5x}$ como $e^{5x}$ en vez de $\\frac{1}{5}e^{5x}$).",
+          "Dejar el resultado expresado en $u$ sin regresar a $x$.",
+          "Intentar sacar una variable $x$ fuera del signo integral como si fuera una constante."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Factor de ajuste en sustitución",
+        "enunciado_latex": "¿Cuál es el resultado de $\\int \\cos(4x - 1)\\,dx$?",
+        "opciones": [
+          "$\\frac{1}{4}\\sin(4x - 1) + C$",
+          "$4\\sin(4x - 1) + C$",
+          "$-\\frac{1}{4}\\sin(4x - 1) + C$",
+          "$\\sin(4x - 1) + C$"
+        ],
+        "respuesta_correcta": "$\\frac{1}{4}\\sin(4x - 1) + C$",
+        "explicacion": "Con $u = 4x - 1$ y $du = 4\\,dx$, resulta $\\frac{1}{4}\\int \\cos u\\,du = \\frac{1}{4}\\sin(4x - 1) + C$."
+      },
+      "paso2_practica": {
+        "titulo": "Sustitución con exponencial",
+        "enunciado_latex": "Si $\\int 6x e^{x^2}\\,dx = k\\,e^{x^2} + C$, ¿cuál es el valor numérico de $k$?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "k = 3",
+          "k=3"
+        ],
+        "pista": "Haz $u = x^2 \\implies du = 2x\\,dx$, de modo que $6x\\,dx = 3\\,du$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Sustitución con cambio algebraico",
+        "enunciado_latex": "Resuelve paso a paso: (a) $\\int \\frac{\\ln x}{x}\\,dx$, y (b) $\\int x\\sqrt{x - 2}\\,dx$ (despejando $x = u + 2$).",
+        "prerrequisito_evaluado": "Regla de la cadena y álgebra de potencias",
+        "instrucciones": "En (a) toma $u = \\ln x$; en (b) haz $u = x - 2$, sustituye $x = u + 2$, distribuye y regresa a $x$."
+      }
+    },
+    {
+      "id": "calci_sustituciones_especiales",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 1: Antiderivadas y Sustitución",
+      "nombre": "Reescritura y Formas Especiales",
+      "area": "Integración Indefinida",
+      "prerrequisito_id": "calci_sustitucion_u",
+      "xp": 105,
+      "tip_auxiliar": "Antes de buscar técnicas largas, revisa si puedes separar el numerador $\\frac{A+B}{C} = \\frac{A}{C}+\\frac{B}{C}$ o completar el cuadrado en un denominador cuadrático.",
+      "guia_aprendizaje": {
+        "idea_clave": "Muchas integrales aparentemente difíciles se reducen a formas inmediatas tras una manipulación algebraica previa: separar términos en el numerador, dividir cuando el grado del numerador es mayor o igual al del denominador, o completar el cuadrado para obtener $\\arcsin(u/a)$ o $\\arctan(u/a)$.",
+        "formulas": [
+          {
+            "nombre": "Formas inversas trigonométricas",
+            "latex": "$$\\int \\frac{du}{\\sqrt{a^2 - u^2}} = \\arcsin\\!\\left(\\frac{u}{a}\\right) + C, \\qquad \\int \\frac{du}{a^2 + u^2} = \\frac{1}{a}\\arctan\\!\\left(\\frac{u}{a}\\right) + C$$"
+          },
+          {
+            "nombre": "Forma logarítmica",
+            "latex": "$$\\int \\frac{u'}{u}\\,dx = \\ln|u| + C$$"
+          }
+        ],
+        "receta": [
+          "1. Si el numerador es suma (ej. $\\frac{x + 3}{x^2 + 9}$), sepáralo en dos fracciones: una da $\\ln$ y la otra $\\arctan$.",
+          "2. Si el denominador es un trinomio $x^2 + bx + c$ sin raíces reales, completa el cuadrado $(x + b/2)^2 + k$.",
+          "3. Identifica $u$ y $a$ para aplicar $\\frac{1}{a}\\arctan(u/a)$ o $\\arcsin(u/a)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int \\frac{dx}{x^2 + 4x + 13}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Completar el cuadrado en el denominador",
+              "expresion": "$$x^2 + 4x + 13 = (x^2 + 4x + 4) + 9 = (x + 2)^2 + 3^2$$",
+              "explicacion": "Sumamos y restamos $(4/2)^2 = 4$."
+            },
+            {
+              "titulo": "Paso 2: Sustitución $u = x + 2$ con $a = 3$",
+              "expresion": "$$\\int \\frac{du}{u^2 + 3^2}$$",
+              "explicacion": "Aquí $du = dx$ y $a = 3$."
+            },
+            {
+              "titulo": "Paso 3: Aplicar la fórmula de $\\arctan$",
+              "expresion": "$$\\frac{1}{3}\\arctan\\!\\left(\\frac{x + 2}{3}\\right) + C$$",
+              "explicacion": "No olvidamos el factor $\\frac{1}{a} = \\frac{1}{3}$ delante de $\\arctan$."
+            }
+          ],
+          "resultado_final": "$$\\frac{1}{3}\\arctan\\!\\left(\\frac{x + 2}{3}\\right) + C$$"
+        },
+        "trampas_examen": [
+          "Olvidar el factor $\\frac{1}{a}$ en $\\int \\frac{du}{a^2+u^2} = \\frac{1}{a}\\arctan(u/a) + C$ (o ponerlo por error en $\\arcsin(u/a)$, que NO lleva $1/a$).",
+          "Separar mal el denominador en lugar del numerador: $\\frac{1}{a+b} \\neq \\frac{1}{a} + \\frac{1}{b}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Forma $\\arctan(u/a)$ con coeficiente",
+        "enunciado_latex": "¿Cuál es la antiderivada de $\\int \\frac{dx}{9 + 4x^2}$?",
+        "opciones": [
+          "$\\frac{1}{6}\\arctan\\left(\\frac{2x}{3}\\right) + C$",
+          "$\\frac{1}{3}\\arctan\\left(\\frac{2x}{3}\\right) + C$",
+          "$\\frac{1}{12}\\arctan\\left(\\frac{2x}{3}\\right) + C$",
+          "$\\frac{1}{6}\\arcsin\\left(\\frac{2x}{3}\\right) + C$"
+        ],
+        "respuesta_correcta": "$\\frac{1}{6}\\arctan\\left(\\frac{2x}{3}\\right) + C$",
+        "explicacion": "Con $a = 3$ y $u = 2x$ ($du = 2\\,dx$), queda $\\frac{1}{2}\\cdot\\frac{1}{3}\\arctan\\left(\\frac{2x}{3}\\right) + C = \\frac{1}{6}\\arctan\\left(\\frac{2x}{3}\\right) + C$."
+      },
+      "paso2_practica": {
+        "titulo": "Forma $\\arcsin(u/a)$",
+        "enunciado_latex": "Evalúa $\\int \\frac{dx}{\\sqrt{25 - x^2}}$: si el resultado es $\\arcsin(x / a) + C$, ¿qué valor tiene $a > 0$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5",
+          "a = 5",
+          "a=5"
+        ],
+        "pista": "Identifica $a^2 = 25$ en $\\sqrt{a^2 - x^2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Separación de numerador",
+        "enunciado_latex": "Calcula paso a paso $\\int \\frac{2x + 5}{x^2 + 9}\\,dx$ separando el numerador en dos integrales.",
+        "prerrequisito_evaluado": "Sustitución u-du y fórmula de arcotangente",
+        "instrucciones": "Escribe $\\frac{2x}{x^2+9} + \\frac{5}{x^2+9}$, resuelve la primera con $u = x^2+9$ y la segunda con $a = 3$."
+      }
+    },
+    {
+      "id": "calci_integracion_partes",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 2: Técnicas Clásicas de Integración",
+      "nombre": "Integración por Partes (ILATE y Tabular)",
+      "area": "Técnicas de Integración",
+      "prerrequisito_id": "calci_sustituciones_especiales",
+      "xp": 115,
+      "tip_auxiliar": "Usa ILATE (Inversas, Logarítmicas, Algebraicas, Trigonométricas, Exponenciales) de izquierda a derecha para elegir $u$; lo restante es $dv$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La integración por partes proviene de invertir la regla del producto: $\\int u\\,dv = uv - \\int v\\,du$. Sirve para productos de familias distintas (como $x e^x$, $x\\sin x$, $\\ln x$ o $\\arctan x$). Cuando $u$ es un polinomio y $dv$ es $e^{ax}, \\sin(ax)$ o $\\cos(ax)$, el método tabular agiliza aplicaciones repetidas; en $\\int e^x\\sin x\\,dx$, al integrar dos veces reaparece la integral original (integral cíclica).",
+        "formulas": [
+          {
+            "nombre": "Fórmula de integración por partes",
+            "latex": "$$\\int u\\,dv = u\\,v - \\int v\\,du$$"
+          },
+          {
+            "nombre": "Regla mnemotécnica ILATE para elegir $u$",
+            "latex": "$$\\text{I (Inversas)} \\to \\text{L (Log)} \\to \\text{A (Alg)} \\to \\text{T (Trig)} \\to \\text{E (Exp)}$$"
+          }
+        ],
+        "receta": [
+          "1. Elige $u$ según ILATE (algo que se simplifique al derivar) y asigna el resto a $dv$ (algo que sepas integrar).",
+          "2. Calcula $du$ derivando $u$ y $v = \\int dv$.",
+          "3. Aplica $uv - \\int v\\,du$; si la nueva integral sigue siendo un producto, repite (o despeja $I$ si es cíclica)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int x e^{2x}\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir $u$ y $dv$ según ILATE",
+              "expresion": "$$u = x \\implies du = dx; \\qquad dv = e^{2x}\\,dx \\implies v = \\frac{1}{2}e^{2x}$$",
+              "explicacion": "La algebraica $x$ precede a la exponencial $e^{2x}$ en ILATE."
+            },
+            {
+              "titulo": "Paso 2: Aplicar $\\int u\\,dv = uv - \\int v\\,du$",
+              "expresion": "$$\\int x e^{2x}\\,dx = \\frac{1}{2}x e^{2x} - \\int \\frac{1}{2}e^{2x}\\,dx$$",
+              "explicacion": "La integral restante ya no tiene $x$ multiplicando."
+            },
+            {
+              "titulo": "Paso 3: Integrar el último término",
+              "expresion": "$$\\frac{1}{2}x e^{2x} - \\frac{1}{4}e^{2x} + C = \\frac{e^{2x}}{4}(2x - 1) + C$$",
+              "explicacion": "Integrar $e^{2x}$ aporta otro factor $\\frac{1}{2}$."
+            }
+          ],
+          "resultado_final": "$$\\frac{1}{2}x e^{2x} - \\frac{1}{4}e^{2x} + C$$"
+        },
+        "trampas_examen": [
+          "Integrar un producto como $(\\int f)(\\int g)$.",
+          "En integrales cíclicas ($I = \\dots - I$), olvidar pasar $-I$ sumando al lado izquierdo ($2I = \\dots$) y dividir entre $2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Antiderivada de $\\ln x$",
+        "enunciado_latex": "Al aplicar integración por partes a $\\int \\ln x\\,dx$ ($u = \\ln x$, $dv = dx$), ¿qué se obtiene?",
+        "opciones": [
+          "$x\\ln x - x + C$",
+          "$x\\ln x + x + C$",
+          "$\\frac{(\\ln x)^2}{2} + C$",
+          "$\\frac{1}{x} + C$"
+        ],
+        "respuesta_correcta": "$x\\ln x - x + C$",
+        "explicacion": "Con $u = \\ln x$ ($du = \\frac{1}{x}dx$) y $dv = dx$ ($v = x$), resulta $x\\ln x - \\int x\\cdot\\frac{1}{x}\\,dx = x\\ln x - x + C$."
+      },
+      "paso2_practica": {
+        "titulo": "Partes con función trigonométrica",
+        "enunciado_latex": "Si $\\int x\\cos x\\,dx = x\\sin x + k\\cos x + C$, ¿cuánto vale $k$?",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1",
+          "k = 1",
+          "k=1"
+        ],
+        "pista": "Con $u = x$ y $dv = \\cos x\\,dx$, queda $x\\sin x - \\int \\sin x\\,dx = x\\sin x - (-\\cos x) + C$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Método tabular o partes doble",
+        "enunciado_latex": "Resuelve paso a paso $\\int x^2 \\sin(2x)\\,dx$ aplicando integración por partes dos veces (o método tabular).",
+        "prerrequisito_evaluado": "Sustitución lineal y signos trigonométricos",
+        "instrucciones": "Toma $u = x^2$ en el primer paso (y $u = x$ en el segundo) o arma la tabla de derivadas/integrales con signos $+, -, +$."
+      }
+    },
+    {
+      "id": "calci_potencias_trigonometricas",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 2: Técnicas Clásicas de Integración",
+      "nombre": "Potencias y Productos Trigonométricos",
+      "area": "Técnicas de Integración",
+      "prerrequisito_id": "calci_integracion_partes",
+      "xp": 110,
+      "tip_auxiliar": "Si $\\sin$ o $\\cos$ tiene potencia IMPAR, guarda un factor para el $du$ y convierte el resto con $\\sin^2 x + \\cos^2 x = 1$. Si ambos son PARES, usa ángulo doble.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las integrales de $\\sin^m x \\cos^n x$ y $\\tan^m x \\sec^n x$ se resuelven combinando identidades pitagóricas con $u$-sustitución. Cuando aparecen potencias pares de seno y coseno sin factor impar disponible, se reduce el grado con las fórmulas de ángulo medio.",
+        "formulas": [
+          {
+            "nombre": "Identidades pitagóricas",
+            "latex": "$$\\sin^2 x + \\cos^2 x = 1, \\qquad \\sec^2 x = 1 + \\tan^2 x$$"
+          },
+          {
+            "nombre": "Reducción de potencias (exponentes pares)",
+            "latex": "$$\\sin^2 x = \\frac{1 - \\cos(2x)}{2}, \\qquad \\cos^2 x = \\frac{1 + \\cos(2x)}{2}$$"
+          }
+        ],
+        "receta": [
+          "1. En $\\sin^m x\\cos^n x$: si $m$ o $n$ es impar, separa un factor del impar para $du$ y transforma el resto a la otra función.",
+          "2. Si $m$ y $n$ son ambos pares, sustituye $\\sin^2 x$ y $\\cos^2 x$ por las identidades de ángulo doble.",
+          "3. En $\\tan^m x\\sec^n x$: si $n$ es par guarda $\\sec^2 x\\,dx$ ($u = \\tan x$); si $m$ es impar guarda $\\sec x\\tan x\\,dx$ ($u = \\sec x$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int \\sin^3 x \\cos^2 x\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Separar un $\\sin x$ y convertir $\\sin^2 x$",
+              "expresion": "$$\\int (1 - \\cos^2 x)\\cos^2 x \\sin x\\,dx$$",
+              "explicacion": "Como el exponente del seno es impar ($3$), reservamos $\\sin x\\,dx$ para $du$."
+            },
+            {
+              "titulo": "Paso 2: Sustitución $u = \\cos x$",
+              "expresion": "$$u = \\cos x \\implies du = -\\sin x\\,dx \\implies -\\int (1 - u^2)u^2\\,du = \\int (u^4 - u^2)\\,du$$",
+              "explicacion": "El signo menos invierte $(1 - u^2)$ a $(u^2 - 1)$ antes de multiplicar por $u^2$."
+            },
+            {
+              "titulo": "Paso 3: Integrar y regresar a $\\cos x$",
+              "expresion": "$$\\frac{\\cos^5 x}{5} - \\frac{\\cos^3 x}{3} + C$$",
+              "explicacion": "Sustituimos $u = \\cos x$."
+            }
+          ],
+          "resultado_final": "$$\\frac{1}{5}\\cos^5 x - \\frac{1}{3}\\cos^3 x + C$$"
+        },
+        "trampas_examen": [
+          "Olvidar el signo negativo en $du = -\\sin x\\,dx$ cuando se sustituye $u = \\cos x$.",
+          "Aplicar $\\sin^2 x = \\frac{1 - \\cos x}{2}$ olvidando duplicar el ángulo a $2x$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Reducción de potencia par",
+        "enunciado_latex": "¿Cuál es la antiderivada de $\\int \\cos^2 x\\,dx$?",
+        "opciones": [
+          "$\\frac{x}{2} + \\frac{\\sin(2x)}{4} + C$",
+          "$\\frac{\\cos^3 x}{3} + C$",
+          "$\\frac{x}{2} - \\frac{\\sin(2x)}{4} + C$",
+          "$\\frac{x}{2} + \\frac{\\sin(2x)}{2} + C$"
+        ],
+        "respuesta_correcta": "$\\frac{x}{2} + \\frac{\\sin(2x)}{4} + C$",
+        "explicacion": "$\\int \\frac{1 + \\cos(2x)}{2}\\,dx = \\frac{x}{2} + \\frac{\\sin(2x)}{4} + C$."
+      },
+      "paso2_practica": {
+        "titulo": "Producto tangente-secante",
+        "enunciado_latex": "Para $\\int \\tan^3 x \\sec^2 x\\,dx = \\frac{1}{m}\\tan^m x + C$, ¿cuál es el valor de $m$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "m = 4",
+          "m=4"
+        ],
+        "pista": "Con $u = \\tan x$, $du = \\sec^2 x\\,dx$, queda $\\int u^3\\,du = \\frac{u^4}{4} + C$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Potencia par y producto impar",
+        "enunciado_latex": "Calcula paso a paso: (a) $\\int \\sin^2(3x)\\,dx$, y (b) $\\int \\tan^3 x\\sec x\\,dx$.",
+        "prerrequisito_evaluado": "Identidades trigonométricas y u-sustitución",
+        "instrucciones": "En (a) usa $\\sin^2(3x) = \\frac{1 - \\cos(6x)}{2}$; en (b) separa $\\sec x\\tan x\\,dx$ y toma $u = \\sec x$."
+      }
+    },
+    {
+      "id": "calci_sustitucion_trigonometrica",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "84%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 2: Técnicas Clásicas de Integración",
+      "nombre": "Sustitución Trigonométrica",
+      "area": "Técnicas de Integración",
+      "prerrequisito_id": "calci_potencias_trigonometricas",
+      "xp": 120,
+      "tip_auxiliar": "Dibuja SIEMPRE el triángulo rectángulo de la sustitución elegida para convertir $\\sin\\theta, \\cos\\theta, \\tan\\theta$ de regreso a la variable $x$ sin errores.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando el integrando contiene radicales de la forma $\\sqrt{a^2 - x^2}$, $\\sqrt{a^2 + x^2}$ o $\\sqrt{x^2 - a^2}$ y no sirve una $u$-sustitución directa, reemplazamos $x$ por una función trigonométrica de $\\theta$ para eliminar la raíz mediante identidades pitagóricas. Al final, un triángulo rectángulo devuelve el resultado en $x$.",
+        "formulas": [
+          {
+            "nombre": "Caso 1: $\\sqrt{a^2 - x^2}$",
+            "latex": "$$x = a\\sin\\theta, \\quad dx = a\\cos\\theta\\,d\\theta, \\quad \\sqrt{a^2 - x^2} = a\\cos\\theta$$"
+          },
+          {
+            "nombre": "Caso 2: $\\sqrt{a^2 + x^2}$",
+            "latex": "$$x = a\\tan\\theta, \\quad dx = a\\sec^2\\theta\\,d\\theta, \\quad \\sqrt{a^2 + x^2} = a\\sec\\theta$$"
+          },
+          {
+            "nombre": "Caso 3: $\\sqrt{x^2 - a^2}$",
+            "latex": "$$x = a\\sec\\theta, \\quad dx = a\\sec\\theta\\tan\\theta\\,d\\theta, \\quad \\sqrt{x^2 - a^2} = a\\tan\\theta$$"
+          }
+        ],
+        "receta": [
+          "1. Identifica el patrón del radical y $a$, elige la sustitución trigonométrica y NO olvides sustituir $dx$.",
+          "2. Simplifica la raíz usando la identidad pitagórica correspondiente e integra en términos de $\\theta$.",
+          "3. Construye el triángulo rectángulo a partir de $\\sin\\theta = x/a$ (o $\\tan\\theta$, $\\sec\\theta$) para volver a $x$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int \\frac{dx}{x^2\\sqrt{9 - x^2}}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir $x = 3\\sin\\theta$",
+              "expresion": "$$x = 3\\sin\\theta, \\quad dx = 3\\cos\\theta\\,d\\theta, \\quad \\sqrt{9 - x^2} = 3\\cos\\theta$$",
+              "explicacion": "Para $\\sqrt{a^2 - x^2}$ con $a = 3$ usamos seno."
+            },
+            {
+              "titulo": "Paso 2: Sustituir e integrar en $\\theta$",
+              "expresion": "$$\\int \\frac{3\\cos\\theta\\,d\\theta}{(9\\sin^2\\theta)(3\\cos\\theta)} = \\frac{1}{9}\\int \\csc^2\\theta\\,d\\theta = -\\frac{1}{9}\\cot\\theta + C$$",
+              "explicacion": "Se cancela $3\\cos\\theta$ y $\\frac{1}{\\sin^2\\theta} = \\csc^2\\theta$."
+            },
+            {
+              "titulo": "Paso 3: Volver a $x$ usando el triángulo rectángulo",
+              "expresion": "$$\\sin\\theta = \\frac{x}{3} \\implies \\cot\\theta = \\frac{\\text{adyacente}}{\\text{opuesto}} = \\frac{\\sqrt{9 - x^2}}{x} \\implies -\\frac{\\sqrt{9 - x^2}}{9x} + C$$",
+              "explicacion": "Del triángulo con hipotenusa $3$ y cateto opuesto $x$, el adyacente es $\\sqrt{9 - x^2}$."
+            }
+          ],
+          "resultado_final": "$$-\\frac{\\sqrt{9 - x^2}}{9x} + C$$"
+        },
+        "trampas_examen": [
+          "Olvidar reemplazar $dx$ por $a\\cos\\theta\\,d\\theta$ (o el diferencial correspondiente).",
+          "Dejar la respuesta en función de $\\theta$ sin regresar a $x$ mediante el triángulo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elección de sustitución trigonométrica",
+        "enunciado_latex": "Para integrar $\\int \\frac{dx}{\\sqrt{x^2 + 16}}$, ¿qué sustitución elimina la raíz?",
+        "opciones": [
+          "$x = 4\\tan\\theta$",
+          "$x = 4\\sin\\theta$",
+          "$x = 4\\sec\\theta$",
+          "$x = 16\\tan\\theta$"
+        ],
+        "respuesta_correcta": "$x = 4\\tan\\theta$",
+        "explicacion": "La suma $x^2 + a^2$ con $a = 4$ usa $x = 4\\tan\\theta$, pues $16\\tan^2\\theta + 16 = 16\\sec^2\\theta$."
+      },
+      "paso2_practica": {
+        "titulo": "Regreso a $x$ con triángulo rectángulo",
+        "enunciado_latex": "Si $x = 5\\sin\\theta$ ($0 < \\theta < \\pi/2$), entonces $\\tan\\theta = \\frac{x}{\\sqrt{k - x^2}}$. ¿Cuánto vale $k$?",
+        "respuesta_correcta": "25",
+        "respuestas_aceptadas": [
+          "25"
+        ],
+        "pista": "En el triángulo, hipotenusa $= 5$ y cateto opuesto $= x$, luego el adyacente es $\\sqrt{5^2 - x^2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Sustitución con $\\sqrt{x^2 + a^2}$",
+        "enunciado_latex": "Resuelve paso a paso $\\int \\frac{dx}{(x^2 + 4)^{3/2}}$ dibujando el triángulo rectángulo para regresar a la variable $x$.",
+        "prerrequisito_evaluado": "Razones trigonométricas en triángulo rectángulo",
+        "instrucciones": "Usa $x = 2\\tan\\theta$, simplifica $(4\\sec^2\\theta)^{3/2} = 8\\sec^3\\theta$, integra $\\cos\\theta$ y reemplaza $\\sin\\theta$ desde el triángulo."
+      }
+    },
+    {
+      "id": "calci_fracciones_parciales_lineales",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 3: Fracciones Parciales y Estrategia",
+      "nombre": "Fracciones Parciales: Factores Lineales",
+      "area": "Fracciones Parciales",
+      "prerrequisito_id": "calci_sustitucion_trigonometrica",
+      "xp": 115,
+      "tip_auxiliar": "Revisa SIEMPRE el grado antes de descomponer: si $\\deg(P) \\ge \\deg(Q)$, haz primero la división larga de polinomios.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una función racional propia $\\frac{P(x)}{Q(x)}$ ($\\deg P < \\deg Q$) cuyo denominador factoriza en factores lineales se descompone en fracciones simples que integran directamente a logaritmos $\\ln|x - r|$ o potencias $(x - r)^{-k}$. Si el factor $(x - r)^m$ es repetido, debe incluir potencias desde $1$ hasta $m$.",
+        "formulas": [
+          {
+            "nombre": "Factores lineales distintos",
+            "latex": "$$\\frac{P(x)}{(x - a)(x - b)} = \\frac{A}{x - a} + \\frac{B}{x - b}$$"
+          },
+          {
+            "nombre": "Factor lineal repetido $(x - a)^m$",
+            "latex": "$$\\frac{A_1}{x - a} + \\frac{A_2}{(x - a)^2} + \\dots + \\frac{A_m}{(x - a)^m}$$"
+          }
+        ],
+        "receta": [
+          "1. Si $\\deg(P) \\ge \\deg(Q)$, realiza división larga para obtener $\\text{Cociente} + \\frac{\\text{Residuo}}{Q(x)}$.",
+          "2. Factoriza completamente $Q(x)$ y plantea una fracción por cada factor lineal (incluyendo todas las potencias si hay repetidos).",
+          "3. Multiplica por $Q(x)$, halla las constantes evaluando raíces o igualando coeficientes, e integra término a término."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int \\frac{5x - 1}{x^2 - x - 2}\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Factorizar y plantear la descomposición",
+              "expresion": "$$\\frac{5x - 1}{(x - 2)(x + 1)} = \\frac{A}{x - 2} + \\frac{B}{x + 1} \\implies 5x - 1 = A(x + 1) + B(x - 2)$$",
+              "explicacion": "La fracción es propia ($1 < 2$) y tiene dos factores lineales distintos."
+            },
+            {
+              "titulo": "Paso 2: Hallar $A$ y $B$ evaluando en las raíces",
+              "expresion": "$$x = 2 \\implies 9 = 3A \\implies A = 3; \\qquad x = -1 \\implies -6 = -3B \\implies B = 2$$",
+              "explicacion": "Evaluar en las raíces anula uno de los términos de inmediato."
+            },
+            {
+              "titulo": "Paso 3: Integrar cada fracción simple",
+              "expresion": "$$\\int \\left(\\frac{3}{x - 2} + \\frac{2}{x + 1}\\right)\\,dx = 3\\ln|x - 2| + 2\\ln|x + 1| + C$$",
+              "explicacion": "Cada término integra a logaritmo natural."
+            }
+          ],
+          "resultado_final": "$$3\\ln|x - 2| + 2\\ln|x + 1| + C$$"
+        },
+        "trampas_examen": [
+          "Descomponer $\\frac{P(x)}{Q(x)}$ directamente cuando $\\deg(P) \\ge \\deg(Q)$ sin dividir primero.",
+          "En un factor repetido $(x - 1)^2$, plantear solo $\\frac{A}{x-1} + \\frac{B}{x-1}$ olvidando el denominador $(x - 1)^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fracción impropia antes de descomponer",
+        "enunciado_latex": "¿Qué paso obligatorio debe realizarse PRIMERO para integrar $\\int \\frac{x^2 + 1}{x^2 - 1}\\,dx$?",
+        "opciones": [
+          "Dividir los polinomios porque $\\deg(\\text{num}) = \\deg(\\text{den})$",
+          "Plantear directamente $\\frac{A}{x-1} + \\frac{B}{x+1}$",
+          "Hacer $u = x^2 - 1$",
+          "Aplicar integración por partes"
+        ],
+        "respuesta_correcta": "Dividir los polinomios porque $\\deg(\\text{num}) = \\deg(\\text{den})$",
+        "explicacion": "Como ambos grados son $2$, la fracción es impropia; al dividir da $1 + \\frac{2}{x^2 - 1}$ antes de usar fracciones parciales."
+      },
+      "paso2_practica": {
+        "titulo": "Coeficiente en fracciones parciales",
+        "enunciado_latex": "Si $\\frac{7x + 1}{(x - 1)(x + 3)} = \\frac{A}{x - 1} + \\frac{B}{x + 3}$, calcula el valor de $A$.",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "A = 2",
+          "A=2"
+        ],
+        "pista": "De $7x + 1 = A(x + 3) + B(x - 1)$, evalúa en $x = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Factor lineal repetido",
+        "enunciado_latex": "Calcula paso a paso $\\int \\frac{3x + 5}{(x + 1)^2}\\,dx$ usando descomposición en fracciones parciales.",
+        "prerrequisito_evaluado": "Sistemas lineales e integración de potencias negativas",
+        "instrucciones": "Plantea $\\frac{A}{x+1} + \\frac{B}{(x+1)^2}$, determina $A$ y $B$, e integra ambos términos."
+      }
+    },
+    {
+      "id": "calci_fracciones_parciales_cuadraticas",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "83%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 3: Fracciones Parciales y Estrategia",
+      "nombre": "Fracciones Parciales: Cuadráticos Irreducibles",
+      "area": "Fracciones Parciales",
+      "prerrequisito_id": "calci_fracciones_parciales_lineales",
+      "xp": 120,
+      "tip_auxiliar": "Cada factor cuadrático irreducible $ax^2 + bx + c$ lleva en su numerador un polinomio LINEAL $Bx + C$, nunca una sola constante $B$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando $Q(x)$ contiene un factor cuadrático irreducible ($b^2 - 4ac < 0$, como $x^2 + 4$), su término parcial tiene numerador lineal $\\frac{Bx + C}{ax^2 + bx + c}$. Al integrar, se separa el numerador en dos partes: la parte con $x$ se resuelve con sustitución ($\\ln$) y la constante con $\\arctan$.",
+        "formulas": [
+          {
+            "nombre": "Descomposición con cuadrático irreducible",
+            "latex": "$$\\frac{P(x)}{(x - r)(x^2 + k^2)} = \\frac{A}{x - r} + \\frac{Bx + C}{x^2 + k^2}$$"
+          },
+          {
+            "nombre": "Integración del bloque cuadrático",
+            "latex": "$$\\int \\frac{Bx + C}{x^2 + k^2}\\,dx = \\frac{B}{2}\\ln(x^2 + k^2) + \\frac{C}{k}\\arctan\\!\\left(\\frac{x}{k}\\right) + C_1$$"
+          }
+        ],
+        "receta": [
+          "1. Factoriza $Q(x)$ al máximo en factores lineales y cuadráticos irreducibles.",
+          "2. Asigna $A$ sobre cada factor lineal y $Bx + C$ sobre cada cuadrático irreducible; iguala coeficientes por potencias de $x$.",
+          "3. Separa $\\frac{Bx + C}{x^2 + k^2}$ en $\\frac{Bx}{x^2 + k^2}$ (da $\\ln$) y $\\frac{C}{x^2 + k^2}$ (da $\\arctan$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int \\frac{2x^2 + 5}{x(x^2 + 1)}\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear descomposición y multiplicar por $x(x^2 + 1)$",
+              "expresion": "$$\\frac{2x^2 + 5}{x(x^2 + 1)} = \\frac{A}{x} + \\frac{Bx + C}{x^2 + 1} \\implies 2x^2 + 5 = A(x^2 + 1) + (Bx + C)x$$",
+              "explicacion": "$x^2 + 1$ es irreducible en $\\mathbb{R}$, así que lleva numerador $Bx + C$."
+            },
+            {
+              "titulo": "Paso 2: Igualar coeficientes de $x^2$, $x$ y término independiente",
+              "expresion": "$$x = 0 \\implies A = 5; \\quad A + B = 2 \\implies B = -3; \\quad C = 0$$",
+              "explicacion": "Obtenemos $A = 5$, $B = -3$ y $C = 0$."
+            },
+            {
+              "titulo": "Paso 3: Integrar cada fracción",
+              "expresion": "$$\\int \\left(\\frac{5}{x} - \\frac{3x}{x^2 + 1}\\right)\\,dx = 5\\ln|x| - \\frac{3}{2}\\ln(x^2 + 1) + K$$",
+              "explicacion": "En $\\int \\frac{3x}{x^2+1}\\,dx$ usamos $u = x^2+1, du = 2x\\,dx$."
+            }
+          ],
+          "resultado_final": "$$5\\ln|x| - \\frac{3}{2}\\ln(x^2 + 1) + K$$"
+        },
+        "trampas_examen": [
+          "Escribir solo $\\frac{B}{x^2 + 1}$ en vez de $\\frac{Bx + C}{x^2 + 1}$, haciendo imposible igualar los coeficientes.",
+          "Olvidar el factor $\\frac{1}{2}$ al integrar $\\frac{x}{x^2 + k^2}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Plantilla correcta con factor cuadrático irreducible",
+        "enunciado_latex": "¿Cuál es la forma correcta de descomponer $\\frac{x + 4}{(x - 2)(x^2 + 9)}$?",
+        "opciones": [
+          "$\\frac{A}{x - 2} + \\frac{Bx + C}{x^2 + 9}$",
+          "$\\frac{A}{x - 2} + \\frac{B}{x^2 + 9}$",
+          "$\\frac{A}{x - 2} + \\frac{B}{x + 3} + \\frac{C}{x - 3}$",
+          "$\\frac{Ax + B}{x - 2} + \\frac{C}{x^2 + 9}$"
+        ],
+        "respuesta_correcta": "$\\frac{A}{x - 2} + \\frac{Bx + C}{x^2 + 9}$",
+        "explicacion": "$(x-2)$ es lineal (constante $A$) y $(x^2+9)$ es cuadrático irreducible en $\\mathbb{R}$ (numerador lineal $Bx + C$)."
+      },
+      "paso2_practica": {
+        "titulo": "Constante $A$ en descomposición mixta",
+        "enunciado_latex": "Si $\\frac{x^2 + 3x + 4}{x(x^2 + 4)} = \\frac{A}{x} + \\frac{Bx + C}{x^2 + 4}$, determina el valor de $A$.",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1",
+          "A = 1",
+          "A=1"
+        ],
+        "pista": "Multiplica por $x(x^2 + 4)$ y evalúa en $x = 0$: $4 = A(4)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Descomposición con $\\ln$ y $\\arctan$",
+        "enunciado_latex": "Resuelve paso a paso $\\int \\frac{x^2 + 2x + 3}{(x - 1)(x^2 + 1)}\\,dx$.",
+        "prerrequisito_evaluado": "Sistemas lineales 3x3 e integrales de arcotangente",
+        "instrucciones": "Plantea $\\frac{A}{x-1} + \\frac{Bx+C}{x^2+1}$, halla $A, B, C$, separa $\\frac{Bx}{x^2+1} + \\frac{C}{x^2+1}$ e integra."
+      }
+    },
+    {
+      "id": "calci_estrategia_integracion",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 3: Fracciones Parciales y Estrategia",
+      "nombre": "Estrategia General de Integración",
+      "area": "Estrategia de Integración",
+      "prerrequisito_id": "calci_fracciones_parciales_cuadraticas",
+      "xp": 115,
+      "tip_auxiliar": "Sigue un orden de diagnóstico antes de lanzarte a calcular: 1) Simplifica algebraicamente, 2) Busca sustitución $u$-$du$, 3) Clasifica por forma (partes, trigonométrica o parciales).",
+      "guia_aprendizaje": {
+        "idea_clave": "En un examen o problema real no te dicen qué método usar. Saber diagnosticar la estructura del integrando ahorra tiempo y evita caminos sin salida: a veces una sustitución previa (como $w = \\sqrt{x}$ o $u = e^x$) convierte la integral en una por partes o en fracciones parciales.",
+        "formulas": [
+          {
+            "nombre": "Ruta de diagnóstico rápido",
+            "latex": "$$\\text{Simplificar} \\to u\\text{-sustitución} \\to \\text{Partes / Trig / Fracciones Parciales}$$"
+          },
+          {
+            "nombre": "Sustitución racionalizadora",
+            "latex": "$$u = \\sqrt[n]{x} \\implies x = u^n, \\quad dx = n u^{n-1}\\,du$$"
+          }
+        ],
+        "receta": [
+          "1. Simplifica productos, potencias, identidades o divide polinomios antes de elegir método.",
+          "2. Comprueba si la derivada de una parte del integrando aparece como factor ($u$-sustitución).",
+          "3. Si no, clasifica: producto de familias $\\to$ partes; radical $\\sqrt{a^2 \\pm x^2}$ $\\to$ sustitución trigonométrica; cociente polinómico $\\to$ fracciones parciales."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Diagnostica y calcula $\\int \\frac{e^x}{e^{2x} + 1}\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Reconocer estructura de $u$-sustitución",
+              "expresion": "$$u = e^x \\implies du = e^x\\,dx, \\qquad e^{2x} = (e^x)^2 = u^2$$",
+              "explicacion": "El numerador $e^x\\,dx$ es exactamente la derivada de $e^x$."
+            },
+            {
+              "titulo": "Paso 2: Transformar a integral inmediata",
+              "expresion": "$$\\int \\frac{du}{u^2 + 1} = \\arctan(u) + C$$",
+              "explicacion": "Se reduce a una integral inversa trigonométrica directa."
+            },
+            {
+              "titulo": "Paso 3: Volver a $x$",
+              "expresion": "$$\\arctan(e^x) + C$$",
+              "explicacion": "Sustituimos $u = e^x$."
+            }
+          ],
+          "resultado_final": "$$\\arctan(e^x) + C$$"
+        },
+        "trampas_examen": [
+          "Intentar fracciones parciales o partes cuando una simple $u$-sustitución resuelve la integral en dos líneas.",
+          "No simplificar $\\int \\frac{\\tan x}{\\sec x}\\,dx = \\int \\sin x\\,dx$ antes de integrar."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Selección del método más eficiente",
+        "enunciado_latex": "¿Qué técnica resuelve de forma más directa la integral $\\int \\frac{\\ln x}{x^2}\\,dx$?",
+        "opciones": [
+          "Integración por partes ($u = \\ln x$, $dv = x^{-2}\\,dx$)",
+          "Sustitución simple $u = \\ln x$",
+          "Fracciones parciales",
+          "Sustitución trigonométrica"
+        ],
+        "respuesta_correcta": "Integración por partes ($u = \\ln x$, $dv = x^{-2}\\,dx$)",
+        "explicacion": "Como el denominador es $x^2$ (no $x$), $du = \\frac{1}{x}dx$ no absorbe $x^{-2}$; ILATE indica partes con $u = \\ln x$."
+      },
+      "paso2_practica": {
+        "titulo": "Sustitución racionalizadora",
+        "enunciado_latex": "Al aplicar la sustitución $u = \\sqrt{x}$ ($x = u^2, dx = 2u\\,du$) en $\\int \\frac{dx}{1 + \\sqrt{x}}$, la integral se transforma en $\\int \\frac{k\\,u}{1 + u}\\,du$. ¿Cuánto vale $k$?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "k = 2",
+          "k=2"
+        ],
+        "pista": "Sustituye $dx = 2u\\,du$ en el numerador."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Combinación de sustitución + partes",
+        "enunciado_latex": "Calcula $\\int \\cos(\\sqrt{x})\\,dx$ haciendo primero la sustitución $u = \\sqrt{x}$ y luego integración por partes.",
+        "prerrequisito_evaluado": "Sustitución u-du e integración por partes",
+        "instrucciones": "Usa $x = u^2 \\implies dx = 2u\\,du$ para obtener $2\\int u\\cos u\\,du$, integra por partes y regresa a $\\sqrt{x}$."
+      }
+    },
+    {
+      "id": "calci_sumas_riemann_definida",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "82%",
+      "prioridad": "📌 Base clave",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 4: Integral Definida y Teorema Fundamental",
+      "nombre": "Sumas de Riemann e Integral Definida",
+      "area": "Integral Definida",
+      "prerrequisito_id": "calci_estrategia_integracion",
+      "xp": 105,
+      "tip_auxiliar": "La integral definida $\\int_a^b f(x)\\,dx$ mide el área NETA firmada (lo que está debajo del eje $x$ resta), no necesariamente el área geométrica total.",
+      "guia_aprendizaje": {
+        "idea_clave": "La integral definida $\\int_a^b f(x)\\,dx$ nace como el límite de sumas de áreas de rectángulos (Sumas de Riemann) cuando el ancho $\\Delta x = \\frac{b-a}{n}$ tiende a cero. Cumple propiedades clave: invertir límites cambia el signo, $\\int_a^a f(x)\\,dx = 0$, y es aditiva por intervalos.",
+        "formulas": [
+          {
+            "nombre": "Suma de Riemann derecha",
+            "latex": "$$\\int_a^b f(x)\\,dx = \\lim_{n\\to\\infty} \\sum_{i=1}^{n} f(x_i)\\,\\Delta x, \\quad \\Delta x = \\frac{b - a}{n}, \\; x_i = a + i\\Delta x$$"
+          },
+          {
+            "nombre": "Propiedades fundamentales",
+            "latex": "$$\\int_a^b f = -\\int_b^a f, \\qquad \\int_a^b f = \\int_a^c f + \\int_c^b f$$"
+          }
+        ],
+        "receta": [
+          "1. Para aproximar con $n$ rectángulos, calcula $\\Delta x = \\frac{b - a}{n}$ y los puntos muestra (izquierdo o derecho).",
+          "2. Si la función es una recta, triángulo o semicírculo, puedes evaluar $\\int_a^b f(x)\\,dx$ con geometría elemental cuidando el signo.",
+          "3. Usa aditividad e inversión de límites para combinar integrales conocidas."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Sabiendo que $\\int_1^5 f(x)\\,dx = 12$ y $\\int_3^5 f(x)\\,dx = 5$, calcula $\\int_3^1 f(x)\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar aditividad en $[1, 5]$",
+              "expresion": "$$\\int_1^5 f(x)\\,dx = \\int_1^3 f(x)\\,dx + \\int_3^5 f(x)\\,dx$$",
+              "explicacion": "Partimos el intervalo en $x = 3$."
+            },
+            {
+              "titulo": "Paso 2: Despejar $\\int_1^3 f(x)\\,dx$",
+              "expresion": "$$12 = \\int_1^3 f(x)\\,dx + 5 \\implies \\int_1^3 f(x)\\,dx = 7$$",
+              "explicacion": "Restamos $5$ de $12$."
+            },
+            {
+              "titulo": "Paso 3: Invertir los límites de integración",
+              "expresion": "$$\\int_3^1 f(x)\\,dx = -\\int_1^3 f(x)\\,dx = -7$$",
+              "explicacion": "Intercambiar $1$ y $3$ cambia el signo de la integral."
+            }
+          ],
+          "resultado_final": "$$-7$$"
+        },
+        "trampas_examen": [
+          "Olvidar cambiar el signo al invertir los límites de $\\int_a^b$ a $\\int_b^a$.",
+          "Tratar la integral definida de una función negativa como positiva sin distinguir área neta de área geométrica."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación geométrica con signo",
+        "enunciado_latex": "Si la gráfica de $f(x)$ encierra un área geométrica de $8$ sobre el eje $x$ en $[0, 3]$ y un área geométrica de $5$ debajo del eje $x$ en $[3, 6]$, ¿cuánto vale $\\int_0^6 f(x)\\,dx$?",
+        "opciones": [
+          "$3$",
+          "$13$",
+          "$-3$",
+          "$8$"
+        ],
+        "respuesta_correcta": "$3$",
+        "explicacion": "La integral definida es el área neta firmada: $+8 - 5 = 3$."
+      },
+      "paso2_practica": {
+        "titulo": "Aproximación por Suma de Riemann",
+        "enunciado_latex": "Calcula la Suma de Riemann derecha $R_2$ (con $n = 2$ subintervalos) para $f(x) = x^2$ en $[0, 2]$.",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5"
+        ],
+        "pista": "$\\Delta x = 1$, extremos derechos $x_1 = 1$ y $x_2 = 2$; calcula $1\\cdot(1^2 + 2^2)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Evaluación geométrica exacta",
+        "enunciado_latex": "Evalúa $\\int_{-3}^{3} \\sqrt{9 - x^2}\\,dx$ y $\\int_{0}^{4} (2 - x)\\,dx$ usando únicamente áreas geométricas conocidas (semicírculo y triángulos), mostrando el bosquejo.",
+        "prerrequisito_evaluado": "Áreas de triángulos y semicírculos",
+        "instrucciones": "Dibuja cada región respecto al eje $x$ y respeta el signo negativo debajo del eje."
+      }
+    },
+    {
+      "id": "calci_teorema_fundamental",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "97%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 4: Integral Definida y Teorema Fundamental",
+      "nombre": "Teorema Fundamental del Cálculo",
+      "area": "Integral Definida",
+      "prerrequisito_id": "calci_sumas_riemann_definida",
+      "xp": 120,
+      "tip_auxiliar": "En el TFC Parte I, si el límite superior es una función $g(x)$ (y no solo $x$), debes multiplicar por $g'(x)$ aplicando regla de la cadena.",
+      "guia_aprendizaje": {
+        "idea_clave": "El Teorema Fundamental del Cálculo (TFC) une derivación e integración como operaciones inversas. La Parte I permite derivar una integral con límite variable sin integrarla primero; la Parte II (Regla de Barrow) evalúa cualquier integral definida de función continua como $F(b) - F(a)$.",
+        "formulas": [
+          {
+            "nombre": "TFC Parte I (con regla de la cadena)",
+            "latex": "$$\\frac{d}{dx}\\int_{a}^{g(x)} f(t)\\,dt = f(g(x))\\cdot g'(x)$$"
+          },
+          {
+            "nombre": "TFC Parte II (Regla de Barrow) y Valor Promedio",
+            "latex": "$$\\int_a^b f(x)\\,dx = F(b) - F(a), \\qquad f_{\\text{prom}} = \\frac{1}{b-a}\\int_a^b f(x)\\,dx$$"
+          }
+        ],
+        "receta": [
+          "1. Para derivar $\\int_{h(x)}^{g(x)} f(t)\\,dt$: evalúa $f(g(x))g'(x) - f(h(x))h'(x)$.",
+          "2. Para evaluar $\\int_a^b f(x)\\,dx$: verifica continuidad en $[a, b]$, halla una antiderivada $F(x)$ y calcula $F(b) - F(a)$.",
+          "3. Para el valor promedio en $[a, b]$, divide la integral definida entre $(b - a)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $F'(x)$ si $F(x) = \\int_{1}^{x^3} \\sqrt{t^2 + 5}\\,dt$, y evalúa $\\int_0^2 (3x^2 - 2x)\\,dx$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar TFC Parte I con $g(x) = x^3$",
+              "expresion": "$$F'(x) = \\sqrt{(x^3)^2 + 5} \\cdot \\frac{d}{dx}(x^3) = 3x^2\\sqrt{x^6 + 5}$$",
+              "explicacion": "Sustituimos $t$ por $x^3$ y multiplicamos por $(x^3)' = 3x^2$."
+            },
+            {
+              "titulo": "Paso 2: Hallar antiderivada para la integral definida",
+              "expresion": "$$\\int_0^2 (3x^2 - 2x)\\,dx = \\bigl[x^3 - x^2\\bigr]_0^2$$",
+              "explicacion": "No se requiere $+C$ en integrales definidas porque se cancela."
+            },
+            {
+              "titulo": "Paso 3: Aplicar Regla de Barrow $F(2) - F(0)$",
+              "expresion": "$$(2^3 - 2^2) - (0^3 - 0^2) = (8 - 4) - 0 = 4$$",
+              "explicacion": "Evaluamos primero el límite superior y restamos el inferior."
+            }
+          ],
+          "resultado_final": "$$F'(x) = 3x^2\\sqrt{x^6 + 5}; \\qquad \\int_0^2 (3x^2 - 2x)\\,dx = 4$$"
+        },
+        "trampas_examen": [
+          "En $\\frac{d}{dx}\\int_a^{x^2} f(t)\\,dt$, responder $f(x^2)$ olvidando el factor $2x$.",
+          "Invertir el orden de Barrow haciendo $F(a) - F(b)$ o olvidar que $\\cos(0) = 1$ y $e^0 = 1$ (no valen $0$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "TFC Parte I con ambos límites variables",
+        "enunciado_latex": "Si $G(x) = \\int_{x}^{2x} \\cos(t^2)\\,dt$, ¿cuál es $G'(x)$?",
+        "opciones": [
+          "$2\\cos(4x^2) - \\cos(x^2)$",
+          "$\\cos(4x^2) - \\cos(x^2)$",
+          "$2\\cos(2x) - \\cos(x)$",
+          "$\\sin(4x^2) - \\sin(x^2)$"
+        ],
+        "respuesta_correcta": "$2\\cos(4x^2) - \\cos(x^2)$",
+        "explicacion": "$G'(x) = \\cos((2x)^2)\\cdot 2 - \\cos(x^2)\\cdot 1 = 2\\cos(4x^2) - \\cos(x^2)$."
+      },
+      "paso2_practica": {
+        "titulo": "Valor promedio de una función",
+        "enunciado_latex": "Calcula el valor promedio de $f(x) = 3x^2$ en el intervalo $[1, 3]$.",
+        "respuesta_correcta": "13",
+        "respuestas_aceptadas": [
+          "13"
+        ],
+        "pista": "$f_{\\text{prom}} = \\frac{1}{3 - 1}\\int_1^3 3x^2\\,dx = \\frac{1}{2}[x^3]_1^3 = \\frac{27 - 1}{2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Regla de Barrow con trigonométricas",
+        "enunciado_latex": "Evalúa $\\int_0^{\\pi/4} (\\sec^2 x + 2e^x)\\,dx$ aplicando la Regla de Barrow y simplificando al valor exacto.",
+        "prerrequisito_evaluado": "Antiderivadas inmediatas y valores notables",
+        "instrucciones": "Halla la antiderivada $\\tan x + 2e^x$, evalúa en $\\pi/4$ y resta la evaluación en $0$ (recuerda que $e^0 = 1$)."
+      }
+    },
+    {
+      "id": "calci_definida_sustitucion_simetria",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 4: Integral Definida y Teorema Fundamental",
+      "nombre": "Sustitución Definida, Partes y Simetría",
+      "area": "Integral Definida",
+      "prerrequisito_id": "calci_teorema_fundamental",
+      "xp": 115,
+      "tip_auxiliar": "Cuando cambies de variable $x \\to u$ en una integral definida, actualiza inmediatamente los límites $x = a \\to u(a)$ y $x = b \\to u(b)$; así nunca tendrás que volver a $x$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Al aplicar $u$-sustitución en una integral definida, hay que transformar tanto el integrando como los límites de integración. Además, en intervalos simétricos $[-a, a]$, la paridad ahorra todo el cálculo: toda función impar integra a $0$ y toda función par duplica la integral de $[0, a]$.",
+        "formulas": [
+          {
+            "nombre": "Sustitución en integral definida",
+            "latex": "$$\\int_a^b f(g(x))g'(x)\\,dx = \\int_{g(a)}^{g(b)} f(u)\\,du$$"
+          },
+          {
+            "nombre": "Simetría en $[-a, a]$",
+            "latex": "$$f\\text{ impar} \\implies \\int_{-a}^{a} f(x)\\,dx = 0; \\qquad f\\text{ par} \\implies \\int_{-a}^{a} f(x)\\,dx = 2\\int_{0}^{a} f(x)\\,dx$$"
+          }
+        ],
+        "receta": [
+          "1. Si el intervalo es $[-a, a]$, revisa primero si el integrando (o parte de él) es impar ($f(-x)=-f(x)$) para anularlo al instante.",
+          "2. En sustitución definida, calcula $u_{\\text{inf}} = g(a)$ y $u_{\\text{sup}} = g(b)$ y evalúa directamente en $u$.",
+          "3. En partes definida, evalúa $[uv]_a^b - \\int_a^b v\\,du$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\int_0^1 x e^{x^2}\\,dx$ cambiando los límites de integración.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Definir $u$ y transformar ambos límites",
+              "expresion": "$$u = x^2 \\implies du = 2x\\,dx; \\qquad x=0 \\to u=0, \\quad x=1 \\to u=1$$",
+              "explicacion": "Calculamos los nuevos límites en la variable $u$."
+            },
+            {
+              "titulo": "Paso 2: Integrar y evaluar directamente en $u$",
+              "expresion": "$$\\frac{1}{2}\\int_0^1 e^u\\,du = \\frac{1}{2}\\bigl[e^u\\bigr]_0^1 = \\frac{1}{2}(e - 1)$$",
+              "explicacion": "No hace falta regresar a $x$ porque ya cambiamos los límites."
+            }
+          ],
+          "resultado_final": "$$\\frac{e - 1}{2}$$"
+        },
+        "trampas_examen": [
+          "Cambiar el integrando a $u$ pero dejar escritos los límites antiguos en $x$ y evaluar $F(u)$ en los valores de $x$.",
+          "Aplicar atajo de simetría cuando el intervalo NO es simétrico (por ejemplo $[0, a]$ o $[-1, 2]$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Atajo de simetría en intervalo $[-a, a]$",
+        "enunciado_latex": "¿Cuál es el valor de $\\int_{-2}^{2} (x^5 + 3x\\cos x + 4)\\,dx$?",
+        "opciones": [
+          "$16$",
+          "$0$",
+          "$8$",
+          "$32$"
+        ],
+        "respuesta_correcta": "$16$",
+        "explicacion": "$x^5$ y $3x\\cos x$ son impares en $[-2, 2]$ (integran $0$); solo queda $\\int_{-2}^{2} 4\\,dx = 4(2 - (-2)) = 16$."
+      },
+      "paso2_practica": {
+        "titulo": "Sustitución definida con cambio de límites",
+        "enunciado_latex": "Calcula el valor exacto de $\\int_0^3 2x\\sqrt{x^2 + 16}\\,dx$? No, simplifica: $\\int_0^3 \\frac{x}{\\sqrt{x^2 + 16}}\\,dx$.",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "Con $u = x^2 + 16$, los límites pasan de $[0, 3]$ a $[16, 25]$; $\\frac{1}{2}\\int_{16}^{25} u^{-1/2}\\,du = [\\sqrt{u}]_{16}^{25} = 5 - 4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Partes definida y sustitución",
+        "enunciado_latex": "Calcula paso a paso: (a) $\\int_1^e \\ln x\\,dx$ usando integración por partes definida, y (b) $\\int_0^{\\pi/2} \\sin^2 x \\cos x\\,dx$ cambiando límites.",
+        "prerrequisito_evaluado": "Integración por partes y sustitución trigonométrica",
+        "instrucciones": "En (a) evalúa $[x\\ln x - x]_1^e$; en (b) haz $u = \\sin x$ y transforma $[0, \\pi/2]$ a $[0, 1]$."
+      }
+    },
+    {
+      "id": "calci_area_entre_curvas",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 5: Aplicaciones e Integrales Impropias",
+      "nombre": "Área Entre Curvas (en x y en y)",
+      "area": "Aplicaciones de la Integral",
+      "prerrequisito_id": "calci_definida_sustitucion_simetria",
+      "xp": 120,
+      "tip_auxiliar": "Esboza siempre las dos curvas y halla sus intersecciones: integra (arriba $-$ abajo) respecto a $x$, o (derecha $-$ izquierda) respecto a $y$ si te evita partir la región.",
+      "guia_aprendizaje": {
+        "idea_clave": "El área geométrica entre dos curvas siempre es positiva y se obtiene integrando la diferencia entre la frontera superior $f(x)$ y la inferior $g(x)$ en $[a, b]$. Si las curvas se cruzan dentro del intervalo, hay que partir la integral en los puntos de cruce; a veces conviene despejar $x$ en función de $y$ e integrar respecto a $y$.",
+        "formulas": [
+          {
+            "nombre": "Integrando respecto a $x$",
+            "latex": "$$A = \\int_a^b \\bigl[f_{\\text{arriba}}(x) - g_{\\text{abajo}}(x)\\bigr]\\,dx$$"
+          },
+          {
+            "nombre": "Integrando respecto a $y$",
+            "latex": "$$A = \\int_c^d \\bigl[f_{\\text{derecha}}(y) - g_{\\text{izquierda}}(y)\\bigr]\\,dy$$"
+          }
+        ],
+        "receta": [
+          "1. Iguala las dos ecuaciones ($f(x) = g(x)$) para hallar los puntos de intersección.",
+          "2. Evalúa un punto de prueba en cada subintervalo para saber cuál curva va arriba (o a la derecha).",
+          "3. Integra la diferencia positiva en cada subintervalo y suma las áreas."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla el área encerrada entre $y = x^2$ y la recta $y = x + 2$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar intersecciones",
+              "expresion": "$$x^2 = x + 2 \\implies x^2 - x - 2 = 0 \\implies (x - 2)(x + 1) = 0 \\implies x = -1, \\; x = 2$$",
+              "explicacion": "Los límites de integración son $a = -1$ y $b = 2$."
+            },
+            {
+              "titulo": "Paso 2: Identificar curva superior con punto de prueba",
+              "expresion": "$$\\text{En } x = 0: \\; y_{\\text{recta}} = 2 > y_{\\text{parábola}} = 0 \\implies \\text{arriba: } x + 2$$",
+              "explicacion": "En $[-1, 2]$ la recta queda por encima de la parábola."
+            },
+            {
+              "titulo": "Paso 3: Integrar $(x + 2) - x^2$",
+              "expresion": "$$A = \\int_{-1}^{2} (x + 2 - x^2)\\,dx = \\left[\\frac{x^2}{2} + 2x - \\frac{x^3}{3}\\right]_{-1}^{2} = \\left(2 + 4 - \\frac{8}{3}\\right) - \\left(\\frac{1}{2} - 2 + \\frac{1}{3}\\right) = \\frac{9}{2}$$",
+              "explicacion": "Evaluamos ambos extremos con cuidado en los signos."
+            }
+          ],
+          "resultado_final": "$$\\frac{9}{2}$$"
+        },
+        "trampas_examen": [
+          "Restar en orden inverso ($\\text{abajo} - \\text{arriba}$) y obtener un área negativa.",
+          "Integrar sin partir cuando las curvas se cruzan en medio del intervalo (por ejemplo $\\sin x$ y $\\cos x$ en $[0, \\pi]$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elección de variable de integración",
+        "enunciado_latex": "¿Cuál integral calcula el área encerrada entre las parábolas $x = y^2$ y $x = 8 - y^2$?",
+        "opciones": [
+          "$\\int_{-2}^{2} (8 - 2y^2)\\,dy$",
+          "$\\int_{0}^{8} (y^2 - 8)\\,dy$",
+          "$\\int_{-2}^{2} (2y^2 - 8)\\,dy$",
+          "$\\int_{0}^{4} 2\\sqrt{x}\\,dx$"
+        ],
+        "respuesta_correcta": "$\\int_{-2}^{2} (8 - 2y^2)\\,dy$",
+        "explicacion": "Se intersecan en $y^2 = 8 - y^2 \\implies y = \\pm 2$; la curva derecha es $8 - y^2$ y la izquierda es $y^2$, dando $(8 - y^2) - y^2 = 8 - 2y^2$."
+      },
+      "paso2_practica": {
+        "titulo": "Área entre parábola y recta",
+        "enunciado_latex": "Calcula el área encerrada entre $y = 4 - x^2$ y el eje $x$ ($y = 0$) en fracción.",
+        "respuesta_correcta": "32/3",
+        "respuestas_aceptadas": [
+          "32/3",
+          "\\frac{32}{3}"
+        ],
+        "pista": "Intersecciones en $x = -2$ y $x = 2$; integra $2\\int_0^2 (4 - x^2)\\,dx$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Curvas que se cruzan",
+        "enunciado_latex": "Halla el área total encerrada por las gráficas de $f(x) = x^3$ y $g(x) = x$ en todo el dominio donde encierran regiones acotadas.",
+        "prerrequisito_evaluado": "Factorización cúbica y simetría",
+        "instrucciones": "Encuentra las tres intersecciones ($x = -1, 0, 1$), verifica cuál curva va arriba en cada tramo (o usa simetría) y suma ambas áreas."
+      }
+    },
+    {
+      "id": "calci_volumenes_revolucion",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 5: Aplicaciones e Integrales Impropias",
+      "nombre": "Volúmenes de Revolución (Discos y Cascarones)",
+      "area": "Aplicaciones de la Integral",
+      "prerrequisito_id": "calci_area_entre_curvas",
+      "xp": 125,
+      "tip_auxiliar": "En arandelas es $\\pi(R^2 - r^2)$, NUNCA $\\pi(R - r)^2$. Si la franja es perpendicular al eje de giro usa discos/arandelas; si es paralela, usa cascarones ($2\\pi r h$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Al girar una región plana alrededor de una recta se genera un sólido de revolución. Si cortamos rebanadas perpendiculares al eje obtenemos discos o arandelas; si cortamos tubos concéntricos paralelos al eje obtenemos cascarones cilíndricos.",
+        "formulas": [
+          {
+            "nombre": "Método de Discos y Arandelas (franja $\\perp$ eje)",
+            "latex": "$$V = \\pi\\int_a^b \\bigl([R(x)]^2 - [r(x)]^2\\bigr)\\,dx$$"
+          },
+          {
+            "nombre": "Método de Cascarones Cilíndricos (franja $\\parallel$ eje)",
+            "latex": "$$V = 2\\pi\\int_a^b r(x)\\,h(x)\\,dx$$"
+          }
+        ],
+        "receta": [
+          "1. Dibuja la región, marca el eje de rotación y decide si la franja es vertical ($dx$) u horizontal ($dy$).",
+          "2. Si franja $\\perp$ eje $\\to$ arandelas: mide radio exterior $R$ y radio interior $r$ desde el eje de giro hasta las curvas.",
+          "3. Si franja $\\parallel$ eje $\\to$ cascarones: mide el radio $r$ desde el eje de giro hasta la franja y la altura $h$ de la franja."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Halla el volumen generado al girar la región limitada por $y = \\sqrt{x}$, $y = 0$ y $x = 4$ alrededor del eje $x$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir método (franja vertical $\\perp$ eje $x$)",
+              "expresion": "$$R(x) = \\sqrt{x}, \\qquad r(x) = 0, \\qquad x \\in [0, 4]$$",
+              "explicacion": "La región toca al eje de giro, por lo que son discos sólidos."
+            },
+            {
+              "titulo": "Paso 2: Plantear la integral de discos",
+              "expresion": "$$V = \\pi\\int_0^4 (\\sqrt{x})^2\\,dx = \\pi\\int_0^4 x\\,dx$$",
+              "explicacion": "Elevamos al cuadrado el radio $\\sqrt{x}$."
+            },
+            {
+              "titulo": "Paso 3: Evaluar",
+              "expresion": "$$V = \\pi\\left[\\frac{x^2}{2}\\right]_0^4 = \\pi\\left(\\frac{16}{2} - 0\\right) = 8\\pi$$",
+              "explicacion": "Obtenemos $8\\pi$ unidades cúbicas."
+            }
+          ],
+          "resultado_final": "$$8\\pi$$"
+        },
+        "trampas_examen": [
+          "Escribir $(R - r)^2$ en lugar de $R^2 - r^2$ en el método de arandelas.",
+          "Olvidar el factor $\\pi$ en discos/arandelas o $2\\pi$ en cascarones, o medir mal el radio cuando el eje de giro está desplazado (ej. $y = -1$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Planteamiento correcto de arandelas",
+        "enunciado_latex": "La región entre $y = x^2$ e $y = 4$ ($x \\in [0, 2]$) gira alrededor del eje $x$. ¿Qué integral da su volumen?",
+        "opciones": [
+          "$\\pi\\int_0^2 (16 - x^4)\\,dx$",
+          "$\\pi\\int_0^2 (4 - x^2)^2\\,dx$",
+          "$2\\pi\\int_0^2 x(4 - x^2)\\,dx$",
+          "$\\pi\\int_0^2 (x^4 - 16)\\,dx$"
+        ],
+        "respuesta_correcta": "$\\pi\\int_0^2 (16 - x^4)\\,dx$",
+        "explicacion": "El radio exterior es $R = 4$ y el interior es $r = x^2$, luego $\\pi(R^2 - r^2) = \\pi(16 - x^4)$."
+      },
+      "paso2_practica": {
+        "titulo": "Cascarones alrededor del eje $y$",
+        "enunciado_latex": "Al girar la región bajo $y = x$ en $[0, 3]$ ($y = 0$) alrededor del eje $y$, el volumen es $k\\pi$. ¿Cuánto vale $k$?",
+        "respuesta_correcta": "18",
+        "respuestas_aceptadas": [
+          "18"
+        ],
+        "pista": "Por cascarones: $V = 2\\pi\\int_0^3 x\\cdot x\\,dx = 2\\pi\\left[\\frac{x^3}{3}\\right]_0^3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Giro alrededor de un eje desplazado",
+        "enunciado_latex": "Plantea y calcula el volumen del sólido obtenido al girar la región entre $y = x^2$ e $y = 1$ ($x \\in [-1, 1]$) alrededor de la recta horizontal $y = 2$.",
+        "prerrequisito_evaluado": "Método de arandelas y áreas simétricas",
+        "instrucciones": "Mide los radios desde $y = 2$: $R(x) = 2 - x^2$ y $r(x) = 2 - 1 = 1$, integra $\\pi\\int_{-1}^1 (R^2 - r^2)\\,dx$."
+      }
+    },
+    {
+      "id": "calci_integrales_impropias",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "89%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Cálculo Integral",
+      "unidad": "Unidad 5: Aplicaciones e Integrales Impropias",
+      "nombre": "Integrales Impropias (Tipo I y Tipo II)",
+      "area": "Integrales Impropias",
+      "prerrequisito_id": "calci_volumenes_revolucion",
+      "xp": 125,
+      "tip_auxiliar": "Revisa SIEMPRE si el integrando tiene una asíntota vertical en un extremo o en el INTERIOR de $[a, b]$: si la tiene, la integral es impropia Tipo II y no puedes aplicar Barrow directamente.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una integral es impropia si tiene un límite infinito (Tipo I) o si el integrando presenta una discontinuidad infinita en el intervalo (Tipo II). Para evaluarla formalmente se reemplaza el punto problemático por una variable $t$ y se toma el límite: si el límite es finito, converge; si es $\\pm\\infty$ o no existe, diverge.",
+        "formulas": [
+          {
+            "nombre": "Tipo I (intervalo infinito)",
+            "latex": "$$\\int_a^{\\infty} f(x)\\,dx = \\lim_{t\\to\\infty} \\int_a^t f(x)\\,dx$$"
+          },
+          {
+            "nombre": "Tipo II (asíntota en $c \\in (a, b)$)",
+            "latex": "$$\\int_a^b f(x)\\,dx = \\lim_{t\\to c^-} \\int_a^t f(x)\\,dx + \\lim_{s\\to c^+} \\int_s^b f(x)\\,dx$$"
+          },
+          {
+            "nombre": "Criterio de $p$-integrales en $[1, \\infty)$",
+            "latex": "$$\\int_1^{\\infty} \\frac{dx}{x^p} \\text{ converge} \\iff p > 1$$"
+          }
+        ],
+        "receta": [
+          "1. Detecta si hay $\\pm\\infty$ en los límites (Tipo I) o división entre cero en $[a, b]$ (Tipo II).",
+          "2. Si la discontinuidad está en el interior $c \\in (a, b)$, parte en $\\int_a^c + \\int_c^b$ (ambas deben converger).",
+          "3. Reemplaza cada extremo problemático por un límite, evalúa la integral definida con Barrow y calcula el límite."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Determina si converge o diverge $\\int_1^{\\infty} \\frac{dx}{x^3}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Escribir como límite cuando $t \\to \\infty$",
+              "expresion": "$$\\lim_{t \\to \\infty} \\int_1^t x^{-3}\\,dx$$",
+              "explicacion": "Reemplazamos el límite superior $\\infty$ por $t$."
+            },
+            {
+              "titulo": "Paso 2: Integrar y evaluar en $[1, t]$",
+              "expresion": "$$\\lim_{t \\to \\infty} \\left[-\\frac{1}{2x^2}\\right]_1^t = \\lim_{t \\to \\infty} \\left(-\\frac{1}{2t^2} + \\frac{1}{2}\\right)$$",
+              "explicacion": "Aplicamos Barrow antes de tomar el límite."
+            },
+            {
+              "titulo": "Paso 3: Tomar el límite",
+              "expresion": "$$0 + \\frac{1}{2} = \\frac{1}{2} \\implies \\text{Converge a } \\frac{1}{2}$$",
+              "explicacion": "Como el límite es finito, la integral converge."
+            }
+          ],
+          "resultado_final": "$$\\text{Converge a } \\frac{1}{2}$$"
+        },
+        "trampas_examen": [
+          "Aplicar Barrow a $\\int_{-1}^{1} \\frac{1}{x^2}\\,dx$ obteniendo $[-1/x]_{-1}^1 = -2$ sin notar la asíntota en $x = 0$ (en realidad diverge).",
+          "Creer que $\\int_1^\\infty \\frac{1}{x}\\,dx$ converge porque $\\frac{1}{x} \\to 0$ (diverge porque $\\ln t \\to \\infty$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Convergencia de $p$-integrales",
+        "enunciado_latex": "¿Cuál de las siguientes integrales impropias CONVERGE?",
+        "opciones": [
+          "$\\int_1^{\\infty} \\frac{dx}{x^{3/2}}$",
+          "$\\int_1^{\\infty} \\frac{dx}{x}$",
+          "$\\int_1^{\\infty} \\frac{dx}{\\sqrt{x}}$",
+          "$\\int_{-1}^{1} \\frac{dx}{x^2}$"
+        ],
+        "respuesta_correcta": "$\\int_1^{\\infty} \\frac{dx}{x^{3/2}}$",
+        "explicacion": "En $[1, \\infty)$, $\\int_1^\\infty x^{-p}\\,dx$ converge si y solo si $p > 1$; aquí $p = 3/2 > 1$."
+      },
+      "paso2_practica": {
+        "titulo": "Integral impropia exponencial",
+        "enunciado_latex": "Evalúa la integral impropia convergente $\\int_0^{\\infty} 3e^{-3x}\\,dx$.",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1"
+        ],
+        "pista": "$\\lim_{t\\to\\infty} [-e^{-3x}]_0^t = \\lim_{t\\to\\infty}(1 - e^{-3t}) = 1$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reto en cuaderno: Tipo II en extremo y en interior",
+        "enunciado_latex": "Analiza la convergencia de: (a) $\\int_0^4 \\frac{dx}{\\sqrt{x}}$, y (b) $\\int_{-1}^2 \\frac{dx}{x^3}$ usando límites formales.",
+        "prerrequisito_evaluado": "Límites laterales e integración de potencias",
+        "instrucciones": "En (a) toma $\\lim_{t\\to 0^+}\\int_t^4$; en (b) parte en $x = 0$ y muestra que $\\int_0^2 x^{-3}\\,dx$ diverge."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_calci_01",
+      "skill_id": "calci_antiderivadas_inmediatas",
+      "nivel_nodo": 1,
+      "area": "Integración Indefinida",
+      "tema": "Antiderivadas Inmediatas",
+      "enunciado_latex": "¿Cuál es el resultado de $\\int \\left(6x^2 - \\frac{1}{x}\\right)\\,dx$?",
+      "opciones": [
+        "$2x^3 - \\ln|x| + C$",
+        "$12x + \\frac{1}{x^2} + C$",
+        "$2x^3 - \\ln|x|$",
+        "$6x^3 - \\ln|x| + C$"
+      ],
+      "respuesta_correcta": "$2x^3 - \\ln|x| + C$",
+      "explicacion_breve": "$\\int 6x^2\\,dx = 2x^3$, $\\int \\frac{1}{x}\\,dx = \\ln|x|$, y toda integral indefinida lleva $+C$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calci_02",
+      "skill_id": "calci_sustitucion_u",
+      "nivel_nodo": 2,
+      "area": "Integración Indefinida",
+      "tema": "Ajuste de Constante en Sustitución",
+      "enunciado_latex": "Un estudiante resolvió $\\int e^{5x}\\,dx$ así:\nPaso 1: Tomó $u = 5x$ y $du = 5\\,dx$\nPaso 2: Escribió $\\int e^u\\,du$\nPaso 3: Concluyó $e^{5x} + C$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque debía sustituir $dx = \\frac{du}{5}$ generando un factor $\\frac{1}{5}$",
+        "En el Paso 1, porque $du = 5x\\,dx$",
+        "En el Paso 3, porque $\\int e^u\\,du = \\frac{e^{u+1}}{u+1} + C$",
+        "No hay error, la integral vale $e^{5x} + C$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque debía sustituir $dx = \\frac{du}{5}$ generando un factor $\\frac{1}{5}$",
+      "explicacion_breve": "Como $du = 5\\,dx$, resulta $dx = \\frac{du}{5}$, por lo que la antiderivada correcta es $\\frac{1}{5}e^{5x} + C$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_03",
+      "skill_id": "calci_sustituciones_especiales",
+      "nivel_nodo": 2,
+      "area": "Integración Indefinida",
+      "tema": "Forma Arcotangente",
+      "enunciado_latex": "¿Cuál es la antiderivada de $\\int \\frac{dx}{x^2 + 16}$?",
+      "opciones": [
+        "$\\frac{1}{4}\\arctan\\!\\left(\\frac{x}{4}\\right) + C$",
+        "$\\arctan\\!\\left(\\frac{x}{4}\\right) + C$",
+        "$\\frac{1}{16}\\arctan\\!\\left(\\frac{x}{4}\\right) + C$",
+        "$\\ln(x^2 + 16) + C$"
+      ],
+      "respuesta_correcta": "$\\frac{1}{4}\\arctan\\!\\left(\\frac{x}{4}\\right) + C$",
+      "explicacion_breve": "Con $a = 4$, $\\int \\frac{dx}{x^2 + a^2} = \\frac{1}{a}\\arctan\\left(\\frac{x}{a}\\right) + C$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calci_04",
+      "skill_id": "calci_sustitucion_u",
+      "nivel_nodo": 2,
+      "area": "Integración Indefinida",
+      "tema": "Sustitución Compuesta",
+      "enunciado_latex": "¿Cuál es el resultado de $\\int \\frac{3x^2}{x^3 + 7}\\,dx$?",
+      "opciones": [
+        "$\\ln|x^3 + 7| + C$",
+        "$3\\ln|x^3 + 7| + C$",
+        "$\\frac{1}{3}\\ln|x^3 + 7| + C$",
+        "$\\frac{-3x^2}{(x^3 + 7)^2} + C$"
+      ],
+      "respuesta_correcta": "$\\ln|x^3 + 7| + C$",
+      "explicacion_breve": "Con $u = x^3 + 7$, $du = 3x^2\\,dx$ coincide exactamente con el numerador: $\\int \\frac{du}{u} = \\ln|u| + C$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calci_05",
+      "skill_id": "calci_integracion_partes",
+      "nivel_nodo": 2,
+      "area": "Técnicas de Integración",
+      "tema": "Integración por Partes",
+      "enunciado_latex": "Un estudiante intentó calcular $\\int x e^x\\,dx$ así:\nPaso 1: Separó la integral en $(\\int x\\,dx)(\\int e^x\\,dx)$\nPaso 2: Integró cada factor: $\\frac{x^2}{2} \\cdot e^x$\nPaso 3: Añadió $+C$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque la integral de un producto NO es el producto de las integrales; requiere integración por partes",
+        "En el Paso 2, porque $\\int e^x\\,dx = x e^{x-1}$",
+        "En el Paso 3, porque no se añade $+C$ en productos",
+        "No hay error, el resultado es $\\frac{x^2}{2}e^x + C$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque la integral de un producto NO es el producto de las integrales; requiere integración por partes",
+      "explicacion_breve": "Por partes ($u=x, dv=e^x\\,dx$), el resultado correcto es $x e^x - e^x + C$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calci_06",
+      "skill_id": "calci_integracion_partes",
+      "nivel_nodo": 2,
+      "area": "Técnicas de Integración",
+      "tema": "Criterio ILATE",
+      "enunciado_latex": "Para resolver $\\int x^2 \\ln x\\,dx$ por partes, ¿qué elección de $u$ y $dv$ simplifica la integral?",
+      "opciones": [
+        "$u = \\ln x$ y $dv = x^2\\,dx$",
+        "$u = x^2$ y $dv = \\ln x\\,dx$",
+        "$u = x^2\\ln x$ y $dv = dx$",
+        "$u = x$ y $dv = x\\ln x\\,dx$"
+      ],
+      "respuesta_correcta": "$u = \\ln x$ y $dv = x^2\\,dx$",
+      "explicacion_breve": "Según ILATE, la logarítmica ($\\ln x$) precede a la algebraica ($x^2$), pues $du = \\frac{1}{x}dx$ elimina el logaritmo.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calci_07",
+      "skill_id": "calci_potencias_trigonometricas",
+      "nivel_nodo": 2,
+      "area": "Técnicas de Integración",
+      "tema": "Potencias Trigonométricas",
+      "enunciado_latex": "¿Cuál es la antiderivada de $\\int \\sin^2 x\\,dx$?",
+      "opciones": [
+        "$\\frac{x}{2} - \\frac{\\sin(2x)}{4} + C$",
+        "$\\frac{\\sin^3 x}{3} + C$",
+        "$\\frac{x}{2} + \\frac{\\sin(2x)}{4} + C$",
+        "$\\frac{x}{2} - \\frac{\\cos(2x)}{4} + C$"
+      ],
+      "respuesta_correcta": "$\\frac{x}{2} - \\frac{\\sin(2x)}{4} + C$",
+      "explicacion_breve": "Usando $\\sin^2 x = \\frac{1 - \\cos(2x)}{2}$, se obtiene $\\frac{x}{2} - \\frac{\\sin(2x)}{4} + C$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_08",
+      "skill_id": "calci_sustitucion_trigonometrica",
+      "nivel_nodo": 3,
+      "area": "Técnicas de Integración",
+      "tema": "Sustitución Trigonométrica",
+      "enunciado_latex": "Al calcular $\\int \\frac{\\sqrt{x^2 - 9}}{x}\\,dx$ ($x > 3$) con $x = 3\\sec\\theta$, ¿qué expresión equivale a $\\tan\\theta$ al regresar a $x$?",
+      "opciones": [
+        "$\\frac{\\sqrt{x^2 - 9}}{3}$",
+        "$\\frac{3}{\\sqrt{x^2 - 9}}$",
+        "$\\frac{\\sqrt{x^2 + 9}}{3}$",
+        "$\\frac{x}{3}$"
+      ],
+      "respuesta_correcta": "$\\frac{\\sqrt{x^2 - 9}}{3}$",
+      "explicacion_breve": "De $\\sec\\theta = \\frac{x}{3}$ (hipotenusa $x$, adyacente $3$), el cateto opuesto es $\\sqrt{x^2 - 9}$, luego $\\tan\\theta = \\frac{\\sqrt{x^2-9}}{3}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_09",
+      "skill_id": "calci_fracciones_parciales_lineales",
+      "nivel_nodo": 3,
+      "area": "Fracciones Parciales",
+      "tema": "Fracciones Impropias",
+      "enunciado_latex": "Un estudiante descompuso $\\frac{x^2}{x^2 - 4}$ así:\nPaso 1: Factorizó $x^2 - 4 = (x - 2)(x + 2)$\nPaso 2: Planteó $\\frac{x^2}{x^2 - 4} = \\frac{A}{x - 2} + \\frac{B}{x + 2}$\nPaso 3: Multiplicó por $(x-2)(x+2)$ y evaluó en $x = 2$ y $x = -2$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque $\\deg(\\text{num}) = \\deg(\\text{den})$ y debió dividir primero para obtener $1 + \\frac{4}{x^2 - 4}$",
+        "En el Paso 1, porque $x^2 - 4$ es irreducible",
+        "En el Paso 3, porque no se pueden evaluar las raíces del denominador",
+        "No hay error, la descomposición da $A=1, B=-1$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque $\\deg(\\text{num}) = \\deg(\\text{den})$ y debió dividir primero para obtener $1 + \\frac{4}{x^2 - 4}$",
+      "explicacion_breve": "Sin división larga previa, $\\frac{A}{x-2}+\\frac{B}{x+2}$ tiene grado $< 2$ en el numerador y nunca puede igualar a $x^2$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calci_10",
+      "skill_id": "calci_fracciones_parciales_cuadraticas",
+      "nivel_nodo": 2,
+      "area": "Fracciones Parciales",
+      "tema": "Factores Cuadráticos Irreducibles",
+      "enunciado_latex": "¿Cuál es la descomposición en fracciones parciales correcta de $\\frac{3x + 2}{(x + 1)(x^2 + 4)}$?",
+      "opciones": [
+        "$\\frac{A}{x + 1} + \\frac{Bx + C}{x^2 + 4}$",
+        "$\\frac{A}{x + 1} + \\frac{B}{x^2 + 4}$",
+        "$\\frac{A}{x + 1} + \\frac{B}{x + 2} + \\frac{C}{x - 2}$",
+        "$\\frac{Ax + B}{x + 1} + \\frac{Cx + D}{x^2 + 4}$"
+      ],
+      "respuesta_correcta": "$\\frac{A}{x + 1} + \\frac{Bx + C}{x^2 + 4}$",
+      "explicacion_breve": "$(x+1)$ es lineal y $(x^2+4)$ es cuadrático irreducible, por lo que requiere numerador lineal $Bx + C$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_11",
+      "skill_id": "calci_estrategia_integracion",
+      "nivel_nodo": 2,
+      "area": "Estrategia de Integración",
+      "tema": "Diagnóstico de Integrales",
+      "enunciado_latex": "¿Cuál es el resultado de $\\int \\frac{\\sec^2 x}{1 + \\tan^2 x}\\,dx$?",
+      "opciones": [
+        "$x + C$",
+        "$\\arctan(\\tan^2 x) + C$",
+        "$\\ln|1 + \\tan^2 x| + C$",
+        "$\\tan x + C$"
+      ],
+      "respuesta_correcta": "$x + C$",
+      "explicacion_breve": "Por identidad pitagórica $1 + \\tan^2 x = \\sec^2 x$, el integrando se simplifica a $1$ y su integral es $x + C$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_calci_12",
+      "skill_id": "calci_estrategia_integracion",
+      "nivel_nodo": 3,
+      "area": "Estrategia de Integración",
+      "tema": "Combinación de Métodos",
+      "enunciado_latex": "Al calcular $\\int \\arctan x\\,dx$ por partes ($u = \\arctan x$, $dv = dx$), ¿qué integral resulta en el segundo término?",
+      "opciones": [
+        "$\\int \\frac{x}{1 + x^2}\\,dx$",
+        "$\\int \\frac{1}{1 + x^2}\\,dx$",
+        "$\\int \\frac{x}{\\sqrt{1 - x^2}}\\,dx$",
+        "$\\int x\\arctan x\\,dx$"
+      ],
+      "respuesta_correcta": "$\\int \\frac{x}{1 + x^2}\\,dx$",
+      "explicacion_breve": "Con $du = \\frac{1}{1+x^2}dx$ y $v = x$, $\\int v\\,du = \\int \\frac{x}{1 + x^2}\\,dx = \\frac{1}{2}\\ln(1 + x^2)$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_13",
+      "skill_id": "calci_sumas_riemann_definida",
+      "nivel_nodo": 2,
+      "area": "Integral Definida",
+      "tema": "Propiedades de la Integral Definida",
+      "enunciado_latex": "Si $\\int_0^4 f(x)\\,dx = 10$ y $\\int_0^4 g(x)\\,dx = -3$, ¿cuánto vale $\\int_4^0 \\bigl(2f(x) - g(x)\\bigr)\\,dx$?",
+      "opciones": [
+        "$-23$",
+        "$23$",
+        "$-17$",
+        "$17$"
+      ],
+      "respuesta_correcta": "$-23$",
+      "explicacion_breve": "$\\int_0^4 (2f - g) = 2(10) - (-3) = 23$; al invertir los límites a $\\int_4^0$ cambia el signo a $-23$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_14",
+      "skill_id": "calci_teorema_fundamental",
+      "nivel_nodo": 2,
+      "area": "Integral Definida",
+      "tema": "TFC Parte I",
+      "enunciado_latex": "¿Cuál es la derivada $F'(x)$ de $F(x) = \\int_2^{x^2} \\sin(t^3)\\,dt$?",
+      "opciones": [
+        "$2x\\sin(x^6)$",
+        "$\\sin(x^6)$",
+        "$2x\\sin(x^2)$",
+        "$-2x\\cos(x^6)$"
+      ],
+      "respuesta_correcta": "$2x\\sin(x^6)$",
+      "explicacion_breve": "Por TFC Parte I con regla de la cadena: $\\sin((x^2)^3) \\cdot (x^2)' = 2x\\sin(x^6)$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_15",
+      "skill_id": "calci_definida_sustitucion_simetria",
+      "nivel_nodo": 3,
+      "area": "Integral Definida",
+      "tema": "Límites en Sustitución Definida",
+      "enunciado_latex": "Un estudiante calculó $\\int_0^1 (2x + 1)^3\\,dx$ así:\nPaso 1: Tomó $u = 2x + 1 \\implies du = 2\\,dx$\nPaso 2: Escribió $\\frac{1}{2}\\int_0^1 u^3\\,du$\nPaso 3: Evaluó $\\frac{1}{8}[u^4]_0^1 = \\frac{1}{8}$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque no transformó los límites $x \\in [0, 1]$ a $u \\in [1, 3]$ (ni regresó a $x$)",
+        "En el Paso 1, porque $du = dx$",
+        "En el Paso 3, porque $\\int u^3\\,du = 3u^2$",
+        "No hay error, la integral vale $\\frac{1}{8}$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque no transformó los límites $x \\in [0, 1]$ a $u \\in [1, 3]$ (ni regresó a $x$)",
+      "explicacion_breve": "Con los límites correctos $u \\in [1, 3]$, $\\frac{1}{8}(3^4 - 1^4) = \\frac{80}{8} = 10$.",
+      "tiempo_segundos": 75
+    },
+    {
+      "id": "exam_calci_16",
+      "skill_id": "calci_definida_sustitucion_simetria",
+      "nivel_nodo": 2,
+      "area": "Integral Definida",
+      "tema": "Simetría Par e Impar",
+      "enunciado_latex": "¿Cuál es el valor de $\\int_{-\\pi}^{\\pi} (x^3\\cos x + 2)\\,dx$?",
+      "opciones": [
+        "$4\\pi$",
+        "$0$",
+        "$2\\pi$",
+        "$8\\pi$"
+      ],
+      "respuesta_correcta": "$4\\pi$",
+      "explicacion_breve": "$x^3\\cos x$ es impar en $[-\\pi, \\pi]$ (aporta $0$); queda $\\int_{-\\pi}^{\\pi} 2\\,dx = 4\\pi$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_17",
+      "skill_id": "calci_area_entre_curvas",
+      "nivel_nodo": 2,
+      "area": "Aplicaciones de la Integral",
+      "tema": "Área Entre Curvas",
+      "enunciado_latex": "¿Cuál es el área encerrada entre $y = x^2$ e $y = 2x$?",
+      "opciones": [
+        "$\\frac{4}{3}$",
+        "$\\frac{8}{3}$",
+        "$\\frac{2}{3}$",
+        "$4$"
+      ],
+      "respuesta_correcta": "$\\frac{4}{3}$",
+      "explicacion_breve": "Intersecciones en $x = 0$ y $x = 2$; $\\int_0^2 (2x - x^2)\\,dx = \\left[x^2 - \\frac{x^3}{3}\\right]_0^2 = 4 - \\frac{8}{3} = \\frac{4}{3}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_18",
+      "skill_id": "calci_volumenes_revolucion",
+      "nivel_nodo": 3,
+      "area": "Aplicaciones de la Integral",
+      "tema": "Volumen por Discos",
+      "enunciado_latex": "Al girar la región bajo $y = \\sqrt{x}$ en $[0, 2]$ ($y = 0$) alrededor del eje $x$, ¿cuál es el volumen generado?",
+      "opciones": [
+        "$2\\pi$",
+        "$4\\pi$",
+        "$\\pi$",
+        "$\\frac{8}{3}\\pi$"
+      ],
+      "respuesta_correcta": "$2\\pi$",
+      "explicacion_breve": "Por discos: $V = \\pi\\int_0^2 (\\sqrt{x})^2\\,dx = \\pi\\left[\\frac{x^2}{2}\\right]_0^2 = 2\\pi$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_calci_19",
+      "skill_id": "calci_integrales_impropias",
+      "nivel_nodo": 3,
+      "area": "Integrales Impropias",
+      "tema": "Asíntota Interior (Tipo II)",
+      "enunciado_latex": "Un estudiante evaluó $\\int_{-1}^{1} \\frac{dx}{x^2}$ así:\nPaso 1: Halló la antiderivada $F(x) = -\\frac{1}{x}$\nPaso 2: Aplicó Barrow: $F(1) - F(-1) = -1 - 1$\nPaso 3: Concluyó que la integral vale $-2$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque $\\frac{1}{x^2}$ tiene discontinuidad infinita en $x = 0 \\in [-1, 1]$ y debe partirse como límite (de hecho diverge)",
+        "En el Paso 1, porque $\\int x^{-2}\\,dx = \\ln(x^2)$",
+        "En el Paso 3, porque $-1 - 1 = 0$",
+        "No hay error, la integral converge a $-2$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque $\\frac{1}{x^2}$ tiene discontinuidad infinita en $x = 0 \\in [-1, 1]$ y debe partirse como límite (de hecho diverge)",
+      "explicacion_breve": "No puede aplicarse Barrow sobre una asíntota interior; $\\lim_{t\\to 0^+}\\int_t^1 x^{-2}\\,dx = +\\infty$, por lo que la integral diverge.",
+      "tiempo_segundos": 90
+    },
+    {
+      "id": "exam_calci_20",
+      "skill_id": "calci_integrales_impropias",
+      "nivel_nodo": 2,
+      "area": "Integrales Impropias",
+      "tema": "Integral Impropia Tipo I",
+      "enunciado_latex": "¿Cuál es el valor de $\\int_1^{\\infty} \\frac{dx}{x^2}$?",
+      "opciones": [
+        "$1$",
+        "$2$",
+        "$\\frac{1}{2}$",
+        "Diverge"
+      ],
+      "respuesta_correcta": "$1$",
+      "explicacion_breve": "$\\lim_{t\\to\\infty} \\left[-\\frac{1}{x}\\right]_1^t = \\lim_{t\\to\\infty}\\left(-\\frac{1}{t} + 1\\right) = 1$.",
+      "tiempo_segundos": 60
+    }
+  ]
+}
