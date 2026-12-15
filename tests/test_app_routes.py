@@ -233,9 +233,10 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
 
     materias = data["materias"]
     assert isinstance(materias, list)
-    assert len(materias) == 6
+    assert len(materias) == 7
 
     ids_esperados = {
+        "aritmetica_inicial",
         "aritmetica",
         "algebra_base",
         "trigonometria",
@@ -247,11 +248,11 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
 
     red = data["red_conocimientos"]
     assert isinstance(red, dict)
-    assert len(red.get("materias", [])) == 6
+    assert len(red.get("materias", [])) == 7
     assert len(red.get("conexiones", [])) >= 1
 
     assert data["pre_u"]["id"] == "pre_u"
-    assert len(data["pre_u"]["materias"]) == 4
+    assert len(data["pre_u"]["materias"]) == 5
     assert len(data["pre_u"]["diagnostico"]) > 0
 
     assert data["facultad"]["id"] == "facultad"
@@ -582,3 +583,23 @@ def test_helper_rich_math_y_css_responsivo_badges() -> None:
     assert "white-space: normal;" in modals_css
     assert ".option-label {" in base_css
     assert ".math-prompt-box .katex" in base_css
+
+
+def test_primer_nodo_materia_nueva_siempre_activo() -> None:
+    """Verifica que ensureMateriaFirstNodeActive active el nodo #1 en materias nuevas sin romper progreso."""
+    root_dir = Path(__file__).resolve().parents[1]
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(
+        encoding="utf-8"
+    )
+    main_js = (root_dir / "static" / "js" / "main.js").read_text(encoding="utf-8")
+
+    assert "export function ensureMateriaFirstNodeActive(" in state_js
+    assert 'st === "active" || st === "unlocked" || st === "blocker"' in state_js
+    assert 'state.nodos_estado[firstNodeId] = "active";' in state_js
+    assert "state.nodos_pasos[firstNodeId] = 0;" in state_js
+    assert "ensureConsistentNodeStatesForStage(state.etapa, { persist: false });" in state_js
+    assert "ensureMateriaFirstNodeActive(materia, { markInitiated: isTester });" in skilltree_js
+    assert "ensureMateriaFirstNodeActive(activeMat" in main_js
+    assert 'else if (status === "active") iconClass = "bi-star-fill";' in skilltree_js
+    assert 'floatTag.textContent = status === "blocker" ? "¡REFUERZO!" : "¡EMPEZAR!";' in skilltree_js

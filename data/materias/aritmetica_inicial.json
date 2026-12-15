@@ -1,0 +1,1360 @@
+{
+  "id": "aritmetica_inicial",
+  "nombre": "Aritmética Inicial",
+  "codigo": "NIV-0 · AINI",
+  "nivel": 0,
+  "etapa": "pre_u",
+  "area": "matematicas",
+  "icono": "bi-123",
+  "color": "green",
+  "descripcion": "Primeros pasos con los números naturales: contar, sumar, restar, multiplicar, repartir, primeras fracciones y decimales cotidianos.",
+  "unidades": [
+    {
+      "id": "aini_u1",
+      "titulo": "Unidad 1: Contar, Comparar y Operar",
+      "descripcion": "Valor posicional, sumas mentales agrupando decenas y restas con comprobación mediante la suma.",
+      "bases_requeridas": [],
+      "nodos_ids": [
+        "aini_valor_posicional",
+        "aini_suma_natural",
+        "aini_resta_natural"
+      ]
+    },
+    {
+      "id": "aini_u2",
+      "titulo": "Unidad 2: Multiplicar y Repartir",
+      "descripcion": "Multiplicación como suma repetida en filas y columnas, multiplicación por 1 y 2 cifras, y división como reparto equitativo.",
+      "bases_requeridas": [
+        {
+          "id": "aini_valor_posicional",
+          "nombre": "Valor Posicional y Comparación"
+        },
+        {
+          "id": "aini_suma_natural",
+          "nombre": "Suma Natural y Cálculo Mental"
+        },
+        {
+          "id": "aini_resta_natural",
+          "nombre": "Resta Natural y Comprobación"
+        }
+      ],
+      "nodos_ids": [
+        "aini_multiplicacion_grupos",
+        "aini_multiplicacion_cifras",
+        "aini_division_reparto"
+      ]
+    },
+    {
+      "id": "aini_u3",
+      "titulo": "Unidad 3: Orden, Patrones y Problemas",
+      "descripcion": "Orden básico con paréntesis simples, pares, impares, múltiplos y problemas cotidianos de dos pasos.",
+      "bases_requeridas": [
+        {
+          "id": "aini_multiplicacion_cifras",
+          "nombre": "Multiplicación por 1 y 2 Cifras"
+        },
+        {
+          "id": "aini_division_reparto",
+          "nombre": "División como Reparto Equitativo"
+        }
+      ],
+      "nodos_ids": [
+        "aini_orden_basico",
+        "aini_pares_multiplos",
+        "aini_problemas_dos_pasos"
+      ]
+    },
+    {
+      "id": "aini_u4",
+      "titulo": "Unidad 4: Primeras Fracciones y Decimales",
+      "descripcion": "Fracciones visuales como partes iguales de un todo, operaciones con mismo denominador y decimales cotidianos.",
+      "bases_requeridas": [
+        {
+          "id": "aini_division_reparto",
+          "nombre": "División como Reparto Equitativo"
+        },
+        {
+          "id": "aini_problemas_dos_pasos",
+          "nombre": "Problemas Cotidianos de 2 Pasos"
+        }
+      ],
+      "nodos_ids": [
+        "aini_fracciones_visuales",
+        "aini_fracciones_mismo_den",
+        "aini_decimales_cotidianos"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "aini_valor_posicional",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 1: Contar, Comparar y Operar",
+      "nombre": "Valor Posicional y Comparación",
+      "area": "Contar y Operar",
+      "prerrequisito_id": null,
+      "xp": 60,
+      "tip_auxiliar": "Cada dígito vale según el lugar que ocupa: el mismo $4$ vale $4$ en las unidades, $40$ en las decenas y $400$ en las centenas.",
+      "guia_aprendizaje": {
+        "idea_clave": "Nuestro sistema agrupa cantidades de $10$ en $10$. De derecha a izquierda tenemos unidades ($1$), decenas ($10$) y centenas ($100$). Para comparar dos números, primero miramos cuál tiene más cifras y, si empatan, comparamos de izquierda a derecha.",
+        "formulas": [
+          {
+            "nombre": "Descomposición posicional",
+            "latex": "$$348 = 3 \\times 100 + 4 \\times 10 + 8 \\times 1 = 300 + 40 + 8$$"
+          },
+          {
+            "nombre": "Símbolos de comparación",
+            "latex": "$$a < b \\text{ (menor que)}, \\quad a > b \\text{ (mayor que)}$$"
+          }
+        ],
+        "receta": [
+          "Identifica la posición de cada dígito empezando por la derecha: Unidades, Decenas, Centenas.",
+          "Multiplica cada dígito por $1$, $10$ o $100$ según su lugar.",
+          "Para comparar dos números de $3$ cifras, revisa primero las centenas; si son iguales, pasa a las decenas y luego a las unidades."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Compara los números $542$ y $529$, y descompón el mayor en centenas, decenas y unidades.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Comparar las centenas",
+              "expresion": "$$5\\text{ centenas} = 5\\text{ centenas}$$",
+              "explicacion": "Ambos números tienen $5$ en la posición de las centenas ($500$), así que seguimos con las decenas."
+            },
+            {
+              "titulo": "Paso 2: Comparar las decenas",
+              "expresion": "$$40 > 20 \\implies 542 > 529$$",
+              "explicacion": "$542$ tiene $4$ decenas ($40$) y $529$ tiene $2$ decenas ($20$), por eso $542$ es mayor."
+            },
+            {
+              "titulo": "Paso 3: Descomponer el número mayor",
+              "expresion": "$$542 = 500 + 40 + 2$$",
+              "explicacion": "Sumamos el valor de sus $5$ centenas, $4$ decenas y $2$ unidades."
+            }
+          ],
+          "resultado_final": "$$542 > 529 \\text{ y } 542 = 500 + 40 + 2$$"
+        },
+        "trampas_examen": [
+          "Error típico: creer que el dígito $7$ en $374$ vale $7$. En realidad está en las decenas, así que representa $70$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Valor de una cifra según su lugar",
+        "enunciado_latex": "En el número $683$, ¿qué cantidad representa el dígito $8$?",
+        "opciones": [
+          "$80$",
+          "$8$",
+          "$800$",
+          "$83$"
+        ],
+        "respuesta_correcta": "$80$",
+        "explicacion": "El $8$ ocupa el lugar de las decenas (segundo lugar desde la derecha), por lo tanto vale $8 \\times 10 = 80$."
+      },
+      "paso2_practica": {
+        "titulo": "Forma el número",
+        "enunciado_latex": "¿Qué número se forma con $4$ centenas, $7$ decenas y $5$ unidades?",
+        "respuesta_correcta": "475",
+        "respuestas_aceptadas": [
+          "475"
+        ],
+        "pista": "Suma $400 + 70 + 5$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Descomponer y ordenar en cuaderno",
+        "enunciado_latex": "Escribe en tu cuaderno la descomposición en centenas, decenas y unidades de $492$ y $429$, y ordénalos de menor a mayor usando el símbolo $<$.",
+        "prerrequisito_evaluado": "Identificación de unidades, decenas y centenas para comparar números naturales.",
+        "instrucciones": "Muestra la descomposición de ambos números y escribe la desigualdad final."
+      }
+    },
+    {
+      "id": "aini_suma_natural",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 1: Contar, Comparar y Operar",
+      "nombre": "Suma Natural y Cálculo Mental",
+      "area": "Contar y Operar",
+      "prerrequisito_id": "aini_valor_posicional",
+      "xp": 65,
+      "tip_auxiliar": "Cuando sumes en tu mente, busca parejas que completen $10$ o una decena exacta: ¡hace el cálculo mucho más rápido!",
+      "guia_aprendizaje": {
+        "idea_clave": "Sumar es juntar o agregar cantidades. Podemos descomponer un número para completar decenas exactas (por ejemplo, $28 + 7 = 28 + 2 + 5 = 35$) o sumar en columna alineando unidades con unidades y decenas con decenas.",
+        "formulas": [
+          {
+            "nombre": "Completar la decena",
+            "latex": "$$28 + 7 = (28 + 2) + 5 = 30 + 5 = 35$$"
+          },
+          {
+            "nombre": "Propiedad conmutativa",
+            "latex": "$$a + b = b + a$$"
+          }
+        ],
+        "receta": [
+          "Para cálculo mental, separa el segundo número para completar la decena más cercana del primero.",
+          "Si sumas en columna, alinea unidades bajo unidades y decenas bajo decenas.",
+          "Si la columna de unidades suma $10$ o más, anota las unidades y lleva $1$ a la columna de las decenas."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula mentalmente $47 + 26$ agrupando decenas y unidades.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Separar decenas y unidades",
+              "expresion": "$$47 + 26 = (40 + 20) + (7 + 6)$$",
+              "explicacion": "Agrupamos las decenas por un lado y las unidades por otro."
+            },
+            {
+              "titulo": "Paso 2: Sumar cada grupo",
+              "expresion": "$$60 + 13$$",
+              "explicacion": "Las decenas suman $60$ y las unidades suman $13$."
+            },
+            {
+              "titulo": "Paso 3: Juntar el total",
+              "expresion": "$$60 + 13 = 73$$",
+              "explicacion": "Sumamos $60 + 10 + 3 = 73$."
+            }
+          ],
+          "resultado_final": "$$73$$"
+        },
+        "trampas_examen": [
+          "Error típico: olvidar la decena que se lleva. En $38 + 27$, $8 + 7 = 15$, se deja el $5$ y se suma $1$ decena extra a $3 + 2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Estrategia para completar decenas",
+        "enunciado_latex": "Para calcular $36 + 8$ completando la decena, ¿qué separación de $8$ es la más útil?",
+        "opciones": [
+          "$4 + 4$, porque $36 + 4 = 40$ y $40 + 4 = 44$",
+          "$5 + 3$, porque $36 + 5 = 41$ y $41 + 3 = 44$",
+          "$6 + 2$, porque $36 + 6 = 42$ y $42 + 2 = 44$",
+          "$1 + 7$, porque $36 + 1 = 37$"
+        ],
+        "respuesta_correcta": "$4 + 4$, porque $36 + 4 = 40$ y $40 + 4 = 44$",
+        "explicacion": "A $36$ le faltan $4$ unidades para llegar a la decena exacta $40$; luego solo sumamos los $4$ restantes."
+      },
+      "paso2_practica": {
+        "titulo": "Suma con decenas",
+        "enunciado_latex": "Calcula $58 + 37$.",
+        "respuesta_correcta": "95",
+        "respuestas_aceptadas": [
+          "95"
+        ],
+        "pista": "Suma $50 + 30 = 80$ y $8 + 7 = 15$; luego junta $80 + 15$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Suma alineada en cuaderno",
+        "enunciado_latex": "Resuelve en tu cuaderno alineando por columnas y mostrando la decena que llevas: $148 + 76$.",
+        "prerrequisito_evaluado": "Alineación posicional y acarreo de decenas y centenas.",
+        "instrucciones": "Escribe la suma vertical con unidades, decenas y centenas bien alineadas."
+      }
+    },
+    {
+      "id": "aini_resta_natural",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 1: Contar, Comparar y Operar",
+      "nombre": "Resta Natural y Comprobación",
+      "area": "Contar y Operar",
+      "prerrequisito_id": "aini_suma_natural",
+      "xp": 70,
+      "tip_auxiliar": "Toda resta se puede comprobar al instante sumando el resultado con lo que quitaste: si no vuelve al número inicial, revisa el cálculo.",
+      "guia_aprendizaje": {
+        "idea_clave": "Restar significa quitar una parte o encontrar la diferencia entre dos cantidades. Cuando en una columna el dígito de arriba es menor que el de abajo, pedimos $1$ decena ($10$ unidades) a la columna vecina. Siempre podemos comprobar sumando.",
+        "formulas": [
+          {
+            "nombre": "Relación resta y suma",
+            "latex": "$$M - S = D \\iff D + S = M$$"
+          }
+        ],
+        "receta": [
+          "Coloca el número mayor arriba y el menor abajo, alineando unidades con unidades y decenas con decenas.",
+          "Si arriba tienes menos unidades que abajo, presta $1$ decena (suma $10$ a las unidades y resta $1$ a la decena).",
+          "Comprueba tu resultado sumando la diferencia obtenida más el sustraendo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $63 - 27$ y comprueba el resultado con una suma.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Prestar una decena",
+              "expresion": "$$63 = 50 + 13$$",
+              "explicacion": "Como $3 < 7$, tomamos $1$ decena del $6$ (queda $5$) y la convertimos en $10$ unidades: $10 + 3 = 13$."
+            },
+            {
+              "titulo": "Paso 2: Restar unidades y decenas",
+              "expresion": "$$13 - 7 = 6, \\quad 5 - 2 = 3 \\implies 36$$",
+              "explicacion": "Restamos cada columna por separado para obtener $36$."
+            },
+            {
+              "titulo": "Paso 3: Comprobar sumando",
+              "expresion": "$$36 + 27 = 63$$",
+              "explicacion": "Al sumar el resultado ($36$) más lo que restamos ($27$), recuperamos $63$."
+            }
+          ],
+          "resultado_final": "$$36$$"
+        },
+        "trampas_examen": [
+          "Error típico: restar al revés en la columna de las unidades (hacer $7 - 3 = 4$ en lugar de pedir una decena)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comprobar una resta",
+        "enunciado_latex": "Si sabemos que $85 - 39 = 46$, ¿qué suma confirma que el resultado es correcto?",
+        "opciones": [
+          "$46 + 39 = 85$",
+          "$85 + 39 = 124$",
+          "$85 + 46 = 131$",
+          "$46 - 39 = 7$"
+        ],
+        "respuesta_correcta": "$46 + 39 = 85$",
+        "explicacion": "Al sumar la diferencia ($46$) más el sustraendo ($39$) debemos obtener el minuendo original ($85$)."
+      },
+      "paso2_practica": {
+        "titulo": "Diferencia prestando",
+        "enunciado_latex": "Calcula $82 - 35$.",
+        "respuesta_correcta": "47",
+        "respuestas_aceptadas": [
+          "47"
+        ],
+        "pista": "De $82$ presta $1$ decena: queda $7$ decenas y $12$ unidades. Luego resta $12 - 5$ y $7 - 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Resta con comprobación",
+        "enunciado_latex": "Resuelve en tu cuaderno $134 - 58$ mostrando el préstamo de decenas y escribe al lado la suma de comprobación.",
+        "prerrequisito_evaluado": "Resta con reagrupación y verificación inversa.",
+        "instrucciones": "Anota el préstamo sobre las cifras y realiza la suma final para comprobar."
+      }
+    },
+    {
+      "id": "aini_multiplicacion_grupos",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 2: Multiplicar y Repartir",
+      "nombre": "Multiplicación como Grupos Iguales",
+      "area": "Multiplicar y Repartir",
+      "prerrequisito_id": "aini_resta_natural",
+      "xp": 75,
+      "tip_auxiliar": "Multiplicar es una forma rápida de sumar grupos iguales: $4 \\times 6$ significa $4$ grupos de $6$ (o $6$ grupos de $4$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando sumamos el mismo número varias veces, usamos la multiplicación para abreviar. También podemos imaginarlo como un rectángulo ordenado en filas y columnas: el orden de los factores no cambia el total.",
+        "formulas": [
+          {
+            "nombre": "Suma repetida",
+            "latex": "$$4 \\times 5 = 5 + 5 + 5 + 5 = 20$$"
+          },
+          {
+            "nombre": "Propiedad conmutativa",
+            "latex": "$$a \\times b = b \\times a$$"
+          }
+        ],
+        "receta": [
+          "Cuenta cuántos grupos iguales hay (o cuántas filas).",
+          "Cuenta cuántos elementos tiene cada grupo (o cuántas columnas).",
+          "Multiplica la cantidad de grupos por el tamaño de cada grupo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un huerto hay $4$ filas de plantas y cada fila tiene $7$ plantas. ¿Cuántas plantas hay en total?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Expresar como suma repetida",
+              "expresion": "$$7 + 7 + 7 + 7$$",
+              "explicacion": "Son $4$ filas y cada una aporta $7$ plantas."
+            },
+            {
+              "titulo": "Paso 2: Escribir como multiplicación",
+              "expresion": "$$4 \\times 7 = 28$$",
+              "explicacion": "Sumar $7$ cuatro veces equivale a multiplicar $4 \\times 7$."
+            }
+          ],
+          "resultado_final": "$$28\\text{ plantas}$$"
+        },
+        "trampas_examen": [
+          "Error típico: confundir $4 \\times 7$ con $4 + 7 = 11$. El signo $\\times$ indica repetir grupos, no juntar solo dos números."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "De suma repetida a multiplicación",
+        "enunciado_latex": "¿Qué multiplicación representa exactamente la suma $6 + 6 + 6 + 6 + 6$?",
+        "opciones": [
+          "$5 \\times 6$",
+          "$6 + 5$",
+          "$6 \\times 6$",
+          "$4 \\times 6$"
+        ],
+        "respuesta_correcta": "$5 \\times 6$",
+        "explicacion": "El número $6$ aparece sumado $5$ veces, lo cual se escribe de forma abreviada como $5 \\times 6 = 30$."
+      },
+      "paso2_practica": {
+        "titulo": "Filas y columnas",
+        "enunciado_latex": "Una caja de chocolates tiene $6$ filas con $8$ chocolates en cada fila. ¿Cuántos chocolates hay en total?",
+        "respuesta_correcta": "48",
+        "respuestas_aceptadas": [
+          "48"
+        ],
+        "pista": "Calcula $6 \\times 8$ (también puedes sumar $8$ seis veces)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Arreglo en filas y columnas",
+        "enunciado_latex": "Dibuja en tu cuaderno un arreglo de puntos de $3$ filas por $9$ columnas, escribe la suma repetida correspondiente y calcula el producto $3 \\times 9$.",
+        "prerrequisito_evaluado": "Representación visual de la multiplicación como arreglo rectangular.",
+        "instrucciones": "Incluye el dibujo de puntos, la suma repetida y el resultado final."
+      }
+    },
+    {
+      "id": "aini_multiplicacion_cifras",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "92%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 2: Multiplicar y Repartir",
+      "nombre": "Multiplicación por 1 y 2 Cifras",
+      "area": "Multiplicar y Repartir",
+      "prerrequisito_id": "aini_multiplicacion_grupos",
+      "xp": 80,
+      "tip_auxiliar": "Al multiplicar por la cifra de las decenas, deja un $0$ (o un espacio) en las unidades antes de empezar la segunda fila.",
+      "guia_aprendizaje": {
+        "idea_clave": "Para multiplicar números grandes, multiplicamos por partes: primero por las unidades y luego por las decenas (que valen $10$ veces más, por eso dejamos un $0$ a la derecha). Al final sumamos ambos resultados parciales.",
+        "formulas": [
+          {
+            "nombre": "Descomposición distributiva",
+            "latex": "$$24 \\times 13 = 24 \\times (10 + 3) = 24 \\times 10 + 24 \\times 3$$"
+          }
+        ],
+        "receta": [
+          "Multiplica todo el número de arriba por las unidades del número de abajo.",
+          "Coloca un $0$ en las unidades de la segunda fila y multiplica por la cifra de las decenas.",
+          "Suma las dos filas parciales para obtener el producto final."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $24 \\times 13$ paso a paso.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Multiplicar por las unidades ($3$)",
+              "expresion": "$$24 \\times 3 = 72$$",
+              "explicacion": "Multiplicamos $3 \\times 4 = 12$ (llevo $1$) y $3 \\times 2 + 1 = 7$."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar por las decenas ($10$)",
+              "expresion": "$$24 \\times 10 = 240$$",
+              "explicacion": "Multiplicamos por $1$ decena, por lo que escribimos $24$ con un $0$ al final: $240$."
+            },
+            {
+              "titulo": "Paso 3: Sumar los productos parciales",
+              "expresion": "$$72 + 240 = 312$$",
+              "explicacion": "Sumamos ambas filas bien alineadas."
+            }
+          ],
+          "resultado_final": "$$312$$"
+        },
+        "trampas_examen": [
+          "Error típico: alinear la segunda fila directamente debajo de las unidades sin dejar el $0$ de las decenas (sumar $72 + 24 = 96$ en vez de $72 + 240 = 312$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "El cero de las decenas",
+        "enunciado_latex": "Al multiplicar $35 \\times 24$ por columnas, ¿por qué la segunda fila ($35 \\times 2$) termina con un $0$ en las unidades ($700$)?",
+        "opciones": [
+          "Porque el $2$ está en las decenas y representa $20$, no $2$",
+          "Porque todo número multiplicado por $2$ termina en $0$",
+          "Porque es un adorno opcional que no cambia la suma",
+          "Porque el $5$ de $35$ se elimina"
+        ],
+        "respuesta_correcta": "Porque el $2$ está en las decenas y representa $20$, no $2$",
+        "explicacion": "La segunda fila calcula $35 \\times 20 = 700$, por eso ocupa el lugar desde las decenas hacia la izquierda."
+      },
+      "paso2_practica": {
+        "titulo": "Multiplicación por 1 cifra",
+        "enunciado_latex": "Calcula $36 \\times 4$.",
+        "respuesta_correcta": "144",
+        "respuestas_aceptadas": [
+          "144"
+        ],
+        "pista": "Multiplica $30 \\times 4 = 120$ y $6 \\times 4 = 24$, luego suma $120 + 24$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Multiplicación por 2 cifras en cuaderno",
+        "enunciado_latex": "Resuelve en tu cuaderno la multiplicación $34 \\times 12$ mostrando las dos filas parciales y su suma final.",
+        "prerrequisito_evaluado": "Algoritmo de multiplicación de dos cifras con productos parciales.",
+        "instrucciones": "Alinea claramente las unidades, decenas y centenas en ambas filas y muestra la suma."
+      }
+    },
+    {
+      "id": "aini_division_reparto",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 2: Multiplicar y Repartir",
+      "nombre": "División como Reparto Equitativo",
+      "area": "Multiplicar y Repartir",
+      "prerrequisito_id": "aini_multiplicacion_cifras",
+      "xp": 85,
+      "tip_auxiliar": "El residuo (lo que sobra) siempre debe ser menor que el divisor; si sobra igual o más, todavía puedes repartir otro grupo.",
+      "guia_aprendizaje": {
+        "idea_clave": "Dividir es repartir una cantidad en partes iguales. El cociente dice cuánto toca a cada parte y el residuo es lo que sobra sin poder repartirse en enteros. Siempre se cumple que $\\text{Divisor} \\times \\text{Cociente} + \\text{Residuo} = \\text{Dividendo}$.",
+        "formulas": [
+          {
+            "nombre": "Prueba de la división",
+            "latex": "$$D = d \\times c + r, \\quad \\text{con } 0 \\le r < d$$"
+          }
+        ],
+        "receta": [
+          "Busca el número que multiplicado por el divisor se acerque más al dividendo sin pasarse.",
+          "Multiplica y resta para encontrar el residuo (lo que sobra).",
+          "Verifica que el residuo sea menor que el divisor."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Reparte $29$ lápices en partes iguales entre $4$ estuches. ¿Cuántos lápices van en cada estuche y cuántos sobran?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Buscar en la tabla del $4$",
+              "expresion": "$$4 \\times 7 = 28 \\le 29$$",
+              "explicacion": "$4 \\times 8 = 32$ se pasa de $29$, así que caben $7$ lápices en cada estuche."
+            },
+            {
+              "titulo": "Paso 2: Calcular lo que sobra (residuo)",
+              "expresion": "$$29 - 28 = 1$$",
+              "explicacion": "Se reparten $28$ lápices y sobra $1$ lápiz."
+            },
+            {
+              "titulo": "Paso 3: Comprobar",
+              "expresion": "$$4 \\times 7 + 1 = 29$$",
+              "explicacion": "El residuo $1$ es menor que $4$, así que el reparto es correcto."
+            }
+          ],
+          "resultado_final": "$$7\\text{ lápices por estuche y sobra } 1$$"
+        },
+        "trampas_examen": [
+          "Error típico: dejar un residuo mayor o igual al divisor (por ejemplo, decir $29 \\div 4 = 6$ y sobran $5$, cuando con $5$ todavía alcanza $1$ más para cada estuche)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Regla del residuo",
+        "enunciado_latex": "Si repartes caramelos en partes iguales entre $5$ bolsas, ¿cuál de los siguientes NO puede ser el residuo?",
+        "opciones": [
+          "$6$",
+          "$0$",
+          "$2$",
+          "$4$"
+        ],
+        "respuesta_correcta": "$6$",
+        "explicacion": "Si sobraran $6$ caramelos, todavía podrías poner $1$ caramelo más en cada una de las $5$ bolsas; el residuo siempre es menor que $5$."
+      },
+      "paso2_practica": {
+        "titulo": "Reparto exacto",
+        "enunciado_latex": "Si repartimos $56$ figuritas en partes iguales entre $8$ álbumes, ¿cuántas figuritas van en cada álbum?",
+        "respuesta_correcta": "7",
+        "respuestas_aceptadas": [
+          "7"
+        ],
+        "pista": "Busca qué número multiplicado por $8$ da $56$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "División con residuo y prueba",
+        "enunciado_latex": "Resuelve en tu cuaderno $47 \\div 5$ indicando el cociente y el residuo, y comprueba el resultado con la fórmula $\\text{Divisor} \\times \\text{Cociente} + \\text{Residuo}$.",
+        "prerrequisito_evaluado": "División entera con residuo y comprobación multiplicativa.",
+        "instrucciones": "Escribe el cociente, el residuo y la comprobación final."
+      }
+    },
+    {
+      "id": "aini_orden_basico",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 3: Orden, Patrones y Problemas",
+      "nombre": "Orden Básico de Operaciones",
+      "area": "Orden y Problemas",
+      "prerrequisito_id": "aini_division_reparto",
+      "xp": 85,
+      "tip_auxiliar": "Primero resuelve lo que está dentro de los paréntesis, luego multiplicaciones o divisiones, y al final sumas y restas de izquierda a derecha.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando una expresión mezcla varias operaciones positivas, todos seguimos el mismo orden para obtener un único resultado correcto: 1) Paréntesis, 2) Multiplicación y división (de izquierda a derecha), 3) Suma y resta (de izquierda a derecha).",
+        "formulas": [
+          {
+            "nombre": "Jerarquía básica",
+            "latex": "$$\\text{1. Paréntesis } (\\,) \\;\\to\\; \\text{2. } \\times, \\div \\;\\to\\; \\text{3. } +, -$$"
+          }
+        ],
+        "receta": [
+          "Busca si hay paréntesis y resuelve primero lo que está dentro de ellos.",
+          "Luego calcula multiplicaciones y divisiones de izquierda a derecha.",
+          "Por último realiza las sumas y restas de izquierda a derecha."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula paso a paso: $4 + 3 \\times (9 - 5)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Resolver el paréntesis",
+              "expresion": "$$4 + 3 \\times 4$$",
+              "explicacion": "Calculamos primero $9 - 5 = 4$."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar antes de sumar",
+              "expresion": "$$4 + 12$$",
+              "explicacion": "La multiplicación $3 \\times 4 = 12$ tiene prioridad sobre la suma."
+            },
+            {
+              "titulo": "Paso 3: Sumar",
+              "expresion": "$$4 + 12 = 16$$",
+              "explicacion": "Realizamos la suma final."
+            }
+          ],
+          "resultado_final": "$$16$$"
+        },
+        "trampas_examen": [
+          "Error típico: operar de corrido de izquierda a derecha ($4 + 3 = 7$ y luego $7 \\times 4 = 28$) ignorando que la multiplicación va antes que la suma."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Qué operación va primero",
+        "enunciado_latex": "En la expresión $12 - 2 \\times 4 + 3$, ¿qué operación se debe realizar primero?",
+        "opciones": [
+          "$2 \\times 4$",
+          "$12 - 2$",
+          "$4 + 3$",
+          "$12 + 3$"
+        ],
+        "respuesta_correcta": "$2 \\times 4$",
+        "explicacion": "Como no hay paréntesis, la multiplicación tiene mayor prioridad que la resta y la suma."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo con paréntesis",
+        "enunciado_latex": "Calcula $5 \\times (2 + 6) - 10$.",
+        "respuesta_correcta": "30",
+        "respuestas_aceptadas": [
+          "30"
+        ],
+        "pista": "Primero suma $2 + 6 = 8$, luego multiplica $5 \\times 8$ y al final resta $10$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Operación combinada paso a paso",
+        "enunciado_latex": "Resuelve en tu cuaderno mostrando una línea por cada paso: $18 + (15 - 7) \\times 3 - 12 \\div 4$.",
+        "prerrequisito_evaluado": "Aplicación correcta de paréntesis, multiplicación, división, suma y resta.",
+        "instrucciones": "Subraya en cada línea la operación que resuelves antes de pasar a la siguiente."
+      }
+    },
+    {
+      "id": "aini_pares_multiplos",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 3: Orden, Patrones y Problemas",
+      "nombre": "Pares, Impares, Múltiplos y Divisores",
+      "area": "Orden y Problemas",
+      "prerrequisito_id": "aini_orden_basico",
+      "xp": 85,
+      "tip_auxiliar": "Todo número par termina en $0, 2, 4, 6$ u $8$ y siempre es múltiplo de $2$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un número es par si se puede repartir en parejas exactas (termina en $0, 2, 4, 6, 8$) e impar si sobra $1$. Los múltiplos de un número salen de su tabla de multiplicar, y sus divisores son los números que lo dividen de forma exacta (con residuo $0$).",
+        "formulas": [
+          {
+            "nombre": "Múltiplos de 4",
+            "latex": "$$4, 8, 12, 16, 20, \\dots$$"
+          },
+          {
+            "nombre": "Divisores de 12",
+            "latex": "$$1, 2, 3, 4, 6, 12$$"
+          }
+        ],
+        "receta": [
+          "Para saber si un número es par o impar, mira únicamente su última cifra (las unidades).",
+          "Para hallar múltiplos de un número, multiplícalo por $1, 2, 3, 4, \\dots$",
+          "Para hallar divisores pequeños, prueba qué números lo dividen con residuo $0$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Escribe los primeros $4$ múltiplos de $6$ mayores que $0$ y encuentra todos los divisores de $10$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular los múltiplos de $6$",
+              "expresion": "$$6 \\times 1 = 6,\\; 6 \\times 2 = 12,\\; 6 \\times 3 = 18,\\; 6 \\times 4 = 24$$",
+              "explicacion": "Vamos saltando de $6$ en $6$ usando su tabla."
+            },
+            {
+              "titulo": "Paso 2: Buscar divisiones exactas para $10$",
+              "expresion": "$$10 \\div 1 = 10,\\; 10 \\div 2 = 5,\\; 10 \\div 5 = 2,\\; 10 \\div 10 = 1$$",
+              "explicacion": "Probamos números del $1$ al $10$; solo $1, 2, 5$ y $10$ dan residuo $0$."
+            }
+          ],
+          "resultado_final": "$$\\text{Múltiplos: } 6, 12, 18, 24 \\text{ | Divisores de } 10: 1, 2, 5, 10$$"
+        },
+        "trampas_examen": [
+          "Error típico: confundir múltiplos con divisores. Los múltiplos de $6$ son iguales o mayores que $6$ ($6, 12, 18\\dots$); los divisores de $6$ son menores o iguales que $6$ ($1, 2, 3, 6$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificar divisores",
+        "enunciado_latex": "¿Cuál de estos números es un divisor exacto de $18$?",
+        "opciones": [
+          "$6$",
+          "$4$",
+          "$5$",
+          "$7$"
+        ],
+        "respuesta_correcta": "$6$",
+        "explicacion": "$18 \\div 6 = 3$ con residuo $0$. Los demás dejan residuo distinto de cero."
+      },
+      "paso2_practica": {
+        "titulo": "Siguiente múltiplo",
+        "enunciado_latex": "En la secuencia de múltiplos de $7$: $7, 14, 21, 28, \\dots$, ¿qué número sigue después de $28$?",
+        "respuesta_correcta": "35",
+        "respuestas_aceptadas": [
+          "35"
+        ],
+        "pista": "Calcula $7 \\times 5$ o suma $28 + 7$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Clasificación y divisores en cuaderno",
+        "enunciado_latex": "En tu cuaderno: 1) Clasifica $27, 40, 53$ y $68$ en pares o impares; 2) Escribe todos los divisores de $16$; 3) Escribe los primeros $5$ múltiplos de $5$.",
+        "prerrequisito_evaluado": "Distinción entre pares, impares, múltiplos y divisores.",
+        "instrucciones": "Presenta los tres incisos ordenados y verifica que no falte ningún divisor de $16$."
+      }
+    },
+    {
+      "id": "aini_problemas_dos_pasos",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 3: Orden, Patrones y Problemas",
+      "nombre": "Problemas Cotidianos de 2 Pasos",
+      "area": "Orden y Problemas",
+      "prerrequisito_id": "aini_pares_multiplos",
+      "xp": 90,
+      "tip_auxiliar": "Lee el problema dos veces: primero identifica qué necesitas calcular para poder responder la pregunta final.",
+      "guia_aprendizaje": {
+        "idea_clave": "Muchos problemas de compras, tiempo o distancias no se resuelven con una sola cuenta. Primero calculamos un dato intermedio (por ejemplo, el gasto total de varios objetos) y luego lo usamos en el segundo paso (por ejemplo, calcular el cambio o lo que falta).",
+        "formulas": [
+          {
+            "nombre": "Esquema de compra",
+            "latex": "$$\\text{Cambio} = \\text{Pago} - (\\text{Cantidad} \\times \\text{Precio})$$"
+          }
+        ],
+        "receta": [
+          "Anota los datos del problema y subraya la pregunta final.",
+          "Resuelve el Paso 1 para hallar el total parcial o la primera etapa.",
+          "Usa ese resultado en el Paso 2 para responder la pregunta con su unidad (Bs., minutos, km)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Lucía compra $3$ cuadernos de $12\\text{ Bs.}$ cada uno y paga con un billete de $50\\text{ Bs.}$. ¿Cuánto dinero recibe de cambio?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el gasto total",
+              "expresion": "$$3 \\times 12 = 36\\text{ Bs.}$$",
+              "explicacion": "Multiplicamos la cantidad de cuadernos por el precio de cada uno."
+            },
+            {
+              "titulo": "Paso 2: Calcular el cambio",
+              "expresion": "$$50 - 36 = 14\\text{ Bs.}$$",
+              "explicacion": "Restamos el gasto total al billete con el que pagó."
+            }
+          ],
+          "resultado_final": "$$14\\text{ Bs.}$$"
+        },
+        "trampas_examen": [
+          "Error típico: detenerse en el Paso 1 (responder $36\\text{ Bs.}$, que es el costo, en lugar de $14\\text{ Bs.}$, que es el cambio pedido)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Planificar los dos pasos",
+        "enunciado_latex": "Un bus recorre $45\\text{ km}$ en la mañana y $35\\text{ km}$ en la tarde. Si su meta del día son $100\\text{ km}$, ¿qué operaciones resuelven cuánto le falta?",
+        "opciones": [
+          "Sumar $45 + 35$ y luego restar ese total de $100$",
+          "Restar $100 - 45$ solamente",
+          "Multiplicar $45 \\times 35$",
+          "Sumar $100 + 45 + 35$"
+        ],
+        "respuesta_correcta": "Sumar $45 + 35$ y luego restar ese total de $100$",
+        "explicacion": "Primero reunimos lo ya recorrido ($45 + 35 = 80\\text{ km}$) y luego hallamos lo que falta ($100 - 80 = 20\\text{ km}$)."
+      },
+      "paso2_practica": {
+        "titulo": "Compra y cambio",
+        "enunciado_latex": "Mateo compra $4$ jugos de $6\\text{ Bs.}$ cada uno y paga con $30\\text{ Bs.}$. ¿Cuántos bolivianos recibe de vuelto?",
+        "respuesta_correcta": "6",
+        "respuestas_aceptadas": [
+          "6",
+          "6 bs",
+          "6 bs."
+        ],
+        "pista": "Paso 1: $4 \\times 6 = 24\\text{ Bs.}$. Paso 2: $30 - 24$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Problema de tiempo en cuaderno",
+        "enunciado_latex": "Resuelve en tu cuaderno separando Paso 1 y Paso 2: Sofía estudia matemática $25\\text{ minutos}$ cada día de lunes a viernes, y el sábado repasa $40\\text{ minutos}$. ¿Cuántos minutos estudia en total en la semana?",
+        "prerrequisito_evaluado": "Resolución estructurada de problemas cotidianos de dos etapas.",
+        "instrucciones": "Escribe los datos, el Paso 1, el Paso 2 y la respuesta completa con unidades."
+      }
+    },
+    {
+      "id": "aini_fracciones_visuales",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 4: Primeras Fracciones y Decimales",
+      "nombre": "Fracciones como Partes de un Todo",
+      "area": "Fracciones y Decimales",
+      "prerrequisito_id": "aini_problemas_dos_pasos",
+      "xp": 90,
+      "tip_auxiliar": "El número de abajo (denominador) dice en cuántas partes IGUALES se cortó el todo; el de arriba (numerador) cuántas partes tomaste.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una fracción representa partes iguales de una unidad entera (como una pizza o una barra de chocolate). Por ejemplo, $\\frac{3}{4}$ significa que dividimos la barra en $4$ partes iguales (cuartos) y tomamos $3$ de ellas.",
+        "formulas": [
+          {
+            "nombre": "Partes de una fracción",
+            "latex": "$$\\frac{\\text{Numerador (partes tomadas)}}{\\text{Denominador (partes iguales totales)}}$$"
+          }
+        ],
+        "receta": [
+          "Cuenta en cuántas partes iguales está dividida la figura o el objeto: ese número va abajo (denominador).",
+          "Cuenta cuántas partes están pintadas o se tomaron: ese número va arriba (numerador).",
+          "Si las partes no son iguales, primero piensa en divisiones del mismo tamaño."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una barra de chocolate se parte en $8$ cuadritos iguales y Ana se come $3$ cuadritos. ¿Qué fracción representa lo que comió y qué fracción queda?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Escribir la fracción comida",
+              "expresion": "$$\\frac{3}{8}$$",
+              "explicacion": "El todo tiene $8$ partes iguales (denominador $8$) y Ana tomó $3$ (numerador $3$)."
+            },
+            {
+              "titulo": "Paso 2: Contar las partes restantes",
+              "expresion": "$$8 - 3 = 5 \\implies \\frac{5}{8}$$",
+              "explicacion": "Quedan $5$ cuadritos iguales de los $8$ originales."
+            }
+          ],
+          "resultado_final": "$$\\text{Comió } \\frac{3}{8} \\text{ y quedan } \\frac{5}{8}$$"
+        },
+        "trampas_examen": [
+          "Error típico: escribir al revés el numerador y el denominador (poner $\\frac{8}{3}$ en lugar de $\\frac{3}{8}$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Significado del denominador",
+        "enunciado_latex": "Si una pizza se corta en $6$ rebanadas iguales y tomas $1$ rebanada, ¿qué fracción representa tu rebanada?",
+        "opciones": [
+          "$\\frac{1}{6}$",
+          "$\\frac{6}{1}$",
+          "$\\frac{1}{5}$",
+          "$\\frac{5}{6}$"
+        ],
+        "respuesta_correcta": "$\\frac{1}{6}$",
+        "explicacion": "El denominador $6$ indica las $6$ partes iguales en que se cortó la pizza y el numerador $1$ indica la parte tomada."
+      },
+      "paso2_practica": {
+        "titulo": "Partes de un grupo",
+        "enunciado_latex": "Un rectángulo se divide en $4$ partes iguales y se pintan $3$. ¿Qué fracción queda SIN pintar? (escribe como a/b)",
+        "respuesta_correcta": "1/4",
+        "respuestas_aceptadas": [
+          "1/4"
+        ],
+        "pista": "De $4$ partes iguales, si $3$ están pintadas, queda $1$ sin pintar."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Dibujo de mitades, tercios y cuartos",
+        "enunciado_latex": "Dibuja en tu cuaderno tres barras iguales: divide la primera en $2$ partes y sombrea $\\frac{1}{2}$; la segunda en $3$ partes y sombrea $\\frac{2}{3}$; y la tercera en $4$ partes y sombrea $\\frac{3}{4}$.",
+        "prerrequisito_evaluado": "Representación gráfica de fracciones simples como partes iguales.",
+        "instrucciones": "Procura que las partes de cada barra tengan el mismo tamaño y anota la fracción al lado."
+      }
+    },
+    {
+      "id": "aini_fracciones_mismo_den",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "92%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 4: Primeras Fracciones y Decimales",
+      "nombre": "Fracciones con Mismo Denominador",
+      "area": "Fracciones y Decimales",
+      "prerrequisito_id": "aini_fracciones_visuales",
+      "xp": 95,
+      "tip_auxiliar": "Cuando el denominador es igual, las porciones son del mismo tamaño: solo sumas, restas o comparas los numeradores y dejas el mismo denominador.",
+      "guia_aprendizaje": {
+        "idea_clave": "Si dos fracciones tienen el mismo denominador, hablan del mismo tipo de pedazos (por ejemplo, octavos). Sumar $\\frac{2}{8} + \\frac{3}{8}$ es como sumar $2$ octavos más $3$ octavos: da $5$ octavos ($\\frac{5}{8}$), ¡el $8$ de abajo NO se suma!",
+        "formulas": [
+          {
+            "nombre": "Suma con igual denominador",
+            "latex": "$$\\frac{a}{c} + \\frac{b}{c} = \\frac{a + b}{c}$$"
+          },
+          {
+            "nombre": "Resta con igual denominador",
+            "latex": "$$\\frac{a}{c} - \\frac{b}{c} = \\frac{a - b}{c}$$"
+          }
+        ],
+        "receta": [
+          "Comprueba que ambas fracciones tengan exactamente el mismo denominador.",
+          "Para comparar, es mayor la fracción que tiene mayor numerador.",
+          "Para sumar o restar, opera solo los numeradores y conserva el denominador intacto."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula $\\frac{2}{7} + \\frac{4}{7}$ y luego compara el resultado con $\\frac{5}{7}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Sumar los numeradores",
+              "expresion": "$$\\frac{2}{7} + \\frac{4}{7} = \\frac{2 + 4}{7} = \\frac{6}{7}$$",
+              "explicacion": "Mantenemos el denominador $7$ porque seguimos trabajando con séptimos."
+            },
+            {
+              "titulo": "Paso 2: Comparar los numeradores",
+              "expresion": "$$6 > 5 \\implies \\frac{6}{7} > \\frac{5}{7}$$",
+              "explicacion": "Como ambas están divididas en $7$ partes iguales, $6$ partes es más que $5$ partes."
+            }
+          ],
+          "resultado_final": "$$\\frac{6}{7} \\text{ y } \\frac{6}{7} > \\frac{5}{7}$$"
+        },
+        "trampas_examen": [
+          "Error típico: sumar también los denominadores y escribir $\\frac{2}{7} + \\frac{4}{7} = \\frac{6}{14}$. ¡Incorrecto! El denominador representa el tamaño de cada parte y no cambia."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Suma de fracciones homogéneas",
+        "enunciado_latex": "¿Cuál es el resultado correcto de $\\frac{3}{8} + \\frac{2}{8}$?",
+        "opciones": [
+          "$\\frac{5}{8}$",
+          "$\\frac{5}{16}$",
+          "$\\frac{6}{8}$",
+          "$\\frac{1}{8}$"
+        ],
+        "respuesta_correcta": "$\\frac{5}{8}$",
+        "explicacion": "Sumamos los numeradores ($3 + 2 = 5$) y conservamos el denominador $8$."
+      },
+      "paso2_practica": {
+        "titulo": "Resta con mismo denominador",
+        "enunciado_latex": "Calcula $\\frac{7}{9} - \\frac{2}{9}$ (escribe como a/b).",
+        "respuesta_correcta": "5/9",
+        "respuestas_aceptadas": [
+          "5/9"
+        ],
+        "pista": "Resta $7 - 2$ arriba y deja el $9$ abajo."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Operaciones con fracciones en cuaderno",
+        "enunciado_latex": "Resuelve paso a paso en tu cuaderno: $\\frac{3}{10} + \\frac{4}{10} - \\frac{2}{10}$, y explica con tus palabras por qué el denominador $10$ no cambia.",
+        "prerrequisito_evaluado": "Suma y resta de fracciones con igual denominador.",
+        "instrucciones": "Muestra las operaciones en el numerador y escribe una frase breve explicando el denominador."
+      }
+    },
+    {
+      "id": "aini_decimales_cotidianos",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Aritmética Inicial",
+      "unidad": "Unidad 4: Primeras Fracciones y Decimales",
+      "nombre": "Decimales Cotidianos y Punto Decimal",
+      "area": "Fracciones y Decimales",
+      "prerrequisito_id": "aini_fracciones_mismo_den",
+      "xp": 100,
+      "tip_auxiliar": "Al sumar o restar decimales en columna, alinea siempre el punto decimal; si faltan cifras a la derecha, completa con ceros ($3.5 = 3.50$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Los decimales aparecen en precios, estaturas y medidas. A la izquierda del punto están los enteros; a la derecha están los décimos (primer lugar, como $\\frac{1}{10} = 0.1$) y los centésimos (segundo lugar, como $\\frac{1}{100} = 0.01$). Para sumar o restar, el punto decimal siempre va en línea vertical.",
+        "formulas": [
+          {
+            "nombre": "Décimos y centésimos",
+            "latex": "$$0.1 = \\frac{1}{10}, \\quad 0.01 = \\frac{1}{100}, \\quad 3.5 = 3.50$$"
+          }
+        ],
+        "receta": [
+          "Escribe los números uno debajo del otro haciendo coincidir el punto decimal en la misma columna.",
+          "Si un número tiene menos cifras decimales, agrega ceros a la derecha ($4.2 \\to 4.20$).",
+          "Suma o resta como con naturales y baja el punto decimal exactamente en su misma columna."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una botella cuesta $4.50\\text{ Bs.}$ y un pan cuesta $1.75\\text{ Bs.}$. ¿Cuánto se paga en total?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Alinear el punto decimal",
+              "expresion": "$$4.50 + 1.75$$",
+              "explicacion": "Los enteros ($4$ y $1$), los décimos ($5$ y $7$) y los centésimos ($0$ y $5$) quedan en columnas."
+            },
+            {
+              "titulo": "Paso 2: Sumar de derecha a izquierda",
+              "expresion": "$$0.50 + 0.75 = 1.25,\\quad 4 + 1 + 1.25 = 6.25$$",
+              "explicacion": "Sumamos centésimos, décimos (llevando $1$ entero) y unidades."
+            }
+          ],
+          "resultado_final": "$$6.25\\text{ Bs.}$$"
+        },
+        "trampas_examen": [
+          "Error típico: alinear por la última cifra de la derecha en vez de alinear por el punto decimal (por ejemplo, sumar $2.5 + 1.25$ como si $2.5$ fuera $0.25$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comparar decimales cotidianos",
+        "enunciado_latex": "¿Cuál de estos dos valores es mayor: $3.4$ o $3.25$?",
+        "opciones": [
+          "$3.4$, porque equivale a $3.40$ y tiene $4$ décimos frente a $2$ décimos",
+          "$3.25$, porque $25$ es mayor que $4$",
+          "Son iguales porque ambos empiezan con $3$",
+          "$3.25$, porque tiene más cifras"
+        ],
+        "respuesta_correcta": "$3.4$, porque equivale a $3.40$ y tiene $4$ décimos frente a $2$ décimos",
+        "explicacion": "Al completar con un cero a la derecha, comparamos $3.40$ y $3.25$: $40$ centésimos es mayor que $25$ centésimos."
+      },
+      "paso2_practica": {
+        "titulo": "Suma alineando el punto",
+        "enunciado_latex": "Calcula $2.5 + 1.35$.",
+        "respuesta_correcta": "3.85",
+        "respuestas_aceptadas": [
+          "3.85"
+        ],
+        "pista": "Escribe $2.5$ como $2.50$ y suma $2.50 + 1.35$ alineando el punto."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Resta con punto decimal en cuaderno",
+        "enunciado_latex": "Resuelve en tu cuaderno alineando el punto decimal y completando con ceros: $10.00 - 3.65$.",
+        "prerrequisito_evaluado": "Alineación del punto decimal y resta con ceros a la derecha.",
+        "instrucciones": "Muestra la columna vertical con los puntos alineados y los préstamos paso a paso."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_aini_1",
+      "skill_id": "aini_valor_posicional",
+      "nivel_nodo": 1,
+      "tema": "Valor Posicional",
+      "area": "Contar y Operar",
+      "tiempo_segundos": 40,
+      "enunciado_latex": "¿Cuánto vale el dígito $7$ en el número $745$?",
+      "opciones": [
+        "$700$",
+        "$70$",
+        "$7$",
+        "$74$"
+      ],
+      "respuesta_correcta": "$700$",
+      "explicacion_breve": "El $7$ ocupa el lugar de las centenas, por lo que su valor es $7 \\times 100 = 700$."
+    },
+    {
+      "id": "exam_aini_2",
+      "skill_id": "aini_suma_natural",
+      "nivel_nodo": 2,
+      "tema": "Suma Natural",
+      "area": "Contar y Operar",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "Calcula mentalmente $46 + 29$.",
+      "opciones": [
+        "$75$",
+        "$65$",
+        "$76$",
+        "$615$"
+      ],
+      "respuesta_correcta": "$75$",
+      "explicacion_breve": "Sumamos $46 + 30 = 76$ y restamos $1$ para obtener $75$."
+    },
+    {
+      "id": "exam_aini_3",
+      "skill_id": "aini_resta_natural",
+      "nivel_nodo": 3,
+      "tema": "Resta Natural",
+      "area": "Contar y Operar",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "¿Cuál es el resultado de $74 - 28$?",
+      "opciones": [
+        "$46$",
+        "$54$",
+        "$56$",
+        "$44$"
+      ],
+      "respuesta_correcta": "$46$",
+      "explicacion_breve": "Al prestar $1$ decena quedan $6$ decenas y $14$ unidades: $14 - 8 = 6$ y $6 - 2 = 4$, dando $46$."
+    },
+    {
+      "id": "exam_aini_4",
+      "skill_id": "aini_valor_posicional",
+      "nivel_nodo": 1,
+      "tema": "Comparación de Cantidades",
+      "area": "Contar y Operar",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "¿Qué grupo muestra los números ordenados correctamente de menor a mayor?",
+      "opciones": [
+        "$309 < 390 < 903$",
+        "$390 < 309 < 903$",
+        "$903 < 390 < 309$",
+        "$309 < 903 < 390$"
+      ],
+      "respuesta_correcta": "$309 < 390 < 903$",
+      "explicacion_breve": "$309$ tiene $0$ decenas y $390$ tiene $9$ decenas, así que $309 < 390$, y ambos son menores que $903$."
+    },
+    {
+      "id": "exam_aini_5",
+      "skill_id": "aini_resta_natural",
+      "nivel_nodo": 3,
+      "tema": "Resta y Comprobación",
+      "area": "Contar y Operar",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Un estudiante resolvió $62 - 27$ así:\nPaso 1: En las unidades hizo $7 - 2 = 5$\nPaso 2: En las decenas hizo $6 - 2 = 4$\nPaso 3: Escribió $45$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque restó $7 - 2$ al revés en vez de prestar una decena",
+        "En el Paso 2, porque $6 - 2$ es $3$",
+        "En el Paso 3, porque $4$ decenas y $5$ unidades forman $54$",
+        "No cometió ningún error, $62 - 27 = 45$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque restó $7 - 2$ al revés en vez de prestar una decena",
+      "explicacion_breve": "Como $2 < 7$, se debe prestar $1$ decena: $12 - 7 = 5$ y $5 - 2 = 3$, por lo que el resultado correcto es $35$."
+    },
+    {
+      "id": "exam_aini_6",
+      "skill_id": "aini_multiplicacion_grupos",
+      "nivel_nodo": 4,
+      "tema": "Multiplicación como Suma Repetida",
+      "area": "Multiplicar y Repartir",
+      "tiempo_segundos": 40,
+      "enunciado_latex": "En una biblioteca hay $5$ estantes y cada estante tiene $9$ libros. ¿Cuántos libros hay en total?",
+      "opciones": [
+        "$45$",
+        "$14$",
+        "$40$",
+        "$54$"
+      ],
+      "respuesta_correcta": "$45$",
+      "explicacion_breve": "$5$ grupos de $9$ libros equivalen a $5 \\times 9 = 45$ libros."
+    },
+    {
+      "id": "exam_aini_7",
+      "skill_id": "aini_multiplicacion_cifras",
+      "nivel_nodo": 5,
+      "tema": "Multiplicación por 1 Cifra",
+      "area": "Multiplicar y Repartir",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "Calcula $43 \\times 6$.",
+      "opciones": [
+        "$258$",
+        "$248$",
+        "$2418$",
+        "$268$"
+      ],
+      "respuesta_correcta": "$258$",
+      "explicacion_breve": "$6 \\times 3 = 18$ (llevo $1$) y $6 \\times 4 + 1 = 25$, obteniendo $258$."
+    },
+    {
+      "id": "exam_aini_8",
+      "skill_id": "aini_multiplicacion_cifras",
+      "nivel_nodo": 5,
+      "tema": "Multiplicación por 2 Cifras",
+      "area": "Multiplicar y Repartir",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Observa esta multiplicación de $23 \\times 14$:\nPaso 1: $23 \\times 4 = 92$\nPaso 2: $23 \\times 1 = 23$\nPaso 3: $92 + 23 = 115$\n¿En qué paso se cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque el $1$ representa $10$ y debía dar $230$",
+        "En el Paso 1, porque $23 \\times 4 = 82$",
+        "En el Paso 3, porque $92 + 23 = 125$",
+        "No hay error, $23 \\times 14 = 115$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque el $1$ representa $10$ y debía dar $230$",
+      "explicacion_breve": "Al multiplicar por las decenas se obtiene $23 \\times 10 = 230$, y $92 + 230 = 322$."
+    },
+    {
+      "id": "exam_aini_9",
+      "skill_id": "aini_division_reparto",
+      "nivel_nodo": 6,
+      "tema": "División Exacta",
+      "area": "Multiplicar y Repartir",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "Se reparten $42$ galletas en partes iguales entre $6$ platos. ¿Cuántas galletas recibe cada plato?",
+      "opciones": [
+        "$7$",
+        "$6$",
+        "$8$",
+        "$36$"
+      ],
+      "respuesta_correcta": "$7$",
+      "explicacion_breve": "$6 \\times 7 = 42$, por lo que cada plato recibe $7$ galletas."
+    },
+    {
+      "id": "exam_aini_10",
+      "skill_id": "aini_division_reparto",
+      "nivel_nodo": 6,
+      "tema": "División con Residuo",
+      "area": "Multiplicar y Repartir",
+      "tiempo_segundos": 55,
+      "enunciado_latex": "Si repartes $31$ canicas en partes iguales entre $4$ amigos, ¿cuántas recibe cada uno y cuántas sobran?",
+      "opciones": [
+        "$7$ cada uno y sobran $3$",
+        "$6$ cada uno y sobran $7$",
+        "$8$ cada uno y sobra $1$",
+        "$7$ cada uno y sobra $1$"
+      ],
+      "respuesta_correcta": "$7$ cada uno y sobran $3$",
+      "explicacion_breve": "$4 \\times 7 = 28$, y $31 - 28 = 3$ canicas que sobran (residuo menor que $4$)."
+    },
+    {
+      "id": "exam_aini_11",
+      "skill_id": "aini_orden_basico",
+      "nivel_nodo": 7,
+      "tema": "Orden de Operaciones",
+      "area": "Orden y Problemas",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "¿Cuál es el valor de $6 + 4 \\times 3$?",
+      "opciones": [
+        "$18$",
+        "$30$",
+        "$13$",
+        "$24$"
+      ],
+      "respuesta_correcta": "$18$",
+      "explicacion_breve": "Primero se multiplica ($4 \\times 3 = 12$) y luego se suma ($6 + 12 = 18$)."
+    },
+    {
+      "id": "exam_aini_12",
+      "skill_id": "aini_orden_basico",
+      "nivel_nodo": 7,
+      "tema": "Paréntesis y Orden",
+      "area": "Orden y Problemas",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Un estudiante resolvió $20 - (6 + 4) \\times 2$ así:\nPaso 1: $20 - 10 \\times 2$\nPaso 2: $10 \\times 2$\nPaso 3: $20$\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2, porque restó $20 - 10$ antes de multiplicar $10 \\times 2$",
+        "En el Paso 1, porque $6 + 4$ debía multiplicarse por $20$",
+        "En el Paso 3, porque $10 \\times 2 = 12$",
+        "No cometió ningún error, la respuesta es $20$"
+      ],
+      "respuesta_correcta": "En el Paso 2, porque restó $20 - 10$ antes de multiplicar $10 \\times 2$",
+      "explicacion_breve": "Después del paréntesis se multiplica ($10 \\times 2 = 20$) y al final se resta ($20 - 20 = 0$)."
+    },
+    {
+      "id": "exam_aini_13",
+      "skill_id": "aini_pares_multiplos",
+      "nivel_nodo": 8,
+      "tema": "Pares, Impares y Múltiplos",
+      "area": "Orden y Problemas",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "¿Cuál de estos números es impar y además múltiplo de $5$?",
+      "opciones": [
+        "$35$",
+        "$30$",
+        "$24$",
+        "$42$"
+      ],
+      "respuesta_correcta": "$35$",
+      "explicacion_breve": "$35$ termina en $5$, así que es impar y múltiplo de $5$ ($5 \\times 7 = 35$). $30$ es par."
+    },
+    {
+      "id": "exam_aini_14",
+      "skill_id": "aini_pares_multiplos",
+      "nivel_nodo": 8,
+      "tema": "Divisores Pequeños",
+      "area": "Orden y Problemas",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "¿Qué lista contiene únicamente divisores exactos de $20$?",
+      "opciones": [
+        "$1, 2, 4, 5, 10, 20$",
+        "$2, 4, 6, 10, 20$",
+        "$1, 3, 5, 10, 20$",
+        "$20, 40, 60, 80$"
+      ],
+      "respuesta_correcta": "$1, 2, 4, 5, 10, 20$",
+      "explicacion_breve": "Todos los números de $1, 2, 4, 5, 10, 20$ dividen a $20$ con residuo $0$; $6$ y $3$ no son divisores de $20$."
+    },
+    {
+      "id": "exam_aini_15",
+      "skill_id": "aini_problemas_dos_pasos",
+      "nivel_nodo": 9,
+      "tema": "Problemas de 2 Pasos",
+      "area": "Orden y Problemas",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Diego compra $4$ marcadores de $7\\text{ Bs.}$ cada uno y un cuaderno de $15\\text{ Bs.}$. Si paga con $50\\text{ Bs.}$, ¿cuánto recibe de vuelto?",
+      "opciones": [
+        "$7\\text{ Bs.}$",
+        "$43\\text{ Bs.}$",
+        "$28\\text{ Bs.}$",
+        "$12\\text{ Bs.}$"
+      ],
+      "respuesta_correcta": "$7\\text{ Bs.}$",
+      "explicacion_breve": "Paso 1: $4 \\times 7 + 15 = 28 + 15 = 43\\text{ Bs.}$ de gasto. Paso 2: $50 - 43 = 7\\text{ Bs.}$ de vuelto."
+    },
+    {
+      "id": "exam_aini_16",
+      "skill_id": "aini_fracciones_visuales",
+      "nivel_nodo": 10,
+      "tema": "Fracciones Visuales",
+      "area": "Fracciones y Decimales",
+      "tiempo_segundos": 45,
+      "enunciado_latex": "Una torta se parte en $8$ porciones iguales y se reparten $5$ porciones. ¿Qué fracción de la torta queda sin repartir?",
+      "opciones": [
+        "$\\frac{3}{8}$",
+        "$\\frac{5}{8}$",
+        "$\\frac{8}{3}$",
+        "$\\frac{3}{5}$"
+      ],
+      "respuesta_correcta": "$\\frac{3}{8}$",
+      "explicacion_breve": "De $8$ porciones iguales quedan $8 - 5 = 3$ porciones, es decir, $\\frac{3}{8}$."
+    },
+    {
+      "id": "exam_aini_17",
+      "skill_id": "aini_fracciones_mismo_den",
+      "nivel_nodo": 11,
+      "tema": "Suma con Mismo Denominador",
+      "area": "Fracciones y Decimales",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "Calcula $\\frac{4}{9} + \\frac{3}{9}$.",
+      "opciones": [
+        "$\\frac{7}{9}$",
+        "$\\frac{7}{18}$",
+        "$\\frac{1}{9}$",
+        "$\\frac{12}{9}$"
+      ],
+      "respuesta_correcta": "$\\frac{7}{9}$",
+      "explicacion_breve": "Con igual denominador se suman los numeradores ($4 + 3 = 7$) y el denominador $9$ se mantiene."
+    },
+    {
+      "id": "exam_aini_18",
+      "skill_id": "aini_fracciones_mismo_den",
+      "nivel_nodo": 11,
+      "tema": "Error en Fracciones",
+      "area": "Fracciones y Decimales",
+      "tiempo_segundos": 60,
+      "enunciado_latex": "Observa este cálculo para $\\frac{1}{5} + \\frac{2}{5}$:\nPaso 1: $\\frac{1 + 2}{5 + 5}$\nPaso 2: $\\frac{3}{10}$\n¿En qué paso se cometió el error?",
+      "opciones": [
+        "En el Paso 1, porque con igual denominador no se suman los denominadores",
+        "En el Paso 2, porque $1 + 2 = 2$",
+        "En el Paso 2, porque $\\frac{3}{10}$ es mayor que $1$",
+        "No hay error, el resultado es $\\frac{3}{10}$"
+      ],
+      "respuesta_correcta": "En el Paso 1, porque con igual denominador no se suman los denominadores",
+      "explicacion_breve": "Al sumar quintos el denominador sigue siendo $5$: $\\frac{1}{5} + \\frac{2}{5} = \\frac{3}{5}$."
+    },
+    {
+      "id": "exam_aini_19",
+      "skill_id": "aini_decimales_cotidianos",
+      "nivel_nodo": 12,
+      "tema": "Comparación de Decimales",
+      "area": "Fracciones y Decimales",
+      "tiempo_segundos": 50,
+      "enunciado_latex": "¿Cuál de estos números decimales es el mayor?",
+      "opciones": [
+        "$5.6$",
+        "$5.58$",
+        "$5.09$",
+        "$5.49$"
+      ],
+      "respuesta_correcta": "$5.6$",
+      "explicacion_breve": "$5.6$ equivale a $5.60$, que es mayor que $5.58$, $5.49$ y $5.09$."
+    },
+    {
+      "id": "exam_aini_20",
+      "skill_id": "aini_decimales_cotidianos",
+      "nivel_nodo": 12,
+      "tema": "Suma con Punto Decimal",
+      "area": "Fracciones y Decimales",
+      "tiempo_segundos": 55,
+      "enunciado_latex": "En una tienda compras un lápiz de $3.5\\text{ Bs.}$ y un borrador de $1.25\\text{ Bs.}$. ¿Cuánto pagas en total?",
+      "opciones": [
+        "$4.75\\text{ Bs.}$",
+        "$1.60\\text{ Bs.}$",
+        "$4.30\\text{ Bs.}$",
+        "$3.75\\text{ Bs.}$"
+      ],
+      "respuesta_correcta": "$4.75\\text{ Bs.}$",
+      "explicacion_breve": "Alineando el punto decimal: $3.50 + 1.25 = 4.75\\text{ Bs.}$."
+    }
+  ]
+}

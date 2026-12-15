@@ -11,6 +11,7 @@ import {
   calcularPreparacionExamen,
   dom,
   ensureConsistentNodeStatesForStage,
+  ensureMateriaFirstNodeActive,
   errorMatchesMateria,
   escapeHtml,
   findMateriaById,
@@ -269,6 +270,7 @@ export function renderCaminoSection() {
     return;
   }
 
+  ensureMateriaFirstNodeActive(materia, { markInitiated: isTester });
   ensureConsistentNodeStatesForStage(state.etapa);
 
   if (dom["path-route-title"]) {
@@ -687,8 +689,12 @@ export function renderMateriasSection() {
         state.etapa = matStageKey;
         state.materia_activa = mat.id;
         appContext.skillsSelectedMateriaId = mat.id;
-        if (initiated) {
-          ensureConsistentNodeStatesForStage(matStageKey);
+        ensureMateriaFirstNodeActive(mat, {
+          markInitiated: Boolean(state.is_tester),
+          persist: false,
+        });
+        if (initiated || state.is_tester) {
+          ensureConsistentNodeStatesForStage(matStageKey, { persist: false });
         }
         saveState();
         enterSectionHandler("camino");
@@ -1054,11 +1060,11 @@ function renderSkillsTopicsBreakdown(selectedMat, skills) {
 
     item.querySelector(".btn-topic-action")?.addEventListener("click", () => {
       state.materia_activa = selectedMat.id;
-      if (!state.materias_iniciadas || typeof state.materias_iniciadas !== "object") {
-        state.materias_iniciadas = {};
-      }
+      ensureMateriaFirstNodeActive(selectedMat, {
+        markInitiated: isPracticeAction || Boolean(state.is_tester),
+        persist: false,
+      });
       if (isPracticeAction) {
-        state.materias_iniciadas[selectedMat.id] = true;
         saveState();
         openNodeHandler(skill.id);
       } else {

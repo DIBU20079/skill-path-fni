@@ -81,6 +81,7 @@ import {
   clearSessionLocalState,
   dom,
   ensureConsistentNodeStatesForStage,
+  ensureMateriaFirstNodeActive,
   escapeHtml,
   findMateriaById,
   findSkillGlobal,
@@ -209,6 +210,11 @@ export function enterAppSection(sectionName) {
 
   ensureConsistentNodeStatesForStage(state.etapa);
   const activeMat = getActiveMateria();
+  if (activeMat) {
+    ensureMateriaFirstNodeActive(activeMat, {
+      markInitiated: Boolean(state.is_tester),
+    });
+  }
 
   if (target === "skills" && activeMat) {
     appContext.skillsSelectedMateriaId = activeMat.id;
@@ -482,6 +488,7 @@ function renderOnboardingSubjects() {
       state.etapa = matStage;
       state.materia_activa = mat.id;
       appContext.skillsSelectedMateriaId = mat.id;
+      ensureMateriaFirstNodeActive(mat, { markInitiated: false, persist: false });
       if (appContext.currentUser) {
         appContext.currentUser.etapa = matStage;
       }
@@ -880,8 +887,12 @@ async function init() {
       state.etapa = found.stageKey;
       state.materia_activa = found.materia.id;
       appContext.skillsSelectedMateriaId = found.materia.id;
+      ensureMateriaFirstNodeActive(found.materia, {
+        markInitiated: Boolean(state.is_tester),
+        persist: false,
+      });
       if (state.is_tester || isMateriaIniciada(found.materia.id)) {
-        ensureConsistentNodeStatesForStage(found.stageKey);
+        ensureConsistentNodeStatesForStage(found.stageKey, { persist: false });
       }
       saveState();
       enterAppSection("camino");
@@ -892,13 +903,11 @@ async function init() {
       state.etapa = found.stageKey;
       state.materia_activa = found.materia.id;
       appContext.skillsSelectedMateriaId = found.materia.id;
-      if (!state.materias_iniciadas || typeof state.materias_iniciadas !== "object") {
-        state.materias_iniciadas = {};
-      }
-      if (!isMateriaIniciada(found.materia.id)) {
-        state.materias_iniciadas[found.materia.id] = true;
-      }
-      ensureConsistentNodeStatesForStage(found.stageKey);
+      ensureMateriaFirstNodeActive(found.materia, {
+        markInitiated: true,
+        persist: false,
+      });
+      ensureConsistentNodeStatesForStage(found.stageKey, { persist: false });
       saveState();
       enterAppSection("camino");
       window.requestAnimationFrame(() => scrollToPathNode(nodoId));
