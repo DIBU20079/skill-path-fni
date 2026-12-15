@@ -1,0 +1,1641 @@
+{
+  "id": "fisica_fluidos_ondas",
+  "nombre": "Física III: Fluidos, Oscilaciones y Ondas",
+  "codigo": "NIV-2 · FIS3",
+  "nivel": 2,
+  "etapa": "facultad",
+  "area": "fisica",
+  "icono": "bi-water",
+  "color": "teal",
+  "descripcion": "Domina la estática y dinámica de fluidos, el movimiento armónico simple, las ondas mecánicas, la acústica con efecto Doppler y la óptica geométrica de reflexión, refracción, espejos y lentes.",
+  "unidades": [
+    {
+      "id": "fis3_u1",
+      "titulo": "Unidad 1: Hidrostática y Presión en Fluidos",
+      "descripcion": "Densidad, presión absoluta y manométrica, tubos en U, principio de Pascal en prensas hidráulicas y principio de Arquímedes en flotación.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_magnitudes_conversiones",
+          "nombre": "Magnitudes del SI y Conversiones Compuestas"
+        },
+        {
+          "id": "fis2_leyes_newton_dcl",
+          "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre"
+        },
+        {
+          "id": "fis2_equilibrio_cuerpo_rigido",
+          "nombre": "Equilibrio del Cuerpo Rígido"
+        }
+      ],
+      "nodos_ids": [
+        "fis3_densidad_presion_hidrostatica",
+        "fis3_principio_pascal",
+        "fis3_arquimedes_flotacion"
+      ]
+    },
+    {
+      "id": "fis3_u2",
+      "titulo": "Unidad 2: Hidrodinámica y Ecuación de Bernoulli",
+      "descripcion": "Caudal volumétrico, ecuación de continuidad en tuberías, ecuación de Bernoulli, teorema de Torricelli y medidor de Venturi.",
+      "bases_requeridas": [
+        {
+          "id": "fis3_densidad_presion_hidrostatica",
+          "nombre": "Densidad, Presión Hidrostática y Tubos en U"
+        },
+        {
+          "id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        }
+      ],
+      "nodos_ids": [
+        "fis3_caudal_continuidad",
+        "fis3_ecuacion_bernoulli",
+        "fis3_torricelli_venturi_aplicaciones"
+      ]
+    },
+    {
+      "id": "fis3_u3",
+      "titulo": "Unidad 3: Movimiento Armónico Simple (MAS)",
+      "descripcion": "Cinemática del MAS, sistema masa-resorte horizontal y vertical, energía mecánica oscilatoria, péndulo simple, péndulo físico, amortiguamiento y resonancia.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_mcu_angular",
+          "nombre": "Movimiento Circular Uniforme (MCU)"
+        },
+        {
+          "id": "fis2_trabajo_potencia",
+          "nombre": "Trabajo Mecánico, Resortes y Potencia"
+        },
+        {
+          "id": "prec_modelos_periodicos",
+          "nombre": "Modelos Periódicos y Ondas Senoidales"
+        }
+      ],
+      "nodos_ids": [
+        "fis3_mas_cinematica",
+        "fis3_masa_resorte_energia",
+        "fis3_pendulos_amortiguamiento"
+      ]
+    },
+    {
+      "id": "fis3_u4",
+      "titulo": "Unidad 4: Ondas Mecánicas y Sonido",
+      "descripcion": "Ondas viajeras en cuerdas tensas, superposición, ondas estacionarias y armónicos, tubos sonoros, decibeles y efecto Doppler.",
+      "bases_requeridas": [
+        {
+          "id": "fis3_mas_cinematica",
+          "nombre": "Cinemática del Movimiento Armónico Simple"
+        },
+        {
+          "id": "prec_funcion_logaritmica_propiedades",
+          "nombre": "Función Logarítmica, Leyes y Cambio de Base"
+        }
+      ],
+      "nodos_ids": [
+        "fis3_ondas_mecanicas_ecuacion",
+        "fis3_superposicion_estacionarias",
+        "fis3_sonido_decibeles_doppler"
+      ]
+    },
+    {
+      "id": "fis3_u5",
+      "titulo": "Unidad 5: Óptica Geométrica Básica",
+      "descripcion": "Reflexión, refracción y ley de Snell, reflexión interna total, espejos planos y esféricos, lentes delgadas y potencia óptica.",
+      "bases_requeridas": [
+        {
+          "id": "trig_razones_rectangulo",
+          "nombre": "Razones en Triángulo Rectángulo"
+        },
+        {
+          "id": "fis3_ondas_mecanicas_ecuacion",
+          "nombre": "Ondas Viajeras y Rapidez en Cuerdas"
+        }
+      ],
+      "nodos_ids": [
+        "fis3_reflexion_refraccion_snell",
+        "fis3_espejos_esfericos",
+        "fis3_lentes_delgadas"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "fis3_densidad_presion_hidrostatica",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 1: Hidrostática y Presión en Fluidos",
+      "nombre": "Densidad, Presión Hidrostática y Tubos en U",
+      "area": "Hidrostática",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "La presión hidrostática $P = P_0 + \\rho g h$ depende **únicamente** de la profundidad vertical $h$ y la densidad del fluido, **nunca** de la forma o inclinación del recipiente. En tubos en U, iguala presiones en la interfaz más baja del líquido continuo.",
+      "guia_aprendizaje": {
+        "idea_clave": "La densidad $\\rho = m/V$ mide la masa por unidad de volumen ($\\text{kg/m}^3$ en el SI). En un fluido en reposo, la presión aumenta linealmente con la profundidad debido al peso de la columna de fluido sobre el punto analizado.",
+        "formulas": [
+          {
+            "nombre": "Densidad y presión absoluta",
+            "latex": "$$\\rho = \\frac{m}{V}, \\qquad P_{\\text{abs}} = P_0 + \\rho g h, \\qquad P_{\\text{man}} = P_{\\text{abs}} - P_{\\text{atm}} = \\rho g h$$"
+          },
+          {
+            "nombre": "Equilibrio en tubo en U (líquidos inmiscibles)",
+            "latex": "$$\\rho_1 g h_1 = \\rho_2 g h_2 \\implies \\rho_1 h_1 = \\rho_2 h_2$$"
+          }
+        ],
+        "receta": [
+          "Convierte todas las densidades a $\\text{kg/m}^3$ ($1\\text{ g/cm}^3 = 1000\\text{ kg/m}^3$) y alturas a metros.",
+          "Distingue si el problema pide presión **manométrica** ($\\rho g h$) o **absoluta** ($P_{\\text{atm}} + \\rho g h$).",
+          "En un tubo en U con dos líquidos, traza una línea horizontal justo en la interfaz inferior y iguala $P_{\\text{izq}} = P_{\\text{der}}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un tubo en U abierto a la atmósfera hay agua ($\\rho_{\\text{agua}} = 1000\\text{ kg/m}^3$) y en una rama se vierte aceite hasta alcanzar una columna de $h_{\\text{aceite}} = 0.25\\text{ m}$ sobre la interfaz. Si la columna de agua sobre ese mismo nivel mide $h_{\\text{agua}} = 0.20\\text{ m}$, calcula la densidad del aceite.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Igualar presiones en el nivel horizontal de la interfaz",
+              "expresion": "$$P_0 + \\rho_{\\text{aceite}} g h_{\\text{aceite}} = P_0 + \\rho_{\\text{agua}} g h_{\\text{agua}}$$",
+              "explicacion": "Ambos extremos están abiertos a $P_0$, y debajo de la interfaz hay agua continua en equilibrio."
+            },
+            {
+              "titulo": "Paso 2: Cancelar $P_0$ y $g$ y despejar $\\rho_{\\text{aceite}}$",
+              "expresion": "$$\\rho_{\\text{aceite}} = \\rho_{\\text{agua}} \\frac{h_{\\text{agua}}}{h_{\\text{aceite}}} = 1000 \\cdot \\frac{0.20}{0.25} = 800\\text{ kg/m}^3$$",
+              "explicacion": "El aceite es menos denso que el agua, por lo que requiere mayor altura para equilibrar la misma presión."
+            }
+          ],
+          "resultado_final": "$$\\rho_{\\text{aceite}} = 800\\text{ kg/m}^3$$"
+        },
+        "trampas_examen": [
+          "Confundir presión manométrica con absoluta olvidando sumar $P_{\\text{atm}} \\approx 1.013 \\times 10^5\\text{ Pa}$.",
+          "Igualar presiones en un tubo en U por encima de la interfaz (en dos líquidos diferentes) en lugar de hacerlo en la interfaz inferior."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Paradoja hidrostática",
+        "enunciado_latex": "Tres recipientes de formas distintas (cilíndrico, cónico ancho y cónico estrecho) contienen agua hasta la misma profundidad $h = 0.5\\text{ m}$. ¿Cómo se comparan las presiones hidrostáticas en el fondo?",
+        "opciones": [
+          "Son exactamente iguales en los tres recipientes",
+          "Es mayor en el recipiente cónico ancho porque contiene más masa de agua",
+          "Es mayor en el recipiente estrecho porque la presión se concentra",
+          "Depende del área de la base de cada recipiente"
+        ],
+        "respuesta_correcta": "Son exactamente iguales en los tres recipientes",
+        "explicacion": "La presión en un fluido en reposo es $P = P_0 + \\rho g h$, que solo depende de la densidad $\\rho$ y la profundidad vertical $h$."
+      },
+      "paso2_practica": {
+        "titulo": "Presión manométrica en profundidad",
+        "enunciado_latex": "Calcula la presión **manométrica** en kilopascales ($\\text{kPa}$) a $4\\text{ m}$ de profundidad en agua dulce ($\\rho = 1000\\text{ kg/m}^3$, usa $g = 10\\text{ m/s}^2$).",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40",
+          "40 kPa"
+        ],
+        "pista": "$P_{\\text{man}} = \\rho g h = 1000 \\cdot 10 \\cdot 4 = 40\\,000\\text{ Pa} = 40\\text{ kPa}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tubo en U con mercurio y agua en cuaderno",
+        "enunciado_latex": "Un tubo en U abierto a la atmósfera contiene mercurio ($\\rho_{\\text{Hg}} = 13\\,600\\text{ kg/m}^3$). En la rama izquierda se vierten $0.34\\text{ m}$ de agua ($\\rho_{\\text{agua}} = 1000\\text{ kg/m}^3$). ¿Cuántos centímetros sube el mercurio en la rama derecha respecto al nivel de la interfaz?",
+        "prerrequisito_evaluado": "Equilibrio hidrostático en tubos en U y conversión de unidades SI a centímetros.",
+        "instrucciones": "Dibuja el tubo en U marcando la interfaz, iguala $\\rho_{\\text{agua}} h_{\\text{agua}} = \\rho_{\\text{Hg}} h_{\\text{Hg}}$ y expresa $h_{\\text{Hg}}$ en $\\text{cm}$."
+      }
+    },
+    {
+      "id": "fis3_principio_pascal",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 1: Hidrostática y Presión en Fluidos",
+      "nombre": "Principio de Pascal y Prensa Hidráulica",
+      "area": "Hidrostática",
+      "prerrequisito_id": "fis3_densidad_presion_hidrostatica",
+      "xp": 95,
+      "tip_auxiliar": "En una prensa hidráulica con émbolos circulares, el área es proporcional al **cuadrado** del diámetro ($A = \\pi d^2 / 4$): si el diámetro se triplica, la fuerza se multiplica por $3^2 = 9$, pero la distancia recorrida se divide entre $9$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El Principio de Pascal establece que un cambio de presión aplicado a un fluido incompresible confinado se transmite íntegramente a todos los puntos del fluido y las paredes del recipiente. En una prensa hidráulica, esto permite multiplicar fuerzas manteniendo constante el trabajo mecánico.",
+        "formulas": [
+          {
+            "nombre": "Prensa hidráulica y relación con diámetros",
+            "latex": "$$\\frac{F_1}{A_1} = \\frac{F_2}{A_2} \\implies F_2 = F_1\\left(\\frac{d_2}{d_1}\\right)^2$$"
+          },
+          {
+            "nombre": "Conservación del volumen y del trabajo",
+            "latex": "$$A_1 h_1 = A_2 h_2, \\qquad F_1 h_1 = F_2 h_2$$"
+          }
+        ],
+        "receta": [
+          "Identifica si el dato dado es el área $A$ o el radio/diámetro ($r, d$) de cada émbolo.",
+          "Si dan radios o diámetros, eleva su razón al cuadrado: $F_2/F_1 = (d_2/d_1)^2$.",
+          "Para hallar cuánto sube el émbolo grande cuando baja el pequeño, usa $A_1 h_1 = A_2 h_2$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una prensa hidráulica tiene émbolos circulares de diámetros $d_1 = 4\\text{ cm}$ y $d_2 = 20\\text{ cm}$. Si se aplica $F_1 = 60\\text{ N}$ en el émbolo menor y este baja $h_1 = 25\\text{ cm}$, calcula $F_2$ y cuánto sube $h_2$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la fuerza multiplicada $F_2$",
+              "expresion": "$$F_2 = F_1\\left(\\frac{d_2}{d_1}\\right)^2 = 60\\left(\\frac{20}{4}\\right)^2 = 60 \\cdot 25 = 1500\\text{ N}$$",
+              "explicacion": "La razón de diámetros es $5$, así que la razón de áreas es $5^2 = 25$."
+            },
+            {
+              "titulo": "Paso 2: Calcular el desplazamiento $h_2$ por volumen desplazado",
+              "expresion": "$$h_2 = h_1\\left(\\frac{d_1}{d_2}\\right)^2 = 25\\text{ cm} \\cdot \\frac{1}{25} = 1\\text{ cm}$$",
+              "explicacion": "El trabajo se conserva: $60\\text{ N} \\cdot 0.25\\text{ m} = 1500\\text{ N} \\cdot 0.01\\text{ m} = 15\\text{ J}$."
+            }
+          ],
+          "resultado_final": "$$F_2 = 1500\\text{ N}, \\qquad h_2 = 1\\text{ cm}$$"
+        },
+        "trampas_examen": [
+          "Usar la razón lineal de diámetros $d_2/d_1$ sin elevarla al cuadrado.",
+          "Creer que la prensa hidráulica crea energía: multiplica fuerza a costa de reducir el desplazamiento en la misma proporción."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Relación diámetro-fuerza-desplazamiento",
+        "enunciado_latex": "Si el radio del pistón de salida de una prensa hidráulica es $4$ veces el radio del pistón de entrada ($r_2 = 4r_1$), ¿cuánto se eleva el pistón de salida cuando el de entrada baja $32\\text{ cm}$?",
+        "opciones": [
+          "$2\\text{ cm}$",
+          "$8\\text{ cm}$",
+          "$512\\text{ cm}$",
+          "$4\\text{ cm}$"
+        ],
+        "respuesta_correcta": "$2\\text{ cm}$",
+        "explicacion": "Como $A_2 = 16 A_1$, el desplazamiento es $h_2 = h_1 / 16 = 32 / 16 = 2\\text{ cm}$."
+      },
+      "paso2_practica": {
+        "titulo": "Fuerza en prensa hidráulica",
+        "enunciado_latex": "Un pistón pequeño de área $A_1 = 5\\text{ cm}^2$ recibe una fuerza $F_1 = 40\\text{ N}$. ¿Qué masa (en $\\text{kg}$) puede sostener el pistón grande de área $A_2 = 250\\text{ cm}^2$? (Usa $g = 10\\text{ m/s}^2$).",
+        "respuesta_correcta": "200",
+        "respuestas_aceptadas": [
+          "200",
+          "200 kg"
+        ],
+        "pista": "$F_2 = 40 \\cdot \\frac{250}{5} = 2000\\text{ N}$, y $m = F_2 / g = 2000 / 10$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Prensa hidráulica con desnivel de fluido en cuaderno",
+        "enunciado_latex": "En un elevador hidráulico con aceite ($\\rho = 800\\text{ kg/m}^3$), el émbolo menor ($r_1 = 2\\text{ cm}$) se encuentra $h = 1.5\\text{ m}$ **por encima** del émbolo mayor ($r_2 = 10\\text{ cm}$). Si en el émbolo menor se aplica $F_1 = 100\\text{ N}$, calcula la fuerza $F_2$ que soporta el émbolo mayor ($g = 10\\text{ m/s}^2$).",
+        "prerrequisito_evaluado": "Combinación de Pascal con presión hidrostática $\\rho g h$ por diferencia de altura.",
+        "instrucciones": "Calcula $P_2 = \\frac{F_1}{A_1} + \\rho g h$ en pascales y luego multiplica por $A_2 = \\pi r_2^2$ en $\\text{m}^2$."
+      }
+    },
+    {
+      "id": "fis3_arquimedes_flotacion",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 1: Hidrostática y Presión en Fluidos",
+      "nombre": "Principio de Arquímedes y Flotación",
+      "area": "Hidrostática",
+      "prerrequisito_id": "fis3_principio_pascal",
+      "xp": 105,
+      "tip_auxiliar": "El empuje $E = \\rho_{\\text{fluido}} V_{\\text{sum}} g$ usa siempre la **densidad del fluido** y el **volumen sumergido** (no la densidad del objeto ni su volumen total si está flotando parcialmente).",
+      "guia_aprendizaje": {
+        "idea_clave": "Todo cuerpo sumergido total o parcialmente en un fluido experimenta una fuerza vertical hacia arriba (empuje) igual al peso del fluido desalojado. Si flota en equilibrio, el empuje iguala su peso total; si está completamente sumergido sostenido por una cuerda o báscula, la tensión mide el peso aparente.",
+        "formulas": [
+          {
+            "nombre": "Empuje y peso aparente",
+            "latex": "$$E = \\rho_{\\text{fluido}} V_{\\text{sum}} g, \\qquad W_{\\text{aparente}} = W_{\\text{real}} - E$$"
+          },
+          {
+            "nombre": "Fracción sumergida en flotación",
+            "latex": "$$E = W \\implies \\rho_{\\text{fluido}} V_{\\text{sum}} g = \\rho_{\\text{cuerpo}} V_{\\text{total}} g \\implies \\frac{V_{\\text{sum}}}{V_{\\text{total}}} = \\frac{\\rho_{\\text{cuerpo}}}{\\rho_{\\text{fluido}}}$$"
+          }
+        ],
+        "receta": [
+          "Dibuja el Diagrama de Cuerpo Libre: peso $mg$ hacia abajo, empuje $E$ hacia arriba (y tensión $T$ o normal si existen).",
+          "Si el cuerpo flota libremente, iguala $E = mg$ para hallar la fracción sumergida $\\rho_{\\text{cuerpo}}/\\rho_{\\text{fluido}}$.",
+          "Si el cuerpo está totalmente sumergido, $V_{\\text{sum}} = V_{\\text{total}}$ y puedes despejar $V = (W_{\\text{real}} - W_{\\text{aparente}})/(\\rho_{\\text{fluido}} g)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una corona metálica pesa $20\\text{ N}$ en el aire y $18\\text{ N}$ cuando se sumerge completamente en agua ($\\rho_{\\text{agua}} = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). Calcula su volumen y su densidad.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el empuje y el volumen total",
+              "expresion": "$$E = W_{\\text{real}} - W_{\\text{ap}} = 20 - 18 = 2\\text{ N}; \\qquad V = \\frac{E}{\\rho_{\\text{agua}} g} = \\frac{2}{1000 \\cdot 10} = 2 \\times 10^{-4}\\text{ m}^3$$",
+              "explicacion": "Al estar totalmente sumergida, el volumen desalojado es igual al volumen del objeto."
+            },
+            {
+              "titulo": "Paso 2: Calcular la masa y densidad del metal",
+              "expresion": "$$m = \\frac{20\\text{ N}}{10\\text{ m/s}^2} = 2\\text{ kg} \\implies \\rho = \\frac{2\\text{ kg}}{2 \\times 10^{-4}\\text{ m}^3} = 10\\,000\\text{ kg/m}^3$$",
+              "explicacion": "Dividimos la masa real entre el volumen obtenido del empuje."
+            }
+          ],
+          "resultado_final": "$$V = 2 \\times 10^{-4}\\text{ m}^3, \\qquad \\rho = 10\\,000\\text{ kg/m}^3$$"
+        },
+        "trampas_examen": [
+          "Usar la densidad del cuerpo $\\rho_{\\text{cuerpo}}$ en lugar de $\\rho_{\\text{fluido}}$ al calcular el empuje $E$.",
+          "Olvidar que en flotación parcial $V_{\\text{sum}} < V_{\\text{total}}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fracción sumergida en un iceberg",
+        "enunciado_latex": "Un bloque de hielo ($\\rho_{\\text{hielo}} = 920\\text{ kg/m}^3$) flota en agua de mar ($\\rho_{\\text{mar}} = 1025\\text{ kg/m}^3$). ¿Qué determina la fracción de volumen que queda sumergida?",
+        "opciones": [
+          "Únicamente la razón $\\frac{\\rho_{\\text{hielo}}}{\\rho_{\\text{mar}}} \\approx 0.898$",
+          "La razón inversa $\\frac{\\rho_{\\text{mar}}}{\\rho_{\\text{hielo}}}$",
+          "La masa total del bloque y la aceleración $g$",
+          "La forma geométrica de la parte sumergida"
+        ],
+        "respuesta_correcta": "Únicamente la razón $\\frac{\\rho_{\\text{hielo}}}{\\rho_{\\text{mar}}} \\approx 0.898$",
+        "explicacion": "De $E = W$ se cancela $g$ y queda $\\frac{V_{\\text{sum}}}{V_{\\text{total}}} = \\frac{\\rho_{\\text{hielo}}}{\\rho_{\\text{mar}}}$."
+      },
+      "paso2_practica": {
+        "titulo": "Empuje sobre un cuerpo sumergido",
+        "enunciado_latex": "Un bloque cúbico de $0.1\\text{ m}$ de arista ($V = 0.001\\text{ m}^3$) y densidad $\\rho_{\\text{bloque}} = 2500\\text{ kg/m}^3$ se sumerge completamente en agua ($\\rho_{\\text{agua}} = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). ¿Cuál es su peso aparente en newtons ($\\text{N}$)?",
+        "respuesta_correcta": "15",
+        "respuestas_aceptadas": [
+          "15",
+          "15 N"
+        ],
+        "pista": "Peso real: $W = 2500(0.001)(10) = 25\\text{ N}$. Empuje: $E = 1000(0.001)(10) = 10\\text{ N}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Bloque flotante con carga adicional en cuaderno",
+        "enunciado_latex": "Una balsa rectangular de madera de $2\\text{ m}^2$ de área y $0.3\\text{ m}$ de espesor ($\\rho_{\\text{madera}} = 600\\text{ kg/m}^3$) flota en agua dulce ($\\rho_{\\text{agua}} = 1000\\text{ kg/m}^3$). ¿Cuántos kilogramos de carga máxima pueden colocarse encima sin que el borde superior quede bajo el agua?",
+        "prerrequisito_evaluado": "Balance de fuerzas $E_{\\max} = (m_{\\text{balsa}} + m_{\\text{carga}})g$ en el límite de inmersión total.",
+        "instrucciones": "Calcula el volumen total $V$, la masa de la balsa, el empuje máximo cuando $V_{\\text{sum}} = V$ y despeja $m_{\\text{carga}}$."
+      }
+    },
+    {
+      "id": "fis3_caudal_continuidad",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 2: Hidrodinámica y Ecuación de Bernoulli",
+      "nombre": "Caudal y Ecuación de Continuidad",
+      "area": "Hidrodinámica",
+      "prerrequisito_id": "fis3_arquimedes_flotacion",
+      "xp": 95,
+      "tip_auxiliar": "En tuberías circulares, $A = \\pi r^2 = \\frac{\\pi d^2}{4}$, por lo que si el diámetro se reduce a la mitad, la rapidez del fluido se multiplica por **$4$** ($2^2$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Para un fluido ideal incompresible en régimen estacionario, la masa que entra por un extremo de un tubo en un intervalo de tiempo debe salir por el otro. Esto implica que el caudal volumétrico $Q = Av$ permanece constante a lo largo de la tubería.",
+        "formulas": [
+          {
+            "nombre": "Caudal y ecuación de continuidad",
+            "latex": "$$Q = \\frac{\\Delta V}{\\Delta t} = A v, \\qquad A_1 v_1 = A_2 v_2 \\implies d_1^2 v_1 = d_2^2 v_2$$"
+          },
+          {
+            "nombre": "Ramificación de tubería",
+            "latex": "$$Q_{\\text{entrada}} = Q_1 + Q_2 + \\dots + Q_n$$"
+          }
+        ],
+        "receta": [
+          "Convierte el caudal a $\\text{m}^3/\\text{s}$ si está en litros por minuto ($1000\\text{ L} = 1\\text{ m}^3$).",
+          "Si comparas dos secciones circulares de diámetros $d_1$ y $d_2$, usa directamente $v_2 = v_1 (d_1/d_2)^2$.",
+          "Si una tubería se divide en $N$ boquillas idénticas, recuerda multiplicar por $N$: $A_1 v_1 = N A_2 v_2$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Por una manguera de diámetro $d_1 = 2\\text{ cm}$ fluye agua a $v_1 = 1.5\\text{ m/s}$ y sale por una boquilla con $10$ orificios idénticos de diámetro $d_2 = 0.2\\text{ cm}$. Calcula la rapidez $v_2$ en cada orificio.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear continuidad con $N = 10$ salidas",
+              "expresion": "$$A_1 v_1 = 10 A_2 v_2 \\implies d_1^2 v_1 = 10\\, d_2^2 v_2$$",
+              "explicacion": "El factor $\\pi/4$ se cancela en ambos miembros."
+            },
+            {
+              "titulo": "Paso 2: Despejar $v_2$",
+              "expresion": "$$v_2 = \\frac{1}{10}\\left(\\frac{2}{0.2}\\right)^2 (1.5) = \\frac{1}{10}(100)(1.5) = 15\\text{ m/s}$$",
+              "explicacion": "Las unidades de diámetro ($\\text{cm}$) se cancelan en el cociente."
+            }
+          ],
+          "resultado_final": "$$v_2 = 15\\text{ m/s}$$"
+        },
+        "trampas_examen": [
+          "Escribir $d_1 v_1 = d_2 v_2$ olvidando elevar los diámetros al cuadrado.",
+          "Olvidar multiplicar por el número de orificios o ramificaciones $N$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Efecto de reducción de diámetro en la rapidez",
+        "enunciado_latex": "Si el agua fluye por una tubería cuyo diámetro interno se reduce a un tercio ($d_2 = d_1 / 3$), ¿qué ocurre con la rapidez del flujo $v_2$?",
+        "opciones": [
+          "Aumenta $9$ veces ($v_2 = 9v_1$)",
+          "Aumenta $3$ veces ($v_2 = 3v_1$)",
+          "Disminuye a la novena parte ($v_2 = v_1 / 9$)",
+          "Permanece constante porque el caudal es constante"
+        ],
+        "respuesta_correcta": "Aumenta $9$ veces ($v_2 = 9v_1$)",
+        "explicacion": "Al reducirse el diámetro a $1/3$, el área se reduce a $(1/3)^2 = 1/9$, por lo que $v_2 = 9v_1$ para conservar el caudal."
+      },
+      "paso2_practica": {
+        "titulo": "Tiempo de llenado desde caudal",
+        "enunciado_latex": "Por una tubería circular de área $A = 0.005\\text{ m}^2$ circula agua a $v = 4\\text{ m/s}$. ¿Cuántos **segundos** tardará en llenar un tanque de $1.2\\text{ m}^3$?",
+        "respuesta_correcta": "60",
+        "respuestas_aceptadas": [
+          "60",
+          "60 s"
+        ],
+        "pista": "$Q = Av = 0.005 \\cdot 4 = 0.02\\text{ m}^3/\\text{s}$, luego $t = V / Q = 1.2 / 0.02$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ramificación de tubería en cuaderno",
+        "enunciado_latex": "Una tubería principal de $12\\text{ cm}$ de diámetro transporta agua a $2\\text{ m/s}$ y se bifurca en dos tubos: uno de $6\\text{ cm}$ de diámetro donde el agua va a $3\\text{ m/s}$, y otro de $8\\text{ cm}$ de diámetro. Calcula la rapidez del agua en el tubo de $8\\text{ cm}$.",
+        "prerrequisito_evaluado": "Conservación del caudal $Q_{\\text{ent}} = Q_1 + Q_2$ con áreas circulares.",
+        "instrucciones": "Plantea $d_0^2 v_0 = d_1^2 v_1 + d_2^2 v_2$ en centímetros y $\\text{m/s}$ y despeja $v_2$."
+      }
+    },
+    {
+      "id": "fis3_ecuacion_bernoulli",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 2: Hidrodinámica y Ecuación de Bernoulli",
+      "nombre": "Ecuación de Bernoulli y Efecto Venturi",
+      "area": "Hidrodinámica",
+      "prerrequisito_id": "fis3_caudal_continuidad",
+      "xp": 110,
+      "tip_auxiliar": "En un tubo horizontal ($y_1 = y_2$), donde el fluido va **más rápido**, la presión es **menor** ($P + \\frac{1}{2}\\rho v^2 = \\text{cte}$). Nunca asumas que mayor rapidez implica mayor presión.",
+      "guia_aprendizaje": {
+        "idea_clave": "La Ecuación de Bernoulli expresa la conservación de la energía mecánica por unidad de volumen para un fluido ideal (sin viscosidad, incompresible y estacionario): la suma de presión estática $P$, presión dinámica $\\frac{1}{2}\\rho v^2$ y término potencial $\\rho g y$ se mantiene constante a lo largo de una línea de corriente.",
+        "formulas": [
+          {
+            "nombre": "Ecuación de Bernoulli",
+            "latex": "$$P_1 + \\frac{1}{2}\\rho v_1^2 + \\rho g y_1 = P_2 + \\frac{1}{2}\\rho v_2^2 + \\rho g y_2$$"
+          },
+          {
+            "nombre": "Caso horizontal (y_1 = y_2)",
+            "latex": "$$P_1 - P_2 = \\frac{1}{2}\\rho (v_2^2 - v_1^2)$$"
+          }
+        ],
+        "receta": [
+          "Elige dos puntos claros $(1)$ y $(2)$ sobre una misma línea de corriente donde conozcas presiones, velocidades o alturas.",
+          "Fija el nivel de referencia $y = 0$ en el punto más bajo para eliminar un término $\\rho g y$.",
+          "Si falta una velocidad, usa primero la ecuación de continuidad $A_1 v_1 = A_2 v_2$ antes de despejar en Bernoulli."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Agua ($\\rho = 1000\\text{ kg/m}^3$) fluye por una tubería horizontal desde una sección ancha donde $v_1 = 2\\text{ m/s}$ y $P_1 = 150\\text{ kPa}$ hacia un estrechamiento donde $v_2 = 6\\text{ m/s}$. Calcula la presión $P_2$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Simplificar Bernoulli para $y_1 = y_2$",
+              "expresion": "$$P_2 = P_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2)$$",
+              "explicacion": "Al acelerar el fluido ($v_2 > v_1$), la diferencia $v_1^2 - v_2^2$ es negativa, por lo que la presión disminuye."
+            },
+            {
+              "titulo": "Paso 2: Sustituir en unidades SI",
+              "expresion": "$$P_2 = 150\\,000 + \\frac{1}{2}(1000)(2^2 - 6^2) = 150\\,000 + 500(-32) = 134\\,000\\text{ Pa} = 134\\text{ kPa}$$",
+              "explicacion": "La presión cae en $16\\text{ kPa}$ al pasar por el estrechamiento."
+            }
+          ],
+          "resultado_final": "$$P_2 = 134\\text{ kPa}$$"
+        },
+        "trampas_examen": [
+          "Creer que al estrecharse el tubo y aumentar la rapidez también aumenta la presión (ocurre lo opuesto: la presión baja).",
+          "Mezclar $\\text{kPa}$ con $\\text{Pa}$ al sumar $\\frac{1}{2}\\rho v^2$ (que siempre resulta en $\\text{Pa}$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Relación presión-velocidad en flujo horizontal",
+        "enunciado_latex": "Un fluido ideal circula por una tubería horizontal que se ensancha gradualmente de la sección $1$ (estrecha) a la sección $2$ (ancha). ¿Cómo se comparan $v_2$ y $P_2$ respecto a $v_1$ y $P_1$?",
+        "opciones": [
+          "$v_2 < v_1$ y $P_2 > P_1$",
+          "$v_2 < v_1$ y $P_2 < P_1$",
+          "$v_2 > v_1$ y $P_2 < P_1$",
+          "$v_2 = v_1$ y $P_2 = P_1$"
+        ],
+        "respuesta_correcta": "$v_2 < v_1$ y $P_2 > P_1$",
+        "explicacion": "Por continuidad, al aumentar el área disminuye la rapidez ($v_2 < v_1$); por Bernoulli horizontal, al disminuir la rapidez aumenta la presión ($P_2 > P_1$)."
+      },
+      "paso2_practica": {
+        "titulo": "Diferencia de presión en estrechamiento",
+        "enunciado_latex": "Por una tubería horizontal circula agua ($\\rho = 1000\\text{ kg/m}^3$) con $v_1 = 2\\text{ m/s}$ en la zona ancha y $v_2 = 4\\text{ m/s}$ en el estrechamiento. ¿Cuál es la caída de presión $P_1 - P_2$ en kilopascales ($\\text{kPa}$)?",
+        "respuesta_correcta": "6",
+        "respuestas_aceptadas": [
+          "6",
+          "6 kPa"
+        ],
+        "pista": "$\\Delta P = \\frac{1}{2}(1000)(4^2 - 2^2) = 500(12) = 6000\\text{ Pa} = 6\\text{ kPa}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Continuidad + Bernoulli con cambio de altura en cuaderno",
+        "enunciado_latex": "Agua ($\\rho = 1000\\text{ kg/m}^3$) entra por un tubo de radio $r_1 = 4\\text{ cm}$ a $y_1 = 0$ con $v_1 = 1\\text{ m/s}$ y $P_1 = 200\\text{ kPa}$, y sube hasta $y_2 = 5\\text{ m}$ donde el radio se reduce a $r_2 = 2\\text{ cm}$. Calcula $v_2$ y la presión $P_2$ en $\\text{kPa}$ ($g = 10\\text{ m/s}^2$).",
+        "prerrequisito_evaluado": "Uso secuencial de continuidad ($r_1^2 v_1 = r_2^2 v_2$) y ecuación completa de Bernoulli.",
+        "instrucciones": "Halla primero $v_2 = 4\\text{ m/s}$, luego despeja $P_2 = P_1 + \\frac{1}{2}\\rho(v_1^2 - v_2^2) - \\rho g y_2$ en pascales y convierte a $\\text{kPa}$."
+      }
+    },
+    {
+      "id": "fis3_torricelli_venturi_aplicaciones",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 2: Hidrodinámica y Ecuación de Bernoulli",
+      "nombre": "Teorema de Torricelli y Medidor de Venturi",
+      "area": "Hidrodinámica",
+      "prerrequisito_id": "fis3_ecuacion_bernoulli",
+      "xp": 115,
+      "tip_auxiliar": "En el Teorema de Torricelli ($v = \\sqrt{2gh}$), la altura $h$ es la distancia vertical desde la **superficie libre** del líquido hasta el **orificio** de salida (y ambos están a presión atmosférica si el tanque es abierto).",
+      "guia_aprendizaje": {
+        "idea_clave": "El Teorema de Torricelli y el tubo de Venturi son aplicaciones directas de Bernoulli. Torricelli calcula la rapidez de salida por un orificio pequeño en un tanque abierto ($v = \\sqrt{2gh}$), mientras el medidor de Venturi determina el caudal midiendo la diferencia de presión entre dos secciones.",
+        "formulas": [
+          {
+            "nombre": "Teorema de Torricelli (tanque abierto, A_tanque >> A_orificio)",
+            "latex": "$$v = \\sqrt{2gh}$$"
+          },
+          {
+            "nombre": "Venturi con tubo manométrico",
+            "latex": "$$P_1 - P_2 = \\rho g \\Delta h = \\frac{1}{2}\\rho(v_2^2 - v_1^2)$$"
+          }
+        ],
+        "receta": [
+          "En Torricelli con tanque abierto, verifica si el área del tanque es mucho mayor que la del orificio ($v_1 \\approx 0$).",
+          "Si el tanque está presurizado ($P_1 > P_{\\text{atm}}$), no uses $\\sqrt{2gh}$ directo: plantea Bernoulli completo incluyendo $\\frac{P_1 - P_{\\text{atm}}}{\\rho}$.",
+          "Para alcance horizontal del chorro desde altura $H$, combina $v = \\sqrt{2gh}$ con caída libre $t = \\sqrt{2H/g}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un tanque abierto contiene agua hasta $5\\text{ m}$ de altura. Se abre un pequeño orificio a $1.8\\text{ m}$ del fondo (es decir, $h = 3.2\\text{ m}$ bajo la superficie). Calcula la rapidez de salida y el alcance horizontal del chorro al llegar al suelo ($g = 10\\text{ m/s}^2$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar Torricelli con $h = 3.2\\text{ m}$",
+              "expresion": "$$v = \\sqrt{2(10)(3.2)} = \\sqrt{64} = 8\\text{ m/s}$$",
+              "explicacion": "La rapidez depende de la profundidad $h = 5 - 1.8 = 3.2\\text{ m}$ bajo la superficie."
+            },
+            {
+              "titulo": "Paso 2: Calcular tiempo de caída desde $y = 1.8\\text{ m}$ y alcance",
+              "expresion": "$$t = \\sqrt{\\frac{2(1.8)}{10}} = \\sqrt{0.36} = 0.6\\text{ s}; \\qquad x = v \\cdot t = 8(0.6) = 4.8\\text{ m}$$",
+              "explicacion": "El agua sale horizontalmente con $v = 8\\text{ m/s}$ y cae $1.8\\text{ m}$."
+            }
+          ],
+          "resultado_final": "$$v = 8\\text{ m/s}, \\qquad x = 4.8\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Usar la altura desde el suelo en lugar de la profundidad $h$ bajo la superficie libre en $v = \\sqrt{2gh}$.",
+          "Aplicar $v = \\sqrt{2gh}$ cuando el tanque está cerrado y presurizado por encima de $P_{\\text{atm}}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Rapidez de salida en tanque abierto",
+        "enunciado_latex": "Un tanque abierto lleno de agua tiene dos pequeños orificios: uno a $1\\text{ m}$ bajo la superficie y otro a $4\\text{ m}$ bajo la superficie. ¿Cómo se comparan sus rapideces de salida?",
+        "opciones": [
+          "El inferior sale con el doble de rapidez ($v_2 = 2v_1$)",
+          "El inferior sale con $4$ veces la rapidez ($v_2 = 4v_1$)",
+          "Ambos salen con la misma rapidez",
+          "El superior sale más rápido por estar más cerca del aire"
+        ],
+        "respuesta_correcta": "El inferior sale con el doble de rapidez ($v_2 = 2v_1$)",
+        "explicacion": "Por $v = \\sqrt{2gh}$, al cuadruplicarse $h$ la rapidez se multiplica por $\\sqrt{4} = 2$."
+      },
+      "paso2_practica": {
+        "titulo": "Torricelli en tanque abierto",
+        "enunciado_latex": "Un depósito abierto de gran diámetro tiene agua a $4.5\\text{ m}$ de profundidad sobre un pequeño orificio lateral. ¿Con qué rapidez (en $\\text{m/s}$) sale el agua? (Usa $g = 10\\text{ m/s}^2$).",
+        "respuesta_correcta": "9.49",
+        "respuestas_aceptadas": [
+          "9.49",
+          "9.5",
+          "3sqrt(10)"
+        ],
+        "pista": "$v = \\sqrt{2(10)(4.5)} = \\sqrt{90} \\approx 9.49\\text{ m/s}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tanque cerrado presurizado en cuaderno",
+        "enunciado_latex": "Un tanque cerrado contiene agua ($\\rho = 1000\\text{ kg/m}^3$) hasta $h = 3.2\\text{ m}$ sobre un orificio pequeño, y el aire atrapado arriba tiene una presión **manométrica** de $P_{\\text{man}} = 18\\text{ kPa}$. Calcula la rapidez de salida del agua por el orificio ($g = 10\\text{ m/s}^2$).",
+        "prerrequisito_evaluado": "Bernoulli completo con sobrepresión manométrica en la superficie.",
+        "instrucciones": "Plantea $P_{\\text{atm}} + P_{\\text{man}} + \\rho g h = P_{\\text{atm}} + \\frac{1}{2}\\rho v^2$, cancela $P_{\\text{atm}}$ y despeja $v$."
+      }
+    },
+    {
+      "id": "fis3_mas_cinematica",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 3: Movimiento Armónico Simple (MAS)",
+      "nombre": "Cinemática del Movimiento Armónico Simple",
+      "area": "Oscilaciones (MAS)",
+      "prerrequisito_id": "fis3_torricelli_venturi_aplicaciones",
+      "xp": 100,
+      "tip_auxiliar": "En el MAS, la rapidez máxima ocurre en el **equilibrio** ($x = 0$, $v_{\\max} = \\omega A$) donde la aceleración es cero; la aceleración máxima ocurre en los **extremos** ($x = \\pm A$, $a_{\\max} = \\omega^2 A$) donde la velocidad es cero.",
+      "guia_aprendizaje": {
+        "idea_clave": "El Movimiento Armónico Simple (MAS) es una oscilación periódica producida por una fuerza restauradora proporcional al desplazamiento ($a = -\\omega^2 x$). Su posición, velocidad y aceleración varían senoidalmente con frecuencia angular $\\omega = 2\\pi f = 2\\pi / T$.",
+        "formulas": [
+          {
+            "nombre": "Ecuaciones horarias del MAS",
+            "latex": "$$x(t) = A\\cos(\\omega t + \\phi), \\qquad v(t) = -\\omega A\\sin(\\omega t + \\phi), \\qquad a(t) = -\\omega^2 A\\cos(\\omega t + \\phi) = -\\omega^2 x$$"
+          },
+          {
+            "nombre": "Valores máximos y frecuencia angular",
+            "latex": "$$\\omega = 2\\pi f = \\frac{2\\pi}{T}, \\qquad v_{\\max} = \\omega A, \\qquad a_{\\max} = \\omega^2 A$$"
+          }
+        ],
+        "receta": [
+          "Lee de la ecuación $x(t) = A\\cos(\\omega t + \\phi)$ directamente la amplitud $A$, la frecuencia angular $\\omega$ y la fase inicial $\\phi$.",
+          "Calcula $T = 2\\pi/\\omega$ y $f = 1/T$.",
+          "Usa $v_{\\max} = \\omega A$ y $a_{\\max} = \\omega^2 A$ cuidando que la calculadora esté en **radianes** al evaluar $\\cos(\\omega t + \\phi)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una partícula oscila con $x(t) = 0.08\\cos\\left(5t + \\frac{\\pi}{3}\\right)$ (en $\\text{m}$ y $\\text{s}$). Halla el periodo $T$, $v_{\\max}$ y $a_{\\max}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar $A$ y $\\omega$, y calcular $T$",
+              "expresion": "$$A = 0.08\\text{ m}, \\quad \\omega = 5\\text{ rad/s} \\implies T = \\frac{2\\pi}{5} = 0.4\\pi\\text{ s} \\approx 1.26\\text{ s}$$",
+              "explicacion": "El coeficiente de $t$ dentro del coseno es $\\omega$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $v_{\\max}$ y $a_{\\max}$",
+              "expresion": "$$v_{\\max} = 5(0.08) = 0.4\\text{ m/s}, \\qquad a_{\\max} = 5^2(0.08) = 25(0.08) = 2.0\\text{ m/s}^2$$",
+              "explicacion": "La aceleración máxima se obtiene multiplicando $v_{\\max}$ por $\\omega$."
+            }
+          ],
+          "resultado_final": "$$T = 0.4\\pi\\text{ s}, \\quad v_{\\max} = 0.4\\text{ m/s}, \\quad a_{\\max} = 2.0\\text{ m/s}^2$$"
+        },
+        "trampas_examen": [
+          "Confundir la frecuencia ordinaria $f$ (en $\\text{Hz}$) con la frecuencia angular $\\omega = 2\\pi f$ (en $\\text{rad/s}$).",
+          "Evaluar $\\cos(\\omega t + \\phi)$ con la calculadora en modo grados (DEG) en lugar de radianes (RAD)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Puntos de velocidad y aceleración extremas",
+        "enunciado_latex": "En un oscilador armónico simple, ¿en qué posición su rapidez es **nula** y la magnitud de su aceleración es **máxima**?",
+        "opciones": [
+          "En los extremos del recorrido ($x = \\pm A$)",
+          "Al pasar por la posición de equilibrio ($x = 0$)",
+          "En $x = \\pm A/2$",
+          "La aceleración es constante en todo el recorrido"
+        ],
+        "respuesta_correcta": "En los extremos del recorrido ($x = \\pm A$)",
+        "explicacion": "En $x = \\pm A$ la partícula se detiene instantáneamente para invertir su sentido ($v = 0$) y la fuerza restauradora $F = -kx$ es máxima."
+      },
+      "paso2_practica": {
+        "titulo": "Aceleración máxima desde ecuación horaria",
+        "enunciado_latex": "Un cuerpo describe un MAS dado por $x(t) = 0.05\\sin(10t)$ (en metros y segundos). ¿Cuál es la magnitud de su aceleración máxima $a_{\\max}$ en $\\text{m/s}^2$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5",
+          "5.0"
+        ],
+        "pista": "$A = 0.05\\text{ m}$ y $\\omega = 10\\text{ rad/s}$, luego $a_{\\max} = \\omega^2 A = 100(0.05)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ecuación del MAS desde condiciones iniciales en cuaderno",
+        "enunciado_latex": "Un oscilador de periodo $T = \\pi\\text{ s}$ parte en $t = 0$ desde $x(0) = 0.06\\text{ m}$ con velocidad inicial $v(0) = 0$. Escribe las ecuaciones $x(t)$, $v(t)$ y $a(t)$, y calcula la posición en $t = \\frac{\\pi}{6}\\text{ s}$.",
+        "prerrequisito_evaluado": "Cálculo de $\\omega = 2\\pi/T$, fase inicial $\\phi = 0$ y evaluación en radianes.",
+        "instrucciones": "Halla $\\omega = 2\\text{ rad/s}$, escribe $x(t) = 0.06\\cos(2t)$, deriva para $v(t)$ y $a(t)$ y evalúa $x(\\pi/6)$."
+      }
+    },
+    {
+      "id": "fis3_masa_resorte_energia",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 3: Movimiento Armónico Simple (MAS)",
+      "nombre": "Sistema Masa-Resorte y Energía en el MAS",
+      "area": "Oscilaciones (MAS)",
+      "prerrequisito_id": "fis3_mas_cinematica",
+      "xp": 105,
+      "tip_auxiliar": "El periodo de un sistema masa-resorte ($T = 2\\pi\\sqrt{m/k}$) es **exactamente el mismo** tanto en posición horizontal como vertical (la gravedad solo desplaza la posición de equilibrio en $mg/k$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Un bloque de masa $m$ unido a un resorte de constante $k$ oscila con frecuencia angular $\\omega = \\sqrt{k/m}$. Sin fricción, su energía mecánica total $E = \\frac{1}{2}kA^2$ se conserva e intercambia continuamente entre energía potencial elástica y energía cinética.",
+        "formulas": [
+          {
+            "nombre": "Periodo y frecuencia angular masa-resorte",
+            "latex": "$$\\omega = \\sqrt{\\frac{k}{m}}, \\qquad T = 2\\pi\\sqrt{\\frac{m}{k}}$$"
+          },
+          {
+            "nombre": "Conservación de energía en el MAS",
+            "latex": "$$E = \\frac{1}{2}kA^2 = \\frac{1}{2}mv_{\\max}^2 = \\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 \\implies v = \\pm\\omega\\sqrt{A^2 - x^2}$$"
+          }
+        ],
+        "receta": [
+          "Si te dan $m$ y $k$, calcula $\\omega = \\sqrt{k/m}$ y $T = 2\\pi\\sqrt{m/k}$.",
+          "Para hallar la rapidez en cualquier posición $x$ sin usar el tiempo $t$, usa el balance energético $v = \\omega\\sqrt{A^2 - x^2}$.",
+          "Recuerda que resortes en paralelo suman sus constantes ($k_{\\text{eq}} = k_1 + k_2$), y en serie suman sus inversos ($1/k_{\\text{eq}} = 1/k_1 + 1/k_2$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un bloque de $m = 0.5\\text{ kg}$ unido a un resorte de $k = 200\\text{ N/m}$ oscila con amplitud $A = 0.10\\text{ m}$. Calcula su energía total $E$ y su rapidez cuando $x = 0.06\\text{ m}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la energía mecánica total $E$ y $\\omega$",
+              "expresion": "$$E = \\frac{1}{2}kA^2 = \\frac{1}{2}(200)(0.10)^2 = 1.0\\text{ J}; \\qquad \\omega = \\sqrt{\\frac{200}{0.5}} = \\sqrt{400} = 20\\text{ rad/s}$$",
+              "explicacion": "La energía total depende únicamente de $k$ y $A^2$."
+            },
+            {
+              "titulo": "Paso 2: Calcular la rapidez en $x = 0.06\\text{ m}$",
+              "expresion": "$$v = \\omega\\sqrt{A^2 - x^2} = 20\\sqrt{0.10^2 - 0.06^2} = 20(0.08) = 1.6\\text{ m/s}$$",
+              "explicacion": "También puede despejarse de $1.0 = \\frac{1}{2}(0.5)v^2 + \\frac{1}{2}(200)(0.06)^2$."
+            }
+          ],
+          "resultado_final": "$$E = 1.0\\text{ J}, \\qquad v = 1.6\\text{ m/s}$$"
+        },
+        "trampas_examen": [
+          "Invertir la fracción dentro de la raíz escribiendo $T = 2\\pi\\sqrt{k/m}$ en lugar de $2\\pi\\sqrt{m/k}$.",
+          "Creer que en $x = A/2$ la energía cinética es la mitad de la total (en $x = A/2$, $U = \\frac{1}{4}E$ y $K = \\frac{3}{4}E$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fracción de energía en x = A/2",
+        "enunciado_latex": "Cuando un oscilador masa-resorte pasa por $x = \\frac{A}{2}$, ¿qué fracción de su energía mecánica total $E$ es energía **cinética**?",
+        "opciones": [
+          "$\\frac{3}{4}E$",
+          "$\\frac{1}{2}E$",
+          "$\\frac{1}{4}E$",
+          "$\\frac{\\sqrt{3}}{2}E$"
+        ],
+        "respuesta_correcta": "$\\frac{3}{4}E$",
+        "explicacion": "$U = \\frac{1}{2}k(A/2)^2 = \\frac{1}{4}E$, por lo que $K = E - U = \\frac{3}{4}E$."
+      },
+      "paso2_practica": {
+        "titulo": "Energía mecánica total del oscilador",
+        "enunciado_latex": "Un resorte de constante $k = 400\\text{ N/m}$ oscila con amplitud $A = 0.05\\text{ m}$. ¿Cuál es la energía mecánica total del sistema en joules ($\\text{J}$)?",
+        "respuesta_correcta": "0.5",
+        "respuestas_aceptadas": [
+          "0.5",
+          "1/2",
+          "0.5 J"
+        ],
+        "pista": "$E = \\frac{1}{2}kA^2 = \\frac{1}{2}(400)(0.05)^2 = 200(0.0025)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Resorte vertical y colisión/amplitud en cuaderno",
+        "enunciado_latex": "Un bloque de $2\\text{ kg}$ cuelga de un resorte vertical estirándolo $0.10\\text{ m}$ en equilibrio ($g = 10\\text{ m/s}^2$). Luego se tira hacia abajo $0.08\\text{ m}$ adicionales y se suelta desde el reposo. Calcula $k$, el periodo $T$ y la rapidez máxima al pasar por el equilibrio.",
+        "prerrequisito_evaluado": "Ley de Hooke en equilibrio ($k = mg/\\Delta y$), periodo masa-resorte y $v_{\\max} = \\omega A$.",
+        "instrucciones": "Halla $k = \\frac{20}{0.10} = 200\\text{ N/m}$, calcula $\\omega = \\sqrt{k/m}$, $T = 2\\pi/\\omega$ y $v_{\\max} = \\omega(0.08)$."
+      }
+    },
+    {
+      "id": "fis3_pendulos_amortiguamiento",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 3: Movimiento Armónico Simple (MAS)",
+      "nombre": "Péndulo Simple, Físico y Resonancia",
+      "area": "Oscilaciones (MAS)",
+      "prerrequisito_id": "fis3_masa_resorte_energia",
+      "xp": 105,
+      "tip_auxiliar": "Para ángulos pequeños ($\\theta \\lesssim 15^\\circ$), el periodo del péndulo simple $T = 2\\pi\\sqrt{L/g}$ es **totalmente independiente de la masa** del péndulo y de la amplitud.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un péndulo simple ejecuta un MAS aproximado para oscilaciones de ángulo pequeño, con periodo determinado solo por su longitud $L$ y la gravedad $g$. Un péndulo físico generaliza esto a cualquier cuerpo rígido pivotado usando su momento de inercia $I$. Cuando una fuerza externa periódica coincide con la frecuencia natural del sistema, ocurre resonancia.",
+        "formulas": [
+          {
+            "nombre": "Péndulo simple y péndulo físico",
+            "latex": "$$T_{\\text{simple}} = 2\\pi\\sqrt{\\frac{L}{g}}, \\qquad T_{\\text{físico}} = 2\\pi\\sqrt{\\frac{I}{mgd}}$$"
+          }
+        ],
+        "receta": [
+          "En péndulo simple, recuerda que duplicar la masa no cambia $T$, y cuadruplicar la longitud $L$ duplica $T$.",
+          "En péndulo físico, identifica la distancia $d$ del pivote al centro de masa y usa el teorema de ejes paralelos ($I = I_{\\text{cm}} + md^2$) si el pivote no está en el centro.",
+          "En oscilaciones forzadas, la amplitud máxima (resonancia) ocurre cuando $f_{\\text{externa}} \\approx f_{\\text{natural}}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el periodo de una varilla delgada uniforme de longitud $L = 1.5\\text{ m}$ que oscila como péndulo físico pivotada en un extremo ($g = 10\\text{ m/s}^2$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar $I$ respecto al extremo y la distancia $d$",
+              "expresion": "$$I = \\frac{1}{3}mL^2, \\qquad d = \\frac{L}{2}$$",
+              "explicacion": "El centro de masa de una varilla uniforme está a la mitad ($d = L/2$) y su inercia respecto al extremo es $\\frac{1}{3}mL^2$."
+            },
+            {
+              "titulo": "Paso 2: Sustituir en $T = 2\\pi\\sqrt{\\frac{I}{mgd}}$",
+              "expresion": "$$T = 2\\pi\\sqrt{\\frac{\\frac{1}{3}mL^2}{mg(L/2)}} = 2\\pi\\sqrt{\\frac{2L}{3g}} = 2\\pi\\sqrt{\\frac{3.0}{30}} = 2\\pi\\sqrt{0.1} \\approx 1.99\\text{ s}$$",
+              "explicacion": "La masa $m$ siempre se cancela en el péndulo físico."
+            }
+          ],
+          "resultado_final": "$$T = 2\\pi\\sqrt{\\frac{2L}{3g}} \\approx 1.99\\text{ s}$$"
+        },
+        "trampas_examen": [
+          "Pensar que un péndulo más pesado oscila más lento o más rápido en ángulo pequeño.",
+          "En una varilla pivotada en un extremo, usar $I = \\frac{1}{12}mL^2$ (que es respecto al centro) en vez de $\\frac{1}{3}mL^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Independencia de la masa en péndulo simple",
+        "enunciado_latex": "Un péndulo simple de longitud $L$ y masa $m$ tiene periodo $T = 2.0\\text{ s}$. Si se reemplaza la masa por otra de $4m$ y se mantiene la misma longitud $L$ (en ángulos pequeños), ¿cuál será el nuevo periodo?",
+        "opciones": [
+          "$2.0\\text{ s}$",
+          "$4.0\\text{ s}$",
+          "$1.0\\text{ s}$",
+          "$8.0\\text{ s}$"
+        ],
+        "respuesta_correcta": "$2.0\\text{ s}$",
+        "explicacion": "El periodo $T = 2\\pi\\sqrt{L/g}$ no depende de la masa del cuerpo suspendido."
+      },
+      "paso2_practica": {
+        "titulo": "Longitud de un péndulo simple",
+        "enunciado_latex": "¿Qué longitud $L$ (en metros) debe tener un péndulo simple para que su periodo sea exactamente $T = 2\\text{ s}$? (Toma $g \\approx \\pi^2\\text{ m/s}^2$, es decir, $g/\\pi^2 = 1$).",
+        "respuesta_correcta": "1",
+        "respuestas_aceptadas": [
+          "1",
+          "1.0",
+          "1 m"
+        ],
+        "pista": "De $2 = 2\\pi\\sqrt{L/g}$, despeja $L = \\frac{g}{\\pi^2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Péndulo físico con aro o varilla en cuaderno",
+        "enunciado_latex": "Un aro circular delgado de radio $R = 0.45\\text{ m}$ oscila en su propio plano suspendido de un clavo en su borde. Calcula su periodo de pequeñas oscilaciones usando $g = 10\\text{ m/s}^2$.",
+        "prerrequisito_evaluado": "Teorema de ejes paralelos ($I = mR^2 + mR^2 = 2mR^2$) y fórmula de péndulo físico.",
+        "instrucciones": "Calcula $I = I_{\\text{cm}} + mR^2 = 2mR^2$, sustituye $d = R$ en $T = 2\\pi\\sqrt{I/(mgd)}$ y evalúa numéricamente."
+      }
+    },
+    {
+      "id": "fis3_ondas_mecanicas_ecuacion",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 4: Ondas Mecánicas y Sonido",
+      "nombre": "Ondas Viajeras y Rapidez en Cuerdas",
+      "area": "Ondas Mecánicas",
+      "prerrequisito_id": "fis3_pendulos_amortiguamiento",
+      "xp": 105,
+      "tip_auxiliar": "En la función de onda $y(x, t) = A\\sin(kx \\mp \\omega t)$: si los signos de $kx$ y $\\omega t$ son **opuestos** ($-$), la onda viaja hacia $+x$; si son **iguales** ($+$), viaja hacia $-x$. Y la rapidez de propagación es $v = \\lambda f = \\omega / k$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una onda mecánica propaga energía y perturbación sin transportar materia neta. Su rapidez depende exclusivamente de las propiedades del medio (por ejemplo, tensión $T$ y densidad lineal $\\mu = m/L$ en una cuerda), mientras que la frecuencia $f$ la fija la fuente.",
+        "formulas": [
+          {
+            "nombre": "Relación fundamental y rapidez en cuerda tensa",
+            "latex": "$$v = \\lambda f = \\frac{\\omega}{k}, \\qquad v = \\sqrt{\\frac{T}{\\mu}} \\quad \\left(\\mu = \\frac{m}{L}\\right)$$"
+          },
+          {
+            "nombre": "Función de onda armónica viajera",
+            "latex": "$$y(x, t) = A\\sin(kx \\mp \\omega t), \\qquad k = \\frac{2\\pi}{\\lambda}, \\quad \\omega = 2\\pi f$$"
+          }
+        ],
+        "receta": [
+          "De $y(x,t) = A\\sin(kx \\mp \\omega t)$, extrae $k$ (coeficiente de $x$) y $\\omega$ (coeficiente de $t$).",
+          "Calcula $\\lambda = 2\\pi/k$, $f = \\omega/(2\\pi)$ y la rapidez de onda $v = \\omega/k$.",
+          "En cuerdas, convierte la masa a $\\text{kg}$ antes de calcular $\\mu = m/L$ y $v = \\sqrt{T/\\mu}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una cuerda de $2\\text{ m}$ y $40\\text{ g}$ de masa está sometida a una tensión de $T = 180\\text{ N}$. Si vibra a $f = 50\\text{ Hz}$, calcula la rapidez de onda $v$ y la longitud de onda $\\lambda$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la densidad lineal $\\mu$ en $\\text{kg/m}$ y la rapidez $v$",
+              "expresion": "$$\\mu = \\frac{0.04\\text{ kg}}{2\\text{ m}} = 0.02\\text{ kg/m}; \\qquad v = \\sqrt{\\frac{180}{0.02}} = \\sqrt{9000} \\approx 94.87\\text{ m/s}$$",
+              "explicacion": "Convertimos $40\\text{ g} = 0.04\\text{ kg}$ antes de dividir entre $L = 2\\text{ m}$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $\\lambda = v / f$",
+              "expresion": "$$\\lambda = \\frac{94.87}{50} \\approx 1.90\\text{ m}$$",
+              "explicacion": "La longitud de onda queda determinada por la rapidez en el medio y la frecuencia de la fuente."
+            }
+          ],
+          "resultado_final": "$$v \\approx 94.87\\text{ m/s}, \\qquad \\lambda \\approx 1.90\\text{ m}$$"
+        },
+        "trampas_examen": [
+          "Confundir la rapidez de propagación de la onda ($v = \\omega/k$) con la rapidez transversal máxima de un punto de la cuerda ($v_{y,\\max} = \\omega A$).",
+          "Invertir el sentido de propagación leyendo $(kx - \\omega t)$ como movimiento hacia la izquierda (el signo menos entre $kx$ y $\\omega t$ indica propagación hacia $+x$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Sentido de propagación y rapidez de onda",
+        "enunciado_latex": "Una onda viajera está descrita por $y(x, t) = 0.04\\sin(2x + 12t)$ (en unidades SI). ¿Cuál es su rapidez y sentido de propagación?",
+        "opciones": [
+          "$6\\text{ m/s}$ hacia $-x$",
+          "$6\\text{ m/s}$ hacia $+x$",
+          "$24\\text{ m/s}$ hacia $-x$",
+          "$0.48\\text{ m/s}$ hacia $+x$"
+        ],
+        "respuesta_correcta": "$6\\text{ m/s}$ hacia $-x$",
+        "explicacion": "$v = \\omega / k = 12 / 2 = 6\\text{ m/s}$, y como $2x$ y $12t$ tienen el mismo signo ($+$), la onda se propaga en dirección $-x$."
+      },
+      "paso2_practica": {
+        "titulo": "Rapidez en cuerda tensa",
+        "enunciado_latex": "Una cuerda de $3\\text{ m}$ de longitud y $0.06\\text{ kg}$ de masa soporta una tensión de $T = 50\\text{ N}$. ¿Cuál es la rapidez de las ondas transversales en la cuerda (en $\\text{m/s}$)?",
+        "respuesta_correcta": "50",
+        "respuestas_aceptadas": [
+          "50",
+          "50 m/s"
+        ],
+        "pista": "$\\mu = 0.06 / 3 = 0.02\\text{ kg/m}$, luego $v = \\sqrt{50 / 0.02} = \\sqrt{2500}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Parámetros completos de onda viajera en cuaderno",
+        "enunciado_latex": "Para la onda $y(x, t) = 0.02\\sin(\\pi x - 20\\pi t)$ (en $\\text{m}$ y $\\text{s}$), calcula: amplitud $A$, longitud de onda $\\lambda$, frecuencia $f$, rapidez de propagación $v$ y rapidez transversal máxima $v_{y,\\max}$ de un punto de la cuerda.",
+        "prerrequisito_evaluado": "Extracción de $k, \\omega$ y distinción entre $v = \\omega/k$ y $v_{y,\\max} = \\omega A$.",
+        "instrucciones": "Identifica $k = \\pi$ y $\\omega = 20\\pi$, calcula cada magnitud con sus unidades SI y compara $v$ vs. $v_{y,\\max}$."
+      }
+    },
+    {
+      "id": "fis3_superposicion_estacionarias",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 4: Ondas Mecánicas y Sonido",
+      "nombre": "Ondas Estacionarias, Armónicos y Batimientos",
+      "area": "Ondas Mecánicas",
+      "prerrequisito_id": "fis3_ondas_mecanicas_ecuacion",
+      "xp": 110,
+      "tip_auxiliar": "En una onda estacionaria, la distancia entre dos **nodos consecutivos** (o dos antinodos consecutivos) es **$\\lambda / 2$** (no $\\lambda$). Para una cuerda fija en ambos extremos, el $n$-ésimo armónico tiene $n$ antinodos (vientres) y frecuencia $f_n = n f_1$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando dos ondas idénticas viajan en sentidos opuestos en una cuerda fija en ambos extremos, interfieren formando una onda estacionaria con nodos fijos. Solo ciertas frecuencias discretas (armónicos) satisfacen las condiciones de frontera. Dos frecuencias cercanas $f_1, f_2$ producen batimientos de frecuencia $|f_1 - f_2|$.",
+        "formulas": [
+          {
+            "nombre": "Armónicos en cuerda fija en ambos extremos",
+            "latex": "$$\\lambda_n = \\frac{2L}{n}, \\qquad f_n = n\\frac{v}{2L} = n f_1 \\quad (n = 1, 2, 3, \\dots)$$"
+          },
+          {
+            "nombre": "Frecuencia de batimientos",
+            "latex": "$$f_{\\text{bat}} = |f_1 - f_2|$$"
+          }
+        ],
+        "receta": [
+          "Cuenta el número de bucles o vientres ($n$) para identificar el armónico: $L = n(\\lambda_n / 2)$.",
+          "Recuerda que si la frecuencia fundamental es $f_1$, el tercer armónico es $3f_1$ y la diferencia entre armónicos consecutivos es siempre $f_1$.",
+          "En batimientos, $f_{\\text{bat}} = |f_1 - f_2|$ da dos posibles valores para la frecuencia desconocida ($f_1 \\pm f_{\\text{bat}}$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una cuerda de $L = 1.2\\text{ m}$ fija en ambos extremos vibra en su tercer armónico con frecuencia $f_3 = 180\\text{ Hz}$. Calcula la longitud de onda $\\lambda_3$, la frecuencia fundamental $f_1$ y la rapidez de onda $v$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\lambda_3$ y $f_1$",
+              "expresion": "$$\\lambda_3 = \\frac{2L}{3} = \\frac{2.4}{3} = 0.8\\text{ m}; \\qquad f_1 = \\frac{f_3}{3} = \\frac{180}{3} = 60\\text{ Hz}$$",
+              "explicacion": "En el tercer armónico caben $3$ medios longitudes de onda en $L$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $v = \\lambda_3 f_3$",
+              "expresion": "$$v = (0.8)(180) = 144\\text{ m/s}$$",
+              "explicacion": "También se cumple $v = 2L f_1 = 2(1.2)(60) = 144\\text{ m/s}$."
+            }
+          ],
+          "resultado_final": "$$\\lambda_3 = 0.8\\text{ m}, \\quad f_1 = 60\\text{ Hz}, \\quad v = 144\\text{ m/s}$$"
+        },
+        "trampas_examen": [
+          "Asumir que la distancia entre dos nodos consecutivos es una longitud de onda completa $\\lambda$ en lugar de $\\lambda/2$.",
+          "Contar los nodos totales incluyendo los extremos para asignar $n$: el $n$-ésimo armónico tiene $n$ antinodos y $n + 1$ nodos."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Distancia entre nodos consecutivos",
+        "enunciado_latex": "Si en una cuerda se forma una onda estacionaria donde la distancia entre dos **nodos consecutivos** es $0.25\\text{ m}$, ¿cuál es la longitud de onda $\\lambda$?",
+        "opciones": [
+          "$0.50\\text{ m}$",
+          "$0.25\\text{ m}$",
+          "$0.125\\text{ m}$",
+          "$1.00\\text{ m}$"
+        ],
+        "respuesta_correcta": "$0.50\\text{ m}$",
+        "explicacion": "Cada bucle entre dos nodos consecutivos mide $\\lambda / 2 = 0.25\\text{ m}$, por lo que $\\lambda = 0.50\\text{ m}$."
+      },
+      "paso2_practica": {
+        "titulo": "Frecuencia de batimientos",
+        "enunciado_latex": "Dos diapasones se golpean simultáneamente: uno tiene frecuencia $f_1 = 440\\text{ Hz}$ y se escuchan $5$ pulsaciones (batimientos) por segundo. ¿Cuál es la **mayor** frecuencia posible (en $\\text{Hz}$) del segundo diapasón?",
+        "respuesta_correcta": "445",
+        "respuestas_aceptadas": [
+          "445",
+          "445 Hz"
+        ],
+        "pista": "$|440 - f_2| = 5 \\implies f_2 = 435\\text{ Hz}$ o $f_2 = 445\\text{ Hz}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Armónicos consecutivos en cuerda tensa en cuaderno",
+        "enunciado_latex": "Una cuerda de $L = 0.8\\text{ m}$ y $\\mu = 0.01\\text{ kg/m}$ tiene dos frecuencias de resonancia consecutivas en $300\\text{ Hz}$ y $375\\text{ Hz}$. Determina la frecuencia fundamental $f_1$, la rapidez $v$ y la tensión $T$ de la cuerda.",
+        "prerrequisito_evaluado": "Diferencia entre armónicos consecutivos ($f_{n+1} - f_n = f_1$) y relación $v = \\sqrt{T/\\mu}$.",
+        "instrucciones": "Resta las dos frecuencias para hallar $f_1$, calcula $v = 2L f_1$ y despeja $T = \\mu v^2$."
+      }
+    },
+    {
+      "id": "fis3_sonido_decibeles_doppler",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 4: Ondas Mecánicas y Sonido",
+      "nombre": "Sonido, Decibeles y Efecto Doppler",
+      "area": "Acústica",
+      "prerrequisito_id": "fis3_superposicion_estacionarias",
+      "xp": 115,
+      "tip_auxiliar": "En decibeles, **multiplicar** la intensidad por $10$ **suma $+10\\text{ dB}$**, y duplicarla suma $+3\\text{ dB}$ (¡nunca dupliques los decibeles!). En Doppler $f' = f\\frac{v \\pm v_o}{v \\mp v_s}$, usa los signos superiores cuando haya **acercamiento** (frecuencia percibida mayor).",
+      "guia_aprendizaje": {
+        "idea_clave": "La intensidad sonora de una fuente puntual decae con el cuadrado de la distancia ($I = P/(4\\pi r^2)$) y se mide en la escala logarítmica de decibeles ($\\beta$). Por su parte, el efecto Doppler describe el cambio de frecuencia percibida cuando el observador y/o la fuente se mueven respecto al medio.",
+        "formulas": [
+          {
+            "nombre": "Intensidad y nivel sonoro",
+            "latex": "$$I = \\frac{P}{4\\pi r^2}, \\qquad \\beta = 10\\log_{10}\\left(\\frac{I}{I_0}\\right) \\quad (I_0 = 10^{-12}\\text{ W/m}^2)$$"
+          },
+          {
+            "nombre": "Efecto Doppler y tubos sonoros",
+            "latex": "$$f' = f\\left(\\frac{v \\pm v_o}{v \\mp v_s}\\right), \\qquad f_{n,\\text{abierto}} = n\\frac{v}{2L}, \\quad f_{n,\\text{cerrado}} = n\\frac{v}{4L} \\;(n \\text{ impar})$$"
+          }
+        ],
+        "receta": [
+          "Para comparar dos intensidades en decibeles, usa $\\beta_2 - \\beta_1 = 10\\log_{10}(I_2 / I_1)$.",
+          "En tubos cerrados en un extremo, recuerda que solo existen armónicos **impares** ($n = 1, 3, 5, \\dots$).",
+          "En Doppler, decide primero si la situación es de acercamiento (sube $f'$, signo $+$ arriba y $-$ abajo) o alejamiento (baja $f'$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una sirena emite a $f = 660\\text{ Hz}$ desde una ambulancia que se acerca a $v_s = 20\\text{ m/s}$ hacia un observador en reposo ($v_o = 0$). Si la rapidez del sonido es $v = 340\\text{ m/s}$, calcula la frecuencia percibida $f'$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir signos de acercamiento de la fuente",
+              "expresion": "$$f' = f\\left(\\frac{v}{v - v_s}\\right)$$",
+              "explicacion": "Como la fuente se acerca, el denominador debe hacerse menor ($v - v_s$) para que $f' > f$."
+            },
+            {
+              "titulo": "Paso 2: Sustituir los valores",
+              "expresion": "$$f' = 660\\left(\\frac{340}{340 - 20}\\right) = 660\\left(\\frac{340}{320}\\right) = 701.25\\text{ Hz}$$",
+              "explicacion": "El tono escuchado es más agudo que el emitido."
+            }
+          ],
+          "resultado_final": "$$f' = 701.25\\text{ Hz}$$"
+        },
+        "trampas_examen": [
+          "Sumar dos fuentes idénticas de $60\\text{ dB}$ diciendo que producen $120\\text{ dB}$ (duplicar la intensidad suma $10\\log_{10}(2) \\approx 3\\text{ dB}$, dando $63\\text{ dB}$).",
+          "Invertir los signos de $v_s$ en el denominador del Doppler al acercarse la fuente."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Suma logarítmica de decibeles",
+        "enunciado_latex": "Un altavoz produce un nivel de intensidad sonora de $70\\text{ dB}$ en cierto punto. Si se encienden $10$ altavoces idénticos a la misma distancia, ¿cuál será el nuevo nivel sonoro?",
+        "opciones": [
+          "$80\\text{ dB}$",
+          "$700\\text{ dB}$",
+          "$73\\text{ dB}$",
+          "$140\\text{ dB}$"
+        ],
+        "respuesta_correcta": "$80\\text{ dB}$",
+        "explicacion": "Multiplicar la intensidad por $10$ suma $10\\log_{10}(10) = 10\\text{ dB}$, pasando de $70\\text{ dB}$ a $80\\text{ dB}$."
+      },
+      "paso2_practica": {
+        "titulo": "Efecto Doppler con observador móvil",
+        "enunciado_latex": "Un observador se aleja a $v_o = 34\\text{ m/s}$ de una sirena estacionaria que emite a $f = 500\\text{ Hz}$ (rapidez del sonido $v = 340\\text{ m/s}$). ¿Qué frecuencia en $\\text{Hz}$ escucha el observador?",
+        "respuesta_correcta": "450",
+        "respuestas_aceptadas": [
+          "450",
+          "450 Hz"
+        ],
+        "pista": "Al alejarse el observador, $f' = f\\frac{v - v_o}{v} = 500\\left(\\frac{340 - 34}{340}\\right)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tubo semicerrado y nivel sonoro en cuaderno",
+        "enunciado_latex": "Un tubo de órgano cerrado en un extremo y abierto en el otro mide $L = 0.85\\text{ m}$ ($v_{\\text{sonido}} = 340\\text{ m/s}$). Calcula su frecuencia fundamental y la frecuencia de su **siguiente** armónico posible.",
+        "prerrequisito_evaluado": "Condición de armónicos impares ($n = 1, 3, 5$) en tubos semicerrados.",
+        "instrucciones": "Calcula $f_1 = \\frac{v}{4L}$ y recuerda que el segundo armónico ($n=2$) no existe en tubos cerrados, por lo que el siguiente es $f_3 = 3f_1$."
+      }
+    },
+    {
+      "id": "fis3_reflexion_refraccion_snell",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 5: Óptica Geométrica Básica",
+      "nombre": "Reflexión, Ley de Snell y Reflexión Total",
+      "area": "Óptica Geométrica",
+      "prerrequisito_id": "fis3_sonido_decibeles_doppler",
+      "xp": 105,
+      "tip_auxiliar": "En la Ley de Snell ($n_1\\sin\\theta_1 = n_2\\sin\\theta_2$), los ángulos $\\theta_1$ y $\\theta_2$ se miden **siempre respecto a la recta normal** (perpendicular a la superficie), **nunca** respecto a la superficie misma.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando la luz incide sobre una interfaz entre dos medios de índices de refracción $n_1$ y $n_2$ ($n = c/v$), parte se refleja con $\\theta_i = \\theta_r$ y parte se refracta desviándose según la Ley de Snell. Si pasa de un medio más denso ópticamente ($n_1 > n_2$) a uno menos denso, por encima del ángulo crítico $\\theta_c$ ocurre reflexión interna total.",
+        "formulas": [
+          {
+            "nombre": "Índice de refracción y Ley de Snell",
+            "latex": "$$n = \\frac{c}{v}, \\qquad n_1\\sin\\theta_1 = n_2\\sin\\theta_2$$"
+          },
+          {
+            "nombre": "Ángulo crítico (solo si n_1 > n_2)",
+            "latex": "$$\\sin\\theta_c = \\frac{n_2}{n_1}$$"
+          }
+        ],
+        "receta": [
+          "Dibuja la normal perpendicular a la frontera y verifica que el ángulo dado sea respecto a la normal (si es respecto a la superficie, usa $90^\\circ - \\alpha$).",
+          "Al pasar a un medio de mayor $n$, el rayo se **acerca** a la normal ($\\theta_2 < \\theta_1$); al pasar a menor $n$, se **aleja**.",
+          "Para ángulo crítico, asegúrate de poner el índice menor $n_2$ en el numerador y el mayor $n_1$ en el denominador."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un rayo de luz viaja en vidrio ($n_1 = 1.5$) e incide sobre una interfaz con aire ($n_2 = 1.0$) formando $30^\\circ$ con la normal. Calcula el ángulo de refracción y el ángulo crítico.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar la Ley de Snell",
+              "expresion": "$$1.5\\sin(30^\\circ) = 1.0\\sin\\theta_2 \\implies \\sin\\theta_2 = 1.5(0.5) = 0.75 \\implies \\theta_2 \\approx 48.6^\\circ$$",
+              "explicacion": "Como pasa a un medio de menor índice ($1.0 < 1.5$), el rayo se aleja de la normal."
+            },
+            {
+              "titulo": "Paso 2: Calcular el ángulo crítico $\\theta_c$",
+              "expresion": "$$\\sin\\theta_c = \\frac{1.0}{1.5} = \\frac{2}{3} \\implies \\theta_c \\approx 41.8^\\circ$$",
+              "explicacion": "Como $30^\\circ < 41.8^\\circ$, sí hay refracción; si incidiera a $45^\\circ$, habría reflexión interna total."
+            }
+          ],
+          "resultado_final": "$$\\theta_2 \\approx 48.6^\\circ, \\qquad \\theta_c \\approx 41.8^\\circ$$"
+        },
+        "trampas_examen": [
+          "Medir $\\theta_1$ desde la superficie horizontal en lugar de medirlo desde la normal.",
+          "Intentar calcular ángulo crítico cuando la luz pasa de aire ($n_1 = 1$) a agua ($n_2 = 1.33$), donde $\\sin\\theta_c > 1$ es imposible."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Condición de reflexión interna total",
+        "enunciado_latex": "¿En cuál de las siguientes situaciones puede ocurrir **reflexión interna total**?",
+        "opciones": [
+          "Luz pasando de diamante ($n = 2.42$) hacia agua ($n = 1.33$) con $\\theta_1 > \\theta_c$",
+          "Luz pasando de aire ($n = 1.0$) hacia vidrio ($n = 1.5$)",
+          "Luz pasando de agua ($n = 1.33$) hacia vidrio ($n = 1.5$)",
+          "Luz incidiendo perpendicularmente ($\\theta_1 = 0^\\circ$) en cualquier interfaz"
+        ],
+        "respuesta_correcta": "Luz pasando de diamante ($n = 2.42$) hacia agua ($n = 1.33$) con $\\theta_1 > \\theta_c$",
+        "explicacion": "La reflexión interna total solo es posible cuando el rayo intenta pasar de un medio de **mayor** índice a uno de **menor** índice ($n_1 > n_2$)."
+      },
+      "paso2_practica": {
+        "titulo": "Ley de Snell con ángulo respecto a la superficie",
+        "enunciado_latex": "Un rayo en aire ($n_1 = 1$) incide sobre vidrio ($n_2 = \\sqrt{3}$) formando un ángulo de **$30^\\circ$ con la superficie** del vidrio. ¿Cuál es el ángulo de refracción $\\theta_2$ (en grados, respecto a la normal)?",
+        "respuesta_correcta": "30",
+        "respuestas_aceptadas": [
+          "30",
+          "30°"
+        ],
+        "pista": "Si forma $30^\\circ$ con la superficie, el ángulo de incidencia respecto a la normal es $\\theta_1 = 90^\\circ - 30^\\circ = 60^\\circ$. Luego $1\\cdot\\sin(60^\\circ) = \\sqrt{3}\\sin\\theta_2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Lámina de caras paralelas y rapidez de luz en cuaderno",
+        "enunciado_latex": "Un rayo en aire ($n_1 = 1$) incide con $\\theta_1 = 45^\\circ$ sobre agua ($n_2 = 1.33$). Calcula: (a) la rapidez de la luz dentro del agua ($c = 3 \\times 10^8\\text{ m/s}$), y (b) el ángulo refractado $\\theta_2$.",
+        "prerrequisito_evaluado": "Relación $v = c/n$ y aplicación de Ley de Snell.",
+        "instrucciones": "Calcula $v = c/n_2$ y despeja $\\theta_2 = \\arcsin(\\sin(45^\\circ)/1.33)$."
+      }
+    },
+    {
+      "id": "fis3_espejos_esfericos",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 5: Óptica Geométrica Básica",
+      "nombre": "Espejos Planos y Esféricos",
+      "area": "Óptica Geométrica",
+      "prerrequisito_id": "fis3_reflexion_refraccion_snell",
+      "xp": 110,
+      "tip_auxiliar": "Convención de signos en espejos: **cóncavo** tiene $f > 0$, **convexo** tiene $f < 0$. Para la imagen: $d_i > 0$ es **real** (delante del espejo), $d_i < 0$ es **virtual** (detrás). Si $m = -d_i/d_o$ es negativo, la imagen está invertida.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un espejo esférico tiene distancia focal $f = R/2$ (positiva si es cóncavo/convergente, negativa si es convexo/divergente). La ecuación de espejos relaciona la distancia del objeto $d_o$, la de la imagen $d_i$ y el foco $f$, permitiendo predecir tamaño, orientación y naturaleza de la imagen.",
+        "formulas": [
+          {
+            "nombre": "Ecuación de espejos y aumento lateral",
+            "latex": "$$f = \\frac{R}{2}, \\qquad \\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}, \\qquad m = \\frac{h_i}{h_o} = -\\frac{d_i}{d_o}$$"
+          }
+        ],
+        "receta": [
+          "Asigna el signo correcto a $f$: $+$ para espejo cóncavo, $-$ para espejo convexo.",
+          "Despeja $\\frac{1}{d_i} = \\frac{1}{f} - \\frac{1}{d_o}$ usando común denominador e invierte la fracción al final.",
+          "Calcula $m = -d_i / d_o$: si $d_i > 0$ la imagen es real (invertida si $m < 0$); si $d_i < 0$ es virtual (derecha si $m > 0$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un objeto se coloca a $d_o = 30\\text{ cm}$ frente a un espejo cóncavo de radio de curvatura $R = 20\\text{ cm}$. Calcula $d_i$ y el aumento $m$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar $f = R/2$ y despejar $d_i$",
+              "expresion": "$$f = +\\frac{20}{2} = +10\\text{ cm}; \\qquad \\frac{1}{d_i} = \\frac{1}{10} - \\frac{1}{30} = \\frac{2}{30} = \\frac{1}{15} \\implies d_i = +15\\text{ cm}$$",
+              "explicacion": "Como $d_i > 0$, la imagen es real (se forma delante del espejo)."
+            },
+            {
+              "titulo": "Paso 2: Calcular el aumento $m$",
+              "expresion": "$$m = -\\frac{15}{30} = -0.5$$",
+              "explicacion": "La imagen es invertida ($m < 0$) y de la mitad de tamaño ($|m| = 0.5$)."
+            }
+          ],
+          "resultado_final": "$$d_i = +15\\text{ cm (real)}, \\qquad m = -0.5 \\text{ (invertida y reducida)}$$"
+        },
+        "trampas_examen": [
+          "Olvidar invertir $\\frac{1}{d_i}$ al final de la suma de fracciones (dar $1/15$ en vez de $15\\text{ cm}$).",
+          "Usar $f > 0$ para un espejo convexo (un espejo convexo siempre tiene $f < 0$ y solo forma imágenes virtuales, derechas y reducidas)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Naturaleza de la imagen en espejo convexo",
+        "enunciado_latex": "¿Qué tipo de imagen forma siempre un **espejo convexo** de cualquier objeto real colocado frente a él?",
+        "opciones": [
+          "Virtual, derecha y reducida ($d_i < 0$, $0 < m < 1$)",
+          "Real, invertida y aumentada",
+          "Virtual, invertida y aumentada",
+          "Real, derecha y del mismo tamaño"
+        ],
+        "respuesta_correcta": "Virtual, derecha y reducida ($d_i < 0$, $0 < m < 1$)",
+        "explicacion": "Como $f < 0$ y $d_o > 0$, $\\frac{1}{d_i} = \\frac{1}{f} - \\frac{1}{d_o} < 0$, por lo que $d_i < 0$ y $|d_i| < d_o$, dando $0 < m < 1$."
+      },
+      "paso2_practica": {
+        "titulo": "Posición de imagen en espejo cóncavo",
+        "enunciado_latex": "Un objeto se ubica a $d_o = 12\\text{ cm}$ de un espejo cóncavo de distancia focal $f = 20\\text{ cm}$. Calcula la distancia de la imagen $d_i$ en centímetros (incluye el signo si es negativa).",
+        "respuesta_correcta": "-30",
+        "respuestas_aceptadas": [
+          "-30",
+          "-30 cm"
+        ],
+        "pista": "$\\frac{1}{d_i} = \\frac{1}{20} - \\frac{1}{12} = \\frac{3 - 5}{60} = -\\frac{1}{30}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Espejo convexo con radio dado en cuaderno",
+        "enunciado_latex": "Un espejo retrovisor convexo tiene un radio de curvatura de $|R| = 40\\text{ cm}$. Si un objeto de $6\\text{ cm}$ de altura está a $d_o = 60\\text{ cm}$ del espejo, calcula $f$, $d_i$, el aumento $m$ y la altura de la imagen $h_i$.",
+        "prerrequisito_evaluado": "Signo negativo de $f = -R/2$ en espejo convexo, ecuación de espejos y aumento.",
+        "instrucciones": "Usa $f = -20\\text{ cm}$, resuelve $\\frac{1}{d_i} = \\frac{1}{-20} - \\frac{1}{60}$ y calcula $h_i = m\\,h_o$."
+      }
+    },
+    {
+      "id": "fis3_lentes_delgadas",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Física III: Fluidos, Oscilaciones y Ondas",
+      "unidad": "Unidad 5: Óptica Geométrica Básica",
+      "nombre": "Lentes Delgadas y Potencia Óptica",
+      "area": "Óptica Geométrica",
+      "prerrequisito_id": "fis3_espejos_esfericos",
+      "xp": 120,
+      "tip_auxiliar": "En lentes delgadas: **convergente** tiene $f > 0$ y potencia $P > 0$; **divergente** tiene $f < 0$ y $P < 0$. Para calcular la potencia en dioptrías ($\\text{D} = \\text{m}^{-1}$), convierte primero $f$ a **metros**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las lentes delgadas desvían la luz por refracción y obedecen la misma forma algebraica que los espejos ($1/f = 1/d_o + 1/d_i$ y $m = -d_i/d_o$). La diferencia física es que una imagen real ($d_i > 0$) se forma al **otro lado** de la lente, mientras una virtual ($d_i < 0$) se forma del mismo lado que el objeto.",
+        "formulas": [
+          {
+            "nombre": "Ecuación de lentes delgadas y potencia",
+            "latex": "$$\\frac{1}{f} = \\frac{1}{d_o} + \\frac{1}{d_i}, \\qquad m = -\\frac{d_i}{d_o}, \\qquad P = \\frac{1}{f\\text{ (en m)}} \\;[\\text{dioptrías, D}]$$"
+          }
+        ],
+        "receta": [
+          "Asigna $f > 0$ a lentes convergentes y $f < 0$ a lentes divergentes.",
+          "Si te dan la potencia $P$ en dioptrías, halla $f = 1/P$ en metros (y pásalo a $\\text{cm}$ si $d_o$ está en $\\text{cm}$).",
+          "Interpreta los signos: $d_i > 0$ (imagen real, lado opuesto), $d_i < 0$ (virtual, mismo lado), $m < 0$ (invertida), $m > 0$ (derecha)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una lente convergente tiene potencia $P = +5.0\\text{ D}$. Si se coloca un objeto a $d_o = 30\\text{ cm}$, calcula $f$, $d_i$ y clasifica la imagen.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Convertir la potencia a distancia focal en $\\text{cm}$",
+              "expresion": "$$f = \\frac{1}{5.0\\text{ m}^{-1}} = 0.20\\text{ m} = +20\\text{ cm}$$",
+              "explicacion": "La potencia en dioptrías siempre corresponde al inverso de $f$ en metros."
+            },
+            {
+              "titulo": "Paso 2: Calcular $d_i$ y $m$",
+              "expresion": "$$\\frac{1}{d_i} = \\frac{1}{20} - \\frac{1}{30} = \\frac{1}{60} \\implies d_i = +60\\text{ cm}; \\qquad m = -\\frac{60}{30} = -2.0$$",
+              "explicacion": "Como $d_i > 0$ y $m = -2.0$, la imagen es real, invertida y del doble de tamaño."
+            }
+          ],
+          "resultado_final": "$$f = +20\\text{ cm}, \\quad d_i = +60\\text{ cm (real)}, \\quad m = -2.0 \\text{ (invertida, aumentada)}$$"
+        },
+        "trampas_examen": [
+          "Calcular $P = 1/f$ dejando $f$ en centímetros en lugar de metros.",
+          "Olvidar el signo negativo de $f$ en lentes divergentes ($P < 0$, ej. $-2.5\\text{ D}$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Potencia en dioptrías de lente divergente",
+        "enunciado_latex": "Una lente divergente tiene distancia focal de magnitud $25\\text{ cm}$. ¿Cuál es su potencia óptica en dioptrías?",
+        "opciones": [
+          "$-4.0\\text{ D}$",
+          "$+4.0\\text{ D}$",
+          "$-0.04\\text{ D}$",
+          "$+0.25\\text{ D}$"
+        ],
+        "respuesta_correcta": "$-4.0\\text{ D}$",
+        "explicacion": "Al ser divergente, $f = -0.25\\text{ m}$, por lo que $P = \\frac{1}{-0.25\\text{ m}} = -4.0\\text{ D}$."
+      },
+      "paso2_practica": {
+        "titulo": "Imagen con lente divergente",
+        "enunciado_latex": "Un objeto se coloca a $d_o = 60\\text{ cm}$ frente a una lente divergente de distancia focal $f = -30\\text{ cm}$. Calcula la posición de la imagen $d_i$ en centímetros (incluye el signo).",
+        "respuesta_correcta": "-20",
+        "respuestas_aceptadas": [
+          "-20",
+          "-20 cm"
+        ],
+        "pista": "$\\frac{1}{d_i} = \\frac{1}{-30} - \\frac{1}{60} = -\\frac{3}{60} = -\\frac{1}{20}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Lupa convergente (imagen virtual aumentada) en cuaderno",
+        "enunciado_latex": "Se usa una lente convergente de distancia focal $f = +15\\text{ cm}$ como lupa colocando un objeto de $2\\text{ cm}$ de altura a $d_o = 10\\text{ cm}$. Calcula $d_i$, el aumento $m$, la altura $h_i$ y clasifica la imagen.",
+        "prerrequisito_evaluado": "Caso $d_o < f$ en lente convergente produciendo imagen virtual, derecha y aumentada.",
+        "instrucciones": "Resuelve $\\frac{1}{d_i} = \\frac{1}{15} - \\frac{1}{10}$, calcula $m = -d_i/d_o$ y verifica que $d_i < 0$ y $m > 1$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_fis3_1",
+      "skill_id": "fis3_densidad_presion_hidrostatica",
+      "nivel_nodo": 1,
+      "area": "Hidrostática",
+      "tema": "Presión Absoluta vs. Manométrica",
+      "enunciado_latex": "¿Cuál es la presión **absoluta** (en $\\text{kPa}$) a $5\\text{ m}$ de profundidad en un lago de agua dulce ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$, $P_{\\text{atm}} = 101\\text{ kPa}$)?",
+      "opciones": [
+        "$151\\text{ kPa}$",
+        "$50\\text{ kPa}$",
+        "$106\\text{ kPa}$",
+        "$51\\text{ kPa}$"
+      ],
+      "respuesta_correcta": "$151\\text{ kPa}$",
+      "explicacion_breve": "$P_{\\text{abs}} = P_{\\text{atm}} + \\rho g h = 101\\text{ kPa} + 1000(10)(5)\\text{ Pa} = 101 + 50 = 151\\text{ kPa}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis3_2",
+      "skill_id": "fis3_principio_pascal",
+      "nivel_nodo": 2,
+      "area": "Hidrostática",
+      "tema": "Error en Prensa Hidráulica",
+      "enunciado_latex": "Para levantar un auto de $F_2 = 12\\,000\\text{ N}$ con una prensa hidráulica de diámetros $d_1 = 2\\text{ cm}$ y $d_2 = 20\\text{ cm}$, un estudiante calcula $F_1$:\nPaso 1: Calcula la razón de diámetros $d_2 / d_1 = 10$.\nPaso 2: Plantea $F_1 = F_2 \\cdot (d_1 / d_2) = 12\\,000 / 10$.\nPaso 3: Concluye que basta aplicar $F_1 = 1200\\text{ N}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: la presión depende del área ($\\propto d^2$), por lo que debe dividir entre $10^2 = 100$, dando $F_1 = 120\\text{ N}$",
+        "En el Paso 1: debía convertir los diámetros a metros antes de dividirlos",
+        "En el Paso 3: debía multiplicar por $10$ obteniendo $120\\,000\\text{ N}$",
+        "No hay ningún error; $F_1 = 1200\\text{ N}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: la presión depende del área ($\\propto d^2$), por lo que debe dividir entre $10^2 = 100$, dando $F_1 = 120\\text{ N}$",
+      "explicacion_breve": "Como $A = \\pi d^2/4$, la razón de áreas es $(d_2/d_1)^2 = 100$, luego $F_1 = 12\\,000 / 100 = 120\\text{ N}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_3",
+      "skill_id": "fis3_arquimedes_flotacion",
+      "nivel_nodo": 3,
+      "area": "Hidrostática",
+      "tema": "Error en Empuje de Arquímedes",
+      "enunciado_latex": "Un bloque de aluminio ($\\rho_{\\text{Al}} = 2700\\text{ kg/m}^3$) de volumen $V = 0.002\\text{ m}^3$ se sumerge totalmente en agua ($\\rho_{\\text{agua}} = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$). Un estudiante calcula el empuje $E$ así:\nPaso 1: Identifica $V_{\\text{sum}} = 0.002\\text{ m}^3$.\nPaso 2: Calcula $E = \\rho_{\\text{Al}} \\cdot V_{\\text{sum}} \\cdot g = 2700(0.002)(10) = 54\\text{ N}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: el empuje usa la densidad del fluido ($\\rho_{\\text{agua}} = 1000$), por lo que $E = 20\\text{ N}$",
+        "En el Paso 1: el volumen sumergido es la mitad del total",
+        "En el Paso 2: no debía multiplicar por $g$",
+        "No hay ningún error; el empuje es $54\\text{ N}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: el empuje usa la densidad del fluido ($\\rho_{\\text{agua}} = 1000$), por lo que $E = 20\\text{ N}$",
+      "explicacion_breve": "Arquímedes establece que el empuje es el peso del **fluido** desalojado: $E = \\rho_{\\text{agua}} V_{\\text{sum}} g = 20\\text{ N}$ ($54\\text{ N}$ es el peso real del bloque).",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_4",
+      "skill_id": "fis3_arquimedes_flotacion",
+      "nivel_nodo": 3,
+      "area": "Hidrostática",
+      "tema": "Flotación Parcial",
+      "enunciado_latex": "Una esfera sólida flota en mercurio ($\\rho_{\\text{Hg}} = 13\\,600\\text{ kg/m}^3$) con exactamente el $25\\%$ de su volumen sumergido. ¿Cuál es la densidad de la esfera?",
+      "opciones": [
+        "$3400\\text{ kg/m}^3$",
+        "$10\\,200\\text{ kg/m}^3$",
+        "$54\\,400\\text{ kg/m}^3$",
+        "$1360\\text{ kg/m}^3$"
+      ],
+      "respuesta_correcta": "$3400\\text{ kg/m}^3$",
+      "explicacion_breve": "$\\rho_{\\text{esfera}} = (V_{\\text{sum}}/V_{\\text{total}})\\rho_{\\text{Hg}} = 0.25(13\\,600) = 3400\\text{ kg/m}^3$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_fis3_5",
+      "skill_id": "fis3_caudal_continuidad",
+      "nivel_nodo": 4,
+      "area": "Hidrodinámica",
+      "tema": "Ecuación de Continuidad",
+      "enunciado_latex": "Por una tubería de diámetro $d_1 = 10\\text{ cm}$ fluye agua a $v_1 = 2\\text{ m/s}$. Si la tubería se estrecha a $d_2 = 5\\text{ cm}$, ¿cuál es la rapidez $v_2$ en el estrechamiento?",
+      "opciones": [
+        "$8\\text{ m/s}$",
+        "$4\\text{ m/s}$",
+        "$1\\text{ m/s}$",
+        "$0.5\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$8\\text{ m/s}$",
+      "explicacion_breve": "$v_2 = v_1(d_1/d_2)^2 = 2(10/5)^2 = 2(4) = 8\\text{ m/s}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis3_6",
+      "skill_id": "fis3_ecuacion_bernoulli",
+      "nivel_nodo": 5,
+      "area": "Hidrodinámica",
+      "tema": "Ecuación de Bernoulli Horizontal",
+      "enunciado_latex": "Por un tubo horizontal circula agua ($\\rho = 1000\\text{ kg/m}^3$). En la sección ancha $P_1 = 120\\text{ kPa}$ y $v_1 = 2\\text{ m/s}$; en la sección estrecha $v_2 = 8\\text{ m/s}$. ¿Cuál es la presión $P_2$?",
+      "opciones": [
+        "$90\\text{ kPa}$",
+        "$150\\text{ kPa}$",
+        "$60\\text{ kPa}$",
+        "$114\\text{ kPa}$"
+      ],
+      "respuesta_correcta": "$90\\text{ kPa}$",
+      "explicacion_breve": "$P_2 = 120\\,000 + 500(4 - 64) = 120\\,000 - 30\\,000 = 90\\,000\\text{ Pa} = 90\\text{ kPa}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_7",
+      "skill_id": "fis3_torricelli_venturi_aplicaciones",
+      "nivel_nodo": 6,
+      "area": "Hidrodinámica",
+      "tema": "Teorema de Torricelli",
+      "enunciado_latex": "Un tanque abierto contiene agua hasta $6.2\\text{ m}$ del suelo. Se abre un pequeño orificio a $1.2\\text{ m}$ del suelo ($g = 10\\text{ m/s}^2$). ¿Con qué rapidez sale el agua?",
+      "opciones": [
+        "$10\\text{ m/s}$",
+        "$\\sqrt{24}\\text{ m/s}$",
+        "$\\sqrt{124}\\text{ m/s}$",
+        "$5\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$10\\text{ m/s}$",
+      "explicacion_breve": "La profundidad del orificio respecto a la superficie es $h = 6.2 - 1.2 = 5.0\\text{ m}$, luego $v = \\sqrt{2(10)(5)} = 10\\text{ m/s}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_fis3_8",
+      "skill_id": "fis3_ecuacion_bernoulli",
+      "nivel_nodo": 5,
+      "area": "Hidrodinámica",
+      "tema": "Error Conceptual en Bernoulli",
+      "enunciado_latex": "En un medidor de Venturi horizontal, un estudiante observa que la rapidez del aire sube de $v_1 = 5\\text{ m/s}$ a $v_2 = 15\\text{ m/s}$:\nPaso 1: Reconoce que el fluido se acelera en la garganta ($v_2 > v_1$).\nPaso 2: Afirma que al ir más rápido y chocar con más fuerza, la presión estática en la garganta debe ser mayor ($P_2 > P_1$).\nPaso 3: Dibuja la columna del manómetro más baja en la zona ancha.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: por Bernoulli horizontal ($P + \\frac{1}{2}\\rho v^2 = \\text{cte}$), a mayor rapidez corresponde **menor** presión estática ($P_2 < P_1$)",
+        "En el Paso 1: la rapidez disminuye en la garganta estrecha",
+        "En el Paso 2: la presión es igual en ambos puntos porque el tubo es horizontal",
+        "No hay ningún error en el análisis"
+      ],
+      "respuesta_correcta": "En el Paso 2: por Bernoulli horizontal ($P + \\frac{1}{2}\\rho v^2 = \\text{cte}$), a mayor rapidez corresponde **menor** presión estática ($P_2 < P_1$)",
+      "explicacion_breve": "El aumento de energía cinética por unidad de volumen ($\\frac{1}{2}\\rho v^2$) proviene de una caída de presión estática $P$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_9",
+      "skill_id": "fis3_mas_cinematica",
+      "nivel_nodo": 7,
+      "area": "Oscilaciones (MAS)",
+      "tema": "Rapidez Máxima en MAS",
+      "enunciado_latex": "Una partícula oscila con MAS según $x(t) = 0.20\\cos(4\\pi t)$ (en $\\text{m}$ y $\\text{s}$). ¿Cuál es su rapidez máxima $v_{\\max}$?",
+      "opciones": [
+        "$0.8\\pi\\text{ m/s}$",
+        "$0.2\\pi\\text{ m/s}$",
+        "$3.2\\pi^2\\text{ m/s}$",
+        "$0.8\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$0.8\\pi\\text{ m/s}$",
+      "explicacion_breve": "$v_{\\max} = \\omega A = (4\\pi)(0.20) = 0.8\\pi\\text{ m/s}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis3_10",
+      "skill_id": "fis3_masa_resorte_energia",
+      "nivel_nodo": 8,
+      "area": "Oscilaciones (MAS)",
+      "tema": "Periodo de Sistema Masa-Resorte",
+      "enunciado_latex": "Si se cuadruplica la masa suspendida de un resorte manteniendo constante $k$, ¿qué ocurre con el periodo de oscilación $T$?",
+      "opciones": [
+        "Se duplica ($T' = 2T$)",
+        "Se cuadruplica ($T' = 4T$)",
+        "Se reduce a la mitad ($T' = T/2$)",
+        "Permanece igual"
+      ],
+      "respuesta_correcta": "Se duplica ($T' = 2T$)",
+      "explicacion_breve": "Como $T = 2\\pi\\sqrt{m/k}$, al multiplicar $m$ por $4$, el periodo se multiplica por $\\sqrt{4} = 2$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis3_11",
+      "skill_id": "fis3_masa_resorte_energia",
+      "nivel_nodo": 8,
+      "area": "Oscilaciones (MAS)",
+      "tema": "Energía y Rapidez en MAS",
+      "enunciado_latex": "Un oscilador masa-resorte tiene $v_{\\max} = 1.0\\text{ m/s}$ y amplitud $A = 0.10\\text{ m}$. ¿Cuál es su rapidez cuando se encuentra en $x = 0.06\\text{ m}$?",
+      "opciones": [
+        "$0.8\\text{ m/s}$",
+        "$0.4\\text{ m/s}$",
+        "$0.6\\text{ m/s}$",
+        "$0.5\\text{ m/s}$"
+      ],
+      "respuesta_correcta": "$0.8\\text{ m/s}$",
+      "explicacion_breve": "$v = v_{\\max}\\sqrt{1 - (x/A)^2} = 1.0\\sqrt{1 - 0.6^2} = 0.8\\text{ m/s}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_12",
+      "skill_id": "fis3_pendulos_amortiguamiento",
+      "nivel_nodo": 9,
+      "area": "Oscilaciones (MAS)",
+      "tema": "Péndulo Simple y Gravedad",
+      "enunciado_latex": "Un péndulo simple tiene periodo $T = 2.0\\text{ s}$ en la Tierra ($g$). Si se traslada a un planeta donde la gravedad es $g' = g/4$, ¿cuál será su nuevo periodo?",
+      "opciones": [
+        "$4.0\\text{ s}$",
+        "$1.0\\text{ s}$",
+        "$8.0\\text{ s}$",
+        "$2.0\\text{ s}$"
+      ],
+      "respuesta_correcta": "$4.0\\text{ s}$",
+      "explicacion_breve": "$T' = 2\\pi\\sqrt{\\frac{L}{g/4}} = 2\\left(2\\pi\\sqrt{\\frac{L}{g}}\\right) = 2(2.0) = 4.0\\text{ s}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_fis3_13",
+      "skill_id": "fis3_ondas_mecanicas_ecuacion",
+      "nivel_nodo": 10,
+      "area": "Ondas Mecánicas",
+      "tema": "Tensión y Rapidez en Cuerda",
+      "enunciado_latex": "Si la tensión $T$ de una cuerda se multiplica por $9$ manteniendo constante su densidad lineal $\\mu$, ¿qué ocurre con la rapidez de las ondas en la cuerda?",
+      "opciones": [
+        "Se triplica ($v' = 3v$)",
+        "Se multiplica por $9$",
+        "Se reduce a un tercio",
+        "Permanece constante"
+      ],
+      "respuesta_correcta": "Se triplica ($v' = 3v$)",
+      "explicacion_breve": "De $v = \\sqrt{T/\\mu}$, al multiplicar $T$ por $9$, la rapidez se multiplica por $\\sqrt{9} = 3$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis3_14",
+      "skill_id": "fis3_superposicion_estacionarias",
+      "nivel_nodo": 11,
+      "area": "Ondas Mecánicas",
+      "tema": "Armónicos en Cuerda Fija",
+      "enunciado_latex": "Una cuerda de $L = 1.5\\text{ m}$ fija en ambos extremos tiene frecuencia fundamental $f_1 = 40\\text{ Hz}$. ¿Cuál es la frecuencia y longitud de onda de su **cuarto armónico**?",
+      "opciones": [
+        "$f_4 = 160\\text{ Hz}$ y $\\lambda_4 = 0.75\\text{ m}$",
+        "$f_4 = 160\\text{ Hz}$ y $\\lambda_4 = 3.0\\text{ m}$",
+        "$f_4 = 120\\text{ Hz}$ y $\\lambda_4 = 0.75\\text{ m}$",
+        "$f_4 = 160\\text{ Hz}$ y $\\lambda_4 = 0.375\\text{ m}$"
+      ],
+      "respuesta_correcta": "$f_4 = 160\\text{ Hz}$ y $\\lambda_4 = 0.75\\text{ m}$",
+      "explicacion_breve": "$f_4 = 4f_1 = 160\\text{ Hz}$ y $\\lambda_4 = \\frac{2L}{4} = \\frac{3.0}{4} = 0.75\\text{ m}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_15",
+      "skill_id": "fis3_sonido_decibeles_doppler",
+      "nivel_nodo": 12,
+      "area": "Acústica",
+      "tema": "Error en Nivel Sonoro (Decibeles)",
+      "enunciado_latex": "Un ventilador produce $50\\text{ dB}$ en un aula:\nPaso 1: Si se encienden $2$ ventiladores idénticos, la intensidad sonora total se duplica ($I_2 = 2I_1$).\nPaso 2: El estudiante duplica también el nivel en decibeles: $\\beta_2 = 2(50\\text{ dB}) = 100\\text{ dB}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: la escala en dB es logarítmica; duplicar la intensidad suma $10\\log_{10}(2) \\approx 3\\text{ dB}$, dando $53\\text{ dB}$",
+        "En el Paso 1: la intensidad se cuadruplica al encender dos fuentes",
+        "En el Paso 2: debía sumar $10\\text{ dB}$ dando $60\\text{ dB}$",
+        "No hay ningún error; el nivel es $100\\text{ dB}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: la escala en dB es logarítmica; duplicar la intensidad suma $10\\log_{10}(2) \\approx 3\\text{ dB}$, dando $53\\text{ dB}$",
+      "explicacion_breve": "$\\beta_2 = \\beta_1 + 10\\log_{10}(I_2/I_1) = 50 + 10\\log_{10}(2) \\approx 53\\text{ dB}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_16",
+      "skill_id": "fis3_sonido_decibeles_doppler",
+      "nivel_nodo": 12,
+      "area": "Acústica",
+      "tema": "Efecto Doppler con Fuente en Alejamiento",
+      "enunciado_latex": "Un tren cuyo silbato emite a $f = 380\\text{ Hz}$ se **aleja** a $v_s = 40\\text{ m/s}$ de un andén estacionario ($v_{\\text{sonido}} = 340\\text{ m/s}$). ¿Qué frecuencia escucha una persona en el andén?",
+      "opciones": [
+        "$340\\text{ Hz}$",
+        "$430.7\\text{ Hz}$",
+        "$424.7\\text{ Hz}$",
+        "$335.3\\text{ Hz}$"
+      ],
+      "respuesta_correcta": "$340\\text{ Hz}$",
+      "explicacion_breve": "Al alejarse la fuente, se suma en el denominador: $f' = 380\\left(\\frac{340}{340 + 40}\\right) = 380\\left(\\frac{340}{380}\\right) = 340\\text{ Hz}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_17",
+      "skill_id": "fis3_reflexion_refraccion_snell",
+      "nivel_nodo": 13,
+      "area": "Óptica Geométrica",
+      "tema": "Ángulo Crítico",
+      "enunciado_latex": "Un rayo de luz viaja dentro de un bloque de plástico transparente ($n_1 = 2.0$) hacia el aire ($n_2 = 1.0$). ¿Cuál es el ángulo crítico $\\theta_c$ para reflexión interna total?",
+      "opciones": [
+        "$30^\\circ$",
+        "$45^\\circ$",
+        "$60^\\circ$",
+        "$41.8^\\circ$"
+      ],
+      "respuesta_correcta": "$30^\\circ$",
+      "explicacion_breve": "$\\sin\\theta_c = \\frac{n_2}{n_1} = \\frac{1.0}{2.0} = 0.5 \\implies \\theta_c = 30^\\circ$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_fis3_18",
+      "skill_id": "fis3_espejos_esfericos",
+      "nivel_nodo": 14,
+      "area": "Óptica Geométrica",
+      "tema": "Aumento en Espejo Cóncavo",
+      "enunciado_latex": "Un objeto se coloca a $d_o = 60\\text{ cm}$ frente a un espejo cóncavo de foco $f = 20\\text{ cm}$. ¿Cuál es la posición $d_i$ y el aumento lateral $m$?",
+      "opciones": [
+        "$d_i = +30\\text{ cm}$ y $m = -0.5$",
+        "$d_i = +15\\text{ cm}$ y $m = -0.25$",
+        "$d_i = -30\\text{ cm}$ y $m = +0.5$",
+        "$d_i = +30\\text{ cm}$ y $m = +2.0$"
+      ],
+      "respuesta_correcta": "$d_i = +30\\text{ cm}$ y $m = -0.5$",
+      "explicacion_breve": "$\\frac{1}{d_i} = \\frac{1}{20} - \\frac{1}{60} = \\frac{2}{60} = \\frac{1}{30} \\implies d_i = +30\\text{ cm}$, y $m = -\\frac{30}{60} = -0.5$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_19",
+      "skill_id": "fis3_lentes_delgadas",
+      "nivel_nodo": 15,
+      "area": "Óptica Geométrica",
+      "tema": "Error de Signo en Lente Divergente",
+      "enunciado_latex": "Para hallar la imagen de un objeto a $d_o = 20\\text{ cm}$ de una lente **divergente** de $|f| = 20\\text{ cm}$, un estudiante resuelve:\nPaso 1: Sustituye $f = +20\\text{ cm}$ y $d_o = 20\\text{ cm}$.\nPaso 2: Calcula $\\frac{1}{d_i} = \\frac{1}{20} - \\frac{1}{20} = 0$.\nPaso 3: Concluye que no se forma imagen ($d_i \\to \\infty$).\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: una lente divergente tiene distancia focal negativa ($f = -20\\text{ cm}$), lo que da $d_i = -10\\text{ cm}$",
+        "En el Paso 2: $\\frac{1}{20} - \\frac{1}{20}$ vale $\\frac{1}{40}$",
+        "En el Paso 3: cuando $\\frac{1}{d_i} = 0$, la imagen se forma en el foco",
+        "No hay ningún error; no se forma imagen"
+      ],
+      "respuesta_correcta": "En el Paso 1: una lente divergente tiene distancia focal negativa ($f = -20\\text{ cm}$), lo que da $d_i = -10\\text{ cm}$",
+      "explicacion_breve": "Con $f = -20\\text{ cm}$, $\\frac{1}{d_i} = -\\frac{1}{20} - \\frac{1}{20} = -\\frac{1}{10} \\implies d_i = -10\\text{ cm}$ (imagen virtual, derecha y de mitad de tamaño).",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_fis3_20",
+      "skill_id": "fis3_lentes_delgadas",
+      "nivel_nodo": 15,
+      "area": "Óptica Geométrica",
+      "tema": "Potencia Óptica y Lente Convergente",
+      "enunciado_latex": "Una lente delgada forma una imagen real a $d_i = 50\\text{ cm}$ cuando el objeto está a $d_o = 50\\text{ cm}$. ¿Cuál es la potencia óptica $P$ de la lente en dioptrías?",
+      "opciones": [
+        "$+4.0\\text{ D}$",
+        "$+2.0\\text{ D}$",
+        "$+0.04\\text{ D}$",
+        "$-4.0\\text{ D}$"
+      ],
+      "respuesta_correcta": "$+4.0\\text{ D}$",
+      "explicacion_breve": "$\\frac{1}{f} = \\frac{1}{0.50\\text{ m}} + \\frac{1}{0.50\\text{ m}} = 2 + 2 = +4.0\\text{ D}$ ($f = 0.25\\text{ m} = 25\\text{ cm}$).",
+      "tiempo_segundos": 55
+    }
+  ]
+}

@@ -241,6 +241,18 @@
       "orden_en_grupo": 2,
       "archivo": "fisica_dinamica.json",
       "descripcion": "Leyes de Newton y fricción, poleas y dinámica circular, trabajo y conservación de energía, impulso y choques 1D/2D, torque y equilibrio estático, inercia, rodadura y momento angular."
+    },
+    {
+      "id": "fisica_fluidos_ondas",
+      "nombre": "Física III: Fluidos, Oscilaciones y Ondas",
+      "codigo": "NIV-2 · FIS3",
+      "nivel": 2,
+      "etapa": "facultad",
+      "area": "fisica",
+      "grupo_id": "fisica",
+      "orden_en_grupo": 3,
+      "archivo": "fisica_fluidos_ondas.json",
+      "descripcion": "Hidrostática (Pascal y Arquímedes), hidrodinámica (continuidad y Bernoulli), movimiento armónico simple, ondas mecánicas, sonido con Doppler y óptica geométrica."
     }
   ],
   "conexiones": [
@@ -1036,6 +1048,56 @@
           "materia_id": "algebra_lineal",
           "nodo_id": "algl_valores_vectores_propios",
           "nombre": "Valores, Vectores Propios y Diagonalización"
+        }
+      ]
+    },
+    {
+      "id": "conn_fis2_fis3",
+      "origen": "fisica_dinamica",
+      "destino": "fisica_fluidos_ondas",
+      "tipo": "prerrequisito",
+      "etiqueta": "DCL, conservación de energía, resortes e inercia para fluidos y MAS",
+      "descripcion": "El equilibrio de flotación, la ecuación de Bernoulli, la energía del movimiento armónico simple y el péndulo físico se apoyan directamente en dinámica, trabajo-energía y momento de inercia.",
+      "temas_clave": [
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_leyes_newton_dcl",
+          "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre"
+        },
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        },
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_momento_inercia",
+          "nombre": "Momento de Inercia y Ejes Paralelos"
+        }
+      ]
+    },
+    {
+      "id": "conn_trig_fis3",
+      "origen": "trigonometria",
+      "destino": "fisica_fluidos_ondas",
+      "tipo": "prerrequisito",
+      "etiqueta": "Ondas senoidales, razones e identidades para MAS, ondas y Snell",
+      "descripcion": "Las ecuaciones del MAS, las ondas viajeras y estacionarias y la ley de Snell en óptica geométrica aplican directamente funciones trigonométricas y razones en triángulo rectángulo.",
+      "temas_clave": [
+        {
+          "materia_id": "trigonometria",
+          "nodo_id": "trig_graficas_sen_cos",
+          "nombre": "Gráficas de Seno y Coseno"
+        },
+        {
+          "materia_id": "trigonometria",
+          "nodo_id": "trig_razones_rectangulo",
+          "nombre": "Razones en Triángulo Rectángulo"
+        },
+        {
+          "materia_id": "trigonometria",
+          "nodo_id": "trig_identidades_fundamentales",
+          "nombre": "Identidades Fundamentales y Pitagóricas"
         }
       ]
     }

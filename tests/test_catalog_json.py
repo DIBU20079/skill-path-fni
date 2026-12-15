@@ -416,6 +416,7 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         "ecuaciones_diferenciales": ("calculo", 6),
         "fisica_1": ("fisica", 1),
         "fisica_dinamica": ("fisica", 2),
+        "fisica_fluidos_ondas": ("fisica", 3),
     }
 
     for entry in red["materias"]:
