@@ -59,8 +59,8 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 │   ├── limiter.py                # Flask-Limiter compartido (`limiter`) sin importar `app`; clave por `user:<username>` o IP
 │   └── db_cloud.py               # Cliente HTTPS Supabase REST (`usuarios`) + respaldo data/usuarios_fallback.json
 ├── data/
-│   ├── red_conocimientos.json    # Grafo de conexiones prerrequisito/correquisito y temas_clave entre las 14 materias
-│   └── materias/                 # Catálogo unificado modular de 14 materias completas (Nivel 0, Nivel 1 y Nivel 2)
+│   ├── red_conocimientos.json    # Grafo de conexiones prerrequisito/correquisito y temas_clave entre las 15 materias
+│   └── materias/                 # Catálogo unificado modular de 15 materias completas (Nivel 0, Nivel 1, Nivel 2 y Nivel 3)
 │       ├── aritmetica_inicial.json
 │       ├── aritmetica.json
 │       ├── algebra_base.json
@@ -73,6 +73,7 @@ Guía de arquitectura, restricciones técnicas, reglas pedagógicas y contratos 
 │       ├── calculo_1.json
 │       ├── calculo_integral.json
 │       ├── calculo_series.json
+│       ├── calculo_multivariable.json
 │       ├── fisica_1.json
 │       └── fisica_dinamica.json
 ├── templates/
@@ -187,10 +188,10 @@ La función `auditar_resolucion(enunciado, prerrequisito, texto_usuario, imagen_
 
 ## 5. Contrato Curricular (`data/materias/*.json`, `data/red_conocimientos.json`) y Flujo UI
 
-- **Catálogo Unificado de 14 Materias Activas y Agrupación en 6 Materias Grandes** (acceso libre para todos los usuarios; `etapa` solo sugiere punto de partida; arquitectura completa en `docs/MAPA_CURRICULAR.md`):
+- **Catálogo Unificado de 15 Materias Activas y Agrupación en 6 Materias Grandes** (acceso libre para todos los usuarios; `etapa` solo sugiere punto de partida; arquitectura completa en `docs/MAPA_CURRICULAR.md`):
   - **Contrato de grupos (`data/red_conocimientos.json`)**: arreglo raíz `grupos` (`id`, `nombre`, `descripcion`, `icono`, `color`, `orden`) con 6 Materias Grandes agnósticas (`aritmetica`, `algebra`, `geometria_trigonometria`, `calculo`, `fisica`, `probabilidad_estadistica`). Cada materia registrada en `red_conocimientos.json` incluye `grupo_id` válido y `orden_en_grupo` entero positivo; los grupos sin submaterias activas cargadas se ocultan automáticamente en UI.
   - **Nivel 0 · Fundamentos (`nivel: 0`, `etapa: "pre_u"`)**: **Aritmética Inicial** (`aritmetica_inicial`, 12 temas, 4 unidades), **Aritmética** (`aritmetica`, 15 temas, 5 unidades), **Álgebra I: Expresiones y Factorización** (`algebra_base`, 15 temas, 5 unidades), **Geometría Plana, 3D y Medida** (`geometria_plana`, 15 temas, 5 unidades), **Trigonometría Aplicada** (`trigonometria`, 5 temas, 2 unidades) y **Geometría Analítica** (`geometria_analitica`, 5 temas, 2 unidades).
-  - **Nivel 1–2 · Ciencias Básicas (`nivel >= 1`, `etapa: "facultad"` / `"pre_u"`)**: **Álgebra II: Ecuaciones, Inecuaciones y Sistemas** (`algebra_ecuaciones`, 15 temas, 5 unidades), **Álgebra Lineal** (`algebra_lineal`, 15 temas, 5 unidades), **Funciones y Precálculo** (`precalculo_funciones`, 15 temas, 5 unidades), **Cálculo Diferencial** (`calculo_1`, 16 temas, 5 unidades), **Cálculo Integral** (`calculo_integral`, 15 temas, 5 unidades), **Series, Polares y Paramétricas** (`calculo_series`, 15 temas, 5 unidades), **Física I: Medición, Vectores y Cinemática** (`fisica_1`, 15 temas, 5 unidades) y **Física II: Dinámica, Energía y Rotación** (`fisica_dinamica`, 15 temas, 5 unidades).
+  - **Nivel 1–3 · Ciencias Básicas (`nivel >= 1`, `etapa: "facultad"` / `"pre_u"`)**: **Álgebra II: Ecuaciones, Inecuaciones y Sistemas** (`algebra_ecuaciones`, 15 temas, 5 unidades), **Álgebra Lineal** (`algebra_lineal`, 15 temas, 5 unidades), **Funciones y Precálculo** (`precalculo_funciones`, 15 temas, 5 unidades), **Cálculo Diferencial** (`calculo_1`, 16 temas, 5 unidades), **Cálculo Integral** (`calculo_integral`, 15 temas, 5 unidades), **Series, Polares y Paramétricas** (`calculo_series`, 15 temas, 5 unidades), **Cálculo Multivariable** (`calculo_multivariable`, 16 temas, 5 unidades), **Física I: Medición, Vectores y Cinemática** (`fisica_1`, 15 temas, 5 unidades) y **Física II: Dinámica, Energía y Rotación** (`fisica_dinamica`, 15 temas, 5 unidades).
 - **Activación automática del primer nodo**: `ensureMateriaFirstNodeActive` en `static/js/state.js` (invocada al hidratar sesión, cambiar de materia o renderizar Camino) garantiza que cualquier materia sin nodos `"active"`, `"unlocked"` ni `"blocker"` active automáticamente `skills[0].id` en `"active"` (con `nodos_pasos[id] = 0`), respetando intacto cualquier progreso previo.
 - **Red de Conocimientos (`data/red_conocimientos.json` + `static/js/network.js`)**: grafo interactivo con **Cytoscape.js + Dagre** (`LR` en escritorio, `TB` en móvil `<768px`, `userZoomingEnabled: false` para proteger el scroll) con nodos coloreados por área (`matematicas` / `fisica`), anillo de progreso dinámico, botones flotantes (`+`, `-`, `🎯 Centrar`, `Ver todo`), resaltado de prerrequisitos/correquisitos y **Panel Inspector** con `temas_clave` y botón **`Ir al tema`** hacia ese nodo en Camino.
 - Cada materia contiene `id`, `nombre`, `codigo`, `nivel`, `etapa`, `area`, `icono`, `color`, `descripcion`, `unidades` (`id`, `titulo`, `descripcion`, `bases_requeridas: [{ id, nombre }]`, `nodos_ids`), `preguntas_examen` (preguntas de opción múltiple en LaTeX vinculadas por `skill_id` y `nivel_nodo` de básico a avanzado) y `skills` ordenados por `ranking_criticidad` y encadenados por `prerrequisito_id`.

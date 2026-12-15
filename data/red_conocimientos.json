@@ -195,6 +195,18 @@
       "descripcion": "Sucesiones reales, series numéricas y criterios de convergencia, series de potencias, desarrollos de Taylor y Maclaurin, cálculo con curvas paramétricas y coordenadas polares."
     },
     {
+      "id": "calculo_multivariable",
+      "nombre": "Cálculo Multivariable",
+      "codigo": "NIV-3 · CALM",
+      "nivel": 3,
+      "etapa": "facultad",
+      "area": "matematicas",
+      "grupo_id": "calculo",
+      "orden_en_grupo": 5,
+      "archivo": "calculo_multivariable.json",
+      "descripcion": "Funciones de varias variables, derivadas parciales, gradiente, optimización con Hessiano y Lagrange, integrales múltiples y teoremas de Green, Stokes y Gauss."
+    },
+    {
       "id": "fisica_1",
       "nombre": "Física I: Medición, Vectores y Cinemática",
       "codigo": "NIV-1 · FIS",
@@ -872,6 +884,81 @@
           "materia_id": "trigonometria",
           "nodo_id": "trig_angulo_doble_mitad",
           "nombre": "Ángulo Doble, Mitad y Reducción"
+        }
+      ]
+    },
+    {
+      "id": "conn_cali_calm",
+      "origen": "calculo_integral",
+      "destino": "calculo_multivariable",
+      "tipo": "prerrequisito",
+      "etiqueta": "Integración definida, áreas y sustitución para integrales múltiples",
+      "descripcion": "Las integrales iteradas dobles y triples, el cálculo de masas y los teoremas vectoriales extienden directamente el Teorema Fundamental del Cálculo y las técnicas de integración.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_definida_sustitucion_simetria",
+          "nombre": "Sustitución Definida, Partes y Simetría"
+        },
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_area_entre_curvas",
+          "nombre": "Área Entre Curvas (en x y en y)"
+        }
+      ]
+    },
+    {
+      "id": "conn_cals_calm",
+      "origen": "calculo_series",
+      "destino": "calculo_multivariable",
+      "tipo": "prerrequisito",
+      "etiqueta": "Paramétricas y coordenadas polares para línea y múltiples",
+      "descripcion": "Las integrales de línea sobre curvas en R^2/R^3 y los cambios de variable a polares, cilíndricas y esféricas se apoyan en ecuaciones paramétricas y coordenadas polares.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_series",
+          "nodo_id": "calcs_curvas_parametricas",
+          "nombre": "Curvas Paramétricas y Orientación"
+        },
+        {
+          "materia_id": "calculo_series",
+          "nodo_id": "calcs_coordenadas_polares",
+          "nombre": "Coordenadas Polares y Gráficas Clásicas"
+        },
+        {
+          "materia_id": "calculo_series",
+          "nodo_id": "calcs_area_longitud_polar",
+          "nombre": "Área y Longitud de Arco en Polares"
+        }
+      ]
+    },
+    {
+      "id": "conn_algl_calm",
+      "origen": "algebra_lineal",
+      "destino": "calculo_multivariable",
+      "tipo": "prerrequisito",
+      "etiqueta": "Vectores en R^n, planos en R^3 y determinantes Jacobianos",
+      "descripcion": "El gradiente, la derivada direccional, las ecuaciones de planos tangentes, el Hessiano y el determinante Jacobiano aplican directamente vectores en R^n, rectas/planos y determinantes.",
+      "temas_clave": [
+        {
+          "materia_id": "algebra_lineal",
+          "nodo_id": "algl_producto_punto_ortogonalidad",
+          "nombre": "Producto Punto, Ortogonalidad y Proyección"
+        },
+        {
+          "materia_id": "algebra_lineal",
+          "nodo_id": "algl_rectas_planos_r3",
+          "nombre": "Rectas, Planos y Distancia en R^3"
+        },
+        {
+          "materia_id": "algebra_lineal",
+          "nodo_id": "algl_determinantes_cofactores",
+          "nombre": "Determinantes: Sarrus y Cofactores"
         }
       ]
     }
