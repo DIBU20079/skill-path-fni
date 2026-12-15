@@ -125,14 +125,14 @@
     {
       "id": "geometria_analitica",
       "nombre": "Geometría Analítica",
-      "codigo": "NIV-0 · GEO",
-      "nivel": 0,
+      "codigo": "NIV-1 · GEO",
+      "nivel": 1,
       "etapa": "pre_u",
       "area": "matematicas",
       "grupo_id": "geometria_trigonometria",
       "orden_en_grupo": 3,
       "archivo": "geometria_analitica.json",
-      "descripcion": "Pendientes, distancias, rectas tangentes/normales y cónicas para visualizar funciones, optimización y trayectorias."
+      "descripcion": "Plano cartesiano, línea recta, circunferencia, parábola, elipse, hipérbola y clasificación de cónicas."
     },
     {
       "id": "calculo_1",
@@ -495,18 +495,18 @@
       "temas_clave": [
         {
           "materia_id": "geometria_analitica",
-          "nodo_id": "geo_02_rectas_pendientes",
-          "nombre": "Pendiente, Recta Tangente/Normal y Paralelismo/Perpendicularidad"
+          "nodo_id": "geoa_paralelas_perpendiculares",
+          "nombre": "Paralelismo, Perpendicularidad y Normales"
         },
         {
           "materia_id": "geometria_analitica",
-          "nodo_id": "geo_03_circunferencia",
-          "nombre": "Circunferencia y Completación de Cuadrados"
+          "nodo_id": "geoa_circunferencia_general",
+          "nombre": "Ecuación General de la Circunferencia"
         },
         {
           "materia_id": "geometria_analitica",
-          "nodo_id": "geo_04_parabola",
-          "nombre": "Parábola Vertical/Horizontal y Trayectorias"
+          "nodo_id": "geoa_parabola_trasladada",
+          "nombre": "Parábola Trasladada y Forma General"
         }
       ]
     },
@@ -520,18 +520,18 @@
       "temas_clave": [
         {
           "materia_id": "geometria_analitica",
-          "nodo_id": "geo_01_plano_distancias",
-          "nombre": "Plano Cartesiano, Distancia entre Puntos y Punto Medio"
+          "nodo_id": "geoa_plano_distancia",
+          "nombre": "Plano Cartesiano y Distancia entre Puntos"
         },
         {
           "materia_id": "geometria_analitica",
-          "nodo_id": "geo_03_circunferencia",
-          "nombre": "Circunferencia y Completación de Cuadrados"
+          "nodo_id": "geoa_circunferencia_ordinaria",
+          "nombre": "Circunferencia en Forma Ordinaria"
         },
         {
           "materia_id": "geometria_analitica",
-          "nodo_id": "geo_04_parabola",
-          "nombre": "Parábola Vertical/Horizontal y Trayectorias"
+          "nodo_id": "geoa_parabola_aplicaciones",
+          "nombre": "Construcción y Aplicaciones de la Parábola"
         }
       ]
     },

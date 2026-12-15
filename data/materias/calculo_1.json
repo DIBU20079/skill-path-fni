@@ -62,12 +62,12 @@
       "descripcion": "Regla de la cadena, derivación implícita/logarítmica y problemas de optimización universitaria.",
       "bases_requeridas": [
         {
-          "id": "geo_02_rectas_pendientes",
-          "nombre": "Pendiente, Recta Tangente/Normal y Paralelismo/Perpendicularidad"
+          "id": "geoa_paralelas_perpendiculares",
+          "nombre": "Paralelismo, Perpendicularidad y Normales"
         },
         {
-          "id": "geo_04_parabola",
-          "nombre": "Parábola Vertical/Horizontal y Trayectorias"
+          "id": "geoa_parabola_trasladada",
+          "nombre": "Parábola Trasladada y Forma General"
         },
         {
           "id": "fac_cal_01b_funciones_dominios",
