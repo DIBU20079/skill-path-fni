@@ -1,0 +1,1610 @@
+{
+  "id": "estadistica_descriptiva",
+  "nombre": "Estadística Descriptiva",
+  "codigo": "NIV-1 · ESTD",
+  "nivel": 1,
+  "etapa": "pre_u",
+  "area": "matematicas",
+  "icono": "bi-bar-chart-line-fill",
+  "color": "amber",
+  "descripcion": "Domina el análisis exploratorio de datos paso a paso: clasificación de variables, tablas de frecuencia, visualización crítica, medidas de tendencia central, posición y dispersión, tipificación, simetría, correlación de Pearson y regresión lineal por mínimos cuadrados.",
+  "unidades": [
+    {
+      "id": "estd_u1",
+      "titulo": "Unidad 1: Datos, Variables y Tablas de Frecuencia",
+      "descripcion": "Población, muestra, parámetro vs. estadístico, tipos de variables, frecuencias absolutas/relativas/acumuladas y agrupación en intervalos de clase.",
+      "bases_requeridas": [
+        {
+          "id": "arit_porcentajes_variacion",
+          "nombre": "Porcentajes, Variaciones Sucesivas e Interés Simple"
+        },
+        {
+          "id": "arit_decimales_conversion",
+          "nombre": "Decimales Exactos, Periódicos y Conversión"
+        },
+        {
+          "id": "prec_funcion_logaritmica_propiedades",
+          "nombre": "Función Logarítmica, Leyes y Cambio de Base"
+        }
+      ],
+      "nodos_ids": [
+        "estd_poblacion_muestra_variables",
+        "estd_tablas_frecuencia_simple",
+        "estd_datos_agrupados_intervalos"
+      ]
+    },
+    {
+      "id": "estd_u2",
+      "titulo": "Unidad 2: Visualización y Lectura Crítica de Gráficos",
+      "descripcion": "Gráficos de barras, circular y Pareto; histograma, polígono de frecuencias y ojiva; detección de escalas truncadas, áreas engañosas y sesgos.",
+      "bases_requeridas": [
+        {
+          "id": "estd_tablas_frecuencia_simple",
+          "nombre": "Tablas de Frecuencia Simple"
+        },
+        {
+          "id": "estd_datos_agrupados_intervalos",
+          "nombre": "Datos Agrupados e Intervalos de Clase"
+        },
+        {
+          "id": "arit_razones_regla_tres",
+          "nombre": "Razones, Proporciones y Regla de Tres"
+        }
+      ],
+      "nodos_ids": [
+        "estd_graficos_barras_circular",
+        "estd_histograma_poligono_ojiva",
+        "estd_errores_graficos_sesgos"
+      ]
+    },
+    {
+      "id": "estd_u3",
+      "titulo": "Unidad 3: Tendencia Central y Medidas de Posición",
+      "descripcion": "Media, mediana, moda y robustez frente a atípicos; estimación en datos agrupados; cuartiles, percentiles, rango intercuartílico y diagrama de caja.",
+      "bases_requeridas": [
+        {
+          "id": "estd_datos_agrupados_intervalos",
+          "nombre": "Datos Agrupados e Intervalos de Clase"
+        },
+        {
+          "id": "estd_histograma_poligono_ojiva",
+          "nombre": "Histograma, Polígono de Frecuencias y Ojiva"
+        },
+        {
+          "id": "prec_notacion_sigma_binomio",
+          "nombre": "Notación Sumatoria y Binomio de Newton"
+        }
+      ],
+      "nodos_ids": [
+        "estd_media_mediana_moda",
+        "estd_tendencia_datos_agrupados",
+        "estd_cuartiles_percentiles_boxplot"
+      ]
+    },
+    {
+      "id": "estd_u4",
+      "titulo": "Unidad 4: Dispersión, Tipificación y Forma",
+      "descripcion": "Rango, varianza y desviación estándar poblacional vs. muestral; coeficiente de variación y puntuación z; asimetría, regla empírica y teorema de Chebyshev.",
+      "bases_requeridas": [
+        {
+          "id": "estd_media_mediana_moda",
+          "nombre": "Media, Mediana, Moda y Robustez"
+        },
+        {
+          "id": "estd_cuartiles_percentiles_boxplot",
+          "nombre": "Cuartiles, Percentiles y Diagrama de Caja"
+        },
+        {
+          "id": "alg1_lenguaje_evaluacion",
+          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
+        }
+      ],
+      "nodos_ids": [
+        "estd_rango_varianza_desviacion",
+        "estd_coeficiente_variacion_zscore",
+        "estd_simetria_curtosis_regla_empirica"
+      ]
+    },
+    {
+      "id": "estd_u5",
+      "titulo": "Unidad 5: Análisis Bivariado, Correlación y Regresión",
+      "descripcion": "Tablas de contingencia y diagramas de dispersión; covarianza y coeficiente de Pearson; recta de mínimos cuadrados, residuos, R² y límites de extrapolación.",
+      "bases_requeridas": [
+        {
+          "id": "estd_rango_varianza_desviacion",
+          "nombre": "Rango, Varianza y Desviación Estándar"
+        },
+        {
+          "id": "estd_coeficiente_variacion_zscore",
+          "nombre": "Coeficiente de Variación y Puntuación z"
+        },
+        {
+          "id": "alg1_lenguaje_evaluacion",
+          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
+        }
+      ],
+      "nodos_ids": [
+        "estd_tablas_contingencia_dispersion",
+        "estd_covarianza_correlacion_pearson",
+        "estd_regresion_lineal_minimos_cuadrados"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "estd_poblacion_muestra_variables",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 1: Datos, Variables y Tablas de Frecuencia",
+      "nombre": "Población, Muestra y Tipos de Variables",
+      "area": "Datos y Frecuencias",
+      "prerrequisito_id": null,
+      "xp": 85,
+      "tip_auxiliar": "Para distinguir **discreta** vs. **continua**, pregúntate: ¿se **cuenta** por saltos (hijos, fallos, libros → discreta) o se **mide** en un intervalo con decimales posibles (tiempo, estatura, masa → continua)? ¡Y un código postal o número de camiseta es **cualitativa nominal**, aunque use dígitos!",
+      "guia_aprendizaje": {
+        "idea_clave": "La estadística organiza información de una **población** (conjunto completo) o de una **muestra** (subconjunto representativo). Un **parámetro** describe a la población ($\\mu, \\sigma$) y un **estadístico** describe a la muestra ($\\bar{x}, s$). Las variables se clasifican según su naturaleza y escala de medición.",
+        "formulas": [
+          {
+            "nombre": "Clasificación de variables",
+            "latex": "$$\\text{Cualitativa} \\begin{cases} \\text{Nominal (sin orden: color, carrera)} \\\\ \\text{Ordinal (con orden: nivel, medalla)} \\end{cases} \\qquad \\text{Cuantitativa} \\begin{cases} \\text{Discreta (conteo)} \\\\ \\text{Continua (medición)} \\end{cases}$$"
+          }
+        ],
+        "receta": [
+          "Identifica si el estudio abarca **todos** los elementos (población → parámetro) o solo una **parte** (muestra → estadístico).",
+          "Determina si el atributo expresa una categoría (cualitativa) o una cantidad numérica con sentido aritmético (cuantitativa).",
+          "Si es cualitativa, revisa si existe jerarquía natural (ordinal vs. nominal); si es cuantitativa, revisa si proviene de conteo (discreta) o medición (continua)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En una biblioteca pública con $12\\,000$ libros registrados, se seleccionan $150$ libros al azar y se registra su **género literario**, su **estado de conservación** (malo, regular, bueno) y su **peso en gramos**. Clasifica la muestra, el estadístico y cada variable.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar población y muestra",
+              "expresion": "$$\\text{Población: } 12\\,000\\text{ libros}, \\qquad \\text{Muestra: } 150\\text{ libros}$$",
+              "explicacion": "Cualquier promedio o porcentaje calculado sobre los $150$ libros será un estadístico."
+            },
+            {
+              "titulo": "Paso 2: Clasificar las tres variables",
+              "expresion": "$$\\text{Género: Cualitativa nominal}; \\quad \\text{Estado: Cualitativa ordinal}; \\quad \\text{Peso: Cuantitativa continua}$$",
+              "explicacion": "El género no tiene orden; el estado sí tiene jerarquía; el peso es una medición continua."
+            }
+          ],
+          "resultado_final": "$$\\text{Nominal, Ordinal y Continua (sobre muestra de } 150\\text{ libros)}$$"
+        },
+        "trampas_examen": [
+          "Clasificar números de identificación (cédula, código postal, dorsal) como cuantitativos (no tiene sentido promediarlos: son **cualitativos nominales**).",
+          "Confundir parámetro (poblacional) con estadístico (muestral)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de parámetro vs. estadístico y tipo de variable",
+        "enunciado_latex": "Una encuesta aplicada a $400$ hogares elegidos al azar de una ciudad de $80\\,000$ hogares encuentra que el número promedio de mascotas por hogar es $1.4$. ¿Cómo se clasifican el valor $1.4$ y la variable \"número de mascotas\"?",
+        "opciones": [
+          "Estadístico y variable cuantitativa discreta",
+          "Parámetro y variable cuantitativa discreta",
+          "Estadístico y variable cuantitativa continua",
+          "Parámetro y variable cualitativa ordinal"
+        ],
+        "respuesta_correcta": "Estadístico y variable cuantitativa discreta",
+        "explicacion": "El promedio $1.4$ proviene de una muestra de $400$ hogares (es un **estadístico**, aunque el promedio sea decimal) y el número de mascotas se obtiene por conteo (variable **cuantitativa discreta**)."
+      },
+      "paso2_practica": {
+        "titulo": "Tamaño muestral y proporción de muestreo",
+        "enunciado_latex": "Si una población tiene $N = 2500$ estudiantes y se extrae una muestra aleatoria del $12\\%$ para estimar su tiempo diario de lectura, ¿cuántos estudiantes integran la muestra?",
+        "respuesta_correcta": "300",
+        "respuestas_aceptadas": [
+          "300",
+          "300 estudiantes"
+        ],
+        "pista": "Calcula $0.12 \\times 2500 = 300$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Clasificación completa de un estudio en cuaderno",
+        "enunciado_latex": "Un hospital analiza los $60$ pacientes atendidos hoy (de un total anual de $15\\,000$) registrando: (a) grupo sanguíneo, (b) nivel de dolor (leve, moderado, severo), (c) número de visitas previas y (d) temperatura corporal en ${}^\\circ\\text{C}$. En tu cuaderno, identifica población, muestra, un posible parámetro vs. estadístico y clasifica las cuatro variables justificando cada una.",
+        "prerrequisito_evaluado": "Diferenciación entre población/muestra y escalas nominal, ordinal, discreta y continua.",
+        "instrucciones": "Escribe una tabla clara en tu cuaderno con las 4 variables, su tipo exacto y el criterio usado para clasificarlas."
+      }
+    },
+    {
+      "id": "estd_tablas_frecuencia_simple",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 1: Datos, Variables y Tablas de Frecuencia",
+      "nombre": "Tablas de Frecuencia Simple",
+      "area": "Datos y Frecuencias",
+      "prerrequisito_id": "estd_poblacion_muestra_variables",
+      "xp": 90,
+      "tip_auxiliar": "Verifica siempre tus columnas con dos comprobaciones rápidas: la suma de todas las frecuencias absolutas debe dar $n$ ($\\sum f_i = n$) y la suma de las frecuencias relativas debe dar $1$ ($\\sum h_i = 1$, o $100\\%$ en porcentaje).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una tabla de frecuencias resume la distribución de datos sin agrupar mostrando cuántas veces aparece cada valor ($f_i$), qué proporción del total representa ($h_i = f_i/n$) y cuánto se acumula hasta ese valor ($F_i$ y $H_i$).",
+        "formulas": [
+          {
+            "nombre": "Frecuencias absoluta, relativa y acumuladas",
+            "latex": "$$h_i = \\frac{f_i}{n}, \\qquad \\%_i = h_i \\cdot 100\\%, \\qquad F_i = \\sum_{j=1}^{i} f_j, \\qquad H_i = \\sum_{j=1}^{i} h_j$$"
+          }
+        ],
+        "receta": [
+          "Ordena las categorías o valores distintos $x_i$ de menor a mayor.",
+          "Cuenta la frecuencia absoluta $f_i$ de cada valor y verifica que $\\sum f_i = n$.",
+          "Calcula $h_i = f_i/n$ y acumula en escalera ($F_i = F_{i-1} + f_i$, terminando en $F_k = n$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se registró el número de errores tipográficos en $n = 20$ páginas: $0$ errores ($8$ páginas), $1$ error ($7$ páginas), $2$ errores ($3$ páginas) y $3$ errores ($2$ páginas). Construye la fila para $x_3 = 2$ errores con $f_3, h_3, F_3$ y $H_3$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular frecuencia relativa $h_3$",
+              "expresion": "$$h_3 = \\frac{f_3}{n} = \\frac{3}{20} = 0.15 \\; (15\\%)$$",
+              "explicacion": "Dividimos la frecuencia de $2$ errores entre el total $n = 20$."
+            },
+            {
+              "titulo": "Paso 2: Calcular acumuladas $F_3$ y $H_3$",
+              "expresion": "$$F_3 = f_1 + f_2 + f_3 = 8 + 7 + 3 = 18, \\qquad H_3 = \\frac{18}{20} = 0.90 \\; (90\\%)$$",
+              "explicacion": "El $90\\%$ de las páginas tiene $2$ errores o menos."
+            }
+          ],
+          "resultado_final": "$$f_3 = 3, \\quad h_3 = 0.15, \\quad F_3 = 18, \\quad H_3 = 0.90$$"
+        },
+        "trampas_examen": [
+          "Confundir frecuencia absoluta $f_i$ con frecuencia acumulada $F_i$ al responder preguntas de \"como máximo\" o \"al menos\".",
+          "Redondear $h_i$ sin verificar que la suma total cierre en $1.00$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación de frecuencia acumulada",
+        "enunciado_latex": "En una tabla de frecuencias sobre $n = 50$ entregas, el valor $x = 3$ días de retraso tiene $f_3 = 8$ y frecuencia acumulada $F_3 = 42$. ¿Qué significa $F_3 = 42$?",
+        "opciones": [
+          "Que $42$ entregas tuvieron $3$ días de retraso o menos",
+          "Que $42$ entregas tuvieron exactamente $3$ días de retraso",
+          "Que $42\\%$ de las entregas tuvieron $3$ días de retraso",
+          "Que quedan $42$ entregas por revisar"
+        ],
+        "respuesta_correcta": "Que $42$ entregas tuvieron $3$ días de retraso o menos",
+        "explicacion": "La frecuencia acumulada $F_i$ suma todas las frecuencias desde el valor mínimo hasta $x_i$ inclusive."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de frecuencia relativa porcentual",
+        "enunciado_latex": "En una muestra de $n = 40$ datos, una categoría aparece con frecuencia absoluta $f = 14$. ¿Qué porcentaje del total representa (escribe solo el número)?",
+        "respuesta_correcta": "35",
+        "respuestas_aceptadas": [
+          "35",
+          "35%"
+        ],
+        "pista": "Calcula $h = \\frac{14}{40} = 0.35$, que equivale al $35\\%$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tabla de frecuencias completa desde datos crudos en cuaderno",
+        "enunciado_latex": "Los puntajes (de $1$ a $5$) obtenidos por $16$ participantes en un taller fueron: $3, 5, 4, 3, 2, 4, 5, 3, 4, 4, 1, 3, 5, 4, 3, 2$. Construye en tu cuaderno la tabla completa con columnas $x_i, f_i, h_i, \\%_i, F_i, H_i$ y verifica las sumas totales.",
+        "prerrequisito_evaluado": "Conteo ordenado y cálculo de frecuencias relativas y acumuladas.",
+        "instrucciones": "Ordena los valores del $1$ al $5$, realiza el conteo con marcas y completa todas las columnas verificando $\\sum f_i = 16$ y $\\sum h_i = 1$."
+      }
+    },
+    {
+      "id": "estd_datos_agrupados_intervalos",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "88%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 1: Datos, Variables y Tablas de Frecuencia",
+      "nombre": "Datos Agrupados e Intervalos de Clase",
+      "area": "Datos y Frecuencias",
+      "prerrequisito_id": "estd_tablas_frecuencia_simple",
+      "xp": 95,
+      "tip_auxiliar": "Con intervalos semiabiertos $[L_i, L_s)$, un dato igual al límite superior $L_s$ **no** entra en esa clase, sino en la **siguiente** (salvo en el último intervalo cerrado $[L_i, L_s]$). Y la marca de clase es siempre el punto medio: $x_i = \\frac{L_i + L_s}{2}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando hay muchos valores distintos o variables continuas, los datos se agrupan en $k$ intervalos de igual amplitud $A$. La regla de Sturges sugiere $k \\approx 1 + 3.322\\log_{10}(n)$ y la marca de clase $x_i$ representa a todo el intervalo en cálculos posteriores.",
+        "formulas": [
+          {
+            "nombre": "Rango, Sturges, amplitud y marca de clase",
+            "latex": "$$R = x_{\\max} - x_{\\min}, \\qquad k \\approx 1 + 3.322\\log_{10}(n), \\qquad A = \\frac{R}{k}, \\qquad x_i = \\frac{L_i + L_s}{2}$$"
+          }
+        ],
+        "receta": [
+          "Calcula el rango $R = x_{\\max} - x_{\\min}$.",
+          "Determina el número de intervalos $k$ (redondeando al entero cercano, típicamente entre $5$ y $15$) y la amplitud $A = R/k$ (redondeada hacia arriba para cubrir todo el rango).",
+          "Construye los intervalos $[L_i, L_i + A)$ desde $x_{\\min}$ (o un valor cómodo menor), calcula cada marca de clase $x_i$ y cuenta las frecuencias $f_i$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se midieron los tiempos (en min) de $n = 32$ trámites, con mínimo $12\\text{ min}$ y máximo $47\\text{ min}$. Determina el rango $R$, el número de clases $k$ según Sturges y una amplitud $A$ entera adecuada.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular rango $R$ y regla de Sturges $k$",
+              "expresion": "$$R = 47 - 12 = 35\\text{ min}, \\qquad k \\approx 1 + 3.322\\log_{10}(32) \\approx 1 + 3.322(1.505) = 6.00$$",
+              "explicacion": "Para $n = 32$, $\\log_{10}(32) \\approx 1.505$, por lo que Sturges da exactamente $k = 6$ clases."
+            },
+            {
+              "titulo": "Paso 2: Calcular amplitud $A$ y marcas de clase",
+              "expresion": "$$A = \\frac{35}{6} \\approx 5.83 \\implies A = 6\\text{ min}$$",
+              "explicacion": "Redondeamos hacia arriba a $A = 6$ para asegurar que el último intervalo $[42, 48]$ contenga al máximo $47$."
+            }
+          ],
+          "resultado_final": "$$R = 35, \\quad k = 6, \\quad A = 6 \\; ([12,18), [18,24), \\dots, [42,48])$$"
+        },
+        "trampas_examen": [
+          "Redondear la amplitud $A$ hacia abajo y dejar fuera del último intervalo el valor máximo $x_{\\max}$.",
+          "Contar un valor frontera en dos intervalos consecutivos a la vez."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Ubicación de un valor frontera en intervalos semiabiertos",
+        "enunciado_latex": "Una tabla agrupa calificaciones en los intervalos $[10, 20)$, $[20, 30)$ y $[30, 40]$. ¿En qué intervalo debe contarse una calificación exactamente igual a $20$?",
+        "opciones": [
+          "En el segundo intervalo $[20, 30)$",
+          "En el primer intervalo $[10, 20)$",
+          "En ambos intervalos para mantener simetría",
+          "Se descarta por ser un límite"
+        ],
+        "respuesta_correcta": "En el segundo intervalo $[20, 30)$",
+        "explicacion": "El paréntesis \")\" excluye el $20$ del primer intervalo y el corchete \"[\" lo incluye en el segundo."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de marca de clase",
+        "enunciado_latex": "Un intervalo de clase tiene límites $[24, 36)$. ¿Cuál es su marca de clase $x_i$?",
+        "respuesta_correcta": "30",
+        "respuestas_aceptadas": [
+          "30"
+        ],
+        "pista": "La marca de clase es el punto medio: $x_i = \\frac{24 + 36}{2} = 30$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Diseño de intervalos con regla de Sturges en cuaderno",
+        "enunciado_latex": "Para $n = 64$ mediciones de tiempo cuyo mínimo es $15\\text{ s}$ y máximo es $63\\text{ s}$, calcula en tu cuaderno: (a) el rango $R$, (b) el número de clases $k$ con Sturges ($\\log_{10} 64 \\approx 1.806$), (c) la amplitud entera $A$ adecuada, y (d) escribe los $k$ intervalos con sus marcas de clase $x_i$.",
+        "prerrequisito_evaluado": "Aplicación de Sturges, redondeo seguro de amplitud y marcas de clase.",
+        "instrucciones": "Evalúa $k = 1 + 3.322(1.806)$, redondea $k$ a entero, calcula $A = R/k$ redondeando hacia arriba y lista cada intervalo $[L_i, L_s)$ con su punto medio."
+      }
+    },
+    {
+      "id": "estd_graficos_barras_circular",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 2: Visualización y Lectura Crítica de Gráficos",
+      "nombre": "Gráficos de Barras, Circular y Pareto",
+      "area": "Visualización de Datos",
+      "prerrequisito_id": "estd_datos_agrupados_intervalos",
+      "xp": 85,
+      "tip_auxiliar": "En el diagrama circular (de pastel), el ángulo de cada sector siempre es $\\alpha_i = h_i \\cdot 360^\\circ$. Y en un diagrama de **Pareto**, las barras van ordenadas estrictamente de **mayor a menor frecuencia** junto con una línea de porcentaje acumulado.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las variables cualitativas y discretas con pocos valores se representan mediante gráficos de barras (separadas entre sí) o diagramas circulares (proporciones de un todo). El diagrama de Pareto combina barras descendentes con una curva acumulada para identificar el $20\\%$ de causas que explican alrededor del $80\\%$ del problema.",
+        "formulas": [
+          {
+            "nombre": "Ángulo del sector circular",
+            "latex": "$$\\alpha_i = h_i \\cdot 360^\\circ = \\frac{f_i}{n}\\cdot 360^\\circ = \\frac{\\%_i}{100}\\cdot 360^\\circ$$"
+          }
+        ],
+        "receta": [
+          "Usa barras separadas para categorías nominales/ordinales; usa circular solo cuando las partes sumen $100\\%$ y haya pocas categorías ($\\le 6$).",
+          "Para construir el gráfico circular, multiplica la frecuencia relativa $h_i$ por $360^\\circ$.",
+          "Para Pareto, ordena las categorías de mayor a menor frecuencia absoluta y traza encima la curva de porcentaje acumulado."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un análisis de $n = 200$ incidencias técnicas: $110$ son de red, $50$ de software, $30$ de hardware y $10$ de energía. Calcula el ángulo del sector circular para \"software\" y verifica qué categorías concentran al menos el $80\\%$ en un Pareto.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el ángulo para software",
+              "expresion": "$$h_{\\text{soft}} = \\frac{50}{200} = 0.25 \\implies \\alpha_{\\text{soft}} = 0.25 \\cdot 360^\\circ = 90^\\circ$$",
+              "explicacion": "Un cuarto del total corresponde a un ángulo recto de $90^\\circ$."
+            },
+            {
+              "titulo": "Paso 2: Porcentaje acumulado estilo Pareto",
+              "expresion": "$$\\text{Red: } 55\\%, \\qquad \\text{Red + Software: } \\frac{110+50}{200} = 80\\%$$",
+              "explicacion": "Las dos primeras categorías ya acumulan el $80\\%$ del total de incidencias."
+            }
+          ],
+          "resultado_final": "$$\\alpha_{\\text{soft}} = 90^\\circ; \\qquad \\text{Red + Software} = 80\\%$$"
+        },
+        "trampas_examen": [
+          "Usar un gráfico circular para respuestas de selección múltiple (donde una persona puede elegir varias opciones y los porcentajes suman más de $100\\%$).",
+          "Dejar las categorías sin ordenar de mayor a menor en un diagrama de Pareto."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elección adecuada del gráfico circular",
+        "enunciado_latex": "¿En cuál de los siguientes casos es **incorrecto** usar un diagrama circular (de pastel)?",
+        "opciones": [
+          "Encuesta donde cada participante puede marcar varias redes sociales que usa a la vez",
+          "Distribución del presupuesto mensual de un hogar en 5 rubros que suman 100%",
+          "Porcentaje de votos válidos obtenidos por 4 candidatos en una elección",
+          "Composición por idioma materno de 120 asistentes a un congreso"
+        ],
+        "respuesta_correcta": "Encuesta donde cada participante puede marcar varias redes sociales que usa a la vez",
+        "explicacion": "En una pregunta de respuesta múltiple las categorías se solapan y no forman una partición del $100\\%$."
+      },
+      "paso2_practica": {
+        "titulo": "Ángulo de sector en diagrama circular",
+        "enunciado_latex": "Si una categoría representa el $15\\%$ del total de observaciones, ¿cuántos grados mide su ángulo central en un diagrama circular?",
+        "respuesta_correcta": "54",
+        "respuestas_aceptadas": [
+          "54",
+          "54°",
+          "54 grados"
+        ],
+        "pista": "$\\alpha = 0.15 \\times 360^\\circ = 54^\\circ$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tabla y ángulos para Pareto y gráfico circular en cuaderno",
+        "enunciado_latex": "Un taller registró $n = 80$ motivos de devolución: Empaque dañado ($12$), Talla incorrecta ($44$), Color distinto ($16$) y Demora ($8$). En tu cuaderno, ordena las categorías para un diagrama de Pareto, calcula $f_i$, $\\%_i$, porcentaje acumulado $\\%_{\\text{acum}}$ y el ángulo $\\alpha_i$ de cada sector para un gráfico circular.",
+        "prerrequisito_evaluado": "Ordenamiento de Pareto, porcentaje acumulado y conversión a grados.",
+        "instrucciones": "Ordena primero de mayor a menor frecuencia ($44, 16, 12, 8$), calcula porcentajes acumulados y verifica que la suma de ángulos dé $360^\\circ$."
+      }
+    },
+    {
+      "id": "estd_histograma_poligono_ojiva",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 2: Visualización y Lectura Crítica de Gráficos",
+      "nombre": "Histograma, Polígono de Frecuencias y Ojiva",
+      "area": "Visualización de Datos",
+      "prerrequisito_id": "estd_graficos_barras_circular",
+      "xp": 90,
+      "tip_auxiliar": "A diferencia del gráfico de barras, en el **histograma** los rectángulos van **pegados (sin espacios)** porque la variable es continua. La **ojiva** siempre es una curva creciente (o no decreciente) porque grafica **frecuencias acumuladas** ($F_i$ o $H_i$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Para datos agrupados continuos se emplean tres gráficos complementarios: el **histograma** (barras contiguas sobre los intervalos), el **polígono de frecuencias** (línea que une las marcas de clase $x_i$ con su altura $f_i$) y la **ojiva** (línea que une los límites superiores $L_s$ con la frecuencia acumulada $F_i$ o $\\%_{\\text{acum}}$).",
+        "formulas": [
+          {
+            "nombre": "Coordenadas de polígono y ojiva",
+            "latex": "$$\\text{Polígono: } (x_i, f_i), \\qquad \\text{Ojiva menor que: } (L_{s,i}, F_i) \\text{ partiendo de } (L_{\\text{mín}}, 0)$$"
+          }
+        ],
+        "receta": [
+          "Para el histograma, coloca los límites de clase $[L_i, L_s)$ en el eje horizontal y dibuja barras adyacentes de altura $f_i$ (o $h_i$).",
+          "Para el polígono, marca los puntos medios $(x_i, f_i)$ en la parte superior de cada barra y cierra en ambos extremos sobre el eje horizontal.",
+          "Para la ojiva, inicia en $(L_{\\text{mín}}, 0)$ y une los límites superiores $(L_{s,i}, F_i)$ para leer porcentajes acumulados."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una ojiva porcentual muestra que en el límite superior $L_s = 40$ el acumulado es $25\\%$ y en $L_s = 60$ el acumulado es $75\\%$. ¿Qué porcentaje de los datos se encuentra en el intervalo $[40, 60)$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Restar los acumulados en los extremos",
+              "expresion": "$$H(60) - H(40) = 75\\% - 25\\% = 50\\%$$",
+              "explicacion": "La diferencia entre dos alturas de la ojiva entrega la frecuencia del intervalo comprendido entre ambos límites."
+            }
+          ],
+          "resultado_final": "$$50\\% \\text{ de los datos}$$"
+        },
+        "trampas_examen": [
+          "Leer la altura de una ojiva en $L_s = 60$ como la frecuencia **de ese intervalo** en lugar de la frecuencia **acumulada hasta $60$**.",
+          "Graficar la ojiva usando las marcas de clase $x_i$ en vez de los límites superiores $L_s$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Diferencia estructural entre histograma y gráfico de barras",
+        "enunciado_latex": "¿Por qué las barras de un histograma se dibujan contiguas (sin separación entre ellas)?",
+        "opciones": [
+          "Porque representa intervalos contiguos de una variable cuantitativa continua",
+          "Porque solo sirve para variables cualitativas nominales",
+          "Para ahorrar espacio horizontal en la hoja",
+          "Porque las frecuencias acumuladas siempre crecen"
+        ],
+        "respuesta_correcta": "Porque representa intervalos contiguos de una variable cuantitativa continua",
+        "explicacion": "Cada intervalo termina donde comienza el siguiente ($[L_i, L_s)$), reflejando la continuidad de la escala numérica."
+      },
+      "paso2_practica": {
+        "titulo": "Lectura de frecuencia de intervalo desde una ojiva",
+        "enunciado_latex": "En una ojiva de $n = 80$ datos, la frecuencia acumulada hasta $L_s = 20$ es $F = 18$, y hasta $L_s = 30$ es $F = 50$. ¿Cuántos datos hay dentro del intervalo $[20, 30)$?",
+        "respuesta_correcta": "32",
+        "respuestas_aceptadas": [
+          "32",
+          "32 datos"
+        ],
+        "pista": "Resta los valores acumulados: $50 - 18 = 32$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Construcción de histograma y ojiva en cuaderno",
+        "enunciado_latex": "Dada la distribución de puntajes ($n = 40$): $[0, 20)$ con $f=4$; $[20, 40)$ con $f=10$; $[40, 60)$ con $f=16$; $[60, 80)$ con $f=8$; $[80, 100]$ con $f=2$. Dibuja en tu cuaderno el histograma con su polígono de frecuencias superpuesto, y aparte traza la ojiva indicando las coordenadas $(L_s, F_i)$.",
+        "prerrequisito_evaluado": "Trazado de barras contiguas, marcas de clase y curva acumulada.",
+        "instrucciones": "Calcula primero la columna $F_i$ ($4, 14, 30, 38, 40$) y traza ambos gráficos con ejes claramente rotulados."
+      }
+    },
+    {
+      "id": "estd_errores_graficos_sesgos",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "84%",
+      "prioridad": "📌 Base clave",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 2: Visualización y Lectura Crítica de Gráficos",
+      "nombre": "Lectura Crítica y Errores en Gráficos",
+      "area": "Visualización de Datos",
+      "prerrequisito_id": "estd_histograma_poligono_ojiva",
+      "xp": 85,
+      "tip_auxiliar": "Cuando veas un gráfico de barras o columnas donde una barra parece **el triple** de alta que otra, revisa de inmediato el **eje vertical ($Y$)**: si no empieza en $0$, la proporción visual está exagerada.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un gráfico estadístico puede distorsionar la realidad aunque los números impresos sean verdaderos. Los engaños visuales más frecuentes son ejes truncados (que no inician en cero), pictogramas escalados en 2D/3D (donde duplicar altura y ancho cuadruplica el área) y sesgos de selección en la muestra.",
+        "formulas": [
+          {
+            "nombre": "Distorsión de área en pictogramas 2D",
+            "latex": "$$\\text{Si } L_{\\text{nuevo}} = k\\,L_0 \\text{ en ancho y alto} \\implies \\text{Área}_{\\text{nueva}} = k^2\\,\\text{Área}_0$$"
+          }
+        ],
+        "receta": [
+          "Revisa si el eje vertical en gráficos de barras comienza en $0$ y si los intervalos del eje son uniformes.",
+          "En pictogramas, comprueba si al duplicar un valor se duplicó solo la altura o también el ancho (cuadruplicando el área visual).",
+          "Evalúa cómo se recolectaron los datos: una encuesta voluntaria en internet suele sufrir sesgo de autoselección."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un gráfico de barras compara las ventas de la Marca A ($102$ millones) y la Marca B ($100$ millones), pero el eje vertical inicia en $99$ millones. ¿Por qué es engañoso este gráfico?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Comparar alturas visuales vs. valores reales",
+              "expresion": "$$\\text{Altura visual A: } 102 - 99 = 3\\text{ u}, \\qquad \\text{Altura visual B: } 100 - 99 = 1\\text{ u}$$",
+              "explicacion": "Visualmente la Marca A parece tener el triple ($300\\%$) de ventas que B, cuando en realidad la diferencia real es apenas del $2\\%$."
+            }
+          ],
+          "resultado_final": "$$\\text{Eje vertical truncado: exagera una diferencia real del } 2\\% \\text{ haciéndola parecer } 3:1$$"
+        },
+        "trampas_examen": [
+          "Confiar en la impresión visual de un gráfico circular 3D inclinado (los sectores frontales parecen mucho más grandes que los traseros).",
+          "Confundir un sesgo de muestreo (cómo se eligió la muestra) con un error de cálculo aritmético."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Distorsión en pictogramas bidimensionales",
+        "enunciado_latex": "Un informe muestra un ícono de un edificio para representar $100$ viviendas y otro ícono con el **doble de altura y el doble de ancho** para representar $200$ viviendas. ¿Qué distorsión visual produce?",
+        "opciones": [
+          "El segundo ícono ocupa $4$ veces más área, exagerando al doble el crecimiento real",
+          "El segundo ícono ocupa la mitad de área",
+          "No hay distorsión porque la altura se duplicó",
+          "Solo habría distorsión si el eje horizontal estuviera truncado"
+        ],
+        "respuesta_correcta": "El segundo ícono ocupa $4$ veces más área, exagerando al doble el crecimiento real",
+        "explicacion": "Al multiplicar ambas dimensiones por $2$, el área aumenta por $2^2 = 4$, haciendo que $200$ parezca cuatro veces $100$."
+      },
+      "paso2_practica": {
+        "titulo": "Relación visual en eje truncado",
+        "enunciado_latex": "Dos barras representan $52$ puntos y $50$ puntos, pero el eje vertical comienza en $49$. ¿Cuántas veces más alta se ve la barra de $52$ respecto a la de $50$ en ese gráfico truncado?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "3 veces"
+        ],
+        "pista": "Las alturas dibujadas son $52 - 49 = 3$ y $50 - 49 = 1$, luego el cociente visual es $3/1 = 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Auditoría de gráfico engañoso y sesgo en cuaderno",
+        "enunciado_latex": "Un portal web publica una encuesta donde $85\\%$ de $200$ lectores voluntarios opina a favor de una medida, acompañada de un gráfico circular cuyos sectores suman $112\\%$ y un eje de barras que inicia en $70\\%$. Identifica en tu cuaderno los **tres errores** (estadísticos y visuales) presentes y explica cómo corregir cada uno.",
+        "prerrequisito_evaluado": "Detección de sesgo de autoselección, partición errónea y eje truncado.",
+        "instrucciones": "Lista los 3 fallos numerados (muestreo, consistencia del 100% y escala del eje) junto con su corrección."
+      }
+    },
+    {
+      "id": "estd_media_mediana_moda",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 3: Tendencia Central y Medidas de Posición",
+      "nombre": "Media, Mediana, Moda y Robustez",
+      "area": "Tendencia Central y Posición",
+      "prerrequisito_id": "estd_errores_graficos_sesgos",
+      "xp": 95,
+      "tip_auxiliar": "¡Regla de oro para la **mediana** ($Me$): **ordena siempre los datos de menor a mayor primero**! Además, cuando hay valores extremos muy altos o muy bajos (como salarios o precios de casas), la **mediana** es mucho más representativa que la media porque es **robusta** frente a atípicos.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las medidas de tendencia central resumen el centro de un conjunto de datos: la **media** ($\\bar{x}$) es el promedio aritmético (sensible a extremos), la **mediana** ($Me$) es el valor central tras ordenar los datos (robusta), y la **moda** ($Mo$) es el valor más frecuente (única aplicable a datos nominales).",
+        "formulas": [
+          {
+            "nombre": "Media aritmética y posición de la mediana",
+            "latex": "$$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i, \\qquad Me = \\begin{cases} x_{(n+1)/2} & \\text{si } n \\text{ es impar} \\\\ \\frac{x_{n/2} + x_{n/2 + 1}}{2} & \\text{si } n \\text{ es par} \\end{cases}$$"
+          }
+        ],
+        "receta": [
+          "Para la media, suma todos los valores y divide entre $n$.",
+          "Para la mediana, **ordena** los datos de menor a mayor; ubica el dato central (si $n$ es impar) o promedia los dos centrales (si $n$ es par).",
+          "Para la moda, identifica el dato con mayor frecuencia (puede no existir o haber más de uno)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Los tiempos de respuesta (en segundos) de $6$ servidores son: $14, 8, 10, 8, 40, 10$. Calcula la media, la mediana y la moda.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Ordenar los datos y hallar mediana y moda",
+              "expresion": "$$8, \\; 8, \\; 10, \\; 10, \\; 14, \\; 40 \\implies Me = \\frac{10 + 10}{2} = 10\\text{ s}$$",
+              "explicacion": "Los datos centrales (posiciones $3$ y $4$) son $10$ y $10$. Hay dos modas (bimodal): $8$ y $10$."
+            },
+            {
+              "titulo": "Paso 2: Calcular la media",
+              "expresion": "$$\\bar{x} = \\frac{8 + 8 + 10 + 10 + 14 + 40}{6} = \\frac{90}{6} = 15\\text{ s}$$",
+              "explicacion": "Observa cómo el valor atípico $40$ arrastra la media hacia arriba ($15 > 10$), mientras la mediana permanece estable."
+            }
+          ],
+          "resultado_final": "$$\\bar{x} = 15\\text{ s}, \\quad Me = 10\\text{ s}, \\quad Mo = \\{8, 10\\}\\text{ s}$$"
+        },
+        "trampas_examen": [
+          "Calcular la mediana tomando el valor del medio de la lista **sin ordenarla** primero.",
+          "Usar la media en distribuciones con valores extremos marcados cuando piden la medida más representativa."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Sensibilidad ante valores atípicos",
+        "enunciado_latex": "En un grupo de $9$ personas, $8$ ganan entre $\\$500$ y $\\$800$ al mes, y una gana $\\$12\\,000$. Si esa persona recibe un aumento a $\\$25\\,000$, ¿qué ocurre con la media y la mediana del grupo?",
+        "opciones": [
+          "La media aumenta considerablemente y la mediana no cambia",
+          "Ambas aumentan en la misma proporción",
+          "La mediana aumenta y la media permanece igual",
+          "Ninguna cambia porque solo se modificó un dato"
+        ],
+        "respuesta_correcta": "La media aumenta considerablemente y la mediana no cambia",
+        "explicacion": "La mediana solo depende del orden y del dato central (posición $5$), por lo que es resistente (robusta) ante cambios en un extremo."
+      },
+      "paso2_practica": {
+        "titulo": "Mediana de un conjunto desordenado con n par",
+        "enunciado_latex": "Calcula la mediana del siguiente conjunto de datos: $18, 7, 12, 25, 9, 15$.",
+        "respuesta_correcta": "13.5",
+        "respuestas_aceptadas": [
+          "13.5",
+          "13,5",
+          "27/2"
+        ],
+        "pista": "Ordena primero: $7, 9, 12, 15, 18, 25$. Promedia los dos centrales: $\\frac{12 + 15}{2} = 13.5$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Media, mediana y efecto de un nuevo dato en cuaderno",
+        "enunciado_latex": "La media de $5$ calificaciones es $78$. Se añade una sexta calificación de $96$. Calcula en tu cuaderno la nueva media del grupo y determina qué nota debería haber obtenido la sexta evaluación para que la media subiera exactamente a $80$.",
+        "prerrequisito_evaluado": "Propiedad aditiva de la media ($\\sum x_i = n\\bar{x}$).",
+        "instrucciones": "Multiplica $5 \\times 78 = 390$ para hallar la suma inicial, luego suma $96$ y divide por $6$; repite planteando $\\frac{390 + x_6}{6} = 80$."
+      }
+    },
+    {
+      "id": "estd_tendencia_datos_agrupados",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 3: Tendencia Central y Medidas de Posición",
+      "nombre": "Tendencia Central en Datos Agrupados",
+      "area": "Tendencia Central y Posición",
+      "prerrequisito_id": "estd_media_mediana_moda",
+      "xp": 100,
+      "tip_auxiliar": "En datos agrupados, primero ubica la **clase mediana** buscando el primer intervalo donde $F_i \\ge n/2$, y la **clase modal** buscando el intervalo de mayor frecuencia $f_i$ (si todas las amplitudes son iguales).",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando solo se dispone de una tabla de frecuencias por intervalos, cada observación se aproxima por su marca de clase $x_i$ para estimar la media, y se aplica interpolación lineal dentro de la clase mediana o modal para estimar $Me$ y $Mo$.",
+        "formulas": [
+          {
+            "nombre": "Media ponderada / agrupada y mediana interpolada",
+            "latex": "$$\\bar{x} \\approx \\frac{\\sum f_i x_i}{n}, \\qquad Me \\approx L_i + \\left(\\frac{\\frac{n}{2} - F_{i-1}}{f_i}\\right)A$$"
+          },
+          {
+            "nombre": "Moda interpolada (fórmula de Czuber)",
+            "latex": "$$Mo \\approx L_i + \\left(\\frac{d_1}{d_1 + d_2}\\right)A, \\qquad d_1 = f_i - f_{i-1}, \\; d_2 = f_i - f_{i+1}$$"
+          }
+        ],
+        "receta": [
+          "Para la media agrupada, calcula la marca de clase $x_i$ de cada intervalo, multiplica $f_i \\cdot x_i$, suma y divide entre $n = \\sum f_i$.",
+          "Para la mediana, halla $n/2$, ubica la clase donde $F_i \\ge n/2$, toma su límite inferior $L_i$, la acumulada anterior $F_{i-1}$ y su frecuencia $f_i$.",
+          "Verifica siempre que el resultado de $Me$ y $Mo$ quede **dentro** de su intervalo correspondiente."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dada la tabla ($n = 20$): $[0, 10)$ con $f_1=4$, $[10, 20)$ con $f_2=10$, $[20, 30]$ con $f_3=6$. Estima la media $\\bar{x}$ y la mediana $Me$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular media con marcas de clase ($5, 15, 25$)",
+              "expresion": "$$\\bar{x} \\approx \\frac{4(5) + 10(15) + 6(25)}{20} = \\frac{20 + 150 + 150}{20} = \\frac{320}{20} = 16$$",
+              "explicacion": "Cada intervalo aporta $f_i x_i$ a la suma total."
+            },
+            {
+              "titulo": "Paso 2: Interpolar la mediana ($n/2 = 10$)",
+              "expresion": "$$F_1 = 4 < 10 \\le F_2 = 14 \\implies \\text{Clase: } [10, 20), \\; L_i = 10, \\; F_1 = 4, \\; f_2 = 10, \\; A = 10$$",
+              "explicacion": "Sustituimos en la fórmula de interpolación:"
+            },
+            {
+              "titulo": "Paso 3: Evaluar $Me$",
+              "expresion": "$$Me \\approx 10 + \\left(\\frac{10 - 4}{10}\\right)(10) = 10 + 6 = 16$$",
+              "explicacion": "El valor $16$ pertenece al intervalo $[10, 20)$."
+            }
+          ],
+          "resultado_final": "$$\\bar{x} \\approx 16, \\qquad Me \\approx 16$$"
+        },
+        "trampas_examen": [
+          "Dividir $\\sum f_i x_i$ entre el número de intervalos $k$ en lugar del total de datos $n = \\sum f_i$.",
+          "Usar $F_i$ (la acumulada del propio intervalo) en lugar de $F_{i-1}$ (la del intervalo anterior) en la fórmula de la mediana."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Error típico en la media de datos agrupados",
+        "enunciado_latex": "Una tabla agrupada tiene $4$ intervalos de clase que resumen $n = 50$ observaciones. Para estimar la media $\\bar{x}$, ¿entre qué número debe dividirse $\\sum f_i x_i$?",
+        "opciones": [
+          "Entre $n = 50$ (la suma de todas las frecuencias)",
+          "Entre $k = 4$ (el número de intervalos)",
+          "Entre $2$, como en la marca de clase",
+          "Entre el rango total de los datos"
+        ],
+        "respuesta_correcta": "Entre $n = 50$ (la suma de todas las frecuencias)",
+        "explicacion": "La media ponderada divide entre la suma total de pesos/frecuencias $n = \\sum f_i = 50$."
+      },
+      "paso2_practica": {
+        "titulo": "Media ponderada de calificaciones",
+        "enunciado_latex": "Un curso evalúa tres rubros: Tareas ($20\\%$), Proyecto ($30\\%$) y Examen ($50\\%$). Si un estudiante obtiene $90$ en Tareas, $80$ en Proyecto y $70$ en Examen, ¿cuál es su promedio ponderado?",
+        "respuesta_correcta": "77",
+        "respuestas_aceptadas": [
+          "77",
+          "77.0"
+        ],
+        "pista": "$\\bar{x}_w = 0.20(90) + 0.30(80) + 0.50(70) = 18 + 24 + 35 = 77$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Estimación de media, mediana y moda agrupada en cuaderno",
+        "enunciado_latex": "Para la distribución ($n = 40$): $[10, 20)$ con $f=6$; $[20, 30)$ con $f=16$; $[30, 40)$ con $f=12$; $[40, 50]$ con $f=6$. Calcula en tu cuaderno la media estimada $\\bar{x}$, la mediana interpolada $Me$ y la moda interpolada $Mo$.",
+        "prerrequisito_evaluado": "Cálculo de $\\sum f_i x_i / n$ e interpolación de $Me$ y $Mo$.",
+        "instrucciones": "Agrega columnas $x_i$, $f_i x_i$ y $F_i$; identifica la clase mediana ($n/2 = 20$) y la clase modal ($f_{\\max} = 16$) y aplica ambas fórmulas."
+      }
+    },
+    {
+      "id": "estd_cuartiles_percentiles_boxplot",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 3: Tendencia Central y Medidas de Posición",
+      "nombre": "Cuartiles, Percentiles y Diagrama de Caja",
+      "area": "Tendencia Central y Posición",
+      "prerrequisito_id": "estd_tendencia_datos_agrupados",
+      "xp": 100,
+      "tip_auxiliar": "Los **5 números resumen** de un diagrama de caja (boxplot) son: $\\text{Mín}, Q_1, Q_2 (= Me), Q_3, \\text{Máx}$. Dentro de la caja central está siempre el **$50\\%$ central** de los datos (entre $Q_1$ y $Q_3$), cuyo ancho es $\\text{IQR} = Q_3 - Q_1$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las medidas de posición dividen un conjunto ordenado de datos en partes iguales: los **cuartiles** ($Q_1, Q_2, Q_3$) en cuatro bloques del $25\\%$ y los **percentiles** ($P_k$) en cien bloques del $1\\%$. El rango intercuartílico ($\\text{IQR}$) permite detectar valores atípicos y construir el diagrama de caja y bigotes.",
+        "formulas": [
+          {
+            "nombre": "Rango intercuartílico y cercas de valores atípicos (Tukey)",
+            "latex": "$$\\text{IQR} = Q_3 - Q_1, \\qquad \\text{Lím. inf.} = Q_1 - 1.5\\,\\text{IQR}, \\qquad \\text{Lím. sup.} = Q_3 + 1.5\\,\\text{IQR}$$"
+          }
+        ],
+        "receta": [
+          "Ordena los datos de menor a mayor y halla la mediana $Q_2$.",
+          "Calcula $Q_1$ como la mediana de la mitad inferior (sin incluir $Q_2$ si $n$ es impar) y $Q_3$ como la mediana de la mitad superior.",
+          "Calcula $\\text{IQR} = Q_3 - Q_1$ y verifica si algún dato cae fuera de $[Q_1 - 1.5\\,\\text{IQR}, \\; Q_3 + 1.5\\,\\text{IQR}]$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Para los datos ordenados: $4, 7, 8, 10, 12, 15, 18, 20, 45$ ($n = 9$), calcula $Q_1, Q_2, Q_3$, el $\\text{IQR}$ y verifica si $45$ es un valor atípico.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar $Q_2$, $Q_1$ y $Q_3$",
+              "expresion": "$$Q_2 = 12, \\quad Q_1 = \\text{Me}(4,7,8,10) = \\frac{7+8}{2} = 7.5, \\quad Q_3 = \\text{Me}(15,18,20,45) = \\frac{18+20}{2} = 19$$",
+              "explicacion": "Excluimos $Q_2 = 12$ de ambas mitades porque $n = 9$ es impar."
+            },
+            {
+              "titulo": "Paso 2: Calcular $\\text{IQR}$ y cerca superior",
+              "expresion": "$$\\text{IQR} = 19 - 7.5 = 11.5, \\qquad Q_3 + 1.5\\,\\text{IQR} = 19 + 1.5(11.5) = 36.25$$",
+              "explicacion": "Como $45 > 36.25$, el dato $45$ se clasifica como atípico (outlier)."
+            }
+          ],
+          "resultado_final": "$$Q_1 = 7.5, \\; Q_2 = 12, \\; Q_3 = 19, \\; \\text{IQR} = 11.5 \\; (45 \\text{ es atípico})$$"
+        },
+        "trampas_examen": [
+          "Creer que una caja más larga en el boxplot significa \"más datos\" en esa zona (cada cuarto entre marcas contiene aproximadamente el mismo $25\\%$ de datos, solo más dispersos).",
+          "Olvidar multiplicar el $\\text{IQR}$ por $1.5$ al calcular las cercas de atípicos."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de porcentajes en un diagrama de caja",
+        "enunciado_latex": "En un diagrama de caja y bigotes sin valores atípicos, ¿qué porcentaje de los datos se encuentra entre el cuartil $Q_1$ y el máximo?",
+        "opciones": [
+          "$75\\%$",
+          "$50\\%$",
+          "$25\\%$",
+          "$68\\%$"
+        ],
+        "respuesta_correcta": "$75\\%$",
+        "explicacion": "Por debajo de $Q_1$ está el $25\\%$ de los datos, por lo que desde $Q_1$ hasta el máximo se ubica el $75\\%$ restante."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo del rango intercuartílico",
+        "enunciado_latex": "En una muestra ordenada se obtuvo $Q_1 = 22$, $Q_2 = 30$ y $Q_3 = 41$. ¿Cuál es el rango intercuartílico ($\\text{IQR}$)?",
+        "respuesta_correcta": "19",
+        "respuestas_aceptadas": [
+          "19"
+        ],
+        "pista": "$\\text{IQR} = Q_3 - Q_1 = 41 - 22 = 19$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cálculo de cuartiles, atípicos y dibujo de boxplot en cuaderno",
+        "enunciado_latex": "Dados los $8$ datos: $12, 14, 15, 17, 19, 21, 22, 38$. Determina en tu cuaderno $Q_1, Q_2, Q_3$, el $\\text{IQR}$, las cercas de Tukey, identifica si $38$ es atípico y dibuja el diagrama de caja y bigotes a escala.",
+        "prerrequisito_evaluado": "Cálculo de cuartiles para $n$ par, regla $1.5\\,\\text{IQR}$ y trazado de boxplot.",
+        "instrucciones": "Divide en dos mitades de $4$ datos cada una para hallar $Q_1$ y $Q_3$, evalúa $Q_3 + 1.5\\,\\text{IQR}$ y traza la caja sobre una recta numérica."
+      }
+    },
+    {
+      "id": "estd_rango_varianza_desviacion",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 4: Dispersión, Tipificación y Forma",
+      "nombre": "Rango, Varianza y Desviación Estándar",
+      "area": "Dispersión y Forma",
+      "prerrequisito_id": "estd_cuartiles_percentiles_boxplot",
+      "xp": 105,
+      "tip_auxiliar": "Fíjate siempre si el enunciado habla de una **muestra** (divide entre $n - 1$ para $s^2$) o de una **población** completa (divide entre $N$ para $\\sigma^2$). Además, la varianza está en unidades **al cuadrado**; para volver a las unidades originales de los datos debes sacar la **raíz cuadrada** ($s = \\sqrt{s^2}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Dos conjuntos pueden tener la misma media pero dispersión muy distinta. La **varianza** mide el promedio de las desviaciones al cuadrado respecto a la media, y la **desviación estándar** es su raíz cuadrada (en las mismas unidades que los datos). En muestras se usa $n - 1$ (corrección de Bessel) para obtener un estimador insesgado.",
+        "formulas": [
+          {
+            "nombre": "Varianza y desviación estándar (muestral vs. poblacional)",
+            "latex": "$$s^2 = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})^2}{n - 1}, \\qquad s = \\sqrt{s^2}, \\qquad \\sigma^2 = \\frac{\\sum_{i=1}^{N}(x_i - \\mu)^2}{N}$$"
+          },
+          {
+            "nombre": "Rango y desviación media",
+            "latex": "$$R = x_{\\max} - x_{\\min}, \\qquad \\text{DM} = \\frac{1}{n}\\sum_{i=1}^{n}|x_i - \\bar{x}|$$"
+          }
+        ],
+        "receta": [
+          "Calcula la media $\\bar{x}$ (o $\\mu$).",
+          "Resta la media a cada dato $(x_i - \\bar{x})$, eleva al cuadrado y suma todas las diferencias cuadráticas.",
+          "Divide entre $n - 1$ si es **muestra** (o $N$ si es **población**) para hallar la varianza, y extrae la raíz cuadrada para la desviación estándar."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula la varianza muestral $s^2$ y la desviación estándar muestral $s$ de la muestra: $2, 4, 6, 8, 10$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la media muestral $\\bar{x}$",
+              "expresion": "$$\\bar{x} = \\frac{2 + 4 + 6 + 8 + 10}{5} = 6$$",
+              "explicacion": "La muestra tiene $n = 5$ observaciones."
+            },
+            {
+              "titulo": "Paso 2: Sumar desviaciones cuadráticas y dividir entre $n - 1 = 4$",
+              "expresion": "$$\\sum(x_i - 6)^2 = (-4)^2 + (-2)^2 + 0^2 + 2^2 + 4^2 = 16 + 4 + 0 + 4 + 16 = 40$$",
+              "explicacion": "Ahora aplicamos $s^2 = 40/(5 - 1)$ y sacamos raíz:"
+            },
+            {
+              "titulo": "Paso 3: Obtener $s^2$ y $s$",
+              "expresion": "$$s^2 = \\frac{40}{4} = 10, \\qquad s = \\sqrt{10} \\approx 3.16$$",
+              "explicacion": "Si hubiera sido población completa de $N=5$, se habría dividido por $5$."
+            }
+          ],
+          "resultado_final": "$$s^2 = 10, \\qquad s = \\sqrt{10} \\approx 3.16$$"
+        },
+        "trampas_examen": [
+          "Dividir entre $n$ en lugar de $n - 1$ cuando el problema pide explícitamente varianza o desviación **muestral**.",
+          "Entregar el valor de la varianza $s^2$ cuando la pregunta pide la desviación estándar $s$ (olvidar la raíz cuadrada)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Efecto de sumar una constante a todos los datos",
+        "enunciado_latex": "Un conjunto de datos tiene media $\\bar{x} = 20$ y desviación estándar $s = 4$. Si se suman $10$ unidades a **cada** dato del conjunto, ¿cuáles son la nueva media y la nueva desviación estándar?",
+        "opciones": [
+          "Media $30$ y desviación estándar $4$",
+          "Media $30$ y desviación estándar $14$",
+          "Media $20$ y desviación estándar $4$",
+          "Media $30$ y desviación estándar $40$"
+        ],
+        "respuesta_correcta": "Media $30$ y desviación estándar $4$",
+        "explicacion": "Sumar una constante traslada todos los datos por igual, aumentando la media en $10$, pero las distancias entre datos y su media ($x_i - \\bar{x}$) no cambian."
+      },
+      "paso2_practica": {
+        "titulo": "Desviación estándar muestral",
+        "enunciado_latex": "Calcula la desviación estándar **muestral** $s$ de los datos: $3, 5, 7, 9$ (redondea a dos decimales o deja como número aproximado: $\\sqrt{20/3}$).",
+        "respuesta_correcta": "2.58",
+        "respuestas_aceptadas": [
+          "2.58",
+          "2.582",
+          "2,58"
+        ],
+        "pista": "$\\bar{x} = 6$; $\\sum (x_i - 6)^2 = 9 + 1 + 1 + 9 = 20$; $s^2 = 20/3 \\approx 6.667$, y $s = \\sqrt{6.667} \\approx 2.58$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tabla de desviaciones y comparación muestral vs. poblacional en cuaderno",
+        "enunciado_latex": "Para los datos $10, 12, 16, 18, 24$: (a) construye en tu cuaderno la tabla con $x_i$, $(x_i - \\bar{x})$ y $(x_i - \\bar{x})^2$, (b) verifica que $\\sum(x_i - \\bar{x}) = 0$, y (c) calcula tanto la desviación estándar **muestral** ($s$) como la **poblacional** ($\\sigma$).",
+        "prerrequisito_evaluado": "Cálculo tabular de varianza y distinción entre denominador $n-1$ y $N$.",
+        "instrucciones": "Halla $\\bar{x} = 16$, completa las desviaciones y calcula $\\sqrt{\\sum(x_i-16)^2/4}$ y $\\sqrt{\\sum(x_i-16)^2/5}$."
+      }
+    },
+    {
+      "id": "estd_coeficiente_variacion_zscore",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 4: Dispersión, Tipificación y Forma",
+      "nombre": "Coeficiente de Variación y Puntuación z",
+      "area": "Dispersión y Forma",
+      "prerrequisito_id": "estd_rango_varianza_desviacion",
+      "xp": 100,
+      "tip_auxiliar": "Nunca compares la variabilidad de dos grupos con medias o unidades distintas usando $s$ directo: usa el **coeficiente de variación** ($\\text{CV} = \\frac{s}{\\bar{x}}\\cdot 100\\%$). Y para comparar dos puntajes de exámenes distintos, usa la **puntuación $z$**: a mayor $z$, mejor posición relativa.",
+      "guia_aprendizaje": {
+        "idea_clave": "El **coeficiente de variación** ($\\text{CV}$) es una medida adimensional de dispersión relativa respecto a la media. La **puntuación tipificada** ($z$-score) indica a cuántas desviaciones estándar por encima ($z > 0$) o por debajo ($z < 0$) de la media se encuentra un dato, permitiendo comparar valores en escalas diferentes.",
+        "formulas": [
+          {
+            "nombre": "Coeficiente de variación y puntuación z",
+            "latex": "$$\\text{CV} = \\frac{s}{|\\bar{x}|}\\cdot 100\\%, \\qquad z = \\frac{x - \\bar{x}}{s}$$"
+          }
+        ],
+        "receta": [
+          "Para comparar qué conjunto es más homogéneo o variable en términos relativos, calcula $\\text{CV} = (s/\\bar{x})\\cdot 100\\%$ en ambos y elige el menor $\\text{CV}$ como el más homogéneo.",
+          "Para comparar posiciones individuales entre dos distribuciones distintas, calcula $z = (x - \\bar{x})/s$ para cada caso.",
+          "Interpreta el signo de $z$: positivo indica sobre la media; negativo, por debajo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un grupo de Química, la media fue $\\bar{x}_Q = 70$ con $s_Q = 10$; en Historia, $\\bar{x}_H = 80$ con $s_H = 5$. Si Ana sacó $85$ en Química y $88$ en Historia, ¿en qué materia tuvo mejor desempeño relativo?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la puntuación $z$ en cada materia",
+              "expresion": "$$z_Q = \\frac{85 - 70}{10} = +1.50, \\qquad z_H = \\frac{88 - 80}{5} = +1.60$$",
+              "explicacion": "En Química está $1.50$ desviaciones sobre la media; en Historia, $1.60$."
+            }
+          ],
+          "resultado_final": "$$\\text{Mejor desempeño relativo en Historia } (z_H = 1.60 > z_Q = 1.50)$$"
+        },
+        "trampas_examen": [
+          "Comparar solo las notas brutas ($88 > 85$) o solo las desviaciones estándar ($10 > 5$) sin estandarizar.",
+          "Usar el coeficiente de variación cuando la media $\\bar{x}$ es cero o cercana a cero."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comparación de homogeneidad con CV",
+        "enunciado_latex": "El precio de cierto producto tiene media $\\$200$ y $s = \\$20$ en la Ciudad A, y media $\\$50$ con $s = \\$10$ en la Ciudad B. ¿En qué ciudad hay mayor dispersión **relativa**?",
+        "opciones": [
+          "En la Ciudad B, porque $\\text{CV}_B = 20\\%$ es mayor que $\\text{CV}_A = 10\\%$",
+          "En la Ciudad A, porque $s_A = \\$20 > s_B = \\$10$",
+          "Tienen exactamente la misma dispersión relativa",
+          "No se puede comparar porque ambos se miden en dinero"
+        ],
+        "respuesta_correcta": "En la Ciudad B, porque $\\text{CV}_B = 20\\%$ es mayor que $\\text{CV}_A = 10\\%$",
+        "explicacion": "$\\text{CV}_A = (20/200)\\cdot 100\\% = 10\\%$, mientras que $\\text{CV}_B = (10/50)\\cdot 100\\% = 20\\%$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de puntuación tipificada z",
+        "enunciado_latex": "Un examen tiene media $\\bar{x} = 64$ y desviación estándar $s = 8$. ¿Cuál es la puntuación $z$ de un estudiante que obtuvo $x = 52$?",
+        "respuesta_correcta": "-1.5",
+        "respuestas_aceptadas": [
+          "-1.5",
+          "-1,5",
+          "-3/2"
+        ],
+        "pista": "$z = \\frac{52 - 64}{8} = \\frac{-12}{8} = -1.5$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Despeje inverso desde puntuación z y comparación de CV en cuaderno",
+        "enunciado_latex": "En una prueba con $\\bar{x} = 500$ y $s = 100$, un candidato obtuvo $z = +1.75$. (a) Calcula su puntaje original $x$. (b) Si otro examen tiene $\\bar{x}_2 = 80$ y el mismo coeficiente de variación que el primero, calcula su desviación estándar $s_2$.",
+        "prerrequisito_evaluado": "Despeje de $x = \\bar{x} + z\\cdot s$ e igualdad de coeficientes de variación.",
+        "instrucciones": "Resuelve primero $x = 500 + 1.75(100)$ y luego iguala $s_2 / 80 = 100 / 500$."
+      }
+    },
+    {
+      "id": "estd_simetria_curtosis_regla_empirica",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 4: Dispersión, Tipificación y Forma",
+      "nombre": "Asimetría, Regla Empírica y Chebyshev",
+      "area": "Dispersión y Forma",
+      "prerrequisito_id": "estd_coeficiente_variacion_zscore",
+      "xp": 100,
+      "tip_auxiliar": "La **regla empírica ($68\\%\\text{–}95\\%\\text{–}99.7\\%$)** solo es válida para distribuciones **simétricas y acampanadas** (normales). Si el enunciado dice que la distribución es **sesgada** o **de forma desconocida**, debes usar el **teorema de Chebyshev**: al menos $1 - 1/k^2$ dentro de $\\pm k$ desviaciones.",
+      "guia_aprendizaje": {
+        "idea_clave": "La forma de una distribución se describe mediante su **asimetría** (sesgo hacia la cola más larga: positivo si la cola está a la derecha, $\\bar{x} > Me > Mo$) y su **curtosis** (concentración en el pico y colas). Según si la distribución es acampanada o arbitraria, se aplica la Regla Empírica o el Teorema de Chebyshev.",
+        "formulas": [
+          {
+            "nombre": "Regla empírica (acampanada) y Teorema de Chebyshev (cualquier forma)",
+            "latex": "$$\\text{Empírica: } \\mu\\pm 1\\sigma \\approx 68\\%, \\; \\mu\\pm 2\\sigma \\approx 95\\%, \\; \\mu\\pm 3\\sigma \\approx 99.7\\%$$"
+          },
+          {
+            "nombre": "Cota mínima de Chebyshev (k > 1)",
+            "latex": "$$P(|X - \\mu| < k\\sigma) \\ge 1 - \\frac{1}{k^2}$$"
+          }
+        ],
+        "receta": [
+          "Para identificar el sesgo, ubica hacia qué lado se extiende la cola larga (derecha = positivo; izquierda = negativo).",
+          "Verifica si el problema garantiza distribución acampanada/normal (usa $68\\%, 95\\%, 99.7\\%$) o distribución arbitraria/sesgada (usa Chebyshev $1 - 1/k^2$).",
+          "Calcula $k = \\frac{|x - \\bar{x}|}{s}$ para saber cuántas desviaciones estándar abarca el intervalo."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una distribución **fuertemente sesgada** tiene media $\\mu = 50$ y desviación estándar $\\sigma = 5$. ¿Qué porcentaje mínimo de observaciones se encuentra entre $35$ y $65$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Determinar $k$ y elegir Chebyshev por el sesgo",
+              "expresion": "$$k = \\frac{65 - 50}{5} = 3 \\quad (35 = 50 - 3(5))$$",
+              "explicacion": "Como la distribución es fuertemente sesgada, no aplica $99.7\\%$, sino Chebyshev."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $1 - 1/k^2$",
+              "expresion": "$$1 - \\frac{1}{3^2} = 1 - \\frac{1}{9} = \\frac{8}{9} \\approx 88.9\\%$$",
+              "explicacion": "Al menos el $88.9\\%$ de los datos cae en $[35, 65]$ sin importar la forma."
+            }
+          ],
+          "resultado_final": "$$\\text{Al menos } 88.9\\% \\; (8/9)$$"
+        },
+        "trampas_examen": [
+          "Aplicar $95\\%$ o $99.7\\%$ cuando el enunciado advierte que la distribución es asimétrica o desconocida.",
+          "Confundir sesgo positivo (cola derecha) con sesgo negativo (cola izquierda)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Relación entre media, mediana y moda en sesgo positivo",
+        "enunciado_latex": "Si una distribución unimodal tiene un fuerte **sesgo positivo** (cola larga hacia la derecha), ¿cuál es el orden típico de sus medidas de tendencia central?",
+        "opciones": [
+          "$Mo < Me < \\bar{x}$",
+          "$\\bar{x} < Me < Mo$",
+          "$Mo = Me = \\bar{x}$",
+          "$Me < Mo < \\bar{x}$"
+        ],
+        "respuesta_correcta": "$Mo < Me < \\bar{x}$",
+        "explicacion": "Los valores grandes de la cola derecha arrastran la media hacia arriba más que a la mediana, quedando $\\bar{x}$ a la derecha."
+      },
+      "paso2_practica": {
+        "titulo": "Cota de Chebyshev para k = 2",
+        "enunciado_latex": "Según el teorema de Chebyshev, en **cualquier** conjunto de datos, ¿qué porcentaje mínimo de observaciones se encuentra dentro de $k = 2$ desviaciones estándar respecto a la media?",
+        "respuesta_correcta": "75",
+        "respuestas_aceptadas": [
+          "75",
+          "75%"
+        ],
+        "pista": "$1 - \\frac{1}{2^2} = 1 - \\frac{1}{4} = 0.75 = 75\\%$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Aplicación de regla empírica por regiones en cuaderno",
+        "enunciado_latex": "Las estaturas de una población siguen una distribución acampanada simétrica con $\\mu = 170\\text{ cm}$ y $\\sigma = 6\\text{ cm}$. Dibuja la campana en tu cuaderno, marca $\\mu \\pm 1\\sigma, \\mu \\pm 2\\sigma, \\mu \\pm 3\\sigma$ y calcula qué porcentaje de personas mide: (a) entre $164\\text{ cm}$ y $182\\text{ cm}$, y (b) más de $182\\text{ cm}$.",
+        "prerrequisito_evaluado": "Descomposición simétrica de áreas bajo la regla $68\\%\\text{–}95\\%\\text{–}99.7\\%$.",
+        "instrucciones": "Usa $68\\%/2 = 34\\%$ entre $\\mu$ y $\\mu - 1\\sigma$, y $95\\%/2 = 47.5\\%$ entre $\\mu$ y $\\mu + 2\\sigma$."
+      }
+    },
+    {
+      "id": "estd_tablas_contingencia_dispersion",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "82%",
+      "prioridad": "📌 Base clave",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 5: Análisis Bivariado, Correlación y Regresión",
+      "nombre": "Tablas de Contingencia y Dispersión",
+      "area": "Análisis Bivariado",
+      "prerrequisito_id": "estd_simetria_curtosis_regla_empirica",
+      "xp": 90,
+      "tip_auxiliar": "En una tabla de contingencia, el denominador cambia según la pregunta: si piden porcentaje **total**, divides entre el gran total $n$; si piden porcentaje **condicional** (\"entre los que aprobaron...\"), divides solo entre el total de esa fila o columna.",
+      "guia_aprendizaje": {
+        "idea_clave": "El análisis bivariado estudia la relación simultánea entre dos variables. Para dos variables cualitativas se usan **tablas de contingencia** (frecuencias conjuntas, marginales y condicionales); para dos variables cuantitativas se usa el **diagrama de dispersión** $(x_i, y_i)$ para detectar patrones lineales, curvos o atípicos.",
+        "formulas": [
+          {
+            "nombre": "Frecuencia relativa conjunta vs. condicional",
+            "latex": "$$h_{ij} = \\frac{n_{ij}}{n}, \\qquad h_{j \\mid i} = \\frac{n_{ij}}{n_{i\\cdot}} \\; (\\text{condicionada a la fila } i)$$"
+          }
+        ],
+        "receta": [
+          "Calcula los totales marginales de cada fila y de cada columna en la tabla de contingencia.",
+          "Lee con cuidado si la proporción es respecto al gran total $n$ o condicional respecto a un subgrupo específico.",
+          "En un diagrama de dispersión, observa dirección (positiva/negativa), forma (lineal/curva), fuerza (agrupamiento) y puntos aislados."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En una tabla de $n = 100$ estudiantes: $40$ practicaron con guía (de los cuales $36$ aprobaron y $4$ no) y $60$ no usaron guía (de los cuales $30$ aprobaron y $30$ no). Halla la proporción condicional de aprobación entre quienes **sí** usaron guía.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar el subgrupo condicionante",
+              "expresion": "$$n_{\\text{con guía}} = 40, \\qquad n_{\\text{aprobados con guía}} = 36$$",
+              "explicacion": "La condición restringe el denominador exclusivamente a los $40$ que usaron guía."
+            },
+            {
+              "titulo": "Paso 2: Calcular la frecuencia condicional",
+              "expresion": "$$h_{\\text{aprobar} \\mid \\text{guía}} = \\frac{36}{40} = 0.90 = 90\\%$$",
+              "explicacion": "Frente al $30/60 = 50\\%$ de quienes no usaron guía."
+            }
+          ],
+          "resultado_final": "$$90\\% \\text{ de aprobación condicional con guía}$$"
+        },
+        "trampas_examen": [
+          "Dividir entre el total general $n = 100$ cuando la pregunta dice \"del total de quienes usaron guía\".",
+          "Asumir que un patrón en forma de parábola ($U$) tiene relación nula solo porque no es lineal."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Frecuencia condicional en tabla de contingencia",
+        "enunciado_latex": "De $80$ personas encuestadas, $50$ prefieren café ($35$ adultos y $15$ jóvenes) y $30$ prefieren té ($10$ adultos y $20$ jóvenes). ¿Qué porcentaje **de los adultos** prefiere café?",
+        "opciones": [
+          "$\\frac{35}{45} \\approx 77.8\\%$",
+          "$\\frac{35}{80} = 43.75\\%$",
+          "$\\frac{35}{50} = 70\\%$",
+          "$\\frac{45}{80} = 56.25\\%$"
+        ],
+        "respuesta_correcta": "$\\frac{35}{45} \\approx 77.8\\%$",
+        "explicacion": "Hay $35 + 10 = 45$ adultos en total; de ellos, $35$ prefieren café, lo que da $35/45 \\approx 77.8\\%$."
+      },
+      "paso2_practica": {
+        "titulo": "Frecuencia marginal faltante en tabla 2x2",
+        "enunciado_latex": "Una tabla $2\\times 2$ tiene un total general de $n = 120$ observaciones. La fila 1 suma $72$, la celda $(2, 1)$ vale $18$ y la columna 1 suma $50$. ¿Cuánto vale la celda $(2, 2)$?",
+        "respuesta_correcta": "30",
+        "respuestas_aceptadas": [
+          "30"
+        ],
+        "pista": "La fila 2 suma $120 - 72 = 48$; como la celda $(2,1)$ vale $18$, entonces $(2,2) = 48 - 18 = 30$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tabla de contingencia y frecuencias condicionales en cuaderno",
+        "enunciado_latex": "En una prueba piloto con $150$ usuarios: $90$ usaron la versión A ($63$ completaron la tarea) y $60$ usaron la versión B ($30$ completaron la tarea). Construye en tu cuaderno la tabla $2\\times 2$ completa con totales marginales y calcula las dos proporciones condicionales de éxito para comparar ambas versiones.",
+        "prerrequisito_evaluado": "Construcción de tabla de contingencia $2\\times 2$ y cálculo de porcentajes condicionales.",
+        "instrucciones": "Completa los fallos ($90 - 63 = 27$ y $60 - 30 = 30$), suma filas y columnas, y compara $63/90$ vs. $30/60$."
+      }
+    },
+    {
+      "id": "estd_covarianza_correlacion_pearson",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 5: Análisis Bivariado, Correlación y Regresión",
+      "nombre": "Covarianza y Correlación de Pearson",
+      "area": "Análisis Bivariado",
+      "prerrequisito_id": "estd_tablas_contingencia_dispersion",
+      "xp": 105,
+      "tip_auxiliar": "El signo de $r$ indica la **dirección** ($+$ creciente, $-$ decreciente) y el valor absoluto $|r|$ indica la **fuerza** lineal ($|r| = 0.92$ es tan fuerte como $+0.92$). ¡Y recuerda siempre: **correlación no implica causalidad**!",
+      "guia_aprendizaje": {
+        "idea_clave": "La **covarianza muestral** $s_{xy}$ mide si $x$ e $y$ varían en el mismo sentido o en sentido opuesto, pero depende de las unidades de medida. Al dividirla entre $s_x s_y$ se obtiene el **coeficiente de correlación de Pearson** $r \\in [-1, 1]$, que es adimensional y mide la fuerza y dirección de la relación **lineal**.",
+        "formulas": [
+          {
+            "nombre": "Covarianza muestral y coeficiente de Pearson",
+            "latex": "$$s_{xy} = \\frac{\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})}{n - 1}, \\qquad r = \\frac{s_{xy}}{s_x s_y} \\in [-1, 1]$$"
+          }
+        ],
+        "receta": [
+          "Calcula $\\bar{x}$, $\\bar{y}$, $s_x$ y $s_y$.",
+          "Evalúa la suma de productos cruzados $\\sum(x_i - \\bar{x})(y_i - \\bar{y})$ y divide entre $n - 1$ para $s_{xy}$.",
+          "Calcula $r = s_{xy}/(s_x s_y)$ y verifica siempre que $-1 \\le r \\le 1$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Para $4$ pares de datos $(1, 2), (2, 4), (3, 6), (4, 8)$, verifica que $s_{xy} > 0$ y calcula el coeficiente de Pearson $r$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular medias y desviaciones",
+              "expresion": "$$\\bar{x} = 2.5, \\quad \\bar{y} = 5, \\qquad s_x = \\sqrt{\\frac{5}{3}}, \\quad s_y = \\sqrt{\\frac{20}{3}} = 2\\sqrt{\\frac{5}{3}}$$",
+              "explicacion": "Cada $y_i$ es exactamente $2x_i$, por lo que forman una recta perfecta."
+            },
+            {
+              "titulo": "Paso 2: Calcular $s_{xy}$ y $r$",
+              "expresion": "$$s_{xy} = \\frac{(-1.5)(-3) + (-0.5)(-1) + (0.5)(1) + (1.5)(3)}{3} = \\frac{10}{3}, \\qquad r = \\frac{10/3}{2(5/3)} = +1.00$$",
+              "explicacion": "La alineación creciente perfecta produce $r = +1$."
+            }
+          ],
+          "resultado_final": "$$s_{xy} = \\frac{10}{3}, \\qquad r = +1$$"
+        },
+        "trampas_examen": [
+          "Interpretar $r = -0.90$ como una correlación \"muy débil\" por tener signo negativo (su fuerza lineal es muy fuerte, solo que decreciente).",
+          "Afirmar que una correlación alta ($r = 0.95$) demuestra que $x$ es la **causa** de $y$ (puede existir una variable confusora)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación correcta de r negativo y causalidad",
+        "enunciado_latex": "Un estudio observa una correlación de Pearson de $r = -0.93$ entre las horas semanales de entrenamiento y el tiempo en completar una carrera de $5\\text{ km}$. ¿Qué interpretación es correcta?",
+        "opciones": [
+          "Existe una relación lineal negativa muy fuerte: a más entrenamiento, menor tiempo de carrera",
+          "La relación entre ambas variables es casi inexistente porque $r$ es negativo",
+          "El $93\\%$ de los corredores mejoró su marca",
+          "El signo negativo indica que hubo un error de cálculo en la fórmula"
+        ],
+        "respuesta_correcta": "Existe una relación lineal negativa muy fuerte: a más entrenamiento, menor tiempo de carrera",
+        "explicacion": "Como $|r| = 0.93$ es muy cercano a $1$, la asociación lineal es muy fuerte, y el signo negativo indica tendencia inversa."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de r desde covarianza y desviaciones estándar",
+        "enunciado_latex": "En una muestra bivariada se obtuvo $s_{xy} = 18$, $s_x = 4$ y $s_y = 6$. ¿Cuál es el coeficiente de correlación de Pearson $r$?",
+        "respuesta_correcta": "0.75",
+        "respuestas_aceptadas": [
+          "0.75",
+          "0,75",
+          "3/4"
+        ],
+        "pista": "$r = \\frac{s_{xy}}{s_x s_y} = \\frac{18}{4 \\cdot 6} = \\frac{18}{24} = 0.75$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cálculo completo de covarianza y Pearson desde tabla en cuaderno",
+        "enunciado_latex": "Dados los pares $(x, y)$: $(1, 8), (2, 6), (3, 6), (4, 4), (5, 1)$. Construye una tabla en tu cuaderno con $(x_i - \\bar{x})$, $(y_i - \\bar{y})$, sus cuadrados y su producto cruzado, y calcula $s_x$, $s_y$, $s_{xy}$ y el coeficiente de Pearson $r$.",
+        "prerrequisito_evaluado": "Cálculo tabular de $s_{xy}$ y normalización a $r \\in [-1, 1]$.",
+        "instrucciones": "Halla $\\bar{x} = 3$ y $\\bar{y} = 5$, completa la tabla para los 5 pares y verifica que $r$ sea negativo y cercano a $-1$."
+      }
+    },
+    {
+      "id": "estd_regresion_lineal_minimos_cuadrados",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Descriptiva",
+      "unidad": "Unidad 5: Análisis Bivariado, Correlación y Regresión",
+      "nombre": "Regresión Lineal y Mínimos Cuadrados",
+      "area": "Análisis Bivariado",
+      "prerrequisito_id": "estd_covarianza_correlacion_pearson",
+      "xp": 110,
+      "tip_auxiliar": "La recta de mínimos cuadrados $\\hat{y} = b_0 + b_1 x$ **siempre pasa por el punto promedio** $(\\bar{x}, \\bar{y})$. El residuo se define como $e_i = y_i - \\hat{y}_i$ (observado menos predicho), y **nunca** debes predecir lejos del rango observado de $x$ (**extrapolación**).",
+      "guia_aprendizaje": {
+        "idea_clave": "La regresión lineal ajusta la recta $\\hat{y} = b_0 + b_1 x$ que minimiza la suma de los cuadrados de los residuos verticalmente ($\\sum e_i^2$). La pendiente $b_1$ indica cuánto cambia $\\hat{y}$ por cada unidad que aumenta $x$, y el coeficiente de determinación $R^2 = r^2$ mide qué proporción de la variabilidad de $y$ explica el modelo.",
+        "formulas": [
+          {
+            "nombre": "Pendiente, intercepto, residuo y R²",
+            "latex": "$$b_1 = r\\frac{s_y}{s_x} = \\frac{s_{xy}}{s_x^2}, \\qquad b_0 = \\bar{y} - b_1\\bar{x}, \\qquad e_i = y_i - \\hat{y}_i, \\qquad R^2 = r^2$$"
+          }
+        ],
+        "receta": [
+          "Calcula primero la pendiente $b_1 = r\\frac{s_y}{s_x}$ (con sus unidades: unidades de $y$ por unidad de $x$).",
+          "Calcula el intercepto $b_0 = \\bar{y} - b_1\\bar{x}$ usando el centroide $(\\bar{x}, \\bar{y})$.",
+          "Para predecir, evalúa $\\hat{y}$ solo dentro del rango observado de $x$ (evita extrapolar) y calcula residuos con $e_i = y_i - \\hat{y}_i$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un estudio de $x$ (horas de estudio) e $y$ (puntaje) se obtuvo $\\bar{x} = 4$, $\\bar{y} = 70$, $s_x = 2$, $s_y = 10$ y $r = 0.80$. Halla la recta de regresión $\\hat{y} = b_0 + b_1 x$, el coeficiente $R^2$ y el residuo si alguien que estudió $x = 5\\text{ h}$ sacó $y = 78$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $b_1$, $b_0$ y $R^2$",
+              "expresion": "$$b_1 = 0.80\\left(\\frac{10}{2}\\right) = 4, \\qquad b_0 = 70 - 4(4) = 54, \\qquad R^2 = (0.80)^2 = 0.64 \\; (64\\%)$$",
+              "explicacion": "La recta ajustada es $\\hat{y} = 54 + 4x$ y explica el $64\\%$ de la variabilidad de $y$."
+            },
+            {
+              "titulo": "Paso 2: Predecir para $x = 5$ y calcular el residuo",
+              "expresion": "$$\\hat{y}(5) = 54 + 4(5) = 74 \\implies e = y - \\hat{y} = 78 - 74 = +4$$",
+              "explicacion": "El residuo positivo ($+4$) indica que el dato real quedó $4$ puntos por encima de lo predicho."
+            }
+          ],
+          "resultado_final": "$$\\hat{y} = 54 + 4x, \\quad R^2 = 64\\%, \\quad e = +4$$"
+        },
+        "trampas_examen": [
+          "Invertir el orden en el residuo ($\\hat{y}_i - y_i$ en vez de $y_i - \\hat{y}_i$).",
+          "Usar la recta ajustada para valores extremos muy alejados del rango muestral (extrapolación inválida)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación del coeficiente de determinación R²",
+        "enunciado_latex": "Una recta de regresión lineal tiene un coeficiente de correlación de Pearson $r = -0.70$. ¿Qué porcentaje de la variación total de $y$ es explicado por su relación lineal con $x$?",
+        "opciones": [
+          "$49\\%$",
+          "$70\\%$",
+          "$-49\\%$",
+          "$30\\%$"
+        ],
+        "respuesta_correcta": "$49\\%$",
+        "explicacion": "El coeficiente de determinación es $R^2 = r^2 = (-0.70)^2 = 0.49$, es decir, $49\\%$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo del intercepto usando el punto medio",
+        "enunciado_latex": "Una recta de regresión tiene pendiente $b_1 = 3.5$ y pasa por el centroide $(\\bar{x} = 8, \\bar{y} = 40)$. ¿Cuál es el valor del intercepto $b_0$?",
+        "respuesta_correcta": "12",
+        "respuestas_aceptadas": [
+          "12"
+        ],
+        "pista": "$b_0 = \\bar{y} - b_1\\bar{x} = 40 - 3.5(8) = 40 - 28 = 12$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ajuste lineal completo, predicción y residuo en cuaderno",
+        "enunciado_latex": "Con los resúmenes estadísticos $\\bar{x} = 10$, $\\bar{y} = 50$, $s_x = 4$, $s_y = 12$ y $r = 0.75$ (para $x \\in [4, 18]$): (a) deduce la ecuación $\\hat{y} = b_0 + b_1 x$, (b) predice $\\hat{y}$ para $x = 14$, (c) calcula el residuo si el valor observado en $x = 14$ fue $y = 56$, y (d) explica por qué sería riesgoso usar esta recta para $x = 45$.",
+        "prerrequisito_evaluado": "Cálculo de $b_1, b_0$, evaluación de residuo $y - \\hat{y}$ y criterio contra extrapolación.",
+        "instrucciones": "Calcula $b_1 = r(s_y/s_x)$, halla $b_0$, evalúa $\\hat{y}(14)$, resta $56 - \\hat{y}(14)$ y justifica el riesgo para $x = 45$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_estd_1",
+      "skill_id": "estd_poblacion_muestra_variables",
+      "nivel_nodo": 1,
+      "area": "Datos y Frecuencias",
+      "tema": "Clasificación de Variables",
+      "enunciado_latex": "¿Cuál de las siguientes variables es **cualitativa ordinal**?",
+      "opciones": [
+        "Nivel de satisfacción (bajo, medio, alto)",
+        "Número de hermanos de cada estudiante",
+        "Color de ojos",
+        "Estatura en centímetros"
+      ],
+      "respuesta_correcta": "Nivel de satisfacción (bajo, medio, alto)",
+      "explicacion_breve": "Expresa una cualidad categórica con un orden jerárquico natural.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_estd_2",
+      "skill_id": "estd_tablas_frecuencia_simple",
+      "nivel_nodo": 2,
+      "area": "Datos y Frecuencias",
+      "tema": "Frecuencia Relativa y Porcentaje",
+      "enunciado_latex": "En una tabla de frecuencias de $n = 80$ observaciones, un valor aparece $20$ veces. ¿Cuál es su frecuencia relativa $h_i$ y su porcentaje?",
+      "opciones": [
+        "$h_i = 0.20$ y $20\\%$",
+        "$h_i = 0.25$ y $25\\%$",
+        "$h_i = 4.00$ y $40\\%$",
+        "$h_i = 0.16$ y $16\\%$"
+      ],
+      "respuesta_correcta": "$h_i = 0.25$ y $25\\%$",
+      "explicacion_breve": "$h_i = 20/80 = 0.25$, equivalente al $25\\%$.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_estd_3",
+      "skill_id": "estd_datos_agrupados_intervalos",
+      "nivel_nodo": 3,
+      "area": "Datos y Frecuencias",
+      "tema": "Error en Intervalos Semiabiertos",
+      "enunciado_latex": "Al construir una tabla agrupada con intervalos $[10, 20)$, $[20, 30)$ y $[30, 40]$, un estudiante cuenta el dato $x = 30$ de la siguiente manera:\nPaso 1: Revisa los extremos de cada intervalo.\nPaso 2: Incluye el dato $30$ dentro del intervalo $[20, 30)$ porque $30$ aparece en su límite superior.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: debía usar marcas de clase en lugar de límites",
+        "En el Paso 2: el paréntesis \")\" excluye a $30$ de $[20, 30)$; debe contarse en $[30, 40]$",
+        "En el Paso 2: el dato $30$ debe contarse en ambos intervalos",
+        "No hay error en ninguno de los pasos"
+      ],
+      "respuesta_correcta": "En el Paso 2: el paréntesis \")\" excluye a $30$ de $[20, 30)$; debe contarse en $[30, 40]$",
+      "explicacion_breve": "En intervalos semiabiertos $[L_i, L_s)$, el límite superior $L_s$ pertenece al intervalo siguiente.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_estd_4",
+      "skill_id": "estd_datos_agrupados_intervalos",
+      "nivel_nodo": 3,
+      "area": "Datos y Frecuencias",
+      "tema": "Regla de Sturges y Amplitud",
+      "enunciado_latex": "Un conjunto de $n = 40$ datos tiene mínimo $18$ y máximo $66$. Si se decide agrupar en $k = 6$ clases de igual amplitud, ¿cuál es la amplitud entera mínima $A$ para cubrir todo el rango?",
+      "opciones": [
+        "$7$",
+        "$10$",
+        "$8$",
+        "$6$"
+      ],
+      "respuesta_correcta": "$8$",
+      "explicacion_breve": "El rango es $R = 66 - 18 = 48$, y $A = 48/6 = 8$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_estd_5",
+      "skill_id": "estd_graficos_barras_circular",
+      "nivel_nodo": 4,
+      "area": "Visualización de Datos",
+      "tema": "Ángulo en Diagrama Circular",
+      "enunciado_latex": "En una encuesta de $n = 180$ personas, $45$ eligieron la opción A. ¿Cuál es el ángulo del sector correspondiente a la opción A en un diagrama circular?",
+      "opciones": [
+        "$45^\\circ$",
+        "$60^\\circ$",
+        "$90^\\circ$",
+        "$120^\\circ$"
+      ],
+      "respuesta_correcta": "$90^\\circ$",
+      "explicacion_breve": "$\\alpha = \\frac{45}{180}\\cdot 360^\\circ = \\frac{1}{4}\\cdot 360^\\circ = 90^\\circ$.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_estd_6",
+      "skill_id": "estd_histograma_poligono_ojiva",
+      "nivel_nodo": 5,
+      "area": "Visualización de Datos",
+      "tema": "Lectura de Ojiva",
+      "enunciado_latex": "Una ojiva porcentual muestra que el acumulado en $L_s = 50$ es $32\\%$ y en $L_s = 70$ es $84\\%$. ¿Qué porcentaje de observaciones cae dentro de $[50, 70)$?",
+      "opciones": [
+        "$84\\%$",
+        "$32\\%$",
+        "$58\\%$",
+        "$52\\%$"
+      ],
+      "respuesta_correcta": "$52\\%$",
+      "explicacion_breve": "La frecuencia porcentual del intervalo es la diferencia de acumulados: $84\\% - 32\\% = 52\\%$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_estd_7",
+      "skill_id": "estd_histograma_poligono_ojiva",
+      "nivel_nodo": 5,
+      "area": "Visualización de Datos",
+      "tema": "Coordenadas del Polígono de Frecuencias",
+      "enunciado_latex": "Al construir un polígono de frecuencias sobre una tabla con intervalos $[10, 20)$ de $f_1=6$ y $[20, 30)$ de $f_2=14$, ¿en qué coordenadas horizontales se ubican los puntos de altura $6$ y $14$?",
+      "opciones": [
+        "En las marcas de clase $x_1 = 15$ y $x_2 = 25$",
+        "En los límites inferiores $10$ y $20$",
+        "En los límites superiores $20$ y $30$",
+        "En las frecuencias acumuladas $6$ y $20$"
+      ],
+      "respuesta_correcta": "En las marcas de clase $x_1 = 15$ y $x_2 = 25$",
+      "explicacion_breve": "El polígono de frecuencias une los puntos $(x_i, f_i)$ donde $x_i$ es la marca de clase.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_estd_8",
+      "skill_id": "estd_errores_graficos_sesgos",
+      "nivel_nodo": 6,
+      "area": "Visualización de Datos",
+      "tema": "Eje Truncado y Pictogramas",
+      "enunciado_latex": "Un gráfico de barras compara dos tasas de aprobación: $82\\%$ y $80\\%$, pero su eje vertical inicia en $79\\%$. ¿Por qué este gráfico induce a una interpretación errónea?",
+      "opciones": [
+        "Porque las barras deberían estar ordenadas como Pareto",
+        "Porque el eje truncado hace que $82\\%$ parezca $3$ veces más grande que $80\\%$, exagerando una diferencia real de $2$ puntos",
+        "Porque los porcentajes solo pueden graficarse en histogramas",
+        "Porque el eje horizontal debe empezar también en $79\\%$"
+      ],
+      "respuesta_correcta": "Porque el eje truncado hace que $82\\%$ parezca $3$ veces más grande que $80\\%$, exagerando una diferencia real de $2$ puntos",
+      "explicacion_breve": "Al iniciar en $79\\%$, las alturas visuales son $82-79=3$ y $80-79=1$, distorsionando la proporción real.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_estd_9",
+      "skill_id": "estd_media_mediana_moda",
+      "nivel_nodo": 7,
+      "area": "Tendencia Central y Posición",
+      "tema": "Error al Calcular la Mediana",
+      "enunciado_latex": "Para hallar la mediana de los datos $20, 5, 12, 30, 8$, un estudiante realiza:\nPaso 1: Cuenta $n = 5$ datos (impar).\nPaso 2: Toma el dato ubicado en la posición central tal como está escrito: $Me = 12$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: $n = 5$ requiere promediar dos datos",
+        "En el Paso 2: no ordenó los datos de menor a mayor primero; al ordenar ($5, 8, 12, 20, 30$) coincide en $12$ por azar, pero sin ordenar el método falla (ej. si $12$ y $20$ estuvieran intercambiados daría $20$)",
+        "En el Paso 2: debía sumar los $5$ datos y dividir entre $5$",
+        "El procedimiento es válido sin ordenar los datos"
+      ],
+      "respuesta_correcta": "En el Paso 2: no ordenó los datos de menor a mayor primero; al ordenar ($5, 8, 12, 20, 30$) coincide en $12$ por azar, pero sin ordenar el método falla (ej. si $12$ y $20$ estuvieran intercambiados daría $20$)",
+      "explicacion_breve": "La mediana requiere obligatoriamente ordenar los datos antes de seleccionar el valor central.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_estd_10",
+      "skill_id": "estd_tendencia_datos_agrupados",
+      "nivel_nodo": 8,
+      "area": "Tendencia Central y Posición",
+      "tema": "Media en Tabla Agrupada",
+      "enunciado_latex": "Se agrupan $n = 25$ tiempos en tres intervalos: $[0, 10)$ con $f=5$, $[10, 20)$ con $f=12$ y $[20, 30]$ con $f=8$. ¿Cuál es la media estimada $\\bar{x}$?",
+      "opciones": [
+        "$15.0$",
+        "$16.2$",
+        "$14.8$",
+        "$18.0$"
+      ],
+      "respuesta_correcta": "$16.2$",
+      "explicacion_breve": "Con marcas $5, 15, 25$: $\\bar{x} = \\frac{5(5)+12(15)+8(25)}{25} = \\frac{25+180+200}{25} = \\frac{405}{25} = 16.2$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_estd_11",
+      "skill_id": "estd_cuartiles_percentiles_boxplot",
+      "nivel_nodo": 9,
+      "area": "Tendencia Central y Posición",
+      "tema": "Regla de Atípicos con IQR",
+      "enunciado_latex": "Una muestra tiene $Q_1 = 30$ y $Q_3 = 50$. Usando el criterio de Tukey ($1.5\\,\\text{IQR}$), ¿a partir de qué valor superior se considera atípico un dato?",
+      "opciones": [
+        "Por encima de $80$",
+        "Por encima de $60$",
+        "Por encima de $70$",
+        "Por encima de $100$"
+      ],
+      "respuesta_correcta": "Por encima de $80$",
+      "explicacion_breve": "$\\text{IQR} = 50 - 30 = 20$; cerca superior $= Q_3 + 1.5(20) = 50 + 30 = 80$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_estd_12",
+      "skill_id": "estd_cuartiles_percentiles_boxplot",
+      "nivel_nodo": 9,
+      "area": "Tendencia Central y Posición",
+      "tema": "Percentiles y Boxplot",
+      "enunciado_latex": "Si un resultado se ubica en el percentil $85$ ($P_{85}$) de una prueba estandarizada, ¿qué significa?",
+      "opciones": [
+        "Que respondió correctamente el $85\\%$ del examen",
+        "Que superó o igualó al $85\\%$ de los participantes",
+        "Que su puntaje es $85$ puntos sobre $100$",
+        "Que solo el $85\\%$ estuvo por encima de él"
+      ],
+      "respuesta_correcta": "Que superó o igualó al $85\\%$ de los participantes",
+      "explicacion_breve": "El percentil $P_k$ indica que aproximadamente el $k\\%$ de los datos ordenados es menor o igual a ese valor.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_estd_13",
+      "skill_id": "estd_rango_varianza_desviacion",
+      "nivel_nodo": 10,
+      "area": "Dispersión y Forma",
+      "tema": "Error en Varianza Muestral",
+      "enunciado_latex": "Para calcular la **varianza muestral** $s^2$ de la muestra $4, 6, 8, 10$, un estudiante escribe:\nPaso 1: Calcula $\\bar{x} = 7$.\nPaso 2: Calcula $\\sum(x_i - 7)^2 = (-3)^2 + (-1)^2 + 1^2 + 3^2 = 20$.\nPaso 3: Divide entre $n = 4$ y obtiene $s^2 = 20/4 = 5$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: la media es $7.5$",
+        "En el Paso 2: la suma de cuadrados es $10$",
+        "En el Paso 3: al ser varianza **muestral** debe dividir entre $n - 1 = 3$, dando $s^2 = 20/3 \\approx 6.67$",
+        "No hay error; $s^2 = 5$"
+      ],
+      "respuesta_correcta": "En el Paso 3: al ser varianza **muestral** debe dividir entre $n - 1 = 3$, dando $s^2 = 20/3 \\approx 6.67$",
+      "explicacion_breve": "La varianza muestral aplica la corrección de Bessel dividiendo por $n - 1$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_estd_14",
+      "skill_id": "estd_rango_varianza_desviacion",
+      "nivel_nodo": 10,
+      "area": "Dispersión y Forma",
+      "tema": "Unidades de Varianza y Desviación Estándar",
+      "enunciado_latex": "Las masas de una muestra de paquetes se midieron en kilogramos ($\\text{kg}$) y su desviación estándar muestral fue $s = 3\\text{ kg}$. ¿Cuánto vale la varianza muestral $s^2$ con sus unidades correctas?",
+      "opciones": [
+        "$9\\text{ kg}^2$",
+        "$9\\text{ kg}$",
+        "$\\sqrt{3}\\text{ kg}^2$",
+        "$6\\text{ kg}^2$"
+      ],
+      "respuesta_correcta": "$9\\text{ kg}^2$",
+      "explicacion_breve": "La varianza es el cuadrado de la desviación estándar, tanto en magnitud ($3^2 = 9$) como en unidades ($\\text{kg}^2$).",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_estd_15",
+      "skill_id": "estd_coeficiente_variacion_zscore",
+      "nivel_nodo": 11,
+      "area": "Dispersión y Forma",
+      "tema": "Comparación con Coeficiente de Variación",
+      "enunciado_latex": "El tiempo de entrega del Proveedor X tiene $\\bar{x} = 40\\text{ min}$ y $s = 6\\text{ min}$, mientras que el Proveedor Y tiene $\\bar{x} = 20\\text{ min}$ y $s = 4\\text{ min}$. ¿Cuál es más homogéneo (menor variabilidad relativa)?",
+      "opciones": [
+        "El Proveedor Y, porque $s_Y = 4 < s_X = 6$",
+        "El Proveedor X, porque su coeficiente de variación ($15\\%$) es menor que el de Y ($20\\%$)",
+        "Son igual de homogéneos",
+        "No se puede decidir sin conocer $n$"
+      ],
+      "respuesta_correcta": "El Proveedor X, porque su coeficiente de variación ($15\\%$) es menor que el de Y ($20\\%$)",
+      "explicacion_breve": "$\\text{CV}_X = 6/40 = 15\\%$ y $\\text{CV}_Y = 4/20 = 20\\%$; menor $\\text{CV}$ indica mayor homogeneidad relativa.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_estd_16",
+      "skill_id": "estd_simetria_curtosis_regla_empirica",
+      "nivel_nodo": 12,
+      "area": "Dispersión y Forma",
+      "tema": "Regla Empírica vs. Chebyshev",
+      "enunciado_latex": "Se sabe que el ingreso mensual de una región está **fuertemente sesgado a la derecha**, con media $\\mu = \\$1200$ y desviación estándar $\\sigma = \\$300$. ¿Qué porcentaje mínimo de hogares gana entre $\\$600$ y $\\$1800$?",
+      "opciones": [
+        "$95\\%$, por la regla empírica con $k = 2$",
+        "$68\\%$, porque está sesgada",
+        "$75\\%$, usando el teorema de Chebyshev porque la distribución es sesgada",
+        "$99.7\\%$, por la regla empírica"
+      ],
+      "respuesta_correcta": "$75\\%$, usando el teorema de Chebyshev porque la distribución es sesgada",
+      "explicacion_breve": "Con $[600, 1800] = \\mu \\pm 2\\sigma$ ($k=2$), al haber sesgo no aplica $95\\%$ sino Chebyshev: $1 - 1/2^2 = 75\\%$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_estd_17",
+      "skill_id": "estd_tablas_contingencia_dispersion",
+      "nivel_nodo": 13,
+      "area": "Análisis Bivariado",
+      "tema": "Frecuencia Condicional en Tabla",
+      "enunciado_latex": "En una muestra de $100$ personas: $60$ hacen ejercicio regular ($48$ tienen presión normal y $12$ alta) y $40$ son sedentarias ($20$ tienen presión normal y $20$ alta). ¿Qué porcentaje de las personas **con presión alta** son sedentarias?",
+      "opciones": [
+        "$62.5\\%$",
+        "$50\\%$",
+        "$20\\%$",
+        "$32\\%$"
+      ],
+      "respuesta_correcta": "$62.5\\%$",
+      "explicacion_breve": "Hay $12 + 20 = 32$ personas con presión alta; de ellas, $20$ son sedentarias: $20/32 = 0.625 = 62.5\\%$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_estd_18",
+      "skill_id": "estd_covarianza_correlacion_pearson",
+      "nivel_nodo": 14,
+      "area": "Análisis Bivariado",
+      "tema": "Error de Interpretación de Pearson",
+      "enunciado_latex": "Al analizar dos variables se obtiene un coeficiente de correlación de Pearson $r = -0.88$. Un estudiante concluye:\nPaso 1: Como $r$ es negativo, la pendiente de la recta de regresión también es negativa.\nPaso 2: Como $r = -0.88 < 0$, la asociación lineal entre las variables es muy débil y además $x$ causa directamente la caída de $y$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: el signo de $r$ no coincide con el signo de la pendiente",
+        "En el Paso 2: $|-0.88| = 0.88$ indica una asociación lineal **fuerte** (negativa), y la correlación por sí sola no demuestra causalidad",
+        "En el Paso 1: $r$ nunca puede ser negativo",
+        "No hay error en ninguno de los pasos"
+      ],
+      "respuesta_correcta": "En el Paso 2: $|-0.88| = 0.88$ indica una asociación lineal **fuerte** (negativa), y la correlación por sí sola no demuestra causalidad",
+      "explicacion_breve": "La fuerza lineal depende de $|r|$ y correlación alta no implica causalidad.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_estd_19",
+      "skill_id": "estd_regresion_lineal_minimos_cuadrados",
+      "nivel_nodo": 15,
+      "area": "Análisis Bivariado",
+      "tema": "Pendiente, Intercepto y Predicción",
+      "enunciado_latex": "Con $\\bar{x} = 10$, $\\bar{y} = 30$, $s_x = 2$, $s_y = 6$ y $r = 0.50$, ¿cuál es la ecuación de la recta de regresión $\\hat{y} = b_0 + b_1 x$?",
+      "opciones": [
+        "$\\hat{y} = 15 + 1.5x$",
+        "$\\hat{y} = 10 + 2.0x$",
+        "$\\hat{y} = 25 + 0.5x$",
+        "$\\hat{y} = 15 + 3.0x$"
+      ],
+      "respuesta_correcta": "$\\hat{y} = 15 + 1.5x$",
+      "explicacion_breve": "$b_1 = 0.50(6/2) = 1.5$ y $b_0 = 30 - 1.5(10) = 15$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_estd_20",
+      "skill_id": "estd_regresion_lineal_minimos_cuadrados",
+      "nivel_nodo": 15,
+      "area": "Análisis Bivariado",
+      "tema": "Cálculo de Residuo",
+      "enunciado_latex": "Una recta de regresión es $\\hat{y} = 12 + 2.5x$. Si para $x = 4$ el valor real observado fue $y = 19$, ¿cuál es el residuo $e = y - \\hat{y}$?",
+      "opciones": [
+        "$+3$",
+        "$-3$",
+        "$+22$",
+        "$-19$"
+      ],
+      "respuesta_correcta": "$-3$",
+      "explicacion_breve": "La predicción es $\\hat{y} = 12 + 2.5(4) = 22$, por lo que $e = 19 - 22 = -3$.",
+      "tiempo_segundos": 40
+    }
+  ]
+}
