@@ -1,0 +1,1634 @@
+{
+  "id": "fisica_termo",
+  "nombre": "Termodinámica",
+  "codigo": "NIV-2 · TERM",
+  "nivel": 2,
+  "etapa": "facultad",
+  "area": "fisica",
+  "icono": "bi-thermometer-half",
+  "color": "purple",
+  "descripcion": "Domina escalas de temperatura, dilatación térmica, calorimetría y cambios de fase, transferencia de calor, gases ideales, Primera Ley, ciclos térmicos, máquina de Carnot y entropía.",
+  "unidades": [
+    {
+      "id": "termo_u1",
+      "titulo": "Unidad 1: Temperatura y Dilatación Térmica",
+      "descripcion": "Ley Cero de la Termodinámica, escalas Celsius, Kelvin y Fahrenheit, variación de temperatura y dilatación lineal, superficial y volumétrica.",
+      "bases_requeridas": [
+        {
+          "id": "fis3_densidad_presion_hidrostatica",
+          "nombre": "Densidad, Presión Hidrostática y Tubos en U"
+        },
+        {
+          "id": "fis2_leyes_newton_dcl",
+          "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre"
+        }
+      ],
+      "nodos_ids": [
+        "termo_temperatura_escalas",
+        "termo_dilatacion_lineal_superficial",
+        "termo_dilatacion_volumetrica_esfuerzo"
+      ]
+    },
+    {
+      "id": "termo_u2",
+      "titulo": "Unidad 2: Calorimetría y Cambios de Fase",
+      "descripcion": "Calor sensible y capacidad calorífica, calor latente de fusión y vaporización, diagramas de calentamiento y equilibrio térmico en mezclas.",
+      "bases_requeridas": [
+        {
+          "id": "termo_temperatura_escalas",
+          "nombre": "Escalas de Temperatura y Ley Cero"
+        },
+        {
+          "id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        }
+      ],
+      "nodos_ids": [
+        "termo_calor_especifico",
+        "termo_cambios_fase_latente",
+        "termo_equilibrio_mezclas"
+      ]
+    },
+    {
+      "id": "termo_u3",
+      "titulo": "Unidad 3: Transferencia de Calor y Gases Ideales",
+      "descripcion": "Conducción por ley de Fourier, convección, radiación de Stefan-Boltzmann, ecuación de estado del gas ideal y teoría cinética molecular.",
+      "bases_requeridas": [
+        {
+          "id": "termo_calor_especifico",
+          "nombre": "Calor Sensible y Equivalente Mecánico"
+        },
+        {
+          "id": "fis3_densidad_presion_hidrostatica",
+          "nombre": "Densidad, Presión Hidrostática y Tubos en U"
+        }
+      ],
+      "nodos_ids": [
+        "termo_transferencia_calor",
+        "termo_ecuacion_gas_ideal",
+        "termo_teoria_cinetica_energia"
+      ]
+    },
+    {
+      "id": "termo_u4",
+      "titulo": "Unidad 4: Primera Ley y Procesos Termodinámicos",
+      "descripcion": "Trabajo en diagramas P-V, Primera Ley de la Termodinámica, procesos isocóricos, isobáricos, isotérmicos y adiabáticos, y relación de Mayer.",
+      "bases_requeridas": [
+        {
+          "id": "termo_ecuacion_gas_ideal",
+          "nombre": "Ecuación de Estado del Gas Ideal"
+        },
+        {
+          "id": "termo_teoria_cinetica_energia",
+          "nombre": "Teoría Cinética y Energía Interna"
+        },
+        {
+          "id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "id": "prec_funcion_logaritmica_propiedades",
+          "nombre": "Función Logarítmica, Leyes y Cambio de Base"
+        }
+      ],
+      "nodos_ids": [
+        "termo_trabajo_pv_primera_ley",
+        "termo_procesos_isobarico_isocorico",
+        "termo_procesos_isotermico_adiabatico"
+      ]
+    },
+    {
+      "id": "termo_u5",
+      "titulo": "Unidad 5: Segunda Ley, Máquinas Térmicas y Entropía",
+      "descripcion": "Ciclos en el plano P-V, eficiencia térmica, ciclo reversible de Carnot, refrigeradores (COP), cambio de entropía e irreversibilidad.",
+      "bases_requeridas": [
+        {
+          "id": "termo_trabajo_pv_primera_ley",
+          "nombre": "Trabajo P-V y Primera Ley"
+        },
+        {
+          "id": "termo_procesos_isotermico_adiabatico",
+          "nombre": "Procesos Isotérmicos y Adiabáticos"
+        }
+      ],
+      "nodos_ids": [
+        "termo_ciclos_maquinas_termicas",
+        "termo_carnot_refrigeradores",
+        "termo_entropia_irreversibilidad"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "termo_temperatura_escalas",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 1: Temperatura y Dilatación Térmica",
+      "nombre": "Escalas de Temperatura y Ley Cero",
+      "area": "Temperatura y Dilatación",
+      "prerrequisito_id": null,
+      "xp": 85,
+      "tip_auxiliar": "Distingue siempre entre una **temperatura puntual** ($T_K = T_C + 273.15$, $T_F = 1.8\\,T_C + 32$) y un **cambio de temperatura** ($\\Delta T_K = \\Delta T_C$, y $\\Delta T_F = 1.8\\,\\Delta T_C$, ¡sin sumar $32$ ni $273.15$!).",
+      "guia_aprendizaje": {
+        "idea_clave": "La Ley Cero de la Termodinámica fundamenta el uso de termómetros: si dos cuerpos están en equilibrio térmico con un tercero, están en equilibrio entre sí. La escala Kelvin es la escala absoluta del SI cuyo cero ($0\\text{ K} = -273.15\\,{}^\\circ\\text{C}$) corresponde a la mínima energía térmica.",
+        "formulas": [
+          {
+            "nombre": "Conversiones de temperatura puntual",
+            "latex": "$$T_K = T_C + 273.15, \\qquad T_F = \\frac{9}{5}T_C + 32, \\qquad T_C = \\frac{5}{9}(T_F - 32)$$"
+          },
+          {
+            "nombre": "Intervalos (variaciones) de temperatura",
+            "latex": "$$\\Delta T_K = \\Delta T_C, \\qquad \\Delta T_F = \\frac{9}{5}\\Delta T_C = 1.8\\,\\Delta T_C$$"
+          }
+        ],
+        "receta": [
+          "Identifica si el enunciado da una lectura fija ($T$) o una diferencia/aumento ($\\Delta T$).",
+          "Para $T$ fija entre Celsius y Fahrenheit, usa $T_F = 1.8\\,T_C + 32$.",
+          "Para $\\Delta T$, multiplica o divide solo por $1.8$ (y entre Celsius y Kelvin el cambio es idéntico: $\\Delta T_C = \\Delta T_K$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un sistema aumenta su temperatura en $\\Delta T_F = 45\\,{}^\\circ\\text{F}$. Expresa ese aumento en grados Celsius y en Kelvin, y convierte una lectura puntual de $-40\\,{}^\\circ\\text{C}$ a Fahrenheit.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Convertir la variación $\\Delta T_F = 45\\,{}^\\circ\\text{F}$",
+              "expresion": "$$\\Delta T_C = \\frac{5}{9}(45) = 25\\,{}^\\circ\\text{C}, \\qquad \\Delta T_K = 25\\text{ K}$$",
+              "explicacion": "En variaciones no se resta $32$ ni se suma $273.15$."
+            },
+            {
+              "titulo": "Paso 2: Convertir la temperatura puntual $T_C = -40\\,{}^\\circ\\text{C}$",
+              "expresion": "$$T_F = \\frac{9}{5}(-40) + 32 = -72 + 32 = -40\\,{}^\\circ\\text{F}$$",
+              "explicacion": "$-40^\\circ$ es la única temperatura donde las escalas Celsius y Fahrenheit marcan el mismo número."
+            }
+          ],
+          "resultado_final": "$$\\Delta T = 25\\,{}^\\circ\\text{C} = 25\\text{ K}; \\qquad -40\\,{}^\\circ\\text{C} = -40\\,{}^\\circ\\text{F}$$"
+        },
+        "trampas_examen": [
+          "Sumar $273.15$ a una **variación** $\\Delta T_C$ para pasarla a Kelvin (si sube $10\\,{}^\\circ\\text{C}$, sube $10\\text{ K}$, no $283.15\\text{ K}$).",
+          "Restar o sumar $32$ al convertir un intervalo $\\Delta T_C$ a $\\Delta T_F$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Variaciones de temperatura en distintas escalas",
+        "enunciado_latex": "Si la temperatura de un laboratorio sube en $\\Delta T = 20\\,{}^\\circ\\text{C}$, ¿cuánto aumentó en Kelvin y en grados Fahrenheit?",
+        "opciones": [
+          "$20\\text{ K}$ y $36\\,{}^\\circ\\text{F}$",
+          "$293.15\\text{ K}$ y $68\\,{}^\\circ\\text{F}$",
+          "$20\\text{ K}$ y $68\\,{}^\\circ\\text{F}$",
+          "$293.15\\text{ K}$ y $36\\,{}^\\circ\\text{F}$"
+        ],
+        "respuesta_correcta": "$20\\text{ K}$ y $36\\,{}^\\circ\\text{F}$",
+        "explicacion": "Como $1\\,{}^\\circ\\text{C} = 1\\text{ K} = 1.8\\,{}^\\circ\\text{F}$ en intervalos, $\\Delta T_K = 20\\text{ K}$ y $\\Delta T_F = 1.8(20) = 36\\,{}^\\circ\\text{F}$."
+      },
+      "paso2_practica": {
+        "titulo": "Conversión de Fahrenheit a Kelvin",
+        "enunciado_latex": "Convierte la temperatura puntual de $77\\,{}^\\circ\\text{F}$ a Kelvin (usa $273.15$ o $273$ redondeado al entero: indica el valor redondeado entero en $\\text{K}$).",
+        "respuesta_correcta": "298",
+        "respuestas_aceptadas": [
+          "298",
+          "298.15",
+          "298 K"
+        ],
+        "pista": "$T_C = \\frac{5}{9}(77 - 32) = 25\\,{}^\\circ\\text{C}$, luego $T_K = 25 + 273 = 298\\text{ K}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Escala termométrica lineal arbitraria en cuaderno",
+        "enunciado_latex": "Una escala termométrica lineal $X$ marca $10\\,{}^\\circ\\text{X}$ en el punto de fusión del hielo ($0\\,{}^\\circ\\text{C}$) y $160\\,{}^\\circ\\text{X}$ en el punto de ebullición del agua ($100\\,{}^\\circ\\text{C}$). Deduce la ecuación de conversión entre $T_X$ y $T_C$ y calcula a qué temperatura en Celsius equivalen $70\\,{}^\\circ\\text{X}$.",
+        "prerrequisito_evaluado": "Interpolación lineal entre dos puntos fijos de temperatura.",
+        "instrucciones": "Plantea $\\frac{T_X - 10}{160 - 10} = \\frac{T_C - 0}{100 - 0}$ y despeja $T_C$ para $T_X = 70$."
+      }
+    },
+    {
+      "id": "termo_dilatacion_lineal_superficial",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 1: Temperatura y Dilatación Térmica",
+      "nombre": "Dilatación Lineal, Superficial y Orificios",
+      "area": "Temperatura y Dilatación",
+      "prerrequisito_id": "termo_temperatura_escalas",
+      "xp": 95,
+      "tip_auxiliar": "Cuando una placa metálica con un agujero se calienta, **el agujero también se expande** exactamente igual que si estuviera relleno del mismo material ($\\Delta A_{\\text{hueco}} = 2\\alpha A_0 \\Delta T$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Al aumentar la temperatura, la vibración térmica promedio de los átomos aumenta y las distancias interatómicas crecen proporcionalmente en todas las direcciones. Para sólidos isótropos, el coeficiente de expansión superficial es el doble del lineal ($\\gamma \\approx 2\\alpha$).",
+        "formulas": [
+          {
+            "nombre": "Dilatación lineal y superficial",
+            "latex": "$$\\Delta L = \\alpha L_0 \\Delta T, \\qquad \\Delta A = 2\\alpha A_0 \\Delta T \\qquad (L = L_0(1 + \\alpha \\Delta T))$$"
+          }
+        ],
+        "receta": [
+          "Calcula $\\Delta T = T_f - T_0$ (puede ser en ${}^\\circ\\text{C}$ o en $\\text{K}$, pues $\\alpha$ tiene unidades ${}^\\circ\\text{C}^{-1} = \\text{K}^{-1}$).",
+          "Para longitudes o diámetros, usa $\\Delta L = \\alpha L_0 \\Delta T$; para áreas (incluidos agujeros circulares), usa $2\\alpha$.",
+          "Para comparar dos barras de materiales distintos ($\\alpha_1, \\alpha_2$), expresa $L_1 - L_2$ como constante o plantea el ajuste de radios."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un riel de acero ($\\alpha = 1.2 \\times 10^{-5}\\,{}^\\circ\\text{C}^{-1}$) mide $25\\text{ m}$ a $10\\,{}^\\circ\\text{C}$. ¿Cuánto aumenta su longitud en milímetros cuando la temperatura sube a $40\\,{}^\\circ\\text{C}$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\Delta T$ y aplicar $\\Delta L = \\alpha L_0 \\Delta T$",
+              "expresion": "$$\\Delta T = 40 - 10 = 30\\,{}^\\circ\\text{C}; \\qquad \\Delta L = (1.2 \\times 10^{-5})(25)(30) = 9.0 \\times 10^{-3}\\text{ m}$$",
+              "explicacion": "Multiplicamos en metros para obtener el alargamiento en metros."
+            },
+            {
+              "titulo": "Paso 2: Convertir a milímetros",
+              "expresion": "$$\\Delta L = 9.0 \\times 10^{-3}\\text{ m} \\cdot 1000\\text{ mm/m} = 9.0\\text{ mm}$$",
+              "explicacion": "Este espacio mínimo debe dejarse en las juntas de dilatación."
+            }
+          ],
+          "resultado_final": "$$\\Delta L = 9.0\\text{ mm}$$"
+        },
+        "trampas_examen": [
+          "Creer que un agujero en una placa metálica se hace más pequeño al calentar la placa (el metal se expande hacia afuera aumentando el diámetro del orificio).",
+          "Usar $\\alpha$ en lugar de $2\\alpha$ al calcular cambios de área."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Expansión térmica de un orificio",
+        "enunciado_latex": "Una lámina cuadrada de latón tiene un orificio circular de diámetro $d = 5.00\\text{ cm}$ a $20\\,{}^\\circ\\text{C}$. Si la lámina se calienta uniformemente a $200\\,{}^\\circ\\text{C}$, ¿qué ocurre con el diámetro del orificio?",
+        "opciones": [
+          "Aumenta, como si el orificio fuera un disco sólido de latón",
+          "Disminuye porque el metal circundante se expande hacia adentro",
+          "Permanece exactamente igual porque el vacío no se dilata",
+          "Disminuye primero y luego aumenta"
+        ],
+        "respuesta_correcta": "Aumenta, como si el orificio fuera un disco sólido de latón",
+        "explicacion": "La expansión térmica es un escalamiento uniforme de todo el sólido; cualquier distancia lineal entre dos puntos del material (incluido el diámetro de un hueco) crece con $\\Delta d = \\alpha d_0 \\Delta T > 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Dilatación superficial de placa",
+        "enunciado_latex": "Una placa metálica de área $A_0 = 2.0\\text{ m}^2$ y $\\alpha = 2.0 \\times 10^{-5}\\,{}^\\circ\\text{C}^{-1}$ se calienta en $\\Delta T = 50\\,{}^\\circ\\text{C}$. Calcula el aumento de área $\\Delta A$ en $\\text{cm}^2$ ($1\\text{ m}^2 = 10^4\\text{ cm}^2$).",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40",
+          "40 cm^2"
+        ],
+        "pista": "$\\Delta A = 2\\alpha A_0 \\Delta T = 2(2.0 \\times 10^{-5})(2.0)(50) = 4.0 \\times 10^{-3}\\text{ m}^2 = 40\\text{ cm}^2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Anillo y eje con ajuste térmico en cuaderno",
+        "enunciado_latex": "Un eje de acero tiene diámetro $10.000\\text{ cm}$ y un anillo de bronce ($\\alpha = 1.9 \\times 10^{-5}\\,{}^\\circ\\text{C}^{-1}$) tiene un diámetro interior de $9.981\\text{ cm}$ a $20\\,{}^\\circ\\text{C}$. ¿Hasta qué temperatura mínima en ${}^\\circ\\text{C}$ debe calentarse únicamente el anillo para que entre justo en el eje?",
+        "prerrequisito_evaluado": "Despeje de $\\Delta T$ en $\\Delta d = \\alpha d_0 \\Delta T$ manteniendo $T_0 = 20\\,{}^\\circ\\text{C}$.",
+        "instrucciones": "Calcula $\\Delta d = 10.000 - 9.981 = 0.019\\text{ cm}$, despeja $\\Delta T = \\frac{\\Delta d}{\\alpha d_0}$ y suma $20\\,{}^\\circ\\text{C}$."
+      }
+    },
+    {
+      "id": "termo_dilatacion_volumetrica_esfuerzo",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 1: Temperatura y Dilatación Térmica",
+      "nombre": "Dilatación Volumétrica y Esfuerzo Térmico",
+      "area": "Temperatura y Dilatación",
+      "prerrequisito_id": "termo_dilatacion_lineal_superficial",
+      "xp": 100,
+      "tip_auxiliar": "Cuando un recipiente lleno de líquido se calienta, **ambos** se dilatan: el volumen de líquido derramado es la expansión **relativa** $\\Delta V_{\\text{derrame}} = (\\beta_{\\text{líq}} - \\beta_{\\text{rec}}) V_0 \\Delta T$ (con $\\beta_{\\text{rec}} = 3\\alpha_{\\text{rec}}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Los sólidos y líquidos cambian de volumen según $\\Delta V = \\beta V_0 \\Delta T$, donde $\\beta = 3\\alpha$ para sólidos isótropos. Si se impide mecánicamente que una barra se expanda o contraiga, aparece un esfuerzo térmico proporcional al módulo de Young $Y$.",
+        "formulas": [
+          {
+            "nombre": "Dilatación volumétrica y derrame",
+            "latex": "$$\\Delta V = \\beta V_0 \\Delta T \\;(\\beta \\approx 3\\alpha), \\qquad V_{\\text{derrame}} = (\\beta_{\\text{líq}} - 3\\alpha_{\\text{rec}})V_0 \\Delta T$$"
+          },
+          {
+            "nombre": "Esfuerzo térmico (barra empotrada)",
+            "latex": "$$\\frac{F}{A} = -Y \\alpha \\Delta T$$"
+          }
+        ],
+        "receta": [
+          "Si el problema da $\\alpha$ del recipiente (vidrio o metal) y $\\beta$ del líquido, calcula $\\beta_{\\text{rec}} = 3\\alpha$ antes de restar.",
+          "En esfuerzo térmico, multiplica $Y\\alpha\\Delta T$ para hallar la presión/esfuerzo $\\sigma = F/A$ y luego multiplica por el área $A$ para la fuerza.",
+          "Recuerda la anomalía del agua: entre $0\\,{}^\\circ\\text{C}$ y $4\\,{}^\\circ\\text{C}$ el agua se contrae al calentarse, alcanzando su máxima densidad a $4\\,{}^\\circ\\text{C}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un matraz de vidrio ($\\alpha = 9 \\times 10^{-6}\\,{}^\\circ\\text{C}^{-1}$) de $500\\text{ cm}^3$ está lleno hasta el borde con mercurio ($\\beta_{\\text{Hg}} = 1.8 \\times 10^{-4}\\,{}^\\circ\\text{C}^{-1}$) a $20\\,{}^\\circ\\text{C}$. Si se calienta todo a $70\\,{}^\\circ\\text{C}$, ¿cuánto mercurio se derrama?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\beta_{\\text{vidrio}} = 3\\alpha$ y $\\Delta T$",
+              "expresion": "$$\\beta_{\\text{vidrio}} = 3(9 \\times 10^{-6}) = 0.27 \\times 10^{-4}\\,{}^\\circ\\text{C}^{-1}, \\qquad \\Delta T = 70 - 20 = 50\\,{}^\\circ\\text{C}$$",
+              "explicacion": "Expresamos ambos coeficientes con la misma potencia $10^{-4}$ para restar sin errores."
+            },
+            {
+              "titulo": "Paso 2: Calcular el derrame relativo",
+              "expresion": "$$V_{\\text{derrame}} = (1.80 - 0.27)\\times 10^{-4} \\cdot 500 \\cdot 50 = 1.53 \\times 10^{-4} \\cdot 25\\,000 = 3.825\\text{ cm}^3$$",
+              "explicacion": "El líquido se expande más que el volumen interno del matraz, derramándose la diferencia."
+            }
+          ],
+          "resultado_final": "$$V_{\\text{derrame}} = 3.825\\text{ cm}^3$$"
+        },
+        "trampas_examen": [
+          "Olvidar la dilatación del recipiente y calcular solo $\\beta_{\\text{líq}} V_0 \\Delta T$.",
+          "Olvidar multiplicar $\\alpha_{\\text{rec}}$ por $3$ al compararlo con $\\beta_{\\text{líq}}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Anomalía térmica del agua",
+        "enunciado_latex": "¿A qué temperatura alcanza el agua líquida a presión atmosférica su **máxima densidad** (permitiendo que los lagos se congelen desde la superficie hacia abajo)?",
+        "opciones": [
+          "$4\\,{}^\\circ\\text{C}$",
+          "$0\\,{}^\\circ\\text{C}$",
+          "$100\\,{}^\\circ\\text{C}$",
+          "$-4\\,{}^\\circ\\text{C}$"
+        ],
+        "respuesta_correcta": "$4\\,{}^\\circ\\text{C}$",
+        "explicacion": "Entre $0\\,{}^\\circ\\text{C}$ y $4\\,{}^\\circ\\text{C}$, al romper enlaces de hidrógeno de la estructura cristalina, el agua se contrae y alcanza su densidad máxima de $1000\\text{ kg/m}^3$ a $4\\,{}^\\circ\\text{C}$."
+      },
+      "paso2_practica": {
+        "titulo": "Dilatación volumétrica de cubo metálico",
+        "enunciado_latex": "Un bloque de aluminio ($\\alpha = 2.4 \\times 10^{-5}\\,{}^\\circ\\text{C}^{-1}$) tiene volumen $V_0 = 1000\\text{ cm}^3$ a $20\\,{}^\\circ\\text{C}$. ¿Cuántos $\\text{cm}^3$ aumenta su volumen si se calienta a $120\\,{}^\\circ\\text{C}$?",
+        "respuesta_correcta": "7.2",
+        "respuestas_aceptadas": [
+          "7.2",
+          "7.2 cm^3"
+        ],
+        "pista": "$\\beta = 3\\alpha = 7.2 \\times 10^{-5}\\,{}^\\circ\\text{C}^{-1}$ y $\\Delta T = 100\\,{}^\\circ\\text{C}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Esfuerzo térmico en riel empotrado en cuaderno",
+        "enunciado_latex": "Una barra de acero ($\\alpha = 1.2 \\times 10^{-5}\\,{}^\\circ\\text{C}^{-1}$, módulo de Young $Y = 2.0 \\times 10^{11}\\text{ Pa}$) de sección transversal $A = 5\\text{ cm}^2$ está fija rígidamente entre dos muros a $15\\,{}^\\circ\\text{C}$. Calcula la fuerza de compresión $F$ (en $\\text{kN}$) que ejerce sobre los muros si la temperatura sube a $45\\,{}^\\circ\\text{C}$.",
+        "prerrequisito_evaluado": "Conversión de $\\text{cm}^2$ a $\\text{m}^2$ y cálculo de $F = Y A \\alpha \\Delta T$.",
+        "instrucciones": "Convierte $A = 5 \\times 10^{-4}\\text{ m}^2$, calcula $\\sigma = Y\\alpha\\Delta T$ en pascales y multiplica por $A$."
+      }
+    },
+    {
+      "id": "termo_calor_especifico",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "90%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 2: Calorimetría y Cambios de Fase",
+      "nombre": "Calor Sensible y Equivalente Mecánico",
+      "area": "Calorimetría",
+      "prerrequisito_id": "termo_dilatacion_volumetrica_esfuerzo",
+      "xp": 95,
+      "tip_auxiliar": "El calor específico del agua es $c_{\\text{agua}} = 1\\text{ cal}/(\\text{g}\\cdot{}^\\circ\\text{C}) = 4186\\text{ J}/(\\text{kg}\\cdot\\text{K})$. Si usas energía mecánica en joules ($\\text{J}$), pasa todo a $\\text{kg}$ y $\\text{J}/(\\text{kg}\\cdot\\text{K})$ o usa $1\\text{ cal} = 4.186\\text{ J}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El calor $Q$ es energía en tránsito debida a una diferencia de temperatura. Cuando un cuerpo absorbe o cede calor sin cambiar de fase, su temperatura varía proporcionalmente según su masa $m$ y su calor específico $c$: $Q = mc\\Delta T$.",
+        "formulas": [
+          {
+            "nombre": "Calor sensible y capacidad calorífica",
+            "latex": "$$Q = m c \\Delta T = C \\Delta T, \\qquad 1\\text{ cal} = 4.186\\text{ J}$$"
+          }
+        ],
+        "receta": [
+          "Verifica la coherencia de unidades: $(\\text{g}, \\text{cal/g}\\cdot{}^\\circ\\text{C})$ o $(\\text{kg}, \\text{J/kg}\\cdot\\text{K})$.",
+          "Para problemas de potencia eléctrica o caída libre convertida en calor, iguala $P\\cdot t = mc\\Delta T$ o $mgh = mc\\Delta T$.",
+          "Recuerda que $\\Delta T = T_f - T_i$ lleva signo positivo si se calienta y negativo si se enfría."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un calentador eléctrico de $P = 840\\text{ W}$ entrega toda su energía a $2.0\\text{ kg}$ de agua ($c = 4200\\text{ J}/(\\text{kg}\\cdot\\text{K})$) inicialmente a $20\\,{}^\\circ\\text{C}$. ¿Cuánto tiempo tarda en llevar el agua a $80\\,{}^\\circ\\text{C}$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el calor requerido $Q = mc\\Delta T$",
+              "expresion": "$$Q = (2.0)(4200)(80 - 20) = 504\\,000\\text{ J}$$",
+              "explicacion": "El aumento de temperatura es $\\Delta T = 60\\text{ K}$."
+            },
+            {
+              "titulo": "Paso 2: Despejar el tiempo $t = Q / P$",
+              "expresion": "$$t = \\frac{504\\,000\\text{ J}}{840\\text{ J/s}} = 600\\text{ s} = 10\\text{ min}$$",
+              "explicacion": "Dividimos energía total entre potencia en watts."
+            }
+          ],
+          "resultado_final": "$$t = 600\\text{ s} \\;(10\\text{ min})$$"
+        },
+        "trampas_examen": [
+          "Mezclar gramos con $\\text{J}/(\\text{kg}\\cdot\\text{K})$ sin convertir gramos a kilogramos.",
+          "Confundir calor específico $c$ (propiedad intensiva del material) con capacidad calorífica $C = mc$ (propiedad extensiva del objeto)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Significado físico del calor específico",
+        "enunciado_latex": "Dos bloques de igual masa $m$, uno de cobre ($c = 385\\text{ J/kg}\\cdot\\text{K}$) y otro de aluminio ($c = 900\\text{ J/kg}\\cdot\\text{K}$), reciben exactamente la misma cantidad de calor $Q$. ¿Cuál experimenta mayor aumento de temperatura?",
+        "opciones": [
+          "El cobre, porque tiene menor calor específico",
+          "El aluminio, porque tiene mayor calor específico",
+          "Ambos aumentan exactamente la misma temperatura",
+          "Depende de su densidad"
+        ],
+        "respuesta_correcta": "El cobre, porque tiene menor calor específico",
+        "explicacion": "De $\\Delta T = \\frac{Q}{mc}$, a igual $Q$ y $m$, el incremento de temperatura es inversamente proporcional a $c$."
+      },
+      "paso2_practica": {
+        "titulo": "Equivalente mecánico del calor",
+        "enunciado_latex": "Una cascada de $42\\text{ m}$ de altura convierte el $100\\%$ de su energía potencial gravitatoria en calor en el agua ($c = 4200\\text{ J/kg}\\cdot\\text{K}$, $g = 10\\text{ m/s}^2$). ¿En cuántos grados Celsius aumenta la temperatura del agua en el fondo?",
+        "respuesta_correcta": "0.1",
+        "respuestas_aceptadas": [
+          "0.1",
+          "0.10"
+        ],
+        "pista": "$mgh = mc\\Delta T \\implies \\Delta T = \\frac{gh}{c} = \\frac{10 \\cdot 42}{4200}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Frenado con disipación térmica en cuaderno",
+        "enunciado_latex": "Un disco de acero de $m = 2.0\\text{ kg}$ ($c = 450\\text{ J/kg}\\cdot\\text{K}$) gira o se desliza con rapidez inicial $v = 30\\text{ m/s}$ hasta detenerse por fricción. Si el $60\\%$ de la energía cinética inicial se convierte en energía interna del disco, calcula su aumento de temperatura $\\Delta T$.",
+        "prerrequisito_evaluado": "Conversión de energía cinética $\\frac{1}{2}mv^2$ en calor sensible $mc\\Delta T$.",
+        "instrucciones": "Calcula $K = \\frac{1}{2}mv^2$, toma el $60\\%$ ($0.60 K$) e iguálalo a $mc\\Delta T$ para despejar $\\Delta T$."
+      }
+    },
+    {
+      "id": "termo_cambios_fase_latente",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 2: Calorimetría y Cambios de Fase",
+      "nombre": "Calor Latente y Cambios de Fase",
+      "area": "Calorimetría",
+      "prerrequisito_id": "termo_calor_especifico",
+      "xp": 105,
+      "tip_auxiliar": "Durante un cambio de fase a presión constante, **la temperatura permanece constante** ($\\Delta T = 0$); todo el calor $Q = \\pm mL$ se invierte en romper o formar enlaces intermoleculares, y nunca uses $c_{\\text{agua}}$ para calentar hielo o vapor.",
+      "guia_aprendizaje": {
+        "idea_clave": "Para transformar una sustancia entre sólido, líquido y vapor a temperatura constante se requiere calor latente $Q = \\pm mL$ (positivo al fundir o vaporizar, negativo al solidificar o condensar). En un diagrama de calentamiento, los tramos inclinados usan $mc\\Delta T$ y las mesetas horizontales usan $mL$.",
+        "formulas": [
+          {
+            "nombre": "Calor latente y constantes del agua",
+            "latex": "$$Q = \\pm m L, \\qquad L_f = 80\\text{ cal/g} = 3.34 \\times 10^5\\text{ J/kg}, \\qquad L_v = 540\\text{ cal/g} = 2.26 \\times 10^6\\text{ J/kg}$$"
+          },
+          {
+            "nombre": "Calores específicos del agua por fase",
+            "latex": "$$c_{\\text{hielo}} \\approx 0.5\\text{ cal/g}\\cdot{}^\\circ\\text{C}, \\qquad c_{\\text{agua}} = 1.0\\text{ cal/g}\\cdot{}^\\circ\\text{C}, \\qquad c_{\\text{vapor}} \\approx 0.48\\text{ cal/g}\\cdot{}^\\circ\\text{C}$$"
+          }
+        ],
+        "receta": [
+          "Traza la ruta térmica paso a paso separando cada tramo de calentamiento de cada meseta de cambio de fase.",
+          "Usa el calor específico propio de cada fase ($c_{\\text{hielo}}$ bajo $0\\,{}^\\circ\\text{C}$, $c_{\\text{agua}}$ entre $0\\,{}^\\circ\\text{C}$ y $100\\,{}^\\circ\\text{C}$).",
+          "Suma todos los calores parciales $Q_{\\text{total}} = Q_1 + Q_2 + \\dots$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Calcula el calor total en calorías necesario para transformar $50\\text{ g}$ de hielo a $-10\\,{}^\\circ\\text{C}$ en agua líquida a $40\\,{}^\\circ\\text{C}$ ($c_{\\text{hielo}} = 0.5\\text{ cal/g}\\cdot{}^\\circ\\text{C}$, $L_f = 80\\text{ cal/g}$, $c_{\\text{agua}} = 1\\text{ cal/g}\\cdot{}^\\circ\\text{C}$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calentar hielo de $-10\\,{}^\\circ\\text{C}$ a $0\\,{}^\\circ\\text{C}$ y fundirlo",
+              "expresion": "$$Q_1 = 50(0.5)(10) = 250\\text{ cal}; \\qquad Q_2 = 50(80) = 4000\\text{ cal}$$",
+              "explicacion": "Primero llevamos el hielo al punto de fusión y luego lo fundimos isotérmicamente a $0\\,{}^\\circ\\text{C}$."
+            },
+            {
+              "titulo": "Paso 2: Calentar el agua líquida de $0\\,{}^\\circ\\text{C}$ a $40\\,{}^\\circ\\text{C}$ y sumar",
+              "expresion": "$$Q_3 = 50(1.0)(40) = 2000\\text{ cal}; \\qquad Q_{\\text{total}} = 250 + 4000 + 2000 = 6250\\text{ cal}$$",
+              "explicacion": "La mayor parte de la energía se consume en la meseta de fusión."
+            }
+          ],
+          "resultado_final": "$$Q_{\\text{total}} = 6250\\text{ cal}$$"
+        },
+        "trampas_examen": [
+          "Calcular $Q = m c_{\\text{agua}} (40 - (-10))$ de un solo golpe olvidando $c_{\\text{hielo}}$ y la meseta de fusión $mL_f$.",
+          "Olvidar que la condensación de vapor a $100\\,{}^\\circ\\text{C}$ **libera** $540\\text{ cal/g}$ (motivo por el cual el vapor produce quemaduras más graves que el agua hirviendo)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Lectura de mesetas en diagrama de calentamiento",
+        "enunciado_latex": "En una gráfica de Temperatura vs. Calor agregado ($T$ vs. $Q$) a presión atmosférica para el agua, ¿qué representa un segmento **horizontal** a $T = 100\\,{}^\\circ\\text{C}$?",
+        "opciones": [
+          "Ebullición: coexistencia de agua líquida y vapor mientras se absorbe calor latente $mL_v$",
+          "Calentamiento del vapor sobrecalentado",
+          "Fusión del hielo",
+          "Aumento de la energía cinética traslacional media de las moléculas"
+        ],
+        "respuesta_correcta": "Ebullición: coexistencia de agua líquida y vapor mientras se absorbe calor latente $mL_v$",
+        "explicacion": "Durante la ebullición a presión constante la temperatura no sube; la energía agregada se invierte en energía potencial intermolecular (cambio de fase)."
+      },
+      "paso2_practica": {
+        "titulo": "Masa fundida con calor suministrado",
+        "enunciado_latex": "Se suministran $3200\\text{ cal}$ a $100\\text{ g}$ de hielo a $0\\,{}^\\circ\\text{C}$ ($L_f = 80\\text{ cal/g}$). ¿Cuántos **gramos** de hielo se funden?",
+        "respuesta_correcta": "40",
+        "respuestas_aceptadas": [
+          "40",
+          "40 g"
+        ],
+        "pista": "$m_{\\text{fundida}} = Q / L_f = 3200 / 80$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Diagrama completo de hielo a vapor en cuaderno",
+        "enunciado_latex": "Calcula el calor total (en kilocalorías, $\\text{kcal}$) necesario para convertir $20\\text{ g}$ de hielo a $-20\\,{}^\\circ\\text{C}$ en vapor a $110\\,{}^\\circ\\text{C}$ ($c_{\\text{hielo}} = 0.5$, $L_f = 80$, $c_{\\text{agua}} = 1.0$, $L_v = 540$, $c_{\\text{vapor}} = 0.5\\text{ cal/g}\\cdot{}^\\circ\\text{C}$).",
+        "prerrequisito_evaluado": "Descomposición ordenada en $5$ tramos ($Q_1$ a $Q_5$) de calor sensible y latente.",
+        "instrucciones": "Calcula cada uno de los $5$ tramos por separado, súmalos en calorías y divide entre $1000$ para expresar en $\\text{kcal}$."
+      }
+    },
+    {
+      "id": "termo_equilibrio_mezclas",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 2: Calorimetría y Cambios de Fase",
+      "nombre": "Equilibrio Térmico y Mezclas con Fase",
+      "area": "Calorimetría",
+      "prerrequisito_id": "termo_cambios_fase_latente",
+      "xp": 115,
+      "tip_auxiliar": "Cuando mezcles hielo a $0\\,{}^\\circ\\text{C}$ con agua caliente, **comprueba primero** si el calor máximo que puede ceder el agua al enfriarse hasta $0\\,{}^\\circ\\text{C}$ alcanza para fundir todo el hielo ($m_{\\text{hielo}} L_f$). Si no alcanza, la temperatura final es exactamente $0\\,{}^\\circ\\text{C}$ y queda hielo sin fundir.",
+      "guia_aprendizaje": {
+        "idea_clave": "En un calorímetro térmicamente aislado, la conservación de la energía exige que la suma algebraica de todos los calores intercambiados sea cero: $\\sum Q_i = 0$ (o bien $Q_{\\text{ganado}} = Q_{\\text{cedido}}$).",
+        "formulas": [
+          {
+            "nombre": "Balance calorimétrico",
+            "latex": "$$\\sum_{i} Q_i = 0 \\implies Q_{\\text{ganado}} = |Q_{\\text{cedido}}|$$"
+          }
+        ],
+        "receta": [
+          "Lista todos los cuerpos participantes (incluyendo el vaso del calorímetro si tiene $m_{\\text{cal}}c_{\\text{cal}}$).",
+          "Si hay hielo o vapor, verifica primero los topes energéticos a $0\\,{}^\\circ\\text{C}$ o $100\\,{}^\\circ\\text{C}$ para saber en qué fase termina la mezcla.",
+          "Plantea $\\sum Q_i = 0$ escribiendo cada $\\Delta T$ como $(T_{\\text{eq}} - T_i)$ y despeja $T_{\\text{eq}}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se mezclan $100\\text{ g}$ de hielo a $0\\,{}^\\circ\\text{C}$ con $200\\text{ g}$ de agua a $30\\,{}^\\circ\\text{C}$ en un recipiente aislado. ¿Cuál es la temperatura final y cuánto hielo queda sin fundir?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Comparar calor disponible vs. calor necesario para fundir todo el hielo",
+              "expresion": "$$Q_{\\text{disp}} = 200(1)(30 - 0) = 6000\\text{ cal}; \\qquad Q_{\\text{fusión total}} = 100(80) = 8000\\text{ cal}$$",
+              "explicacion": "Como $Q_{\\text{disp}} < Q_{\\text{fusión total}}$, el agua no puede fundir todo el hielo y la mezcla queda a $0\\,{}^\\circ\\text{C}$."
+            },
+            {
+              "titulo": "Paso 2: Calcular cuánto hielo sí se funde con $6000\\text{ cal}$",
+              "expresion": "$$m_{\\text{fundida}} = \\frac{6000}{80} = 75\\text{ g} \\implies m_{\\text{hielo restante}} = 100 - 75 = 25\\text{ g}$$",
+              "explicacion": "Quedan $25\\text{ g}$ de hielo flotando en $275\\text{ g}$ de agua a $0\\,{}^\\circ\\text{C}$."
+            }
+          ],
+          "resultado_final": "$$T_f = 0\\,{}^\\circ\\text{C}, \\qquad m_{\\text{hielo restante}} = 25\\text{ g}$$"
+        },
+        "trampas_examen": [
+          "Asumir que todo el hielo se funde y plantear $100(80) + 100(T_{\\text{eq}} - 0) + 200(T_{\\text{eq}} - 30) = 0$, lo cual arrojaría una $T_{\\text{eq}}$ negativa imposible ($-6.7\\,{}^\\circ\\text{C}$).",
+          "Olvidar la masa de agua líquida que proviene del hielo ya fundido al calcular su calentamiento posterior."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Detección de fusión parcial en mezcla",
+        "enunciado_latex": "Si al resolver una mezcla de hielo a $0\\,{}^\\circ\\text{C}$ con agua tibia suponiendo fusión completa obtienes una temperatura de equilibrio $T_{\\text{eq}} = -8\\,{}^\\circ\\text{C}$, ¿qué significa físicamente?",
+        "opciones": [
+          "El agua tibia no tuvo suficiente energía para fundir todo el hielo; la temperatura final real es $0\\,{}^\\circ\\text{C}$ con hielo restante",
+          "Toda el agua se congeló a $-8\\,{}^\\circ\\text{C}$",
+          "El hielo absorbió calor negativo",
+          "La mezcla terminó en $8\\,{}^\\circ\\text{C}$ positivos"
+        ],
+        "respuesta_correcta": "El agua tibia no tuvo suficiente energía para fundir todo el hielo; la temperatura final real es $0\\,{}^\\circ\\text{C}$ con hielo restante",
+        "explicacion": "Una temperatura menor que $0\\,{}^\\circ\\text{C}$ es imposible si solo había hielo a $0\\,{}^\\circ\\text{C}$ y agua $> 0\\,{}^\\circ\\text{C}$; indica fusión incompleta en equilibrio a $0\\,{}^\\circ\\text{C}$."
+      },
+      "paso2_practica": {
+        "titulo": "Temperatura de equilibrio sin cambio de fase",
+        "enunciado_latex": "Se mezclan $300\\text{ g}$ de agua a $20\\,{}^\\circ\\text{C}$ con $100\\text{ g}$ de agua a $60\\,{}^\\circ\\text{C}$ en un calorímetro ideal. ¿Cuál es la temperatura de equilibrio en ${}^\\circ\\text{C}$?",
+        "respuesta_correcta": "30",
+        "respuestas_aceptadas": [
+          "30",
+          "30 °C"
+        ],
+        "pista": "$300(T - 20) + 100(T - 60) = 0 \\implies 400T = 12\\,000$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Mezcla de hielo con agua caliente en calorímetro en cuaderno",
+        "enunciado_latex": "En un calorímetro de cobre de $200\\text{ g}$ ($c_{\\text{Cu}} = 0.09\\text{ cal/g}\\cdot{}^\\circ\\text{C}$) que contiene $282\\text{ g}$ de agua a $50\\,{}^\\circ\\text{C}$, se introducen $50\\text{ g}$ de hielo a $0\\,{}^\\circ\\text{C}$ ($L_f = 80\\text{ cal/g}$). Calcula la temperatura final de equilibrio.",
+        "prerrequisito_evaluado": "Inclusión del calorímetro en $\\sum Q = 0$, verificación de fusión total y cálculo de $T_{\\text{eq}}$.",
+        "instrucciones": "Verifica primero $Q_{\\text{disp}}$ hasta $0\\,{}^\\circ\\text{C}$, confirma que supera $50(80)=4000\\text{ cal}$ y plantea $(200(0.09) + 282)(T - 50) + 50(80) + 50(T - 0) = 0$."
+      }
+    },
+    {
+      "id": "termo_transferencia_calor",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 3: Transferencia de Calor y Gases Ideales",
+      "nombre": "Conducción, Convección y Radiación",
+      "area": "Transferencia de Calor",
+      "prerrequisito_id": "termo_equilibrio_mezclas",
+      "xp": 100,
+      "tip_auxiliar": "En la Ley de Stefan-Boltzmann ($P = e\\sigma A T^4$), la temperatura $T$ **siempre** debe estar en **Kelvin**: si duplicas la temperatura en Kelvin, la potencia radiada se multiplica por $2^4 = 16$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El calor se transfiere por conducción (contacto directo, Ley de Fourier), convección (movimiento macroscópico de un fluido) y radiación (ondas electromagnéticas, Ley de Stefan-Boltzmann). En paredes compuestas en serie en estado estacionario, el flujo de calor $H$ es el mismo a través de todas las capas.",
+        "formulas": [
+          {
+            "nombre": "Conducción (Ley de Fourier) y serie",
+            "latex": "$$H = \\frac{dQ}{dt} = k A \\frac{T_H - T_C}{L}, \\qquad H_{\\text{serie}} = \\frac{A(T_H - T_C)}{\\frac{L_1}{k_1} + \\frac{L_2}{k_2}}$$"
+          },
+          {
+            "nombre": "Radiación térmica (Stefan-Boltzmann)",
+            "latex": "$$P = e\\sigma A T^4, \\qquad P_{\\text{neta}} = e\\sigma A (T^4 - T_{\\text{amb}}^4) \\quad (\\sigma = 5.67 \\times 10^{-8}\\text{ W/m}^2\\cdot\\text{K}^4)$$"
+          }
+        ],
+        "receta": [
+          "Para conducción en una sola placa, convierte espesor $L$ a metros y área $A$ a $\\text{m}^2$.",
+          "Para dos placas en serie, suma las resistencias térmicas $R_i = L_i / (k_i A)$ y usa $H = \\Delta T / (R_1 + R_2)$.",
+          "Para radiación, convierte **siempre** $T$ a Kelvin antes de elevar a la cuarta potencia."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una pared compuesta tiene dos capas en serie de área $A = 1.0\\text{ m}^2$: ladrillo ($L_1 = 0.20\\text{ m}, k_1 = 0.80\\text{ W/m}\\cdot\\text{K}$) y aislante ($L_2 = 0.05\\text{ m}, k_2 = 0.04\\text{ W/m}\\cdot\\text{K}$). Si las caras externas están a $25\\,{}^\\circ\\text{C}$ y $5\\,{}^\\circ\\text{C}$, calcula el flujo de calor $H$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular las resistencias térmicas por unidad de área $L_i/k_i$",
+              "expresion": "$$\\frac{L_1}{k_1} = \\frac{0.20}{0.80} = 0.25, \\qquad \\frac{L_2}{k_2} = \\frac{0.05}{0.04} = 1.25$$",
+              "explicacion": "La suma total es $0.25 + 1.25 = 1.50\\text{ m}^2\\cdot\\text{K/W}$."
+            },
+            {
+              "titulo": "Paso 2: Calcular el flujo de calor $H$",
+              "expresion": "$$H = \\frac{1.0(25 - 5)}{1.50} = \\frac{20}{1.50} = 13.33\\text{ W}$$",
+              "explicacion": "En estado estacionario, $13.33\\text{ J/s}$ atraviesan ambas capas."
+            }
+          ],
+          "resultado_final": "$$H \\approx 13.33\\text{ W}$$"
+        },
+        "trampas_examen": [
+          "Sustituir grados Celsius en $P = e\\sigma A T^4$ (por ejemplo, comparar $20\\,{}^\\circ\\text{C}$ vs. $40\\,{}^\\circ\\text{C}$ creyendo que la radiación sube $2^4 = 16$ veces).",
+          "Promediar las conductividades $(k_1 + k_2)/2$ para capas en serie (eso aplica solo a capas en **paralelo** de igual espesor)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dependencia T^4 en Stefan-Boltzmann",
+        "enunciado_latex": "Si la temperatura absoluta (en Kelvin) de un cuerpo negro se **duplica** ($T_2 = 2T_1$), ¿por qué factor se multiplica la potencia que radia?",
+        "opciones": [
+          "$16$",
+          "$4$",
+          "$8$",
+          "$2$"
+        ],
+        "respuesta_correcta": "$16$",
+        "explicacion": "Por la ley de Stefan-Boltzmann, $P \\propto T^4$, de modo que $(2T_1)^4 = 16\\,T_1^4$."
+      },
+      "paso2_practica": {
+        "titulo": "Flujo por conducción de Fourier",
+        "enunciado_latex": "Una barra de cobre ($k = 400\\text{ W/m}\\cdot\\text{K}$) de longitud $L = 0.5\\text{ m}$ y área $A = 0.002\\text{ m}^2$ tiene sus extremos a $100\\,{}^\\circ\\text{C}$ y $20\\,{}^\\circ\\text{C}$. ¿Cuál es la razón de transferencia de calor $H$ en watts ($\\text{W}$)?",
+        "respuesta_correcta": "128",
+        "respuestas_aceptadas": [
+          "128",
+          "128 W"
+        ],
+        "pista": "$H = 400(0.002)\\frac{100 - 20}{0.5} = 0.8 \\cdot 160$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Temperatura de interfaz en barra compuesta en cuaderno",
+        "enunciado_latex": "Dos barras de igual sección $A$ y longitud $L$ se unen extremo con extremo en serie: una de metal A ($k_A = 200\\text{ W/m}\\cdot\\text{K}$) con su extremo libre a $100\\,{}^\\circ\\text{C}$ y otra de metal B ($k_B = 50\\text{ W/m}\\cdot\\text{K}$) con su extremo libre a $0\\,{}^\\circ\\text{C}$. Calcula la temperatura $T$ en la unión.",
+        "prerrequisito_evaluado": "Igualdad de flujo estacionario $H_A = H_B$ entre capas en serie.",
+        "instrucciones": "Iguala $k_A A \\frac{100 - T}{L} = k_B A \\frac{T - 0}{L}$, cancela $A$ y $L$ y despeja $T$."
+      }
+    },
+    {
+      "id": "termo_ecuacion_gas_ideal",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 3: Transferencia de Calor y Gases Ideales",
+      "nombre": "Ecuación de Estado del Gas Ideal",
+      "area": "Gases Ideales",
+      "prerrequisito_id": "termo_transferencia_calor",
+      "xp": 105,
+      "tip_auxiliar": "En $PV = nRT$, **tanto $P$ como $T$ deben ser absolutas**: convierte siempre presión manométrica a absoluta ($P_{\\text{abs}} = P_{\\text{atm}} + P_{\\text{man}}$) y temperatura Celsius a Kelvin ($T_K = T_C + 273.15$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Un gas ideal (baja densidad, lejos de la licuefacción) obedece la ecuación de estado $PV = nRT$. Si la cantidad de gas $n$ permanece constante entre dos estados, la ley combinada $\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}$ permite relacionar presiones, volúmenes y temperaturas sin conocer $n$.",
+        "formulas": [
+          {
+            "nombre": "Ecuación del gas ideal y forma molecular",
+            "latex": "$$PV = nRT = N k_B T \\qquad (R = 8.314\\text{ J/mol}\\cdot\\text{K} = 0.0821\\text{ L}\\cdot\\text{atm/mol}\\cdot\\text{K})$$"
+          },
+          {
+            "nombre": "Ley combinada (n constante)",
+            "latex": "$$\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2} \\quad (P, T \\text{ absolutas})$$"
+          }
+        ],
+        "receta": [
+          "Elige $R$ acorde con tus unidades: $8.314$ para $(\\text{Pa}, \\text{m}^3, \\text{mol}, \\text{K})$ o $0.0821$ para $(\\text{atm}, \\text{L}, \\text{mol}, \\text{K})$.",
+          "Convierte todas las temperaturas a Kelvin antes de cualquier multiplicación o división.",
+          "Si el recipiente es rígido ($V_1 = V_2$) y se calienta el gas, $P_2 = P_1 (T_2 / T_1)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un neumático de volumen constante contiene aire a una presión **manométrica** de $200\\text{ kPa}$ cuando la temperatura es $27\\,{}^\\circ\\text{C}$ ($P_{\\text{atm}} = 100\\text{ kPa}$). ¿Cuál será su presión manométrica si la temperatura sube a $87\\,{}^\\circ\\text{C}$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Convertir a presión absoluta y temperaturas en Kelvin",
+              "expresion": "$$P_1 = 200 + 100 = 300\\text{ kPa}, \\quad T_1 = 27 + 273 = 300\\text{ K}, \\quad T_2 = 87 + 273 = 360\\text{ K}$$",
+              "explicacion": "La ley de Gay-Lussac solo es válida con presiones y temperaturas absolutas."
+            },
+            {
+              "titulo": "Paso 2: Calcular $P_2$ absoluta y restar $P_{\\text{atm}}$",
+              "expresion": "$$P_2 = P_1\\frac{T_2}{T_1} = 300\\left(\\frac{360}{300}\\right) = 360\\text{ kPa} \\implies P_{2,\\text{man}} = 360 - 100 = 260\\text{ kPa}$$",
+              "explicacion": "La presión manométrica final es $260\\text{ kPa}$."
+            }
+          ],
+          "resultado_final": "$$P_{2,\\text{man}} = 260\\text{ kPa}$$"
+        },
+        "trampas_examen": [
+          "Usar grados Celsius directamente en $\\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2}$.",
+          "Aplicar la proporcionalidad directa sobre la presión manométrica sin sumar $P_{\\text{atm}}$ primero."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Temperatura absoluta al duplicar presión y volumen",
+        "enunciado_latex": "Un gas ideal contenido en un cilindro con pistón móvil duplica su volumen ($V_2 = 2V_1$) mientras su presión absoluta se reduce a la mitad ($P_2 = P_1/2$). ¿Qué ocurre con su temperatura absoluta $T_2$?",
+        "opciones": [
+          "Permanece constante ($T_2 = T_1$)",
+          "Se duplica ($T_2 = 2T_1$)",
+          "Se cuadruplica ($T_2 = 4T_1$)",
+          "Se reduce a la mitad ($T_2 = T_1/2$)"
+        ],
+        "respuesta_correcta": "Permanece constante ($T_2 = T_1$)",
+        "explicacion": "$T_2 = T_1\\frac{P_2 V_2}{P_1 V_1} = T_1\\left(\\frac{1}{2}\\right)(2) = T_1$ (proceso isotérmico)."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de moles con PV = nRT",
+        "enunciado_latex": "Un tanque de $V = 0.08314\\text{ m}^3$ contiene un gas ideal a $P = 300\\text{ kPa}$ y $T = 300\\text{ K}$ ($R = 8.314\\text{ J/mol}\\cdot\\text{K}$). ¿Cuántos **moles** $n$ de gas hay en el tanque?",
+        "respuesta_correcta": "10",
+        "respuestas_aceptadas": [
+          "10",
+          "10 mol"
+        ],
+        "pista": "$n = \\frac{PV}{RT} = \\frac{(300\\,000)(0.08314)}{(8.314)(300)}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Burbuja ascendiendo con cambio de presión y temperatura en cuaderno",
+        "enunciado_latex": "Una burbuja de aire de volumen $V_1 = 2.0\\text{ cm}^3$ se libera en el fondo de un lago a $20\\text{ m}$ de profundidad ($\\rho = 1000\\text{ kg/m}^3$, $g = 10\\text{ m/s}^2$, $P_{\\text{atm}} = 100\\text{ kPa}$) donde $T_1 = 7\\,{}^\\circ\\text{C}$, y sube hasta la superficie donde $T_2 = 27\\,{}^\\circ\\text{C}$. Calcula su volumen $V_2$ justo al llegar a la superficie.",
+        "prerrequisito_evaluado": "Presión hidrostática absoluta $P_1 = P_{\\text{atm}} + \\rho g h$, conversión a Kelvin y ley combinada.",
+        "instrucciones": "Calcula $P_1 = 100 + 200 = 300\\text{ kPa}$, $T_1 = 280\\text{ K}$, $T_2 = 300\\text{ K}$, y despeja $V_2$."
+      }
+    },
+    {
+      "id": "termo_teoria_cinetica_energia",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 3: Transferencia de Calor y Gases Ideales",
+      "nombre": "Teoría Cinética y Energía Interna",
+      "area": "Gases Ideales",
+      "prerrequisito_id": "termo_ecuacion_gas_ideal",
+      "xp": 110,
+      "tip_auxiliar": "La energía cinética traslacional promedio de **una molécula** ($\\bar{K} = \\frac{3}{2}k_B T$) depende **únicamente** de la temperatura $T$, sin importar la masa molecular; en cambio, $v_{\\text{rms}} = \\sqrt{3RT/M}$ sí depende de la masa molar $M$ (en $\\text{kg/mol}$).",
+      "guia_aprendizaje": {
+        "idea_clave": "La teoría cinética explica la presión macroscópica como el efecto de colisiones elásticas moleculares y vincula directamente la temperatura absoluta con la energía cinética promedio. Por el teorema de equipartición, la energía interna $U$ de un gas ideal depende solo de $T$ y de los grados de libertad $f$: $U = \\frac{f}{2}nRT$.",
+        "formulas": [
+          {
+            "nombre": "Energía cinética promedio y rapidez rms",
+            "latex": "$$\\bar{K} = \\frac{3}{2}k_B T, \\qquad v_{\\text{rms}} = \\sqrt{\\frac{3k_B T}{m}} = \\sqrt{\\frac{3RT}{M}}$$"
+          },
+          {
+            "nombre": "Energía interna por grados de libertad",
+            "latex": "$$U_{\\text{monoatómico}} = \\frac{3}{2}nRT \\;(C_V = \\frac{3}{2}R), \\qquad U_{\\text{diatómico}} = \\frac{5}{2}nRT \\;(C_V = \\frac{5}{2}R)$$"
+          }
+        ],
+        "receta": [
+          "Para $v_{\\text{rms}} = \\sqrt{3RT/M}$, convierte la masa molar $M$ de $\\text{g/mol}$ a $\\text{kg/mol}$ (divide por $1000$).",
+          "Para comparar dos gases a la misma temperatura $T$, sus energías cinéticas promedio son iguales, y $\\frac{v_{\\text{rms},1}}{v_{\\text{rms},2}} = \\sqrt{\\frac{M_2}{M_1}}$.",
+          "Para $U$ de un gas ideal, identifica si es monoatómico ($f = 3$) o diatómico a temperatura ambiente ($f = 5$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Compara la rapidez cuadrática media del hidrógeno ($\\text{H}_2$, $M_1 = 2\\text{ g/mol}$) con la del oxígeno ($\\text{O}_2$, $M_2 = 32\\text{ g/mol}$) a la misma temperatura $T$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear el cociente de rapideces $v_{\\text{rms}}$",
+              "expresion": "$$\\frac{v_{\\text{rms}}(\\text{H}_2)}{v_{\\text{rms}}(\\text{O}_2)} = \\sqrt{\\frac{3RT/M_1}{3RT/M_2}} = \\sqrt{\\frac{M_2}{M_1}}$$",
+              "explicacion": "A igual temperatura $T$, $3RT$ se cancela y $v_{\\text{rms}}$ es inversamente proporcional a $\\sqrt{M}$."
+            },
+            {
+              "titulo": "Paso 2: Evaluar con $M_2 = 32$ y $M_1 = 2$",
+              "expresion": "$$\\frac{v_{\\text{rms}}(\\text{H}_2)}{v_{\\text{rms}}(\\text{O}_2)} = \\sqrt{\\frac{32}{2}} = \\sqrt{16} = 4$$",
+              "explicacion": "Las moléculas de hidrógeno se mueven $4$ veces más rápido en promedio que las de oxígeno."
+            }
+          ],
+          "resultado_final": "$$v_{\\text{rms}}(\\text{H}_2) = 4\\,v_{\\text{rms}}(\\text{O}_2)$$"
+        },
+        "trampas_examen": [
+          "Dejar la masa molar $M$ en $\\text{g/mol}$ al calcular $v_{\\text{rms}} = \\sqrt{3RT/M}$ en $\\text{m/s}$ (debe estar en $\\text{kg/mol}$).",
+          "Creer que a igual temperatura las moléculas más pesadas tienen mayor energía cinética traslacional (tienen exactamente la misma $\\bar{K} = \\frac{3}{2}k_B T$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Energía cinética en mezcla de gases a igual T",
+        "enunciado_latex": "Un recipiente contiene una mezcla de helio ($M = 4\\text{ g/mol}$) y nitrógeno ($M = 28\\text{ g/mol}$) en equilibrio térmico a $300\\text{ K}$. ¿Cómo se comparan sus energías cinéticas traslacionales promedio por molécula?",
+        "opciones": [
+          "Son exactamente iguales ($\\bar{K}_{\\text{He}} = \\bar{K}_{\\text{N}_2}$)",
+          "La del helio es $7$ veces mayor",
+          "La del nitrógeno es $7$ veces mayor",
+          "La del helio es $\\sqrt{7}$ veces mayor"
+        ],
+        "respuesta_correcta": "Son exactamente iguales ($\\bar{K}_{\\text{He}} = \\bar{K}_{\\text{N}_2}$)",
+        "explicacion": "La energía cinética traslacional promedio por molécula $\\bar{K} = \\frac{3}{2}k_B T$ depende únicamente de la temperatura $T$."
+      },
+      "paso2_practica": {
+        "titulo": "Energía interna de gas monoatómico",
+        "enunciado_latex": "Calcula el cambio de energía interna $\\Delta U$ (en $\\text{kJ}$) de $n = 2\\text{ mol}$ de un gas ideal monoatómico ($C_V = \\frac{3}{2}R$) cuando su temperatura sube en $\\Delta T = 100\\text{ K}$ (usa $R = 8.31\\text{ J/mol}\\cdot\\text{K}$).",
+        "respuesta_correcta": "2.493",
+        "respuestas_aceptadas": [
+          "2.493",
+          "2.49",
+          "2.5"
+        ],
+        "pista": "$\\Delta U = n C_V \\Delta T = 2 \\cdot \\frac{3}{2}(8.31) \\cdot 100 = 2493\\text{ J} = 2.493\\text{ kJ}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cálculo de v_rms en unidades SI en cuaderno",
+        "enunciado_latex": "Calcula la rapidez cuadrática media $v_{\\text{rms}}$ de las moléculas de helio ($M = 4.0\\text{ g/mol}$) a $T = 300\\text{ K}$ ($R = 8.314\\text{ J/mol}\\cdot\\text{K}$).",
+        "prerrequisito_evaluado": "Conversión de $M$ a $\\text{kg/mol}$ ($4.0 \\times 10^{-3}\\text{ kg/mol}$) y cálculo de $\\sqrt{3RT/M}$.",
+        "instrucciones": "Convierte $M = 0.004\\text{ kg/mol}$, sustituye en $v_{\\text{rms}} = \\sqrt{\\frac{3(8.314)(300)}{0.004}}$ y expresa el resultado en $\\text{m/s}$."
+      }
+    },
+    {
+      "id": "termo_trabajo_pv_primera_ley",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 4: Primera Ley y Procesos Termodinámicos",
+      "nombre": "Trabajo P-V y Primera Ley",
+      "area": "Primera Ley",
+      "prerrequisito_id": "termo_teoria_cinetica_energia",
+      "xp": 115,
+      "tip_auxiliar": "Convención estándar en física: en $\\Delta U = Q - W$, $Q > 0$ es calor **que entra** al sistema y $W > 0$ es trabajo **realizado por** el sistema (expansión, $V_2 > V_1$). En una compresión ($V_2 < V_1$), $W$ es **negativo**, así que $-W$ suma energía interna.",
+      "guia_aprendizaje": {
+        "idea_clave": "La Primera Ley de la Termodinámica es la conservación de la energía: $\\Delta U = Q - W$. La energía interna $U$ es una función de estado (solo depende de los estados inicial y final), mientras que el calor $Q$ y el trabajo $W = \\int P\\,dV$ dependen de la trayectoria seguida en el diagrama $P$-$V$.",
+        "formulas": [
+          {
+            "nombre": "Primera Ley y trabajo termodinámico",
+            "latex": "$$\\Delta U = Q - W, \\qquad W = \\int_{V_1}^{V_2} P\\,dV$$"
+          }
+        ],
+        "receta": [
+          "Calcula el trabajo $W$ como el área bajo la curva en el diagrama $P$-$V$ (positivo si va hacia la derecha, negativo si va hacia la izquierda).",
+          "Asigna signo a $Q$: $+$ si absorbe calor, $-$ si libera calor.",
+          "Aplica $\\Delta U = Q - W$ cuidando el doble signo si $W < 0$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un gas se comprime siguiendo una recta en el plano $P$-$V$ desde $(V_1 = 0.05\\text{ m}^3,\\; P_1 = 100\\text{ kPa})$ hasta $(V_2 = 0.01\\text{ m}^3,\\; P_2 = 300\\text{ kPa})$, liberando $Q = -3.0\\text{ kJ}$ de calor. Calcula $W$ y $\\Delta U$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el trabajo como área del trapecio (negativo por compresión)",
+              "expresion": "$$W = \\frac{P_1 + P_2}{2}(V_2 - V_1) = \\frac{100 + 300}{2}\\text{ kPa} \\cdot (0.01 - 0.05)\\text{ m}^3 = 200(-0.04) = -8.0\\text{ kJ}$$",
+              "explicacion": "Como el volumen disminuye ($\\Delta V < 0$), el trabajo hecho por el gas es negativo."
+            },
+            {
+              "titulo": "Paso 2: Aplicar la Primera Ley $\\Delta U = Q - W$",
+              "expresion": "$$\\Delta U = -3.0\\text{ kJ} - (-8.0\\text{ kJ}) = +5.0\\text{ kJ}$$",
+              "explicacion": "La energía interna aumenta en $5.0\\text{ kJ}$ porque el trabajo de compresión supera al calor liberado."
+            }
+          ],
+          "resultado_final": "$$W = -8.0\\text{ kJ}, \\qquad \\Delta U = +5.0\\text{ kJ}$$"
+        },
+        "trampas_examen": [
+          "Olvidar el signo negativo de $W$ en una compresión y calcular $\\Delta U = -3.0 - 8.0 = -11.0\\text{ kJ}$.",
+          "Creer que $\\Delta U$ cambia al ir de $A$ a $B$ por dos trayectorias diferentes ($\\Delta U$ es función de estado y es idéntico en toda trayectoria entre $A$ y $B$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Invariancia de trayectoria de Delta U",
+        "enunciado_latex": "Un gas ideal pasa del estado $A$ al estado $B$ mediante dos trayectorias distintas $1$ y $2$ en el plano $P$-$V$. ¿Qué magnitud es **obligatoriamente igual** en ambas trayectorias?",
+        "opciones": [
+          "El cambio de energía interna $\\Delta U = U_B - U_A$",
+          "El trabajo realizado $W$",
+          "El calor transferido $Q$",
+          "La suma $Q + W$"
+        ],
+        "respuesta_correcta": "El cambio de energía interna $\\Delta U = U_B - U_A$",
+        "explicacion": "$U$ es una función de estado (depende solo de $A$ y $B$), mientras $Q$ y $W$ dependen de la trayectoria (aunque su diferencia $Q - W = \\Delta U$ es constante)."
+      },
+      "paso2_practica": {
+        "titulo": "Primera Ley en compresión",
+        "enunciado_latex": "Sobre un gas se realiza un trabajo de compresión de $500\\text{ J}$ (es decir, $W = -500\\text{ J}$) mientras el gas libera $200\\text{ J}$ de calor hacia el entorno ($Q = -200\\text{ J}$). ¿Cuál es el cambio de energía interna $\\Delta U$ en joules ($\\text{J}$)?",
+        "respuesta_correcta": "300",
+        "respuestas_aceptadas": [
+          "300",
+          "+300",
+          "300 J"
+        ],
+        "pista": "$\\Delta U = Q - W = -200 - (-500)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Trabajo en trayectoria lineal P-V en cuaderno",
+        "enunciado_latex": "Un gas se expande en línea recta en el diagrama $P$-$V$ desde $(V_1 = 2\\text{ L},\\; P_1 = 200\\text{ kPa})$ hasta $(V_2 = 6\\text{ L},\\; P_2 = 500\\text{ kPa})$. Si su energía interna aumenta en $\\Delta U = 800\\text{ J}$, calcula el trabajo $W$ y el calor absorbido $Q$ en joules ($1\\text{ L} = 10^{-3}\\text{ m}^3$).",
+        "prerrequisito_evaluado": "Conversión de $\\text{L}\\cdot\\text{kPa}$ a joules, área de trapecio $P$-$V$ y $Q = \\Delta U + W$.",
+        "instrucciones": "Recuerda que $1\\text{ kPa}\\cdot\\text{L} = 1\\text{ J}$; calcula el área del trapecio para $W$ y luego halla $Q = \\Delta U + W$."
+      }
+    },
+    {
+      "id": "termo_procesos_isobarico_isocorico",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 4: Primera Ley y Procesos Termodinámicos",
+      "nombre": "Procesos Isobáricos, Isocóricos y Mayer",
+      "area": "Primera Ley",
+      "prerrequisito_id": "termo_trabajo_pv_primera_ley",
+      "xp": 110,
+      "tip_auxiliar": "En todo proceso de un gas ideal, $\\Delta U = n C_V \\Delta T$ **siempre** (aunque el proceso sea isobárico); pero el calor $Q$ sí cambia: a volumen constante es $n C_V \\Delta T$, y a presión constante es $n C_P \\Delta T$ (con $C_P = C_V + R$).",
+      "guia_aprendizaje": {
+        "idea_clave": "En un proceso isocórico ($V$ constante), el pistón no se mueve ($W = 0$) y todo el calor cambia la energía interna. En un proceso isobárico ($P$ constante), parte del calor se gasta en trabajo de expansión $W = P\\Delta V = nR\\Delta T$, razón por la cual $C_P = C_V + R$.",
+        "formulas": [
+          {
+            "nombre": "Isocórico (V = cte) e Isobárico (P = cte)",
+            "latex": "$$V = \\text{cte}: \\; W = 0,\\; Q = \\Delta U = nC_V\\Delta T; \\qquad P = \\text{cte}: \\; W = P\\Delta V = nR\\Delta T,\\; Q = nC_P\\Delta T$$"
+          },
+          {
+            "nombre": "Relación de Mayer y razón adiabática",
+            "latex": "$$C_P - C_V = R, \\qquad \\gamma = \\frac{C_P}{C_V} \\quad (\\gamma_{\\text{mono}} = \\frac{5}{3}, \\; \\gamma_{\\text{diat}} = \\frac{7}{5})$$"
+          }
+        ],
+        "receta": [
+          "Si el volumen es constante, pon $W = 0$ de inmediato y usa $Q = \\Delta U = nC_V\\Delta T$.",
+          "Si la presión es constante, calcula $W = P\\Delta V$ (o $nR\\Delta T$), $\\Delta U = nC_V\\Delta T$ y $Q = nC_P\\Delta T$.",
+          "Recuerda que $\\frac{W}{Q} = \\frac{R}{C_P}$ en una expansión isobárica ($\\frac{2}{5}$ en monoatómicos y $\\frac{2}{7}$ en diatómicos)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se calientan $2.0\\text{ mol}$ de un gas ideal monoatómico ($C_V = \\frac{3}{2}R, C_P = \\frac{5}{2}R$) a presión constante elevando su temperatura en $\\Delta T = 40\\text{ K}$ ($R = 8.314\\text{ J/mol}\\cdot\\text{K}$). Calcula $W$, $\\Delta U$ y $Q$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $W$ y $\\Delta U$",
+              "expresion": "$$W = nR\\Delta T = 2(8.314)(40) = 665.1\\text{ J}; \\qquad \\Delta U = 2\\left(\\frac{3}{2}R\\right)(40) = 997.7\\text{ J}$$",
+              "explicacion": "$\\Delta U$ siempre usa $C_V$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $Q = nC_P\\Delta T$ y verificar $Q = \\Delta U + W$",
+              "expresion": "$$Q = 2\\left(\\frac{5}{2}R\\right)(40) = 1662.8\\text{ J} = 997.7 + 665.1$$",
+              "explicacion": "El $40\\%$ del calor se convierte en trabajo y el $60\\%$ en energía interna."
+            }
+          ],
+          "resultado_final": "$$W = 665.1\\text{ J}, \\quad \\Delta U = 997.7\\text{ J}, \\quad Q = 1662.8\\text{ J}$$"
+        },
+        "trampas_examen": [
+          "Usar $C_V$ para calcular $Q$ en un proceso isobárico, o usar $C_P$ para calcular $\\Delta U$.",
+          "Olvidar que en un proceso isocórico $W = 0$ incluso si la presión cambia drásticamente."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fracción de calor convertido en trabajo isobárico",
+        "enunciado_latex": "Cuando un gas ideal **diatómico** ($C_V = \\frac{5}{2}R$, $C_P = \\frac{7}{2}R$) se expande a **presión constante**, ¿qué fracción del calor absorbido $Q$ se convierte en trabajo $W$?",
+        "opciones": [
+          "$\\frac{2}{7}$",
+          "$\\frac{5}{7}$",
+          "$\\frac{2}{5}$",
+          "$\\frac{7}{5}$"
+        ],
+        "respuesta_correcta": "$\\frac{2}{7}$",
+        "explicacion": "$\\frac{W}{Q} = \\frac{nR\\Delta T}{n C_P \\Delta T} = \\frac{R}{\\frac{7}{2}R} = \\frac{2}{7}$."
+      },
+      "paso2_practica": {
+        "titulo": "Trabajo en expansión isobárica",
+        "enunciado_latex": "Un gas ideal se expande a presión constante $P = 200\\text{ kPa}$ desde $V_1 = 0.02\\text{ m}^3$ hasta $V_2 = 0.07\\text{ m}^3$. ¿Cuánto trabajo $W$ realiza el gas en kilojoules ($\\text{kJ}$)?",
+        "respuesta_correcta": "10",
+        "respuestas_aceptadas": [
+          "10",
+          "10 kJ"
+        ],
+        "pista": "$W = P(V_2 - V_1) = 200\\text{ kPa} \\cdot 0.05\\text{ m}^3 = 10\\text{ kJ}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Proceso mixto isocórico + isobárico en cuaderno",
+        "enunciado_latex": "Un mol de gas monoatómico ($C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$) pasa de $(P_0, V_0)$ a $(2P_0, V_0)$ de forma isocórica, y luego a $(2P_0, 3V_0)$ de forma isobárica. Expresa el trabajo total $W$ y el calor total $Q$ en términos de $P_0 V_0$.",
+        "prerrequisito_evaluado": "Suma de $W$ y $\\Delta U$ por tramos y uso de $nRT = PV$.",
+        "instrucciones": "En el tramo 1, $W_1 = 0$ y $Q_1 = \\frac{3}{2}(2P_0V_0 - P_0V_0)$; en el tramo 2, $W_2 = 2P_0(2V_0)$ y $Q_2 = \\frac{5}{2}(6P_0V_0 - 2P_0V_0)$."
+      }
+    },
+    {
+      "id": "termo_procesos_isotermico_adiabatico",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 4: Primera Ley y Procesos Termodinámicos",
+      "nombre": "Procesos Isotérmicos y Adiabáticos",
+      "area": "Primera Ley",
+      "prerrequisito_id": "termo_procesos_isobarico_isocorico",
+      "xp": 120,
+      "tip_auxiliar": "En una expansión **isotérmica** $\\Delta U = 0$ (luego $Q = W$); en una expansión **adiabática** $Q = 0$ (luego $W = -\\Delta U$, así que el gas se **enfría** al expandirse y su curva en el diagrama $P$-$V$ cae más empinada que la isoterma).",
+      "guia_aprendizaje": {
+        "idea_clave": "Un proceso isotérmico ocurre a temperatura constante ($PV = \\text{cte}$, $\\Delta U = 0$) intercambiando exactamente tanto calor como trabajo. Un proceso adiabático ocurre sin intercambio de calor ($Q = 0$), por lo que el trabajo de expansión se paga con la energía interna ($PV^\\gamma = \\text{cte}$).",
+        "formulas": [
+          {
+            "nombre": "Proceso isotérmico (T = cte)",
+            "latex": "$$\\Delta U = 0, \\qquad Q = W = nRT\\ln\\left(\\frac{V_2}{V_1}\\right) = P_1 V_1\\ln\\left(\\frac{V_2}{V_1}\\right)$$"
+          },
+          {
+            "nombre": "Proceso adiabático (Q = 0)",
+            "latex": "$$P_1 V_1^{\\gamma} = P_2 V_2^{\\gamma}, \\qquad T_1 V_1^{\\gamma-1} = T_2 V_2^{\\gamma-1}, \\qquad W = -\\Delta U = \\frac{P_1 V_1 - P_2 V_2}{\\gamma - 1}$$"
+          }
+        ],
+        "receta": [
+          "En isotérmico, usa $\\ln(V_2/V_1)$ (positivo si se expande, negativo si se comprime) y recuerda $Q = W$.",
+          "En adiabático, usa $P_1 V_1^\\gamma = P_2 V_2^\\gamma$ (o $T_1 V_1^{\\gamma-1} = T_2 V_2^{\\gamma-1}$) para hallar el estado final.",
+          "Luego calcula $W = -nC_V(T_2 - T_1) = nC_V(T_1 - T_2)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un gas ideal monoatómico ($\\gamma = 5/3$) a $P_1 = 320\\text{ kPa}$ y $V_1 = 1.0\\text{ L}$ se expande adiabáticamente hasta $V_2 = 8.0\\text{ L}$. Calcula la presión final $P_2$ y el trabajo $W$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $P_2$ con $P_1 V_1^{\\gamma} = P_2 V_2^{\\gamma}$",
+              "expresion": "$$P_2 = P_1\\left(\\frac{V_1}{V_2}\\right)^{5/3} = 320\\left(\\frac{1}{8}\\right)^{5/3} = 320\\left(\\frac{1}{32}\\right) = 10\\text{ kPa}$$",
+              "explicacion": "Como $8^{1/3} = 2$, resulta $8^{5/3} = 2^5 = 32$."
+            },
+            {
+              "titulo": "Paso 2: Calcular el trabajo adiabático $W = \\frac{P_1 V_1 - P_2 V_2}{\\gamma - 1}$",
+              "expresion": "$$W = \\frac{320(1.0) - 10(8.0)}{(5/3) - 1} = \\frac{320 - 80}{2/3} = 240 \\cdot \\frac{3}{2} = 360\\text{ J}$$",
+              "explicacion": "Recordando que $1\\text{ kPa}\\cdot\\text{L} = 1\\text{ J}$."
+            }
+          ],
+          "resultado_final": "$$P_2 = 10\\text{ kPa}, \\qquad W = 360\\text{ J}$$"
+        },
+        "trampas_examen": [
+          "Confundir la isoterma con la adiabática en una gráfica $P$-$V$ (desde el mismo punto en expansión, la adiabática siempre va **por debajo** de la isoterma porque $\\gamma > 1$).",
+          "Olvidar convertir $T_1$ a Kelvin al aplicar $T_1 V_1^{\\gamma - 1} = T_2 V_2^{\\gamma - 1}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comparación de isoterma vs. adiabática en P-V",
+        "enunciado_latex": "Un gas ideal parte de $(P_0, V_0)$ y se expande hasta el doble de su volumen ($2V_0$), una vez de forma **isotérmica** y otra de forma **adiabática**. ¿En cuál realiza mayor trabajo y qué ocurre con $T$ en la adiabática?",
+        "opciones": [
+          "Realiza mayor trabajo en la isotérmica; en la adiabática la temperatura disminuye",
+          "Realiza mayor trabajo en la adiabática; en la adiabática la temperatura aumenta",
+          "Realiza el mismo trabajo en ambas",
+          "Realiza mayor trabajo en la isotérmica; en la adiabática la temperatura permanece constante"
+        ],
+        "respuesta_correcta": "Realiza mayor trabajo en la isotérmica; en la adiabática la temperatura disminuye",
+        "explicacion": "Al no recibir calor ($Q=0$) en la expansión adiabática, el trabajo sale de $\\Delta U < 0$, bajando $T$ y haciendo que $P$ caiga más rápido que en la isoterma."
+      },
+      "paso2_practica": {
+        "titulo": "Temperatura final en compresión adiabática",
+        "enunciado_latex": "Un gas monoatómico ($\\gamma = 5/3$) a $T_1 = 300\\text{ K}$ y volumen $V_1$ se comprime adiabáticamente hasta $V_2 = V_1 / 8$. ¿Cuál es su temperatura final $T_2$ en Kelvin?",
+        "respuesta_correcta": "1200",
+        "respuestas_aceptadas": [
+          "1200",
+          "1200 K"
+        ],
+        "pista": "$T_2 = T_1(V_1/V_2)^{\\gamma - 1} = 300(8)^{2/3} = 300(4)$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Trabajo isotérmico con logaritmo en cuaderno",
+        "enunciado_latex": "Dos moles de un gas ideal se expanden isotérmicamente a $T = 300\\text{ K}$ desde $V_1 = 2.0\\text{ L}$ hasta $V_2 = 6.0\\text{ L}$ ($R = 8.314\\text{ J/mol}\\cdot\\text{K}$, $\\ln 3 \\approx 1.099$). Calcula el trabajo $W$, el cambio de energía interna $\\Delta U$ y el calor $Q$ absorbido.",
+        "prerrequisito_evaluado": "Fórmula $W = nRT\\ln(V_2/V_1)$ y balance $\\Delta U = 0 \\implies Q = W$.",
+        "instrucciones": "Evalúa $W = 2(8.314)(300)\\ln(3)$ en joules, justifica $\\Delta U = 0$ e indica $Q$."
+      }
+    },
+    {
+      "id": "termo_ciclos_maquinas_termicas",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 5: Segunda Ley, Máquinas Térmicas y Entropía",
+      "nombre": "Ciclos Termodinámicos y Máquinas Térmicas",
+      "area": "Segunda Ley y Entropía",
+      "prerrequisito_id": "termo_procesos_isotermico_adiabatico",
+      "xp": 115,
+      "tip_auxiliar": "En un ciclo cerrado en el plano $P$-$V$: $\\Delta U_{\\text{ciclo}} = 0$, así que $W_{\\text{neto}} = Q_{\\text{neto}} = Q_H - |Q_C|$. Además, un ciclo recorrido en **sentido horario** produce trabajo positivo ($W_{\\text{neto}} > 0$, máquina térmica); en **sentido antihorario** consume trabajo (refrigerador).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una máquina térmica opera en ciclos absorbiendo calor $Q_H$ de un foco caliente, convirtiendo parte en trabajo neto $W_{\\text{neto}}$ (el área encerrada por el ciclo en el diagrama $P$-$V$) y expulsando el resto $|Q_C|$ hacia un foco frío. La eficiencia térmica mide qué fracción del calor absorbido $Q_H$ se transforma en trabajo útil.",
+        "formulas": [
+          {
+            "nombre": "Balance cíclico y eficiencia térmica",
+            "latex": "$$\\Delta U_{\\text{ciclo}} = 0 \\implies W_{\\text{neto}} = Q_H - |Q_C|, \\qquad \\eta = \\frac{W_{\\text{neto}}}{Q_H} = 1 - \\frac{|Q_C|}{Q_H}$$"
+          }
+        ],
+        "receta": [
+          "En un diagrama $P$-$V$, calcula $W_{\\text{neto}}$ directamente como el área encerrada (rectángulo, triángulo, etc.) con signo $+$ si es horario.",
+          "Para hallar $Q_H$ en un ciclo poligonal, suma **únicamente** los calores de los tramos donde $Q > 0$ (donde el gas absorbe calor).",
+          "Divide $\\eta = W_{\\text{neto}} / Q_H$ (el resultado siempre es menor que $1$, o menor al $100\\%$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una máquina térmica absorbe $Q_H = 800\\text{ J}$ por ciclo y expulsa $|Q_C| = 520\\text{ J}$ al foco frío. Calcula el trabajo neto $W_{\\text{neto}}$ y la eficiencia $\\eta$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $W_{\\text{neto}}$",
+              "expresion": "$$W_{\\text{neto}} = Q_H - |Q_C| = 800 - 520 = 280\\text{ J}$$",
+              "explicacion": "Al ser un ciclo completo, $\\Delta U = 0$, por lo que $W_{\\text{neto}} = Q_{\\text{neto}}$."
+            },
+            {
+              "titulo": "Paso 2: Calcular la eficiencia $\\eta$",
+              "expresion": "$$\\eta = \\frac{280}{800} = 0.35 = 35\\%$$",
+              "explicacion": "Solo el $35\\%$ del calor absorbido se convierte en trabajo útil."
+            }
+          ],
+          "resultado_final": "$$W_{\\text{neto}} = 280\\text{ J}, \\qquad \\eta = 35\\%$$"
+        },
+        "trampas_examen": [
+          "Asumir que $W_{\\text{neto}} = 0$ en un ciclo porque $\\Delta U_{\\text{ciclo}} = 0$ (el trabajo depende de la trayectoria y vale el área encerrada).",
+          "Dividir $W_{\\text{neto}}$ entre $Q_{\\text{neto}}$ en lugar de $Q_H$ al calcular $\\eta$ (eso daría siempre $\\eta = 1 = 100\\%$!)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Sentido de recorrido en diagrama P-V",
+        "enunciado_latex": "Un ciclo termodinámico en un diagrama $P$-$V$ encierra un área de $400\\text{ J}$ y se recorre en sentido **horario**. ¿Cuáles son $\\Delta U_{\\text{ciclo}}$ y $W_{\\text{neto}}$?",
+        "opciones": [
+          "$\\Delta U_{\\text{ciclo}} = 0\\text{ J}$ y $W_{\\text{neto}} = +400\\text{ J}$",
+          "$\\Delta U_{\\text{ciclo}} = 400\\text{ J}$ y $W_{\\text{neto}} = 0\\text{ J}$",
+          "$\\Delta U_{\\text{ciclo}} = 0\\text{ J}$ y $W_{\\text{neto}} = -400\\text{ J}$",
+          "$\\Delta U_{\\text{ciclo}} = -400\\text{ J}$ y $W_{\\text{neto}} = +400\\text{ J}$"
+        ],
+        "respuesta_correcta": "$\\Delta U_{\\text{ciclo}} = 0\\text{ J}$ y $W_{\\text{neto}} = +400\\text{ J}$",
+        "explicacion": "Todo ciclo cerrado regresa al mismo estado ($\\Delta U = 0$), y en sentido horario la expansión ocurre a mayor presión que la compresión, dando $W_{\\text{neto}} > 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Eficiencia de ciclo rectangular P-V",
+        "enunciado_latex": "Un ciclo rectangular horario en el plano $P$-$V$ opera entre $P_1 = 100\\text{ kPa}$, $P_2 = 300\\text{ kPa}$, $V_1 = 0.01\\text{ m}^3$ y $V_2 = 0.04\\text{ m}^3$. Si absorbe $Q_H = 24\\text{ kJ}$ en cada ciclo, ¿cuál es su eficiencia porcentual (escribe el número en `%`, por ejemplo `25`)?",
+        "respuesta_correcta": "25",
+        "respuestas_aceptadas": [
+          "25",
+          "25%",
+          "0.25"
+        ],
+        "pista": "$W_{\\text{neto}} = (300 - 100)\\text{ kPa} \\cdot (0.04 - 0.01)\\text{ m}^3 = 6\\text{ kJ}$, luego $\\eta = 6 / 24 = 0.25$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Eficiencia de ciclo rectangular completo de gas monoatómico",
+        "enunciado_latex": "Un mol de gas ideal monoatómico recorre un ciclo rectangular horario entre $(P_0, V_0)$, $(2P_0, V_0)$, $(2P_0, 2V_0)$ y $(P_0, 2V_0)$. Calcula $W_{\\text{neto}}$, los calores absorbidos $Q_H$ en los dos tramos donde entra calor, y la eficiencia exacta $\\eta$ del ciclo.",
+        "prerrequisito_evaluado": "Cálculo de $Q$ por tramos isocórico/isobárico en términos de $P_0 V_0$ y división $W_{\\text{neto}}/Q_H$.",
+        "instrucciones": "Calcula $Q_1 = \\frac{3}{2}P_0V_0$ (subida isocórica), $Q_2 = \\frac{5}{2}(2P_0V_0)$ (expansión isobárica), suma $Q_H = Q_1 + Q_2$ y divide $W_{\\text{neto}} = P_0V_0$ entre $Q_H$."
+      }
+    },
+    {
+      "id": "termo_carnot_refrigeradores",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "98%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 5: Segunda Ley, Máquinas Térmicas y Entropía",
+      "nombre": "Segunda Ley, Carnot y Refrigeradores",
+      "area": "Segunda Ley y Entropía",
+      "prerrequisito_id": "termo_ciclos_maquinas_termicas",
+      "xp": 120,
+      "tip_auxiliar": "En la eficiencia de Carnot $\\eta_C = 1 - \\frac{T_C}{T_H}$ y en el COP ideal, las temperaturas $T_C$ y $T_H$ deben estar **obligatoriamente en Kelvin**. Ninguna máquina real operando entre $T_C$ y $T_H$ puede superar $\\eta_C$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La Segunda Ley prohíbe convertir íntegramente calor en trabajo en un ciclo (Kelvin-Planck) o transferir calor espontáneamente de frío a caliente sin trabajo externo (Clausius). El ciclo reversible de Carnot (dos isotermas y dos adiabáticas) fija la máxima eficiencia teórica posible entre dos focos térmicos.",
+        "formulas": [
+          {
+            "nombre": "Eficiencia máxima de Carnot",
+            "latex": "$$\\eta_C = 1 - \\frac{T_C}{T_H} \\quad (T_C, T_H \\text{ en K})$$"
+          },
+          {
+            "nombre": "Coeficiente de desempeño (COP) de refrigerador",
+            "latex": "$$\\text{COP}_R = \\frac{|Q_C|}{W} = \\frac{|Q_C|}{Q_H - |Q_C|}, \\qquad \\text{COP}_{R,\\text{Carnot}} = \\frac{T_C}{T_H - T_C}$$"
+          }
+        ],
+        "receta": [
+          "Convierte ambas temperaturas $T_C$ y $T_H$ a Kelvin sumando $273$ (o $273.15$).",
+          "Para verificar si una máquina propuesta es físicamente posible, compara $\\eta_{\\text{propuesta}} \\le \\eta_C$.",
+          "En refrigeradores, recuerda que el objetivo útil es el calor **extraído** del foco frío $|Q_C|$, mientras en bombas de calor es $|Q_H|$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un inventor afirma haber construido una máquina térmica que opera entre $27\\,{}^\\circ\\text{C}$ y $327\\,{}^\\circ\\text{C}$ con eficiencia del $55\\%$. ¿Es físicamente posible?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Convertir temperaturas a Kelvin",
+              "expresion": "$$T_C = 27 + 273 = 300\\text{ K}, \\qquad T_H = 327 + 273 = 600\\text{ K}$$",
+              "explicacion": "Nunca deben usarse grados Celsius en la razón $T_C / T_H$."
+            },
+            {
+              "titulo": "Paso 2: Calcular la eficiencia máxima de Carnot $\\eta_C$",
+              "expresion": "$$\\eta_C = 1 - \\frac{300}{600} = 0.50 = 50\\%$$",
+              "explicacion": "Como $55\\% > 50\\%$, la máquina propuesta viola la Segunda Ley de la Termodinámica."
+            }
+          ],
+          "resultado_final": "$$\\text{Imposible: } \\eta_{\\max} = 50\\% < 55\\%$$"
+        },
+        "trampas_examen": [
+          "Calcular $\\eta_C = 1 - \\frac{27}{327} = 91.7\\%$ usando Celsius en lugar de Kelvin.",
+          "Confundir el COP de un refrigerador ($|Q_C|/W$) con el de una bomba de calor ($Q_H/W = \\text{COP}_R + 1$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Límite de Carnot y Segunda Ley",
+        "enunciado_latex": "¿Cuál es la eficiencia máxima teórica (de Carnot) de una máquina térmica que opera entre un foco frío a $27\\,{}^\\circ\\text{C}$ y un foco caliente a $627\\,{}^\\circ\\text{C}$?",
+        "opciones": [
+          "$66.7\\%$ ($2/3$)",
+          "$95.7\\%$",
+          "$33.3\\%$",
+          "$100\\%$"
+        ],
+        "respuesta_correcta": "$66.7\\%$ ($2/3$)",
+        "explicacion": "$T_C = 300\\text{ K}$ y $T_H = 900\\text{ K}$, luego $\\eta_C = 1 - \\frac{300}{900} = \\frac{2}{3} \\approx 66.7\\%$."
+      },
+      "paso2_practica": {
+        "titulo": "COP ideal de un refrigerador",
+        "enunciado_latex": "Un refrigerador ideal de Carnot mantiene su interior a $T_C = 250\\text{ K}$ expulsando calor a una cocina a $T_H = 300\\text{ K}$. ¿Cuál es su coeficiente de desempeño $\\text{COP}_R$?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5",
+          "5.0"
+        ],
+        "pista": "$\\text{COP}_{R,\\text{Carnot}} = \\frac{T_C}{T_H - T_C} = \\frac{250}{300 - 250}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Máquina de Carnot con potencia de salida en cuaderno",
+        "enunciado_latex": "Una máquina de Carnot opera entre $T_H = 800\\text{ K}$ y $T_C = 300\\text{ K}$ absorbiendo $Q_H = 4.0\\text{ kJ}$ en cada ciclo. Si completa $5$ ciclos por segundo, calcula su eficiencia, el trabajo neto por ciclo, el calor expulsado $|Q_C|$ por ciclo y la potencia mecánica de salida en $\\text{kW}$.",
+        "prerrequisito_evaluado": "Eficiencia de Carnot, balance $Q_H = W + |Q_C|$ y potencia $P = W_{\\text{ciclo}} \\cdot f$.",
+        "instrucciones": "Halla $\\eta_C = 1 - 300/800 = 0.625$, luego $W = \\eta_C Q_H$, $|Q_C| = Q_H - W$ y $P = 5W$."
+      }
+    },
+    {
+      "id": "termo_entropia_irreversibilidad",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Termodinámica",
+      "unidad": "Unidad 5: Segunda Ley, Máquinas Térmicas y Entropía",
+      "nombre": "Entropía y Procesos Irreversibles",
+      "area": "Segunda Ley y Entropía",
+      "prerrequisito_id": "termo_carnot_refrigeradores",
+      "xp": 125,
+      "tip_auxiliar": "La entropía $S$ es una **función de estado**, por lo que para calcular $\\Delta S$ de un proceso irreversible (como una expansión libre o mezcla), puedes sustituirlo por cualquier trayectoria **reversible** entre los mismos estados inicial y final. Y recuerda: $\\Delta S_{\\text{universo}} = \\Delta S_{\\text{sistema}} + \\Delta S_{\\text{entorno}} \\ge 0$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La entropía $S$ cuantifica el desorden microscópico y la dirección irreversible de los procesos naturales. En todo proceso reversible cerrado $\\Delta S_{\\text{univ}} = 0$, mientras que en todo proceso real irreversible $\\Delta S_{\\text{univ}} > 0$.",
+        "formulas": [
+          {
+            "nombre": "Cambio de entropía (fase y calentamiento)",
+            "latex": "$$\\Delta S_{\\text{fase/isot}} = \\frac{Q}{T}, \\qquad \\Delta S_{\\text{calent}} = m c \\ln\\left(\\frac{T_2}{T_1}\\right) \\quad (T \\text{ en K})$$"
+          },
+          {
+            "nombre": "Entropía de gas ideal y Principio de entropía",
+            "latex": "$$\\Delta S_{\\text{gas}} = n C_V \\ln\\left(\\frac{T_2}{T_1}\\right) + n R \\ln\\left(\\frac{V_2}{V_1}\\right), \\qquad \\Delta S_{\\text{univ}} \\ge 0$$"
+          }
+        ],
+        "receta": [
+          "Convierte todas las temperaturas a Kelvin antes de evaluar $Q/T$ o $\\ln(T_2/T_1)$.",
+          "Para un foco térmico grande a temperatura constante $T$, simplemente usa $\\Delta S = Q / T$ (con el signo de $Q$ que entra o sale del foco).",
+          "Para el universo, suma $\\Delta S_{\\text{sistema}} + \\Delta S_{\\text{entorno}}$ y verifica que sea $> 0$ en procesos irreversibles."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un foco caliente a $T_H = 600\\text{ K}$ transfiere directamente $Q = 1200\\text{ J}$ de calor a un foco frío a $T_C = 300\\text{ K}$. Calcula $\\Delta S_H$, $\\Delta S_C$ y $\\Delta S_{\\text{universo}}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\Delta S$ de cada foco",
+              "expresion": "$$\\Delta S_H = \\frac{-1200\\text{ J}}{600\\text{ K}} = -2.0\\text{ J/K}, \\qquad \\Delta S_C = \\frac{+1200\\text{ J}}{300\\text{ K}} = +4.0\\text{ J/K}$$",
+              "explicacion": "El foco caliente pierde calor ($Q < 0$) y el frío lo gana ($Q > 0$)."
+            },
+            {
+              "titulo": "Paso 2: Sumar para obtener $\\Delta S_{\\text{universo}}$",
+              "expresion": "$$\\Delta S_{\\text{universo}} = -2.0 + 4.0 = +2.0\\text{ J/K} > 0$$",
+              "explicacion": "Como $\\Delta S_{\\text{univ}} > 0$, la conducción espontánea de caliente a frío es irreversible."
+            }
+          ],
+          "resultado_final": "$$\\Delta S_H = -2.0\\text{ J/K}, \\quad \\Delta S_C = +4.0\\text{ J/K}, \\quad \\Delta S_{\\text{univ}} = +2.0\\text{ J/K}$$"
+        },
+        "trampas_examen": [
+          "Afirmar que un sistema no puede disminuir su entropía ($\\Delta S_{\\text{sist}} < 0$ sí es posible, como al congelar agua, siempre que $\\Delta S_{\\text{entorno}}$ aumente aún más).",
+          "Dividir entre temperatura en Celsius en $\\Delta S = Q/T$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Entropía en expansión libre adiabática",
+        "enunciado_latex": "Un gas ideal se expande libremente hacia el vacío duplicando su volumen ($V_2 = 2V_1$) dentro de un recipiente rígido y aislado ($Q = 0, W = 0$). ¿Qué ocurre con $T$ y con la entropía del gas $\\Delta S$?",
+        "opciones": [
+          "$T$ no cambia ($\\Delta T = 0$), pero la entropía aumenta: $\\Delta S = nR\\ln 2 > 0$",
+          "Tanto $\\Delta T = 0$ como $\\Delta S = 0$ porque $Q = 0$",
+          "$T$ disminuye y $\\Delta S = 0$",
+          "Tanto $T$ como $S$ disminuyen"
+        ],
+        "respuesta_correcta": "$T$ no cambia ($\\Delta T = 0$), pero la entropía aumenta: $\\Delta S = nR\\ln 2 > 0$",
+        "explicacion": "Aunque $Q_{\\text{real}} = 0$, la expansión libre es irreversible; usando una isoterma reversible entre los mismos estados, $\\Delta S = \\int \\frac{dQ_{\\text{rev}}}{T} = nR\\ln 2 > 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Cambio de entropía al fundir hielo",
+        "enunciado_latex": "Calcula el cambio de entropía $\\Delta S$ (en $\\text{J/K}$) cuando se funden $2.73\\text{ kg}$ de hielo a $0\\,{}^\\circ\\text{C}$ ($T = 273\\text{ K}$, $L_f = 3.34 \\times 10^5\\text{ J/kg}$).",
+        "respuesta_correcta": "3340",
+        "respuestas_aceptadas": [
+          "3340",
+          "3340 J/K"
+        ],
+        "pista": "$\\Delta S = \\frac{m L_f}{T} = \\frac{2.73 \\cdot 3.34 \\times 10^5}{273} = 0.01 \\cdot 3.34 \\times 10^5$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Entropía de calentamiento en cuaderno",
+        "enunciado_latex": "Un bloque de $1.0\\text{ kg}$ de agua ($c = 4186\\text{ J/kg}\\cdot\\text{K}$) se calienta desde $T_1 = 280\\text{ K}$ hasta $T_2 = 560\\text{ K}$ (bajo alta presión para permanecer líquida). Calcula $\\Delta S$ usando $\\ln 2 \\approx 0.693$.",
+        "prerrequisito_evaluado": "Integración $\\int \\frac{mc\\,dT}{T} = mc\\ln(T_2/T_1)$ con temperaturas en Kelvin.",
+        "instrucciones": "Plantea $\\Delta S = \\int_{280}^{560} \\frac{mc\\,dT}{T}$, evalúa $mc\\ln(2)$ y expresa el resultado en $\\text{J/K}$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_termo_1",
+      "skill_id": "termo_temperatura_escalas",
+      "nivel_nodo": 1,
+      "area": "Temperatura y Dilatación",
+      "tema": "Conversión de Temperatura Puntual",
+      "enunciado_latex": "¿A cuántos grados Celsius equivale una temperatura corporal de $98.6\\,{}^\\circ\\text{F}$?",
+      "opciones": [
+        "$37\\,{}^\\circ\\text{C}$",
+        "$54.8\\,{}^\\circ\\text{C}$",
+        "$35\\,{}^\\circ\\text{C}$",
+        "$310\\,{}^\\circ\\text{C}$"
+      ],
+      "respuesta_correcta": "$37\\,{}^\\circ\\text{C}$",
+      "explicacion_breve": "$T_C = \\frac{5}{9}(98.6 - 32) = \\frac{5}{9}(66.6) = 37\\,{}^\\circ\\text{C}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_2",
+      "skill_id": "termo_dilatacion_lineal_superficial",
+      "nivel_nodo": 2,
+      "area": "Temperatura y Dilatación",
+      "tema": "Dilatación de Orificio Metálico",
+      "enunciado_latex": "Se calienta una arandela de acero desde $20\\,{}^\\circ\\text{C}$ hasta $120\\,{}^\\circ\\text{C}$. ¿Qué sucede con el radio exterior $R$ y el radio interior $r$ del agujero?",
+      "opciones": [
+        "Tanto $R$ como $r$ aumentan en la misma proporción $\\alpha\\Delta T$",
+        "$R$ aumenta pero $r$ disminuye",
+        "$R$ aumenta y $r$ permanece constante",
+        "Ambos disminuyen"
+      ],
+      "respuesta_correcta": "Tanto $R$ como $r$ aumentan en la misma proporción $\\alpha\\Delta T$",
+      "explicacion_breve": "Toda dimensión lineal de un sólido isótropo (incluido el diámetro de un agujero) crece según $\\Delta L = \\alpha L_0 \\Delta T$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_3",
+      "skill_id": "termo_dilatacion_volumetrica_esfuerzo",
+      "nivel_nodo": 3,
+      "area": "Temperatura y Dilatación",
+      "tema": "Derrame Relativo en Recipiente",
+      "enunciado_latex": "Un recipiente de vidrio ($\\alpha = 1 \\times 10^{-5}\\,{}^\\circ\\text{C}^{-1}$) de $1000\\text{ cm}^3$ lleno de glicerina ($\\beta = 5.0 \\times 10^{-4}\\,{}^\\circ\\text{C}^{-1}$) se calienta en $\\Delta T = 10\\,{}^\\circ\\text{C}$. ¿Cuántos $\\text{cm}^3$ de glicerina se derraman?",
+      "opciones": [
+        "$4.7\\text{ cm}^3$",
+        "$5.0\\text{ cm}^3$",
+        "$4.9\\text{ cm}^3$",
+        "$0.3\\text{ cm}^3$"
+      ],
+      "respuesta_correcta": "$4.7\\text{ cm}^3$",
+      "explicacion_breve": "$\\beta_{\\text{vidrio}} = 3\\alpha = 0.3 \\times 10^{-4}$, luego $V_{\\text{derrame}} = (5.0 - 0.3)\\times 10^{-4}(1000)(10) = 4.7\\text{ cm}^3$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_termo_4",
+      "skill_id": "termo_temperatura_escalas",
+      "nivel_nodo": 1,
+      "area": "Temperatura y Dilatación",
+      "tema": "Error en Variación de Temperatura en Kelvin",
+      "enunciado_latex": "Para calcular la dilatación $\\Delta L = \\alpha L_0 \\Delta T$ de una barra ($L_0 = 2\\text{ m}$, $\\alpha = 1.5\\times 10^{-5}\\text{ K}^{-1}$) cuando sube de $20\\,{}^\\circ\\text{C}$ a $50\\,{}^\\circ\\text{C}$, un estudiante hace:\nPaso 1: Calcula $\\Delta T_C = 50 - 20 = 30\\,{}^\\circ\\text{C}$.\nPaso 2: Convierte $\\Delta T$ a Kelvin sumando $273$: $\\Delta T = 30 + 273 = 303\\text{ K}$.\nPaso 3: Multiplica $\\Delta L = \\alpha L_0 (303)$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: una **diferencia** de $30\\,{}^\\circ\\text{C}$ equivale exactamente a $\\Delta T = 30\\text{ K}$ (sin sumar $273$)",
+        "En el Paso 1: debía restar $20 - 50$",
+        "En el Paso 3: debía dividir por $L_0$",
+        "No hay ningún error; $\\Delta T = 303\\text{ K}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: una **diferencia** de $30\\,{}^\\circ\\text{C}$ equivale exactamente a $\\Delta T = 30\\text{ K}$ (sin sumar $273$)",
+      "explicacion_breve": "$(50 + 273) - (20 + 273) = 50 - 20 = 30\\text{ K}$; solo las temperaturas puntuales suman $273$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_5",
+      "skill_id": "termo_calor_especifico",
+      "nivel_nodo": 4,
+      "area": "Calorimetría",
+      "tema": "Calor Sensible",
+      "enunciado_latex": "¿Cuánto calor en joules se requiere para calentar $0.5\\text{ kg}$ de cobre ($c = 380\\text{ J/kg}\\cdot\\text{K}$) desde $20\\,{}^\\circ\\text{C}$ hasta $70\\,{}^\\circ\\text{C}$?",
+      "opciones": [
+        "$9500\\text{ J}$",
+        "$19\\,000\\text{ J}$",
+        "$13\\,300\\text{ J}$",
+        "$3800\\text{ J}$"
+      ],
+      "respuesta_correcta": "$9500\\text{ J}$",
+      "explicacion_breve": "$Q = mc\\Delta T = 0.5(380)(70 - 20) = 190(50) = 9500\\text{ J}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_6",
+      "skill_id": "termo_cambios_fase_latente",
+      "nivel_nodo": 5,
+      "area": "Calorimetría",
+      "tema": "Error al Cruzar Cambio de Fase",
+      "enunciado_latex": "Para calcular el calor necesario para llevar $10\\text{ g}$ de hielo a $0\\,{}^\\circ\\text{C}$ hasta agua líquida a $20\\,{}^\\circ\\text{C}$ ($L_f = 80\\text{ cal/g}$, $c_{\\text{agua}} = 1\\text{ cal/g}\\cdot{}^\\circ\\text{C}$), un estudiante escribe:\nPaso 1: Identifica $\\Delta T = 20 - 0 = 20\\,{}^\\circ\\text{C}$.\nPaso 2: Calcula $Q = m c_{\\text{agua}} \\Delta T = 10(1)(20) = 200\\text{ cal}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: olvidó sumar el calor latente de fusión $mL_f = 10(80) = 800\\text{ cal}$, dando un total de $1000\\text{ cal}$",
+        "En el Paso 1: $\\Delta T$ es $293\\text{ K}$",
+        "En el Paso 2: debía usar $c_{\\text{hielo}} = 0.5$ en todo el tramo",
+        "No hay ningún error; el calor es $200\\text{ cal}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó sumar el calor latente de fusión $mL_f = 10(80) = 800\\text{ cal}$, dando un total de $1000\\text{ cal}$",
+      "explicacion_breve": "Antes de subir la temperatura del agua de $0\\,{}^\\circ\\text{C}$ a $20\\,{}^\\circ\\text{C}$, primero hay que fundir el hielo a $0\\,{}^\\circ\\text{C}$ con $mL_f = 800\\text{ cal}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_7",
+      "skill_id": "termo_equilibrio_mezclas",
+      "nivel_nodo": 6,
+      "area": "Calorimetría",
+      "tema": "Mezcla con Hielo en Calorímetro",
+      "enunciado_latex": "Se mezclan $50\\text{ g}$ de hielo a $0\\,{}^\\circ\\text{C}$ ($L_f = 80\\text{ cal/g}$) con $100\\text{ g}$ de agua a $20\\,{}^\\circ\\text{C}$ ($c = 1\\text{ cal/g}\\cdot{}^\\circ\\text{C}$). ¿Cuál es el estado final de la mezcla?",
+      "opciones": [
+        "$T_f = 0\\,{}^\\circ\\text{C}$ con $25\\text{ g}$ de hielo sin fundir y $125\\text{ g}$ de agua",
+        "$T_f = 0\\,{}^\\circ\\text{C}$ con todo el hielo fundido",
+        "$T_f = 6.7\\,{}^\\circ\\text{C}$ todo en fase líquida",
+        "$T_f = -13.3\\,{}^\\circ\\text{C}$ todo congelado"
+      ],
+      "respuesta_correcta": "$T_f = 0\\,{}^\\circ\\text{C}$ con $25\\text{ g}$ de hielo sin fundir y $125\\text{ g}$ de agua",
+      "explicacion_breve": "El agua cede máximo $100(1)(20) = 2000\\text{ cal}$, lo cual solo funde $2000/80 = 25\\text{ g}$ de hielo, quedando $25\\text{ g}$ sin fundir a $0\\,{}^\\circ\\text{C}$.",
+      "tiempo_segundos": 60
+    },
+    {
+      "id": "exam_termo_8",
+      "skill_id": "termo_equilibrio_mezclas",
+      "nivel_nodo": 6,
+      "area": "Calorimetría",
+      "tema": "Calor Específico de un Metal Desconocido",
+      "enunciado_latex": "Un bloque de $200\\text{ g}$ de un metal a $100\\,{}^\\circ\\text{C}$ se sumerge en $200\\text{ g}$ de agua a $20\\,{}^\\circ\\text{C}$ ($c_{\\text{agua}} = 1.0\\text{ cal/g}\\cdot{}^\\circ\\text{C}$), alcanzando el equilibrio a $28\\,{}^\\circ\\text{C}$. ¿Cuál es el calor específico del metal (en $\\text{cal/g}\\cdot{}^\\circ\\text{C}$)?",
+      "opciones": [
+        "$0.111$",
+        "$0.222$",
+        "$0.500$",
+        "$0.080$"
+      ],
+      "respuesta_correcta": "$0.111$",
+      "explicacion_breve": "$200 \\cdot c \\cdot (100 - 28) = 200 \\cdot 1.0 \\cdot (28 - 20) \\implies 72c = 8 \\implies c = 8/72 = 1/9 \\approx 0.111$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_9",
+      "skill_id": "termo_transferencia_calor",
+      "nivel_nodo": 7,
+      "area": "Transferencia de Calor",
+      "tema": "Radiación de Stefan-Boltzmann",
+      "enunciado_latex": "Un filamento a $T_1 = 1000\\text{ K}$ radia $P_1 = 10\\text{ W}$. Si su temperatura sube a $T_2 = 2000\\text{ K}$ (sin cambiar emisividad ni área), ¿qué potencia radia ahora?",
+      "opciones": [
+        "$160\\text{ W}$",
+        "$20\\text{ W}$",
+        "$40\\text{ W}$",
+        "$80\\text{ W}$"
+      ],
+      "respuesta_correcta": "$160\\text{ W}$",
+      "explicacion_breve": "$P_2 = P_1(T_2/T_1)^4 = 10(2)^4 = 160\\text{ W}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_10",
+      "skill_id": "termo_ecuacion_gas_ideal",
+      "nivel_nodo": 8,
+      "area": "Gases Ideales",
+      "tema": "Error de Escala Celsius en Gas Ideal",
+      "enunciado_latex": "Un gas ideal en un cilindro rígido ($V = \\text{cte}$) está a $P_1 = 2.0\\text{ atm}$ y $T_1 = 27\\,{}^\\circ\\text{C}$. Para hallar $P_2$ a $T_2 = 54\\,{}^\\circ\\text{C}$, un estudiante razona:\nPaso 1: Como $V$ es constante, $P$ es proporcional a $T$.\nPaso 2: Observa que $54\\,{}^\\circ\\text{C}$ es el doble de $27\\,{}^\\circ\\text{C}$.\nPaso 3: Concluye que $P_2 = 2(2.0) = 4.0\\text{ atm}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: la proporcionalidad es con la temperatura absoluta en Kelvin ($300\\text{ K}$ a $327\\text{ K}$), así que $P_2 = 2.0(327/300) = 2.18\\text{ atm}$",
+        "En el Paso 1: a volumen constante $P$ es inversamente proporcional a $T$",
+        "En el Paso 3: debía dividir entre $2$ obteniendo $1.0\\text{ atm}$",
+        "No hay ningún error; $P_2 = 4.0\\text{ atm}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: la proporcionalidad es con la temperatura absoluta en Kelvin ($300\\text{ K}$ a $327\\text{ K}$), así que $P_2 = 2.0(327/300) = 2.18\\text{ atm}$",
+      "explicacion_breve": "La ecuación $PV = nRT$ exige temperatura absoluta en Kelvin: $T_1 = 300\\text{ K}$ y $T_2 = 327\\text{ K}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_11",
+      "skill_id": "termo_teoria_cinetica_energia",
+      "nivel_nodo": 9,
+      "area": "Gases Ideales",
+      "tema": "Rapidez Cuadrática Media",
+      "enunciado_latex": "Si la temperatura absoluta (en Kelvin) de un gas ideal se multiplica por $4$, ¿qué ocurre con la rapidez cuadrática media $v_{\\text{rms}}$ de sus moléculas?",
+      "opciones": [
+        "Se duplica ($v'_{\\text{rms}} = 2v_{\\text{rms}}$)",
+        "Se cuadruplica ($v'_{\\text{rms}} = 4v_{\\text{rms}}$)",
+        "Se multiplica por $16$",
+        "Permanece constante"
+      ],
+      "respuesta_correcta": "Se duplica ($v'_{\\text{rms}} = 2v_{\\text{rms}}$)",
+      "explicacion_breve": "Como $v_{\\text{rms}} = \\sqrt{3RT/M} \\propto \\sqrt{T}$, cuadruplicar $T$ duplica $v_{\\text{rms}}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_12",
+      "skill_id": "termo_teoria_cinetica_energia",
+      "nivel_nodo": 9,
+      "area": "Gases Ideales",
+      "tema": "Energía Interna de Gas Diatómico",
+      "enunciado_latex": "¿Cuál es la energía interna total $U$ de $2\\text{ mol}$ de gas ideal diatómico ($f = 5$) a $T = 300\\text{ K}$ en términos de $R$?",
+      "opciones": [
+        "$1500\\,R$",
+        "$900\\,R$",
+        "$2100\\,R$",
+        "$750\\,R$"
+      ],
+      "respuesta_correcta": "$1500\\,R$",
+      "explicacion_breve": "$U = \\frac{5}{2}nRT = \\frac{5}{2}(2)R(300) = 1500\\,R$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_13",
+      "skill_id": "termo_trabajo_pv_primera_ley",
+      "nivel_nodo": 10,
+      "area": "Primera Ley",
+      "tema": "Primera Ley en Expansión",
+      "enunciado_latex": "Un gas absorbe $Q = 600\\text{ J}$ de calor y al mismo tiempo realiza $W = 250\\text{ J}$ de trabajo al expandirse. ¿Cuánto varía su energía interna $\\Delta U$?",
+      "opciones": [
+        "$+350\\text{ J}$",
+        "$+850\\text{ J}$",
+        "$-350\\text{ J}$",
+        "$+250\\text{ J}$"
+      ],
+      "respuesta_correcta": "$+350\\text{ J}$",
+      "explicacion_breve": "$\\Delta U = Q - W = 600 - 250 = +350\\text{ J}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_14",
+      "skill_id": "termo_procesos_isobarico_isocorico",
+      "nivel_nodo": 11,
+      "area": "Primera Ley",
+      "tema": "Error con C_V vs C_P en Proceso Isobárico",
+      "enunciado_latex": "Para calcular el calor absorbido $Q$ por $2\\text{ mol}$ de gas monoatómico ($C_V = \\frac{3}{2}R$, $C_P = \\frac{5}{2}R$) al calentarse en $\\Delta T = 50\\text{ K}$ a **presión constante**, un estudiante escribe:\nPaso 1: Identifica $n = 2$ y $\\Delta T = 50\\text{ K}$.\nPaso 2: Calcula $Q = n C_V \\Delta T = 2(\\frac{3}{2}R)(50) = 150R$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 2: a presión constante hay trabajo de expansión, por lo que $Q = n C_P \\Delta T = 250R$ ($150R$ es $\\Delta U$)",
+        "En el Paso 1: $\\Delta T$ debía multiplicarse por $273$",
+        "En el Paso 2: en un proceso isobárico $Q = 0$",
+        "No hay ningún error; $Q = 150R$"
+      ],
+      "respuesta_correcta": "En el Paso 2: a presión constante hay trabajo de expansión, por lo que $Q = n C_P \\Delta T = 250R$ ($150R$ es $\\Delta U$)",
+      "explicacion_breve": "En un proceso isobárico $Q = nC_P\\Delta T$, mientras $nC_V\\Delta T$ da únicamente el cambio de energía interna $\\Delta U$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_15",
+      "skill_id": "termo_procesos_isotermico_adiabatico",
+      "nivel_nodo": 12,
+      "area": "Primera Ley",
+      "tema": "Trabajo en Compresión Adiabática",
+      "enunciado_latex": "Durante una compresión **adiabática** ($Q = 0$), la energía interna de un gas aumenta en $\\Delta U = +400\\text{ J}$. ¿Cuánto vale el trabajo $W$ hecho por el gas?",
+      "opciones": [
+        "$-400\\text{ J}$",
+        "$+400\\text{ J}$",
+        "$0\\text{ J}$",
+        "$+800\\text{ J}$"
+      ],
+      "respuesta_correcta": "$-400\\text{ J}$",
+      "explicacion_breve": "De $\\Delta U = Q - W$ con $Q = 0$, se obtiene $W = -\\Delta U = -400\\text{ J}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_16",
+      "skill_id": "termo_procesos_isotermico_adiabatico",
+      "nivel_nodo": 12,
+      "area": "Primera Ley",
+      "tema": "Relación P-V Adiabática",
+      "enunciado_latex": "Un gas ideal con $\\gamma = 1.5$ se comprime adiabáticamente desde $(P_1 = 100\\text{ kPa}, V_1 = 4\\text{ L})$ hasta $V_2 = 1\\text{ L}$. ¿Cuál es la presión final $P_2$?",
+      "opciones": [
+        "$800\\text{ kPa}$",
+        "$400\\text{ kPa}$",
+        "$1600\\text{ kPa}$",
+        "$200\\text{ kPa}$"
+      ],
+      "respuesta_correcta": "$800\\text{ kPa}$",
+      "explicacion_breve": "$P_2 = P_1(V_1/V_2)^{1.5} = 100(4)^{3/2} = 100(8) = 800\\text{ kPa}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_17",
+      "skill_id": "termo_ciclos_maquinas_termicas",
+      "nivel_nodo": 13,
+      "area": "Segunda Ley y Entropía",
+      "tema": "Balance en Máquina Térmica",
+      "enunciado_latex": "Una máquina térmica tiene una eficiencia del $30\\%$ y realiza $W = 600\\text{ J}$ de trabajo útil por ciclo. ¿Cuánto calor $|Q_C|$ expulsa al foco frío en cada ciclo?",
+      "opciones": [
+        "$1400\\text{ J}$",
+        "$2000\\text{ J}$",
+        "$180\\text{ J}$",
+        "$420\\text{ J}$"
+      ],
+      "respuesta_correcta": "$1400\\text{ J}$",
+      "explicacion_breve": "$Q_H = W/\\eta = 600 / 0.30 = 2000\\text{ J}$, y $|Q_C| = Q_H - W = 2000 - 600 = 1400\\text{ J}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_18",
+      "skill_id": "termo_carnot_refrigeradores",
+      "nivel_nodo": 14,
+      "area": "Segunda Ley y Entropía",
+      "tema": "Error de Escala en Eficiencia de Carnot",
+      "enunciado_latex": "Para calcular la eficiencia de Carnot de una máquina entre $T_C = 100\\,{}^\\circ\\text{C}$ y $T_H = 500\\,{}^\\circ\\text{C}$, un estudiante escribe:\nPaso 1: Toma $T_C = 100$ y $T_H = 500$.\nPaso 2: Calcula $\\eta_C = 1 - \\frac{100}{500} = 0.80 = 80\\%$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: debe convertir a Kelvin ($T_C = 373\\text{ K}$, $T_H = 773\\text{ K}$), dando $\\eta_C = 1 - \\frac{373}{773} \\approx 51.7\\%$",
+        "En el Paso 2: la fórmula es $\\eta_C = 1 - \\frac{T_H}{T_C}$",
+        "En el Paso 2: debía multiplicar por $1000$ en vez de $100$",
+        "No hay ningún error; $\\eta_C = 80\\%$"
+      ],
+      "respuesta_correcta": "En el Paso 1: debe convertir a Kelvin ($T_C = 373\\text{ K}$, $T_H = 773\\text{ K}$), dando $\\eta_C = 1 - \\frac{373}{773} \\approx 51.7\\%$",
+      "explicacion_breve": "La eficiencia de Carnot solo es válida usando temperaturas absolutas en Kelvin.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_termo_19",
+      "skill_id": "termo_entropia_irreversibilidad",
+      "nivel_nodo": 15,
+      "area": "Segunda Ley y Entropía",
+      "tema": "Cambio de Entropía en Proceso Isotérmico",
+      "enunciado_latex": "Un foco térmico a $T = 400\\text{ K}$ absorbe lentamente $Q = 2000\\text{ J}$ de calor. ¿Cuál es su cambio de entropía $\\Delta S$?",
+      "opciones": [
+        "$+5.0\\text{ J/K}$",
+        "$-5.0\\text{ J/K}$",
+        "$+0.2\\text{ J/K}$",
+        "$0\\text{ J/K}$"
+      ],
+      "respuesta_correcta": "$+5.0\\text{ J/K}$",
+      "explicacion_breve": "Como $T$ es constante y el foco absorbe calor ($Q > 0$), $\\Delta S = \\frac{Q}{T} = \\frac{2000}{400} = +5.0\\text{ J/K}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_termo_20",
+      "skill_id": "termo_entropia_irreversibilidad",
+      "nivel_nodo": 15,
+      "area": "Segunda Ley y Entropía",
+      "tema": "Entropía del Universo en Conducción Térmica",
+      "enunciado_latex": "Se transfieren $1000\\text{ J}$ de calor espontáneamente desde un reservorio a $T_H = 500\\text{ K}$ hacia otro a $T_C = 250\\text{ K}$. ¿Cuál es el cambio neto de entropía del **universo** ($\\Delta S_{\\text{univ}}$)?",
+      "opciones": [
+        "$+2.0\\text{ J/K}$",
+        "$0\\text{ J/K}$",
+        "$-2.0\\text{ J/K}$",
+        "$+6.0\\text{ J/K}$"
+      ],
+      "respuesta_correcta": "$+2.0\\text{ J/K}$",
+      "explicacion_breve": "$\\Delta S_{\\text{univ}} = -\\frac{1000}{500} + \\frac{1000}{250} = -2 + 4 = +2.0\\text{ J/K}$.",
+      "tiempo_segundos": 55
+    }
+  ]
+}
