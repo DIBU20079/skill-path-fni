@@ -233,7 +233,7 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
 
     materias = data["materias"]
     assert isinstance(materias, list)
-    assert len(materias) == 19
+    assert len(materias) == 20
 
     ids_esperados = {
         "aritmetica_inicial",
@@ -255,12 +255,13 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
         "fisica_fluidos_ondas",
         "fisica_termo",
         "fisica_electro",
+        "estadistica_descriptiva",
     }
     assert {m["id"] for m in materias} == ids_esperados
 
     red = data["red_conocimientos"]
     assert isinstance(red, dict)
-    assert len(red.get("materias", [])) == 19
+    assert len(red.get("materias", [])) == 20
     assert len(red.get("conexiones", [])) >= 1
     assert isinstance(data.get("grupos"), list) and len(data["grupos"]) == 6
     assert isinstance(red.get("grupos"), list) and len(red["grupos"]) == 6
@@ -278,7 +279,7 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
     assert len(data["pre_u"]["diagnostico"]) > 0
 
     assert data["facultad"]["id"] == "facultad"
-    assert len(data["facultad"]["materias"]) == 15
+    assert len(data["facultad"]["materias"]) == 16
     assert len(data["facultad"]["diagnostico"]) > 0
 
 

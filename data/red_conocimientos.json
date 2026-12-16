@@ -277,6 +277,18 @@
       "orden_en_grupo": 5,
       "archivo": "fisica_electro.json",
       "descripcion": "Ley de Coulomb, campo eléctrico y Ley de Gauss, potencial eléctrico y capacitancia, circuitos DC y RC, fuerza de Lorentz, Biot-Savart y Ampère, inducción de Faraday-Lenz y ecuaciones de Maxwell."
+    },
+    {
+      "id": "estadistica_descriptiva",
+      "nombre": "Estadística Descriptiva",
+      "codigo": "NIV-1 · ESTD",
+      "nivel": 1,
+      "etapa": "pre_u",
+      "area": "matematicas",
+      "grupo_id": "probabilidad_estadistica",
+      "orden_en_grupo": 1,
+      "archivo": "estadistica_descriptiva.json",
+      "descripcion": "Variables y tablas de frecuencia, visualización crítica de gráficos, medidas de tendencia central, posición y dispersión, tipificación, simetría, correlación de Pearson y regresión lineal."
     }
   ],
   "conexiones": [
@@ -1252,6 +1264,51 @@
           "materia_id": "calculo_multivariable",
           "nodo_id": "calcm_superficie_stokes_gauss",
           "nombre": "Superficie, Flujo, Stokes y Gauss"
+        }
+      ]
+    },
+    {
+      "id": "conn_arit_estd",
+      "origen": "aritmetica",
+      "destino": "estadistica_descriptiva",
+      "tipo": "prerrequisito",
+      "etiqueta": "Fracciones, proporciones y porcentajes para frecuencias y gráficos",
+      "descripcion": "El cálculo de frecuencias relativas, porcentajes acumulados, ángulos en diagramas circulares y razones en tablas de contingencia se apoya directamente en aritmética de proporciones y porcentajes.",
+      "temas_clave": [
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_fracciones_equiv",
+          "nombre": "Fracciones Equivalentes, Simplificación y Comparación"
+        },
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_razones_regla_tres",
+          "nombre": "Razones, Proporciones y Regla de Tres"
+        },
+        {
+          "materia_id": "aritmetica",
+          "nodo_id": "arit_porcentajes_variacion",
+          "nombre": "Porcentajes, Variaciones Sucesivas e Interés Simple"
+        }
+      ]
+    },
+    {
+      "id": "conn_alg_estd",
+      "origen": "algebra_base",
+      "destino": "estadistica_descriptiva",
+      "tipo": "prerrequisito",
+      "etiqueta": "Evaluación simbólica y manipulación algebraica para dispersión y regresión",
+      "descripcion": "El uso de fórmulas de varianza, puntuación tipificada z, regla de Chebyshev y recta de regresión por mínimos cuadrados requiere soltura en lenguaje algebraico y evaluación de expresiones.",
+      "temas_clave": [
+        {
+          "materia_id": "algebra_base",
+          "nodo_id": "alg1_lenguaje_evaluacion",
+          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
+        },
+        {
+          "materia_id": "algebra_base",
+          "nodo_id": "alg1_terminos_semejantes",
+          "nombre": "Términos Semejantes y Signos de Agrupación"
         }
       ]
     }
