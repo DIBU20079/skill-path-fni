@@ -265,6 +265,18 @@
       "orden_en_grupo": 4,
       "archivo": "fisica_termo.json",
       "descripcion": "Escalas de temperatura, dilatación térmica, calorimetría y cambios de fase, transferencia de calor, gases ideales, Primera Ley, ciclo de Carnot y entropía."
+    },
+    {
+      "id": "fisica_electro",
+      "nombre": "Electromagnetismo",
+      "codigo": "NIV-3 · ELEC",
+      "nivel": 3,
+      "etapa": "facultad",
+      "area": "fisica",
+      "grupo_id": "fisica",
+      "orden_en_grupo": 5,
+      "archivo": "fisica_electro.json",
+      "descripcion": "Ley de Coulomb, campo eléctrico y Ley de Gauss, potencial eléctrico y capacitancia, circuitos DC y RC, fuerza de Lorentz, Biot-Savart y Ampère, inducción de Faraday-Lenz y ecuaciones de Maxwell."
     }
   ],
   "conexiones": [
@@ -1170,6 +1182,76 @@
           "materia_id": "calculo_integral",
           "nodo_id": "calci_definida_sustitucion_simetria",
           "nombre": "Sustitución Definida, Partes y Simetría"
+        }
+      ]
+    },
+    {
+      "id": "conn_fis2_elec",
+      "origen": "fisica_dinamica",
+      "destino": "fisica_electro",
+      "tipo": "prerrequisito",
+      "etiqueta": "Fuerzas, energía potencial, trabajo y torque para electromagnetismo",
+      "descripcion": "El equilibrio de cargas, la energía potencial eléctrica, la aceleración en campos uniformes y el torque sobre espiras con corriente extienden los principios de dinámica, conservación de energía y torque.",
+      "temas_clave": [
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_leyes_newton_dcl",
+          "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre"
+        },
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        },
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_torque_brazo_palanca",
+          "nombre": "Torque y Brazo de Palanca"
+        }
+      ]
+    },
+    {
+      "id": "conn_cali_elec",
+      "origen": "calculo_integral",
+      "destino": "fisica_electro",
+      "tipo": "prerrequisito",
+      "etiqueta": "Integrales definidas para distribuciones continuas y circuitos RC/RL",
+      "descripcion": "El cálculo de campo eléctrico en varillas o anillos, el potencial eléctrico y la carga acumulada por corrientes variables requieren integración definida y el Teorema Fundamental del Cálculo.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_definida_sustitucion_simetria",
+          "nombre": "Sustitución Definida, Partes y Simetría"
+        }
+      ]
+    },
+    {
+      "id": "conn_calcm_elec",
+      "origen": "calculo_multivariable",
+      "destino": "fisica_electro",
+      "tipo": "prerrequisito",
+      "etiqueta": "Gradiente, integrales de línea y flujo para Gauss, Ampère y Maxwell",
+      "descripcion": "La relación E = -∇V, las integrales cerradas de la Ley de Ampère y el flujo en las leyes de Gauss y Faraday-Maxwell aplican directamente gradiente, campos vectoriales e integrales de superficie.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_multivariable",
+          "nodo_id": "calcm_gradiente_direccional",
+          "nombre": "Gradiente, Derivada Direccional y Normales"
+        },
+        {
+          "materia_id": "calculo_multivariable",
+          "nodo_id": "calcm_campos_linea",
+          "nombre": "Campos Vectoriales e Integrales de Línea"
+        },
+        {
+          "materia_id": "calculo_multivariable",
+          "nodo_id": "calcm_superficie_stokes_gauss",
+          "nombre": "Superficie, Flujo, Stokes y Gauss"
         }
       ]
     }
