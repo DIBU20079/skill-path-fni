@@ -253,6 +253,18 @@
       "orden_en_grupo": 3,
       "archivo": "fisica_fluidos_ondas.json",
       "descripcion": "Hidrostática (Pascal y Arquímedes), hidrodinámica (continuidad y Bernoulli), movimiento armónico simple, ondas mecánicas, sonido con Doppler y óptica geométrica."
+    },
+    {
+      "id": "fisica_termo",
+      "nombre": "Termodinámica",
+      "codigo": "NIV-2 · TERM",
+      "nivel": 2,
+      "etapa": "facultad",
+      "area": "fisica",
+      "grupo_id": "fisica",
+      "orden_en_grupo": 4,
+      "archivo": "fisica_termo.json",
+      "descripcion": "Escalas de temperatura, dilatación térmica, calorimetría y cambios de fase, transferencia de calor, gases ideales, Primera Ley, ciclo de Carnot y entropía."
     }
   ],
   "conexiones": [
@@ -1098,6 +1110,66 @@
           "materia_id": "trigonometria",
           "nodo_id": "trig_identidades_fundamentales",
           "nombre": "Identidades Fundamentales y Pitagóricas"
+        }
+      ]
+    },
+    {
+      "id": "conn_fis2_term",
+      "origen": "fisica_dinamica",
+      "destino": "fisica_termo",
+      "tipo": "prerrequisito",
+      "etiqueta": "Trabajo mecánico y conservación de energía para Primera Ley",
+      "descripcion": "La Primera Ley de la Termodinámica, el equivalente mecánico del calor y el trabajo de expansión P-V extienden el concepto de trabajo mecánico y conservación de energía.",
+      "temas_clave": [
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_trabajo_potencia",
+          "nombre": "Trabajo Mecánico, Resortes y Potencia"
+        },
+        {
+          "materia_id": "fisica_dinamica",
+          "nodo_id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        }
+      ]
+    },
+    {
+      "id": "conn_fis3_term",
+      "origen": "fisica_fluidos_ondas",
+      "destino": "fisica_termo",
+      "tipo": "prerrequisito",
+      "etiqueta": "Densidad, presión absoluta y energía por volumen para gases",
+      "descripcion": "La ecuación de estado del gas ideal y la dilatación volumétrica en recipientes se apoyan en presión absoluta, densidad y balance energético de fluidos.",
+      "temas_clave": [
+        {
+          "materia_id": "fisica_fluidos_ondas",
+          "nodo_id": "fis3_densidad_presion_hidrostatica",
+          "nombre": "Densidad, Presión Hidrostática y Tubos en U"
+        },
+        {
+          "materia_id": "fisica_fluidos_ondas",
+          "nodo_id": "fis3_ecuacion_bernoulli",
+          "nombre": "Ecuación de Bernoulli y Efecto Venturi"
+        }
+      ]
+    },
+    {
+      "id": "conn_cali_term",
+      "origen": "calculo_integral",
+      "destino": "fisica_termo",
+      "tipo": "prerrequisito",
+      "etiqueta": "Integrales definidas para trabajo isotérmico y cambio de entropía",
+      "descripcion": "El trabajo isotérmico W = nRT ln(V2/V1) y el cálculo de entropía mediante dQ/T aplican directamente integrales definidas de 1/V y 1/T.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_definida_sustitucion_simetria",
+          "nombre": "Sustitución Definida, Partes y Simetría"
         }
       ]
     }

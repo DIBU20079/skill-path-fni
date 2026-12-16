@@ -1074,25 +1074,182 @@ h4,
 
 .radar-canvas-wrap {
   position: relative;
-  max-width: 420px;
-  height: 320px;
+  width: 100%;
+  max-width: 440px;
+  height: 330px;
   margin: 0 auto;
+}
+
+.diag-result-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 100%;
+}
+
+.diag-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 999px;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--bg-subtle);
+  color: var(--text-body);
+  max-width: 100%;
+}
+
+.diag-metric-pill.is-success {
+  background-color: var(--duo-green-soft);
+  border-color: var(--duo-green-border);
+  color: var(--duo-green-text);
+}
+
+.diag-metric-pill.is-danger {
+  background-color: var(--duo-red-soft);
+  border-color: var(--duo-red-border);
+  color: var(--duo-red-text);
+}
+
+.diag-metric-pill.is-info {
+  background-color: var(--duo-blue-soft);
+  border-color: var(--duo-blue-border);
+  color: var(--duo-blue-text);
+}
+
+.diag-metric-pill.is-xp {
+  background-color: var(--duo-amber-soft);
+  border-color: var(--duo-amber-border);
+  color: var(--duo-amber-text);
+}
+
+.diag-metric-pill.is-neutral {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-soft);
+  color: var(--text-secondary);
+}
+
+.diag-breakdown-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.diag-filter-btn {
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-secondary);
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.diag-filter-btn:hover:not(.active) {
+  background-color: var(--bg-subtle);
+  color: var(--text-strong);
+}
+
+.diag-filter-btn.active {
+  background-color: var(--duo-blue);
+  border-color: var(--duo-blue-dark);
+  color: #ffffff;
+}
+
+.diag-area-summary-list {
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 2px;
 }
 
 .area-score-row {
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-soft);
   border-radius: 14px;
-  padding: 0.7rem 0.95rem;
+  padding: 0.68rem 0.9rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.area-score-row.is-review-row {
+  background-color: var(--duo-red-tint);
+  border-color: var(--duo-red-border);
+}
+
+.area-score-sub {
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .recommendation-box {
-  background-color: var(--duo-amber-soft);
-  border: 1px solid var(--duo-amber-border);
+  background-color: var(--duo-amber-tint);
+  border: 1.5px solid var(--duo-amber-border);
   color: var(--duo-amber-text);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
   line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.diag-summary-title {
+  font-family: "Nunito", sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-strong);
+}
+
+.diag-summary-copy {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text-body);
+}
+
+.diag-review-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.diag-review-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--duo-red-border);
+  background-color: var(--duo-red-tint);
+  color: var(--duo-red-text);
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.diag-review-chip:hover {
+  background-color: var(--duo-red-soft);
+  border-color: var(--duo-red);
+}
+
+.diag-review-chip:active {
+  transform: translateY(1px);
 }
 
 /* ==========================================================================
@@ -1900,7 +2057,16 @@ body.has-app-nav .app-main {
   }
 
   .radar-canvas-wrap {
-    height: 250px;
+    height: 300px;
+  }
+
+  .diag-area-summary-list {
+    max-height: none;
+  }
+
+  .diag-metric-pill {
+    font-size: 0.76rem;
+    padding: 0.28rem 0.6rem;
   }
 
   .hero-emblem {

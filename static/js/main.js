@@ -73,6 +73,7 @@ import {
   renderRankCard,
   renderSkillsSection,
   scrollToPathNode,
+  setSkillsRadarMode,
   setVaultFilterScope,
 } from "./skilltree.js";
 import {
@@ -882,6 +883,14 @@ function bindEvents() {
     enterAppSection("camino");
   });
   dom["btn-go-to-path"]?.addEventListener("click", () => enterAppSection("camino"));
+
+  // Enfoque del radar en Mis Skills (Esta materia vs Áreas globales)
+  dom["btn-skills-radar-subject"]?.addEventListener("click", () =>
+    setSkillsRadarMode("subject")
+  );
+  dom["btn-skills-radar-groups"]?.addEventListener("click", () =>
+    setSkillsRadarMode("groups")
+  );
 
   // Baúl de Errores Activo (filtros + limpieza)
   dom["btn-vault-scope-subject"]?.addEventListener("click", () =>

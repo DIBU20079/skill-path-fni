@@ -233,7 +233,7 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
 
     materias = data["materias"]
     assert isinstance(materias, list)
-    assert len(materias) == 17
+    assert len(materias) == 18
 
     ids_esperados = {
         "aritmetica_inicial",
@@ -253,12 +253,13 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
         "fisica_1",
         "fisica_dinamica",
         "fisica_fluidos_ondas",
+        "fisica_termo",
     }
     assert {m["id"] for m in materias} == ids_esperados
 
     red = data["red_conocimientos"]
     assert isinstance(red, dict)
-    assert len(red.get("materias", [])) == 17
+    assert len(red.get("materias", [])) == 18
     assert len(red.get("conexiones", [])) >= 1
     assert isinstance(data.get("grupos"), list) and len(data["grupos"]) == 6
     assert isinstance(red.get("grupos"), list) and len(red["grupos"]) == 6
@@ -276,7 +277,7 @@ def test_api_skills_devuelve_catalogo_unificado(client) -> None:
     assert len(data["pre_u"]["diagnostico"]) > 0
 
     assert data["facultad"]["id"] == "facultad"
-    assert len(data["facultad"]["materias"]) == 13
+    assert len(data["facultad"]["materias"]) == 14
     assert len(data["facultad"]["diagnostico"]) > 0
 
 
@@ -662,3 +663,63 @@ def test_vista_materias_dos_niveles_y_selector_agrupado(client) -> None:
     resp = client.get("/")
     assert resp.status_code == 200
     assert 'id="topbar-subject-menu"' in resp.get_data(as_text=True)
+
+
+def test_barajado_opciones_radar_materia_y_ux_movil_mis_skills(client) -> None:
+    """Verifica Fisher-Yates en examen/Paso 1, radar acotado por materia/grupo, resumen limpio y UX móvil."""
+    root_dir = Path(__file__).resolve().parent.parent
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+    diagnostic_js = (root_dir / "static" / "js" / "diagnostic.js").read_text(encoding="utf-8")
+    challenge_js = (root_dir / "static" / "js" / "challenge.js").read_text(encoding="utf-8")
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(encoding="utf-8")
+    main_js = (root_dir / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    diagnostic_html = (root_dir / "templates" / "partials" / "diagnostic.html").read_text(
+        encoding="utf-8"
+    )
+    skills_html = (root_dir / "templates" / "partials" / "skills_stats.html").read_text(
+        encoding="utf-8"
+    )
+    base_css = (root_dir / "static" / "css" / "base.css").read_text(encoding="utf-8")
+    skilltree_css = (root_dir / "static" / "css" / "skilltree.css").read_text(encoding="utf-8")
+
+    # 1. Barajado puro Fisher-Yates en state.js y uso en diagnostic.js y challenge.js
+    assert "export function shuffleArrayFisherYates(" in state_js
+    assert "export function shuffleQuestionOptions(" in state_js
+    assert "export function formatMathTitleHtml(" in state_js
+    assert "attachShuffledOptions" in diagnostic_js
+    assert "shuffleQuestionOptions" in diagnostic_js
+    assert "prepareShuffledPaso1" in challenge_js
+    assert "shuffleQuestionOptions" in challenge_js
+
+    # 2. Radar estrictamente limitado por materia (4-6 ejes) y formato multilínea móvil
+    assert "const RADAR_MAX_AXES = 6;" in diagnostic_js
+    assert "export function formatRadarAxisLabel(" in diagnostic_js
+    assert "export function buildMateriaRadarData(" in diagnostic_js
+    assert "buildMateriaRadarData(materia," in diagnostic_js
+
+    # 3. Resumen final escaneable (métricas, chips de repaso, filtros y KaTeX)
+    assert "onclick=" not in diagnostic_html.lower()
+    assert 'id="diag-result-metrics"' in diagnostic_html
+    assert 'id="diag-breakdown-filters"' in diagnostic_html
+    assert "renderSimulacroBreakdownList" in diagnostic_js
+    assert "diag-review-chip" in diagnostic_js
+    assert "formatMathTitleHtml" in diagnostic_js
+    assert ".diag-result-metrics {" in base_css
+    assert ".diag-review-chip {" in base_css
+
+    # 4. Mis Skills: radar enfocado por materia / áreas globales y responsividad móvil
+    assert "onclick=" not in skills_html.lower()
+    assert 'id="btn-skills-radar-subject"' in skills_html
+    assert 'id="btn-skills-radar-groups"' in skills_html
+    assert "buildCurriculumGroupsRadarData" in skilltree_js
+    assert "export function setSkillsRadarMode(" in skilltree_js
+    assert "setSkillsRadarMode" in main_js
+    assert ".skills-radar-toggle {" in skilltree_css
+    assert ".skills-subject-selector {" in skilltree_css
+
+    resp = client.get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'id="diag-result-metrics"' in html
+    assert 'id="btn-skills-radar-subject"' in html
+    assert 'id="btn-skills-radar-groups"' in html

@@ -15,21 +15,26 @@ import {
   escapeHtml,
   findMateriaById,
   findSkillGlobal,
+  formatMathTitleHtml,
   formatRichMathHtml,
   getActiveMateria,
   getAllStageSkills,
   getDiagnosticAreasForStage,
   getMateriaSkills,
   getMateriaUnidades,
+  getShortSkillLabel,
   incrementMedallaCounter,
   launchConfetti,
   markPracticedToday,
+  obtenerProgresoNodo,
   renderMath,
   renderRichMath,
   renderSkillsLoadError,
   resetState,
   saveState,
   showView,
+  shuffleArrayFisherYates,
+  shuffleQuestionOptions,
   state,
   updateGreetingUI,
   updateTopbar,
@@ -60,13 +65,29 @@ const examSession = {
   questions: [],
   currentIndex: 0,
   selectedOption: null,
+  selectedOptionIndex: -1,
   confirmed: false,
   answers: [],
+  simulacroFilter: "all", // "all" | "review" | "passed"
   timerId: null,
   secondsLeft: 0,
   totalSeconds: 45,
   isGlobalTimer: false,
 };
+
+function attachShuffledOptions(questionObj) {
+  const shuffled = shuffleQuestionOptions(
+    questionObj.opciones,
+    questionObj.respuesta_correcta
+  );
+  return {
+    ...questionObj,
+    opciones: shuffled.opciones,
+    opciones_meta: shuffled.opcionesMeta,
+    respuesta_correcta: shuffled.respuesta_correcta,
+    indice_correcto: shuffled.indice_correcto,
+  };
+}
 
 async function ensureSkillsLoaded() {
   if (appContext.skillsDB) return true;
@@ -99,23 +120,25 @@ function buildPlacementQuestionsForMateria(materia) {
         .map((i) => bank[i]);
     }
 
-    return selectedBank.map((q, idx) => ({
-      id: q.id || `placement_${materia.id}_${idx + 1}`,
-      skill_id: q.skill_id || skills[Math.min(idx, skills.length - 1)]?.id || "",
-      nivel_nodo: Number(q.nivel_nodo || idx + 1),
-      tema: q.tema || skills[Math.min(idx, skills.length - 1)]?.nombre || materia.nombre,
-      area: q.area || skills[Math.min(idx, skills.length - 1)]?.area || materia.nombre,
-      tiempo_segundos: Number(q.tiempo_segundos) || 45,
-      enunciado_latex: q.enunciado_latex || "",
-      opciones: Array.isArray(q.opciones) ? q.opciones : [],
-      respuesta_correcta: q.respuesta_correcta || "",
-      explicacion_breve: q.explicacion_breve || "",
-    }));
+    return selectedBank.map((q, idx) =>
+      attachShuffledOptions({
+        id: q.id || `placement_${materia.id}_${idx + 1}`,
+        skill_id: q.skill_id || skills[Math.min(idx, skills.length - 1)]?.id || "",
+        nivel_nodo: Number(q.nivel_nodo || idx + 1),
+        tema: q.tema || skills[Math.min(idx, skills.length - 1)]?.nombre || materia.nombre,
+        area: q.area || skills[Math.min(idx, skills.length - 1)]?.area || materia.nombre,
+        tiempo_segundos: Number(q.tiempo_segundos) || 45,
+        enunciado_latex: q.enunciado_latex || "",
+        opciones: Array.isArray(q.opciones) ? q.opciones : [],
+        respuesta_correcta: q.respuesta_correcta ?? "",
+        explicacion_breve: q.explicacion_breve || "",
+      })
+    );
   }
 
   return skills.map((s, idx) => {
     const p1 = s.paso1_concepto || {};
-    return {
+    return attachShuffledOptions({
       id: `placement_fallback_${s.id}`,
       skill_id: s.id,
       nivel_nodo: idx + 1,
@@ -124,9 +147,9 @@ function buildPlacementQuestionsForMateria(materia) {
       tiempo_segundos: 45,
       enunciado_latex: p1.enunciado_latex || "",
       opciones: Array.isArray(p1.opciones) ? p1.opciones : [],
-      respuesta_correcta: p1.respuesta_correcta || "",
+      respuesta_correcta: p1.respuesta_correcta ?? "",
       explicacion_breve: p1.explicacion || "",
-    };
+    });
   });
 }
 
@@ -230,7 +253,7 @@ function buildSkipQuestionsForTarget(materia, targetIdx, requiredBaseIds = []) {
   }
 
   return {
-    questions: selected.slice(0, 4),
+    questions: selected.slice(0, 4).map(attachShuffledOptions),
     evaluatedSkills: priorSkills,
   };
 }
@@ -431,12 +454,7 @@ export async function startDiagnosticForStage(stageKey = state.etapa || "pre_u")
 }
 
 function shuffleArray(list) {
-  const arr = [...list];
-  for (let i = arr.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
+  return shuffleArrayFisherYates(list);
 }
 
 export function buildSimulacroQuestionsForMateria(materia) {
@@ -537,10 +555,12 @@ export function buildSimulacroQuestionsForMateria(materia) {
   }
 
   const totalDurationSeconds = computeSimulacroDurationSeconds(selected.length);
-  return selected.map((q) => ({
-    ...q,
-    tiempo_segundos: totalDurationSeconds,
-  }));
+  return selected.map((q) =>
+    attachShuffledOptions({
+      ...q,
+      tiempo_segundos: totalDurationSeconds,
+    })
+  );
 }
 
 export async function startSimulacroExam(materiaId = state.materia_activa) {
@@ -612,12 +632,14 @@ function renderExamQuestion() {
   if (!q) return;
 
   examSession.selectedOption = null;
+  examSession.selectedOptionIndex = -1;
   examSession.confirmed = false;
 
   if (dom["diag-current-num"]) dom["diag-current-num"].textContent = String(idx + 1);
   if (dom["diag-total-num"]) dom["diag-total-num"].textContent = String(questions.length);
   if (dom["diag-area-badge"]) {
-    dom["diag-area-badge"].textContent = q.tema || q.area || "General";
+    dom["diag-area-badge"].innerHTML = formatMathTitleHtml(q.tema || q.area || "General");
+    renderMath(dom["diag-area-badge"]);
   }
 
   renderDiagnosticDots();
@@ -640,11 +662,20 @@ function renderExamQuestion() {
   const optionsContainer = dom["diag-options-container"];
   if (optionsContainer) {
     optionsContainer.innerHTML = "";
-    (q.opciones || []).forEach((optionText, optIdx) => {
+    const optionItems = Array.isArray(q.opciones_meta)
+      ? q.opciones_meta
+      : (q.opciones || []).map((texto) => ({
+          texto,
+          esCorrecta: texto === q.respuesta_correcta,
+        }));
+
+    optionItems.forEach((optItem, optIdx) => {
+      const optionText = optItem.texto;
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "option-card";
       btn.dataset.option = optionText;
+      btn.dataset.optionIndex = String(optIdx);
 
       const keySpan = document.createElement("span");
       keySpan.className = "option-key";
@@ -660,6 +691,7 @@ function renderExamQuestion() {
       btn.addEventListener("click", () => {
         if (examSession.confirmed) return;
         examSession.selectedOption = optionText;
+        examSession.selectedOptionIndex = optIdx;
         Array.from(optionsContainer.children).forEach((el) => {
           el.classList.toggle("selected", el === btn);
         });
@@ -800,7 +832,14 @@ function evaluateCurrentExamQuestion(timedOut) {
 
   const q = examSession.questions[examSession.currentIndex];
   const selected = timedOut ? null : examSession.selectedOption;
-  const isCorrect = Boolean(selected && selected === q.respuesta_correcta);
+  const selectedIdx = timedOut ? -1 : examSession.selectedOptionIndex;
+  const hasValidCorrectIdx =
+    typeof q.indice_correcto === "number" && q.indice_correcto >= 0;
+  const isCorrect = timedOut
+    ? false
+    : hasValidCorrectIdx
+      ? selectedIdx === q.indice_correcto
+      : Boolean(selected && selected === q.respuesta_correcta);
 
   examSession.answers[examSession.currentIndex] = {
     id: q.id,
@@ -819,12 +858,17 @@ function evaluateCurrentExamQuestion(timedOut) {
 
   const optionsContainer = dom["diag-options-container"];
   if (optionsContainer) {
-    Array.from(optionsContainer.children).forEach((btn) => {
+    Array.from(optionsContainer.children).forEach((btn, optIdx) => {
       btn.disabled = true;
       const optValue = btn.dataset.option;
-      if (optValue === q.respuesta_correcta) {
+      const isOptionCorrect = hasValidCorrectIdx
+        ? optIdx === q.indice_correcto
+        : optValue === q.respuesta_correcta;
+      const isOptionSelected =
+        selectedIdx >= 0 ? optIdx === selectedIdx : optValue === selected;
+      if (isOptionCorrect) {
         btn.classList.add("is-correct");
-      } else if (optValue === selected && !isCorrect) {
+      } else if (isOptionSelected && !isCorrect) {
         btn.classList.add("is-wrong");
       }
     });
@@ -854,6 +898,167 @@ function evaluateCurrentExamQuestion(timedOut) {
       ? 'Ver Resultados <i class="bi bi-award-fill ms-1"></i>'
       : 'Siguiente Pregunta <i class="bi bi-arrow-right ms-1"></i>';
   }
+}
+
+const RADAR_MAX_AXES = 6;
+
+/**
+ * Divide o acorta una etiqueta de eje de Radar en máximo 2 líneas cortas
+ * para evitar solapamientos y recortes en pantallas móviles (360px-400px).
+ */
+export function formatRadarAxisLabel(rawLabel, { isMobile = false } = {}) {
+  const cleaned = String(rawLabel || "Tema")
+    .replace(/^Unidad\s+\d+\s*[:.\-–—]\s*/i, "")
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const maxLineLen = isMobile ? 12 : 16;
+  if (cleaned.length <= maxLineLen) return cleaned;
+
+  const words = cleaned.split(" ");
+  const lines = [];
+  let current = "";
+
+  for (const word of words) {
+    if (!current) {
+      current = word.length > maxLineLen ? `${word.slice(0, maxLineLen - 1)}…` : word;
+      continue;
+    }
+    if (`${current} ${word}`.length <= maxLineLen) {
+      current = `${current} ${word}`;
+    } else {
+      lines.push(current);
+      if (lines.length === 1) {
+        current = word.length > maxLineLen ? `${word.slice(0, maxLineLen - 1)}…` : word;
+      } else {
+        current = "";
+        break;
+      }
+    }
+  }
+
+  if (current && lines.length < 2) {
+    lines.push(current);
+  }
+
+  if (lines.length === 2) {
+    const joined = lines.join(" ");
+    if (joined.length < cleaned.length && !lines[1].endsWith("…")) {
+      lines[1] =
+        lines[1].length >= maxLineLen
+          ? `${lines[1].slice(0, maxLineLen - 1).trim()}…`
+          : `${lines[1]}…`;
+    }
+    return lines;
+  }
+
+  return lines[0] || cleaned.slice(0, maxLineLen);
+}
+
+/**
+ * Construye los ejes del gráfico Radar ESTRICTAMENTE para la materia evaluada/seleccionada,
+ * agrupando por sus unidades (4-6 ejes) o áreas/temas propios si tiene menos de 3 unidades.
+ */
+export function buildMateriaRadarData(
+  materia,
+  { answers = null, useAnswers = false } = {}
+) {
+  const rawLabels = [];
+  const scoreMap = {};
+  const fullLabels = {};
+  const fullLabelsList = [];
+
+  if (!materia) {
+    return { rawLabels, scoreMap, fullLabels, fullLabelsList };
+  }
+
+  const skills = getMateriaSkills(materia);
+  const unidades = getMateriaUnidades(materia);
+  const validAnswers = Array.isArray(answers) ? answers.filter(Boolean) : [];
+
+  const computeScoreForNodeIds = (nodeIds, fallbackNames = []) => {
+    const idSet = new Set((nodeIds || []).map((id) => String(id)));
+    const nameSet = new Set(
+      (fallbackNames || []).map((n) => String(n || "").trim().toLowerCase()).filter(Boolean)
+    );
+
+    if (useAnswers && validAnswers.length > 0) {
+      const matched = validAnswers.filter(
+        (ans) =>
+          (ans.skill_id && idSet.has(String(ans.skill_id))) ||
+          (ans.tema && nameSet.has(String(ans.tema).trim().toLowerCase()))
+      );
+      if (matched.length > 0) {
+        const okCount = matched.filter((a) => a.isCorrect).length;
+        return Math.round((okCount / matched.length) * 100);
+      }
+    }
+
+    if (nodeIds.length === 0) return 0;
+    const sumPct = nodeIds.reduce(
+      (acc, id) => acc + obtenerProgresoNodo(id, state).percent,
+      0
+    );
+    return Math.max(0, Math.min(100, Math.round(sumPct / nodeIds.length)));
+  };
+
+  const addAxis = (keyBase, fullTitle, score) => {
+    let key = String(keyBase || "Tema").trim() || "Tema";
+    let suffix = 2;
+    while (Object.prototype.hasOwnProperty.call(scoreMap, key)) {
+      key = `${keyBase} (${suffix})`;
+      suffix += 1;
+    }
+    rawLabels.push(key);
+    scoreMap[key] = score;
+    fullLabels[key] = fullTitle || key;
+    fullLabelsList.push(fullTitle || key);
+  };
+
+  // 1. Preferir unidades de la materia (idealmente 3 a 6 ejes limpios)
+  if (unidades.length >= 3) {
+    const skillById = new Map(skills.map((s) => [s.id, s]));
+    unidades.slice(0, RADAR_MAX_AXES).forEach((unit) => {
+      const nodeIds = Array.isArray(unit.nodos_ids) ? unit.nodos_ids : [];
+      const names = nodeIds.map((id) => skillById.get(id)?.nombre).filter(Boolean);
+      const shortTitle =
+        String(unit.titulo || "Unidad")
+          .replace(/^Unidad\s+\d+\s*[:.\-–—]\s*/i, "")
+          .trim() || unit.titulo;
+      addAxis(shortTitle, unit.titulo, computeScoreForNodeIds(nodeIds, names));
+    });
+    return { rawLabels, scoreMap, fullLabels, fullLabelsList };
+  }
+
+  // 2. Si tiene < 3 unidades, agrupar por áreas propias de la materia (si hay 3..6)
+  const areaBuckets = new Map();
+  skills.forEach((s) => {
+    const areaName = String(s.area || materia.nombre || "General").trim();
+    if (!areaBuckets.has(areaName)) areaBuckets.set(areaName, []);
+    areaBuckets.get(areaName).push(s);
+  });
+
+  if (areaBuckets.size >= 3 && areaBuckets.size <= RADAR_MAX_AXES) {
+    areaBuckets.forEach((areaSkills, areaName) => {
+      const nodeIds = areaSkills.map((s) => s.id);
+      const names = areaSkills.map((s) => s.nombre);
+      addAxis(areaName, areaName, computeScoreForNodeIds(nodeIds, names));
+    });
+    return { rawLabels, scoreMap, fullLabels, fullLabelsList };
+  }
+
+  // 3. Fallback: temas propios de la materia (máximo 6 ejes)
+  skills.slice(0, RADAR_MAX_AXES).forEach((skill) => {
+    const shortName = getShortSkillLabel(skill);
+    addAxis(
+      shortName,
+      `#${skill.ranking_criticidad} ${skill.nombre}`,
+      computeScoreForNodeIds([skill.id], [skill.nombre])
+    );
+  });
+
+  return { rawLabels, scoreMap, fullLabels, fullLabelsList };
 }
 
 function computeUpdatedStageAreaScores() {
@@ -934,7 +1139,8 @@ function finishPlacementExam() {
   state.racha = Math.max(1, state.racha);
   markPracticedToday();
 
-  const { diagAreas, areaScores } = computeUpdatedStageAreaScores();
+  const { areaScores } = computeUpdatedStageAreaScores();
+  const materiaRadar = buildMateriaRadarData(materia, { useAnswers: false });
   state.diagnostico_resultados = {
     overallPercent,
     areaScores,
@@ -954,8 +1160,7 @@ function finishPlacementExam() {
     correctCount,
     totalCount,
     bonusXp,
-    diagAreas,
-    areaScores,
+    radarData: materiaRadar,
   });
 }
 
@@ -967,11 +1172,12 @@ function renderPlacementResults({
   correctCount,
   totalCount,
   bonusXp,
-  diagAreas,
-  areaScores,
+  radarData,
 }) {
   dom["diagnostic-quiz-panel"]?.classList.add("d-none");
   dom["diagnostic-results-panel"]?.classList.remove("d-none");
+  dom["diag-result-metrics"]?.classList.add("d-none");
+  dom["diag-breakdown-filters"]?.classList.add("d-none");
 
   if (dom["diag-result-pill"]) {
     dom["diag-result-pill"].textContent = `🎯 UBICACIÓN COMPLETADA · ${materia.nombre.toUpperCase()}`;
@@ -1008,13 +1214,13 @@ function renderPlacementResults({
             : "🔒 Pendiente";
 
       const row = document.createElement("div");
-      row.className = "area-score-row d-flex justify-content-between align-items-center";
+      row.className = "area-score-row d-flex justify-content-between align-items-center gap-2";
       row.innerHTML = `
-        <div>
-          <div class="fw-bold small">#${escapeHtml(skill.ranking_criticidad)} ${escapeHtml(skill.nombre)}</div>
-          <div class="text-secondary" style="font-size: 0.75rem;">${escapeHtml(skill.area || materia.nombre)}</div>
+        <div class="min-w-0">
+          <div class="fw-bold small">#${escapeHtml(skill.ranking_criticidad)} ${formatMathTitleHtml(skill.nombre)}</div>
+          <div class="text-secondary small">${escapeHtml(skill.area || materia.nombre)}</div>
         </div>
-        <span class="badge rounded-pill ${badgeClass}">${badgeLabel}</span>
+        <span class="badge rounded-pill flex-shrink-0 ${badgeClass}">${badgeLabel}</span>
       `;
       summaryEl.appendChild(row);
     });
@@ -1027,10 +1233,10 @@ function renderPlacementResults({
         `<strong>¡Dominio total!</strong> Desbloqueaste todos los nodos de <strong>${escapeHtml(materia.nombre)}</strong> en verde.`;
     } else if (unlockedCount > 0) {
       dom["diag-recommendation-text"].innerHTML =
-        `<strong>¡Buen avance!</strong> Saltaste ${unlockedCount} tema(s) base y tu camino comienza directamente en <strong>#${escapeHtml(activeSkill.ranking_criticidad)} ${escapeHtml(activeSkill.nombre)}</strong>.`;
+        `<strong>¡Buen avance!</strong> Saltaste ${unlockedCount} tema(s) base y tu camino comienza directamente en <strong>#${escapeHtml(activeSkill.ranking_criticidad)} ${formatMathTitleHtml(activeSkill.nombre)}</strong>.`;
     } else {
       dom["diag-recommendation-text"].innerHTML =
-        `<strong>Ruta paso a paso activada:</strong> Empezarás desde el <strong>Nodo #1 (${escapeHtml(activeSkill.nombre)})</strong> para construir una base sólida.`;
+        `<strong>Ruta paso a paso activada:</strong> Empezarás desde el <strong>Nodo #1 (${formatMathTitleHtml(activeSkill.nombre)})</strong> para construir una base sólida.`;
     }
   }
 
@@ -1039,11 +1245,18 @@ function renderPlacementResults({
       `<i class="bi bi-signpost-split-fill me-2"></i>Ir al Camino de ${escapeHtml(materia.nombre)}`;
   }
 
+  renderMath(dom["diagnostic-results-panel"]);
+
   appContext.diagRadarChartInstance = renderRadarOnCanvas(
     dom["diagnostic-radar-chart"],
     appContext.diagRadarChartInstance,
-    diagAreas,
-    areaScores
+    radarData.rawLabels,
+    radarData.scoreMap,
+    {
+      fullLabels: radarData.fullLabels,
+      fullLabelsList: radarData.fullLabelsList,
+      valueSuffix: "% de dominio",
+    }
   );
 }
 
@@ -1092,7 +1305,8 @@ function finishSkipExam() {
     incrementMedallaCounter("salto_nivel", 1);
   }
 
-  const { diagAreas, areaScores } = computeUpdatedStageAreaScores();
+  const { areaScores } = computeUpdatedStageAreaScores();
+  const materiaRadar = buildMateriaRadarData(materia, { useAnswers: false });
   state.diagnostico_resultados = {
     overallPercent,
     areaScores,
@@ -1112,8 +1326,7 @@ function finishSkipExam() {
     overallPercent,
     correctCount,
     totalCount,
-    diagAreas,
-    areaScores,
+    radarData: materiaRadar,
   });
 }
 
@@ -1125,8 +1338,16 @@ function autoSubmitSimulacroOnTimeout() {
   for (let i = 0; i < total; i += 1) {
     if (!examSession.answers[i]) {
       const q = examSession.questions[i];
-      const selected = i === currentIdx && !examSession.confirmed ? examSession.selectedOption : null;
-      const isCorrect = Boolean(selected && q && selected === q.respuesta_correcta);
+      const isCurrentPending = i === currentIdx && !examSession.confirmed;
+      const selected = isCurrentPending ? examSession.selectedOption : null;
+      const selectedIdx = isCurrentPending ? examSession.selectedOptionIndex : -1;
+      const hasValidCorrectIdx =
+        q && typeof q.indice_correcto === "number" && q.indice_correcto >= 0;
+      const isCorrect = isCurrentPending
+        ? hasValidCorrectIdx
+          ? selectedIdx === q.indice_correcto
+          : Boolean(selected && q && selected === q.respuesta_correcta)
+        : false;
       examSession.answers[i] = {
         id: q?.id || `sim_${i}`,
         skill_id: q?.skill_id || "",
@@ -1165,7 +1386,10 @@ function finishSimulacroExam(timedOutGlobal = false) {
     incrementMedallaCounter("simulacros_aprobados", 1);
   }
 
-  const { diagAreas, areaScores } = computeUpdatedStageAreaScores();
+  const materiaRadar = buildMateriaRadarData(materia, {
+    answers: examSession.answers,
+    useAnswers: true,
+  });
   saveState();
   updateTopbar();
   notifyMascotEvent(passed ? "exam_passed" : "mentor");
@@ -1178,13 +1402,76 @@ function finishSimulacroExam(timedOutGlobal = false) {
     correctCount,
     totalCount,
     xpAdded,
-    diagAreas,
-    areaScores,
+    radarData: materiaRadar,
   });
 
   if (passed) {
     launchConfetti();
   }
+}
+
+function renderSimulacroBreakdownList(materia, filterMode = "all") {
+  const summaryEl = dom["diag-area-summary"];
+  if (!summaryEl) return;
+
+  examSession.simulacroFilter = filterMode;
+  const indexedAnswers = examSession.answers
+    .map((ans, idx) => (ans ? { ans, num: idx + 1 } : null))
+    .filter(Boolean);
+
+  // Ordenar primero los temas marcados con "Repasar" y luego los acertados
+  const sorted = [...indexedAnswers].sort((a, b) => {
+    if (a.ans.isCorrect !== b.ans.isCorrect) {
+      return a.ans.isCorrect ? 1 : -1;
+    }
+    return a.num - b.num;
+  });
+
+  const filtered = sorted.filter(({ ans }) => {
+    if (filterMode === "review") return !ans.isCorrect;
+    if (filterMode === "passed") return Boolean(ans.isCorrect);
+    return true;
+  });
+
+  const filterBar = dom["diag-breakdown-filters"];
+  if (filterBar) {
+    filterBar.querySelectorAll(".diag-filter-btn").forEach((btn) => {
+      const isActive = btn.dataset.filter === filterMode;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+    });
+  }
+
+  summaryEl.innerHTML = "";
+  if (filtered.length === 0) {
+    const emptyMsg =
+      filterMode === "review"
+        ? "🎉 ¡No tienes temas por repasar en esta evaluación!"
+        : "No hay temas en esta categoría.";
+    summaryEl.innerHTML = `<div class="area-score-row small text-secondary text-center">${escapeHtml(emptyMsg)}</div>`;
+    return;
+  }
+
+  filtered.forEach(({ ans, num }) => {
+    const row = document.createElement("div");
+    row.className = `area-score-row d-flex justify-content-between align-items-center gap-2${
+      ans.isCorrect ? "" : " is-review-row"
+    }`;
+    row.innerHTML = `
+      <div class="min-w-0">
+        <div class="fw-bold small">Pregunta #${num}: ${formatMathTitleHtml(ans.tema || materia.nombre)}</div>
+        <div class="text-secondary area-score-sub">${
+          ans.isCorrect ? "Tema acertado en la evaluación" : "Conviene repasar este nodo"
+        }</div>
+      </div>
+      <span class="badge rounded-pill flex-shrink-0 ${ans.isCorrect ? "text-bg-success" : "text-bg-danger"}">
+        ${ans.isCorrect ? "✅ Acertado" : "❌ Repasar"}
+      </span>
+    `;
+    summaryEl.appendChild(row);
+  });
+
+  renderMath(summaryEl);
 }
 
 function renderSimulacroResults({
@@ -1195,11 +1482,12 @@ function renderSimulacroResults({
   correctCount,
   totalCount,
   xpAdded,
-  diagAreas,
-  areaScores,
+  radarData,
 }) {
   dom["diagnostic-quiz-panel"]?.classList.add("d-none");
   dom["diagnostic-results-panel"]?.classList.remove("d-none");
+
+  const wrongCount = Math.max(0, totalCount - correctCount);
 
   if (dom["diag-result-pill"]) {
     dom["diag-result-pill"].textContent = passed
@@ -1213,66 +1501,130 @@ function renderSimulacroResults({
   }
   if (dom["diag-overall-score"]) {
     const timeNote = timedOutGlobal ? " (entrega automática por tiempo)" : "";
-    const xpNote = passed ? ` · +${xpAdded} XP` : " · Mínimo aprobado: 51 / 100";
-    dom["diag-overall-score"].textContent =
-      `${score100} / 100 (${correctCount}/${totalCount} aciertos${xpNote})${timeNote}`;
+    dom["diag-overall-score"].textContent = `${score100} / 100${timeNote}`;
   }
+
+  const metricsEl = dom["diag-result-metrics"];
+  if (metricsEl) {
+    metricsEl.classList.remove("d-none");
+    metricsEl.innerHTML = `
+      <span class="diag-metric-pill is-success">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <span>Acertados: <strong>${correctCount}/${totalCount}</strong></span>
+      </span>
+      <span class="diag-metric-pill ${wrongCount > 0 ? "is-danger" : "is-neutral"}">
+        <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+        <span>Por repasar: <strong>${wrongCount}</strong></span>
+      </span>
+      <span class="diag-metric-pill is-info">
+        <i class="bi bi-bullseye" aria-hidden="true"></i>
+        <span>Precisión: <strong>${score100}%</strong></span>
+      </span>
+      ${
+        passed
+          ? `<span class="diag-metric-pill is-xp">
+              <i class="bi bi-lightning-charge-fill" aria-hidden="true"></i>
+              <span><strong>+${xpAdded} XP</strong></span>
+            </span>`
+          : `<span class="diag-metric-pill is-neutral">
+              <i class="bi bi-flag-fill" aria-hidden="true"></i>
+              <span>Mínimo: <strong>51/100</strong></span>
+            </span>`
+      }
+    `;
+  }
+
   if (dom["diag-breakdown-heading"]) {
     dom["diag-breakdown-heading"].textContent = "Temas de la Evaluación Final";
   }
 
   dom["diag-radar-col"]?.classList.remove("d-none");
 
-  const summaryEl = dom["diag-area-summary"];
-  const passedTopics = [];
   const failedTopics = [];
+  const failedTopicSet = new Set();
+  examSession.answers.forEach((ans) => {
+    if (!ans || ans.isCorrect) return;
+    const topicName = String(ans.tema || "").trim();
+    if (topicName && !failedTopicSet.has(topicName)) {
+      failedTopicSet.add(topicName);
+      failedTopics.push({ tema: topicName, skillId: ans.skill_id || "" });
+    }
+  });
 
-  if (summaryEl) {
-    summaryEl.innerHTML = "";
-    examSession.answers.forEach((ans, idx) => {
-      if (!ans) return;
-      if (ans.isCorrect) {
-        if (ans.tema && !passedTopics.includes(ans.tema)) passedTopics.push(ans.tema);
-      } else if (ans.tema && !failedTopics.includes(ans.tema)) {
-        failedTopics.push(ans.tema);
-      }
-
-      const row = document.createElement("div");
-      row.className = "area-score-row d-flex justify-content-between align-items-center";
-      row.innerHTML = `
-        <div>
-          <div class="fw-bold small">Pregunta #${idx + 1}: ${escapeHtml(ans.tema || materia.nombre)}</div>
-          <div class="text-secondary" style="font-size: 0.75rem;">${
-            ans.isCorrect ? "Tema acertado en la evaluación" : "Conviene repasar este nodo"
-          }</div>
-        </div>
-        <span class="badge rounded-pill ${ans.isCorrect ? "text-bg-success" : "text-bg-danger"}">
-          ${ans.isCorrect ? "✅ Acertado" : "❌ Repasar"}
-        </span>
-      `;
-      summaryEl.appendChild(row);
+  // Filtros rápidos del desglose (Todos / Por repasar / Acertados)
+  const filterBar = dom["diag-breakdown-filters"];
+  if (filterBar) {
+    filterBar.classList.remove("d-none");
+    filterBar.innerHTML = "";
+    const filterDefs = [
+      { id: "all", label: `Todos (${totalCount})` },
+      { id: "review", label: `Por repasar (${wrongCount})` },
+      { id: "passed", label: `Acertados (${correctCount})` },
+    ];
+    filterDefs.forEach((f) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "diag-filter-btn";
+      btn.dataset.filter = f.id;
+      btn.textContent = f.label;
+      btn.addEventListener("click", () => {
+        renderSimulacroBreakdownList(materia, f.id);
+      });
+      filterBar.appendChild(btn);
     });
   }
 
-  if (dom["diag-recommendation-text"]) {
-    const acertadosTxt = passedTopics.length > 0 ? passedTopics.join(", ") : "ninguno aún";
-    const repasarTxt = failedTopics.length > 0 ? failedTopics.join(", ") : "ninguno";
+  renderSimulacroBreakdownList(materia, "all");
 
-    if (passed) {
-      dom["diag-recommendation-text"].innerHTML =
-        `<strong>¡Dominio alcanzado!</strong> Acertaste: <strong>${escapeHtml(acertadosTxt)}</strong>.${
-          failedTopics.length > 0
-            ? ` Repasa brevemente: <strong>${escapeHtml(repasarTxt)}</strong>.`
-            : " Dominio sólido en todos los temas evaluados."
-        }`;
+  // Tarjeta de diagnóstico concisa (sin muro de texto de temas acertados)
+  if (dom["diag-recommendation-text"]) {
+    const recEl = dom["diag-recommendation-text"];
+    let titleLabel = "¡Dominio alcanzado!";
+    let summaryCopy = "";
+
+    if (passed && failedTopics.length === 0) {
+      titleLabel = "¡Dominio alcanzado!";
+      summaryCopy =
+        "Respondiste correctamente todos los temas evaluados. Dominio sólido en toda la materia.";
+    } else if (passed && score100 >= 75) {
+      titleLabel = "¡Dominio alcanzado!";
+      summaryCopy =
+        "Excelente resultado general. Refuerza estos temas puntuales para llegar al 100%:";
+    } else if (passed) {
+      titleLabel = "¡Dominio alcanzado! · Buen avance";
+      summaryCopy =
+        "Aprobaste la evaluación. Te recomendamos repasar estos temas para afianzar tu base:";
     } else {
-      dom["diag-recommendation-text"].innerHTML =
-        `<strong>Nodos recomendados para reforzar:</strong> ${escapeHtml(repasarTxt)}.${
-          passedTopics.length > 0
-            ? ` Acertaste: <strong>${escapeHtml(acertadosTxt)}</strong>.`
-            : ""
-        }`;
+      titleLabel = "Toca reforzar";
+      summaryCopy =
+        "Aún no alcanzas el mínimo de 51/100. Prioriza estos temas antes de volver a intentarlo:";
     }
+
+    const chipsHtml =
+      failedTopics.length > 0
+        ? `<div class="diag-review-chips mt-2">${failedTopics
+            .map(
+              (item) =>
+                `<button type="button" class="diag-review-chip" data-filter-review="1">${formatMathTitleHtml(item.tema)}</button>`
+            )
+            .join("")}</div>`
+        : "";
+
+    recEl.innerHTML = `
+      <div class="diag-summary-title">${escapeHtml(titleLabel)}</div>
+      <div class="diag-summary-copy">${escapeHtml(summaryCopy)}</div>
+      ${chipsHtml}
+    `;
+
+    recEl.querySelectorAll(".diag-review-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        renderSimulacroBreakdownList(materia, "review");
+        dom["diag-breakdown-heading"]?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
+      });
+    });
   }
 
   if (dom["btn-go-to-path"]) {
@@ -1280,11 +1632,18 @@ function renderSimulacroResults({
       `<i class="bi bi-signpost-split-fill me-2"></i>Volver al Camino de ${escapeHtml(materia.nombre)}`;
   }
 
+  renderMath(dom["diagnostic-results-panel"]);
+
   appContext.diagRadarChartInstance = renderRadarOnCanvas(
     dom["diagnostic-radar-chart"],
     appContext.diagRadarChartInstance,
-    diagAreas,
-    areaScores
+    radarData.rawLabels,
+    radarData.scoreMap,
+    {
+      fullLabels: radarData.fullLabels,
+      fullLabelsList: radarData.fullLabelsList,
+      valueSuffix: "% de acierto",
+    }
   );
 }
 
@@ -1296,11 +1655,12 @@ function renderSkipResults({
   overallPercent,
   correctCount,
   totalCount,
-  diagAreas,
-  areaScores,
+  radarData,
 }) {
   dom["diagnostic-quiz-panel"]?.classList.add("d-none");
   dom["diagnostic-results-panel"]?.classList.remove("d-none");
+  dom["diag-result-metrics"]?.classList.add("d-none");
+  dom["diag-breakdown-filters"]?.classList.add("d-none");
 
   if (dom["diag-result-pill"]) {
     dom["diag-result-pill"].textContent = passed
@@ -1336,15 +1696,15 @@ function renderSkipResults({
         failedTopics.push(ans.tema);
       }
       const row = document.createElement("div");
-      row.className = "area-score-row d-flex justify-content-between align-items-center";
+      row.className = "area-score-row d-flex justify-content-between align-items-center gap-2";
       row.innerHTML = `
-        <div>
-          <div class="fw-bold small">Pregunta #${idx + 1}: ${escapeHtml(ans.tema || materia.nombre)}</div>
-          <div class="text-secondary" style="font-size: 0.75rem;">${
+        <div class="min-w-0">
+          <div class="fw-bold small">Pregunta #${idx + 1}: ${formatMathTitleHtml(ans.tema || materia.nombre)}</div>
+          <div class="text-secondary area-score-sub">${
             ans.isCorrect ? "Concepto validado correctamente" : "Requiere repaso de este módulo"
           }</div>
         </div>
-        <span class="badge rounded-pill ${ans.isCorrect ? "text-bg-success" : "text-bg-danger"}">
+        <span class="badge rounded-pill flex-shrink-0 ${ans.isCorrect ? "text-bg-success" : "text-bg-danger"}">
           ${ans.isCorrect ? "✅ Correcto" : "❌ Falló"}
         </span>
       `;
@@ -1356,14 +1716,18 @@ function renderSkipResults({
     if (passed) {
       const destHtml = targetUnit
         ? `la unidad <strong>${escapeHtml(targetUnit.titulo)}</strong>`
-        : `<strong>#${escapeHtml(targetSkill?.ranking_criticidad)} ${escapeHtml(targetSkill?.nombre)}</strong>`;
+        : `<strong>#${escapeHtml(targetSkill?.ranking_criticidad)} ${formatMathTitleHtml(targetSkill?.nombre)}</strong>`;
       dom["diag-recommendation-text"].innerHTML =
         `<strong>¡Bases validadas!</strong> Todos los nodos anteriores quedaron marcados en verde y ya puedes comenzar ${destHtml} desde su primer tema activo en amarillo.`;
     } else {
-      const topicsText =
-        failedTopics.length > 0 ? failedTopics.join(", ") : "los módulos anteriores";
+      const chipsHtml =
+        failedTopics.length > 0
+          ? `<div class="diag-review-chips mt-2">${failedTopics
+              .map((t) => `<span class="diag-review-chip">${formatMathTitleHtml(t)}</span>`)
+              .join("")}</div>`
+          : "";
       dom["diag-recommendation-text"].innerHTML =
-        `<strong>Temas a reforzar:</strong> Repasa <strong>${escapeHtml(topicsText)}</strong> (o entra desde Práctica Libre bajo aviso) antes de volver a intentar validar bases.`;
+        `<div class="diag-summary-title">Temas a reforzar</div><div class="diag-summary-copy">Repasa estos temas (o entra desde Práctica Libre bajo aviso) antes de volver a intentar validar bases:</div>${chipsHtml}`;
     }
   }
 
@@ -1373,11 +1737,18 @@ function renderSkipResults({
       : '<i class="bi bi-arrow-left-circle-fill me-2"></i>Volver al Camino';
   }
 
+  renderMath(dom["diagnostic-results-panel"]);
+
   appContext.diagRadarChartInstance = renderRadarOnCanvas(
     dom["diagnostic-radar-chart"],
     appContext.diagRadarChartInstance,
-    diagAreas,
-    areaScores
+    radarData.rawLabels,
+    radarData.scoreMap,
+    {
+      fullLabels: radarData.fullLabels,
+      fullLabelsList: radarData.fullLabelsList,
+      valueSuffix: "% de dominio",
+    }
   );
 }
 
@@ -1441,18 +1812,36 @@ export function renderRadarOnCanvas(
     existingChart.destroy();
   }
 
-  const values = labels.map((label) => Number(scoreMap[label] || 0));
+  const rawLabels = Array.isArray(labels) ? labels : [];
+  const values = rawLabels.map((label) => {
+    const key = Array.isArray(label) ? label.join(" ") : label;
+    return Number(scoreMap[key] || 0);
+  });
   const fullLabels =
     options && options.fullLabels && typeof options.fullLabels === "object"
       ? options.fullLabels
       : null;
-  const labelFontSize = labels.length >= 8 ? 10 : 11;
+  const fullLabelsList = Array.isArray(options?.fullLabelsList)
+    ? options.fullLabelsList
+    : null;
+  const valueSuffix =
+    typeof options?.valueSuffix === "string" && options.valueSuffix.trim()
+      ? options.valueSuffix.trim()
+      : "% de progreso real";
+
+  const isMobile =
+    typeof window !== "undefined" &&
+    (window.innerWidth <= 480 || (canvas.clientWidth > 0 && canvas.clientWidth <= 360));
+  const displayLabels = rawLabels.map((lbl) =>
+    Array.isArray(lbl) ? lbl : formatRadarAxisLabel(lbl, { isMobile })
+  );
+  const labelFontSize = isMobile ? 10 : rawLabels.length >= 6 ? 10 : 11;
   const palette = getRadarThemePalette();
 
   return new window.Chart(canvas.getContext("2d"), {
     type: "radar",
     data: {
-      labels,
+      labels: displayLabels,
       datasets: [
         {
           label: "Dominio (%)",
@@ -1460,11 +1849,11 @@ export function renderRadarOnCanvas(
           fill: true,
           backgroundColor: palette.fill,
           borderColor: palette.border,
-          borderWidth: 3,
+          borderWidth: 2.5,
           pointBackgroundColor: palette.pointBg,
           pointBorderColor: palette.pointBorder,
           pointBorderWidth: 2,
-          pointRadius: 5,
+          pointRadius: isMobile ? 4 : 5,
           pointHoverRadius: 7,
         },
       ],
@@ -1472,21 +1861,30 @@ export function renderRadarOnCanvas(
     options: {
       responsive: true,
       maintainAspectRatio: false,
+      layout: {
+        padding: {
+          top: isMobile ? 6 : 8,
+          right: isMobile ? 14 : 18,
+          bottom: isMobile ? 6 : 8,
+          left: isMobile ? 14 : 18,
+        },
+      },
       scales: {
         r: {
           min: 0,
           max: 100,
           ticks: {
-            stepSize: 20,
+            stepSize: 25,
             backdropColor: "transparent",
             color: palette.ticks,
-            font: { size: 10, weight: "600" },
+            font: { size: isMobile ? 9 : 10, weight: "600" },
           },
           grid: { color: palette.grid },
           angleLines: { color: palette.angleLines },
           pointLabels: {
             color: palette.pointLabels,
-            padding: 6,
+            padding: isMobile ? 5 : 8,
+            centerPointLabels: false,
             font: { family: "Nunito, sans-serif", size: labelFontSize, weight: "800" },
           },
         },
@@ -1496,10 +1894,20 @@ export function renderRadarOnCanvas(
         tooltip: {
           callbacks: {
             title: (items) => {
-              const raw = items?.[0]?.label || "";
-              return fullLabels && fullLabels[raw] ? fullLabels[raw] : raw;
+              const first = items?.[0];
+              const idx = first?.dataIndex;
+              if (fullLabelsList && typeof idx === "number" && fullLabelsList[idx]) {
+                return fullLabelsList[idx];
+              }
+              const rawKey =
+                typeof idx === "number" && rawLabels[idx] !== undefined
+                  ? String(rawLabels[idx])
+                  : Array.isArray(first?.label)
+                    ? first.label.join(" ")
+                    : String(first?.label || "");
+              return fullLabels && fullLabels[rawKey] ? fullLabels[rawKey] : rawKey;
             },
-            label: (ctx) => ` ${ctx.parsed.r}% de progreso real`,
+            label: (ctx) => ` ${ctx.parsed.r}${valueSuffix}`,
           },
         },
       },

@@ -356,6 +356,61 @@ def test_catalogo_sin_br_literal_ni_caracteres_control_latex() -> None:
     assert exam_4["respuesta_correcta"] == "$162$"
 
 
+def test_catalogo_sin_superindice_o_subindice_sobre_espaciado_katex() -> None:
+    """Verifica que ningún texto del catálogo aplique ^ o _ directamente sobre espaciado LaTeX o sin base en KaTeX."""
+    patron_espaciado_supsub = re.compile(
+        r"(?<!\\)\\(?:[,;:! ]|quad\b|qquad\b|enspace\b|thinspace\b|medspace\b|thickspace\b)\s*[\^_]"
+    )
+    patron_operador_supsub = re.compile(r"(?<!\\)\\(?:cdot|times)\b\s*[\^_]")
+    patron_bloque_math = re.compile(r"\$\$[\s\S]*?\$\$|\$(?!\$)(?:\\.|[^$\\])+\$")
+
+    # Sanidad del propio patrón preventivo frente a los casos prohibidos y la forma válida con {}
+    for muestra_invalida in (
+        r"$20\,^\circ\text{C}$",
+        r"$10^{-5}\,^{\circ}\text{C}^{-1}$",
+        r"$a\;^2$",
+        r"$a\:^2$",
+        r"$a\!^2$",
+        r"$x\,_0$",
+        r"$x\; _1$",
+    ):
+        assert patron_espaciado_supsub.search(muestra_invalida), (
+            f"El patrón preventivo debe detectar {muestra_invalida!r}"
+        )
+    assert not patron_espaciado_supsub.search(r"$20\,{}^\circ\text{C}$")
+    assert not patron_espaciado_supsub.search(r"$10^{-5}\,{}^\circ\text{C}^{-1}$")
+
+    def _verificar_recursivo(obj: object, ruta_archivo: str, camino: str) -> None:
+        if isinstance(obj, str):
+            match_esp = patron_espaciado_supsub.search(obj)
+            assert not match_esp, (
+                f"{ruta_archivo} contiene superíndice/subíndice aplicado sobre comando de espacio "
+                f"({match_esp.group(0)!r}) en {camino}: {obj[:140]!r}"
+            )
+            for m in patron_bloque_math.finditer(obj):
+                bloque = m.group(0)
+                interior = bloque[2:-2] if bloque.startswith("$$") else bloque[1:-1]
+                assert not re.match(r"^\s*[\^_]", interior), (
+                    f"{ruta_archivo} contiene superíndice/subíndice sin base al inicio de bloque KaTeX "
+                    f"({bloque!r}) en {camino}"
+                )
+                match_op = patron_operador_supsub.search(interior)
+                assert not match_op, (
+                    f"{ruta_archivo} contiene superíndice/subíndice sobre operador binario "
+                    f"({match_op.group(0)!r}) en {camino}: {bloque!r}"
+                )
+        elif isinstance(obj, list):
+            for idx, item in enumerate(obj):
+                _verificar_recursivo(item, ruta_archivo, f"{camino}[{idx}]")
+        elif isinstance(obj, dict):
+            for clave, valor in obj.items():
+                _verificar_recursivo(valor, ruta_archivo, f"{camino}.{clave}")
+
+    for ruta in sorted(MATERIAS_DIR.glob("*.json")):
+        data = _cargar_json(ruta)
+        _verificar_recursivo(data, ruta.name, "root")
+
+
 def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
     """Valida el contrato raíz `grupos` y que cada materia tenga `grupo_id` válido y `orden_en_grupo`."""
     red = _cargar_json(RED_PATH)
@@ -417,6 +472,7 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         "fisica_1": ("fisica", 1),
         "fisica_dinamica": ("fisica", 2),
         "fisica_fluidos_ondas": ("fisica", 3),
+        "fisica_termo": ("fisica", 4),
     }
 
     for entry in red["materias"]:
