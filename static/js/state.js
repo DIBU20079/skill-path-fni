@@ -287,6 +287,7 @@ export const appContext = {
   networkSelectedType: null, // "node" | "edge" | null
   networkSelectedId: null,
   skillsSelectedMateriaId: null,
+  skillsRadarMode: "subject", // "subject" | "groups"
   vaultFilterScope: "subject", // "subject" | "all"
   diagRadarChartInstance: null,
   skillsRadarChartInstance: null,
@@ -1376,10 +1377,12 @@ export function cacheDom() {
     "diag-result-title",
     "diag-result-subtitle",
     "diag-overall-score",
+    "diag-result-metrics",
     "diag-radar-col",
     "diagnostic-radar-chart",
     "diag-breakdown-col",
     "diag-breakdown-heading",
+    "diag-breakdown-filters",
     "diag-area-summary",
     "diag-recommendation-text",
     "btn-go-to-path",
@@ -1450,6 +1453,9 @@ export function cacheDom() {
     "pre-exam-warnings-empty",
     "pre-exam-warnings-list",
     "skills-radar-title",
+    "skills-radar-subtitle",
+    "btn-skills-radar-subject",
+    "btn-skills-radar-groups",
     "skills-radar-chart",
     "skills-topics-heading",
     "skills-topics-count",
@@ -1790,6 +1796,89 @@ export function renderRichMath(container, rawText) {
   if (!container) return;
   container.innerHTML = formatRichMathHtml(rawText);
   renderMath(container);
+}
+
+/**
+ * Envuelve subíndices matemáticos sueltos (ej. C_V, C_P, V_0) en delimitadores $...$
+ * fuera de bloques matemáticos ya protegidos para evitar texto crudo en títulos/resúmenes.
+ */
+export function normalizeInlineMathSubscripts(rawText) {
+  const str = String(rawText ?? "");
+  if (!str) return "";
+  const tokens = [];
+  const protectedStr = str.replace(RICH_MATH_BLOCK_RE, (match) => {
+    const idx = tokens.length;
+    tokens.push(match);
+    return `@@RAW_MATH_${idx}@@`;
+  });
+
+  const normalized = protectedStr.replace(
+    /\b([A-Za-z])_(\{[A-Za-z0-9+\-]+\}|[A-Za-z0-9]{1,3})\b/g,
+    (match) => `$${match}$`
+  );
+
+  return normalized.replace(/@@RAW_MATH_(\d+)@@/g, (_m, idx) => tokens[Number(idx)] ?? "");
+}
+
+export function formatMathTitleHtml(rawText) {
+  return formatRichMathHtml(normalizeInlineMathSubscripts(rawText));
+}
+
+/**
+ * Barajado puro e inmutable (Fisher-Yates).
+ */
+export function shuffleArrayFisherYates(list, rng = Math.random) {
+  const arr = Array.isArray(list) ? [...list] : [];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+/**
+ * Baraja opciones de opción múltiple conservando el vínculo exacto con la respuesta correcta
+ * (soporta respuesta_correcta como texto exacto o como índice numérico).
+ */
+export function shuffleQuestionOptions(opciones, respuestaCorrecta, rng = Math.random) {
+  const rawOptions = Array.isArray(opciones) ? opciones : [];
+  if (rawOptions.length === 0) {
+    return {
+      opciones: [],
+      opcionesMeta: [],
+      respuesta_correcta: respuestaCorrecta ?? "",
+      indice_correcto: -1,
+    };
+  }
+
+  const isNumericAnswer =
+    typeof respuestaCorrecta === "number" &&
+    Number.isInteger(respuestaCorrecta) &&
+    respuestaCorrecta >= 0 &&
+    respuestaCorrecta < rawOptions.length;
+
+  const correctText = isNumericAnswer
+    ? String(rawOptions[respuestaCorrecta])
+    : String(respuestaCorrecta ?? "");
+
+  const items = rawOptions.map((texto, originalIdx) => ({
+    texto,
+    esCorrecta: isNumericAnswer
+      ? originalIdx === respuestaCorrecta
+      : String(texto) === correctText,
+  }));
+
+  const shuffled = shuffleArrayFisherYates(items, rng);
+  const correctIdx = shuffled.findIndex((item) => item.esCorrecta);
+  const resolvedCorrectText =
+    correctIdx >= 0 ? shuffled[correctIdx].texto : correctText;
+
+  return {
+    opciones: shuffled.map((item) => item.texto),
+    opcionesMeta: shuffled,
+    respuesta_correcta: resolvedCorrectText,
+    indice_correcto: correctIdx,
+  };
 }
 
 export function showBootstrapModal(modalEl) {

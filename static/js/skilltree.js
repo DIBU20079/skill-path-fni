@@ -3,7 +3,7 @@
  * Catálogo Multi-Materia, Mis Skills (Analítica 100% por Materia) y Avance Global para Perfil.
  */
 
-import { renderRadarOnCanvas } from "./diagnostic.js";
+import { buildMateriaRadarData, renderRadarOnCanvas } from "./diagnostic.js";
 import { renderKnowledgeNetwork } from "./network.js";
 import {
   appContext,
@@ -16,6 +16,7 @@ import {
   escapeHtml,
   findMateriaById,
   findSkillGlobal,
+  formatMathTitleHtml,
   getActiveCurriculumGroups,
   getActiveMateria,
   getActiveMateriaSkills,
@@ -33,6 +34,7 @@ import {
   obtenerPrioridadTema,
   obtenerProgresoNodo,
   obtenerRangoFNI,
+  renderMath,
   saveState,
   showBootstrapModal,
   state,
@@ -1082,6 +1084,11 @@ function renderSkillsSubjectSelector(materias, selectedMat) {
     });
     selectorEl.appendChild(btn);
   });
+
+  const activePill = selectorEl.querySelector(".subject-selector-pill.active");
+  if (activePill && typeof activePill.scrollIntoView === "function" && window.innerWidth <= 767) {
+    activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
 }
 
 function renderSkillsKpis(selectedMat, skills) {
@@ -1234,18 +1241,18 @@ function renderSkillsTopicsBreakdown(selectedMat, skills) {
           : "btn-duo-outline-secondary";
 
     item.innerHTML = `
-      <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
-        <div class="flex-grow-1" style="min-width: 0;">
+      <div class="topic-breakdown-header d-flex flex-wrap justify-content-between align-items-start gap-2">
+        <div class="flex-grow-1 min-w-0">
           <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="fw-bold text-dark small">#${escapeHtml(skill.ranking_criticidad)} · ${escapeHtml(skill.nombre)}</span>
+            <span class="fw-bold text-dark small">#${escapeHtml(skill.ranking_criticidad)} · ${formatMathTitleHtml(skill.nombre)}</span>
             <span class="badge rounded-pill ${prog.badgeClass}">${escapeHtml(prog.badgeText)}</span>
           </div>
           <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
             <span class="priority-pill ${priority.badgeClass}">${escapeHtml(priority.label)}</span>
             ${
               prereqFound
-                ? `<span class="text-secondary" style="font-size: 0.74rem;">Base: #${escapeHtml(prereqFound.skill.ranking_criticidad)} ${escapeHtml(prereqFound.skill.nombre)}</span>`
-                : `<span class="text-secondary" style="font-size: 0.74rem;">Módulo inicial</span>`
+                ? `<span class="text-secondary topic-base-label">Base: #${escapeHtml(prereqFound.skill.ranking_criticidad)} ${formatMathTitleHtml(prereqFound.skill.nombre)}</span>`
+                : `<span class="text-secondary topic-base-label">Módulo inicial</span>`
             }
           </div>
         </div>
@@ -1285,6 +1292,81 @@ function renderSkillsTopicsBreakdown(selectedMat, skills) {
 
     listEl.appendChild(item);
   });
+  renderMath(listEl);
+}
+
+function buildCurriculumGroupsRadarData() {
+  const groups = getActiveCurriculumGroups().slice(0, 6);
+  const rawLabels = [];
+  const scoreMap = {};
+  const fullLabels = {};
+  const fullLabelsList = [];
+
+  groups.forEach((group) => {
+    const { pct } = computeGroupProgress(group);
+    const key = String(group.nombre || group.id || "Área").trim();
+    rawLabels.push(key);
+    scoreMap[key] = pct;
+    fullLabels[key] = group.nombre || key;
+    fullLabelsList.push(group.nombre || key);
+  });
+
+  return { rawLabels, scoreMap, fullLabels, fullLabelsList };
+}
+
+function renderSkillsRadarChart(selectedMat) {
+  const mode = appContext.skillsRadarMode === "groups" ? "groups" : "subject";
+  const btnSubject = dom["btn-skills-radar-subject"];
+  const btnGroups = dom["btn-skills-radar-groups"];
+
+  if (btnSubject) {
+    btnSubject.classList.toggle("active", mode === "subject");
+    btnSubject.setAttribute("aria-pressed", String(mode === "subject"));
+  }
+  if (btnGroups) {
+    btnGroups.classList.toggle("active", mode === "groups");
+    btnGroups.setAttribute("aria-pressed", String(mode === "groups"));
+  }
+
+  let radarData;
+  if (mode === "groups") {
+    radarData = buildCurriculumGroupsRadarData();
+    if (dom["skills-radar-title"]) {
+      dom["skills-radar-title"].textContent = "Radar por Áreas Globales";
+    }
+    if (dom["skills-radar-subtitle"]) {
+      dom["skills-radar-subtitle"].textContent =
+        "Resumen de dominio (0% a 100%) agrupado por Materias Grandes.";
+    }
+  } else {
+    radarData = buildMateriaRadarData(selectedMat, { useAnswers: false });
+    if (dom["skills-radar-title"]) {
+      dom["skills-radar-title"].textContent = `Radar de Dominio — ${selectedMat.nombre}`;
+    }
+    if (dom["skills-radar-subtitle"]) {
+      dom["skills-radar-subtitle"].textContent =
+        "Avance real (0% a 100%) por unidad en la materia seleccionada.";
+    }
+  }
+
+  appContext.skillsRadarChartInstance = renderRadarOnCanvas(
+    dom["skills-radar-chart"],
+    appContext.skillsRadarChartInstance,
+    radarData.rawLabels,
+    radarData.scoreMap,
+    {
+      fullLabels: radarData.fullLabels,
+      fullLabelsList: radarData.fullLabelsList,
+      valueSuffix: "% de progreso real",
+    }
+  );
+}
+
+export function setSkillsRadarMode(mode = "subject") {
+  appContext.skillsRadarMode = mode === "groups" ? "groups" : "subject";
+  const selectedMat = getSkillsSelectedMateria();
+  if (!selectedMat) return;
+  renderSkillsRadarChart(selectedMat);
 }
 
 export function renderSkillsSection() {
@@ -1303,32 +1385,7 @@ export function renderSkillsSection() {
   renderSkillsSubjectSelector(materias, selectedMat);
   renderSkillsKpis(selectedMat, skills);
   renderPreExamWarnings(selectedMat);
-
-  if (dom["skills-radar-title"]) {
-    dom["skills-radar-title"].textContent = `Radar de Dominio — ${selectedMat.nombre}`;
-  }
-
-  const labels = [];
-  const scoreMap = {};
-  const fullLabels = {};
-  skills.forEach((skill) => {
-    let shortName = getShortSkillLabel(skill);
-    if (Object.prototype.hasOwnProperty.call(scoreMap, shortName)) {
-      shortName = `${shortName} (${skill.ranking_criticidad})`;
-    }
-    labels.push(shortName);
-    scoreMap[shortName] = obtenerProgresoNodo(skill.id, state).percent;
-    fullLabels[shortName] = `#${skill.ranking_criticidad} ${skill.nombre}`;
-  });
-
-  appContext.skillsRadarChartInstance = renderRadarOnCanvas(
-    dom["skills-radar-chart"],
-    appContext.skillsRadarChartInstance,
-    labels,
-    scoreMap,
-    { fullLabels }
-  );
-
+  renderSkillsRadarChart(selectedMat);
   renderSkillsTopicsBreakdown(selectedMat, skills);
   renderErrorVault();
 }
@@ -1339,28 +1396,7 @@ export function refreshSkillsRadarForTheme() {
   }
   const selectedMat = getSkillsSelectedMateria();
   if (!selectedMat) return;
-  const skills = getMateriaSkills(selectedMat);
-
-  const labels = [];
-  const scoreMap = {};
-  const fullLabels = {};
-  skills.forEach((skill) => {
-    let shortName = getShortSkillLabel(skill);
-    if (Object.prototype.hasOwnProperty.call(scoreMap, shortName)) {
-      shortName = `${shortName} (${skill.ranking_criticidad})`;
-    }
-    labels.push(shortName);
-    scoreMap[shortName] = obtenerProgresoNodo(skill.id, state).percent;
-    fullLabels[shortName] = `#${skill.ranking_criticidad} ${skill.nombre}`;
-  });
-
-  appContext.skillsRadarChartInstance = renderRadarOnCanvas(
-    dom["skills-radar-chart"],
-    appContext.skillsRadarChartInstance,
-    labels,
-    scoreMap,
-    { fullLabels }
-  );
+  renderSkillsRadarChart(selectedMat);
 }
 
 export function setVaultFilterScope(scope = "subject") {

@@ -34,6 +34,7 @@ import {
   renderMath,
   saveState,
   showBootstrapModal,
+  shuffleQuestionOptions,
   state,
   updateTopbar,
 } from "./state.js";
@@ -64,6 +65,7 @@ export const modalSession = {
   currentStep: 1,
   maxUnlockedStep: 1,
   step1Selected: null,
+  step1SelectedIndex: -1,
   step1Passed: false,
   step2Passed: false,
   step3File: null,
@@ -829,9 +831,25 @@ export function configureChallengeHandlers({
   }
 }
 
+function prepareShuffledPaso1(rawPaso1) {
+  const base = { ...(rawPaso1 || {}) };
+  if (base._optionsShuffled && Array.isArray(base.opciones_meta)) {
+    return base;
+  }
+  const shuffled = shuffleQuestionOptions(base.opciones, base.respuesta_correcta);
+  return {
+    ...base,
+    opciones: shuffled.opciones,
+    opciones_meta: shuffled.opcionesMeta,
+    respuesta_correcta: shuffled.respuesta_correcta,
+    indice_correcto: shuffled.indice_correcto,
+    _optionsShuffled: true,
+  };
+}
+
 function cloneExerciseFromSkill(skill) {
   return {
-    paso1_concepto: { ...(skill.paso1_concepto || {}) },
+    paso1_concepto: prepareShuffledPaso1(skill.paso1_concepto),
     paso2_practica: { ...(skill.paso2_practica || {}) },
     paso3_reto_foto: { ...(skill.paso3_reto_foto || {}) },
   };
@@ -1238,6 +1256,7 @@ export function openNodeModal(skillId, options = {}) {
     currentStep: 1,
     maxUnlockedStep: restoredUnlockedStep,
     step1Selected: null,
+    step1SelectedIndex: -1,
     step1Passed: false,
     step2Passed: false,
     step3File: null,
@@ -1346,6 +1365,7 @@ export async function abrirRetoSuperarError(errorObj) {
     currentStep: 3,
     maxUnlockedStep: 3,
     step1Selected: null,
+    step1SelectedIndex: -1,
     step1Passed: true,
     step2Passed: true,
     step3File: null,
@@ -1496,6 +1516,7 @@ function renderActiveExerciseInModal(targetStep = 1) {
   modalSession.currentStep = targetStep;
   modalSession.maxUnlockedStep = Math.max(1, targetStep);
   modalSession.step1Selected = null;
+  modalSession.step1SelectedIndex = -1;
   modalSession.step1Passed = targetStep > 1;
   modalSession.step2Passed = targetStep > 2;
 
@@ -1591,7 +1612,10 @@ export async function handleGenerateDynamicExercise({ stayOnCurrentStep = false 
       populateStep3(data.paso3_reto_foto);
       goToModalStep(3);
     } else {
-      modalSession.activeExercise = data;
+      modalSession.activeExercise = {
+        ...data,
+        paso1_concepto: prepareShuffledPaso1(data.paso1_concepto),
+      };
       renderActiveExerciseInModal(1);
     }
 
@@ -1628,10 +1652,15 @@ export async function handleGenerateDynamicExercise({ stayOnCurrentStep = false 
 
 function populateStep1(paso1) {
   if (!paso1) return;
-  if (dom["step1-title"]) dom["step1-title"].textContent = paso1.titulo || "Concepto clave";
+  const prepared = paso1._optionsShuffled ? paso1 : prepareShuffledPaso1(paso1);
+  if (modalSession.activeExercise && !paso1._optionsShuffled) {
+    modalSession.activeExercise.paso1_concepto = prepared;
+  }
+
+  if (dom["step1-title"]) dom["step1-title"].textContent = prepared.titulo || "Concepto clave";
   if (dom["step1-question-latex"]) {
     dom["step1-question-latex"].innerHTML = formatRichMathHtml(
-      paso1.enunciado_latex || paso1.pregunta_latex || ""
+      prepared.enunciado_latex || prepared.pregunta_latex || ""
     );
     renderModalMath(dom["step1-question-latex"]);
   }
@@ -1650,11 +1679,20 @@ function populateStep1(paso1) {
   if (!container) return;
   container.innerHTML = "";
 
-  (paso1.opciones || []).forEach((optText, idx) => {
+  const optionItems = Array.isArray(prepared.opciones_meta)
+    ? prepared.opciones_meta
+    : (prepared.opciones || []).map((texto) => ({
+        texto,
+        esCorrecta: texto === prepared.respuesta_correcta,
+      }));
+
+  optionItems.forEach((optItem, idx) => {
+    const optText = optItem.texto;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "option-card";
     btn.dataset.option = optText;
+    btn.dataset.optionIndex = String(idx);
 
     const keySpan = document.createElement("span");
     keySpan.className = "option-key";
@@ -1670,6 +1708,7 @@ function populateStep1(paso1) {
     btn.addEventListener("click", () => {
       if (modalSession.step1Passed) return;
       modalSession.step1Selected = optText;
+      modalSession.step1SelectedIndex = idx;
       Array.from(container.children).forEach((el) => {
         el.classList.toggle("selected", el === btn);
       });
@@ -1686,17 +1725,29 @@ export function checkStep1() {
   const paso1 = modalSession.activeExercise?.paso1_concepto;
   if (!paso1 || modalSession.step1Selected === null) return;
 
-  const isCorrect = modalSession.step1Selected === paso1.respuesta_correcta;
+  const hasValidCorrectIdx =
+    typeof paso1.indice_correcto === "number" && paso1.indice_correcto >= 0;
+  const isCorrect = hasValidCorrectIdx
+    ? modalSession.step1SelectedIndex === paso1.indice_correcto
+    : modalSession.step1Selected === paso1.respuesta_correcta;
   const container = dom["step1-options-container"];
 
   if (container) {
-    Array.from(container.children).forEach((btn) => {
+    Array.from(container.children).forEach((btn, idx) => {
       const val = btn.dataset.option;
+      const isOptionCorrect = hasValidCorrectIdx
+        ? idx === paso1.indice_correcto
+        : val === paso1.respuesta_correcta;
+      const isOptionSelected =
+        modalSession.step1SelectedIndex >= 0
+          ? idx === modalSession.step1SelectedIndex
+          : val === modalSession.step1Selected;
+
       btn.classList.remove("is-wrong", "is-correct");
       if (isCorrect) {
         btn.disabled = true;
-        if (val === paso1.respuesta_correcta) btn.classList.add("is-correct");
-      } else if (val === modalSession.step1Selected) {
+        if (isOptionCorrect) btn.classList.add("is-correct");
+      } else if (isOptionSelected) {
         btn.classList.add("is-wrong");
       }
     });

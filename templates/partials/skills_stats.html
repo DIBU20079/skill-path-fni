@@ -26,7 +26,7 @@
         <!-- 4 Tarjetas KPI específicas de la materia seleccionada -->
         <div class="row g-2 g-sm-3 mb-4">
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-3 h-100">
+            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
               <div class="skills-kpi-label">Dominio en la materia</div>
               <div id="skills-kpi-mastery" class="skills-kpi-value text-success">0%</div>
               <div class="duo-progress-track duo-progress-track-slim mt-2 mb-1">
@@ -37,7 +37,7 @@
           </div>
 
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-3 h-100">
+            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
               <div class="skills-kpi-label">Temas completados</div>
               <div id="skills-kpi-completed" class="skills-kpi-value text-primary">0/0</div>
               <div id="skills-kpi-completed-sub" class="skills-kpi-sub mt-1">Nodos dominados</div>
@@ -45,7 +45,7 @@
           </div>
 
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-3 h-100">
+            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
               <div class="skills-kpi-label">Precisión auditoría IA</div>
               <div id="skills-kpi-ai-accuracy" class="skills-kpi-value skills-kpi-value-sm text-dark">
                 Sin intentos aún
@@ -55,7 +55,7 @@
           </div>
 
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-3 h-100">
+            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
               <div class="skills-kpi-label">Alertas / Errores activos</div>
               <div id="skills-kpi-alerts" class="skills-kpi-value text-danger">0</div>
               <div id="skills-kpi-alerts-sub" class="skills-kpi-sub mt-1">Baúl pendiente + críticos</div>
@@ -78,18 +78,40 @@
         </div>
 
         <div class="row g-4 align-items-start">
-          <!-- Radar dinámico por nodos reales + Desglose por tema -->
+          <!-- Radar dinámico por unidades/áreas + Desglose por tema -->
           <div class="col-12 col-lg-7">
             <div class="duo-card p-3 p-sm-4 h-100">
-              <h3 id="skills-radar-title" class="h5 fw-black mb-1">Radar de Dominio</h3>
-              <p class="small text-secondary mb-3">
-                Avance real (0% a 100%) sobre cada nodo de la materia seleccionada.
-              </p>
+              <div class="skills-radar-header d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+                <div class="min-w-0">
+                  <h3 id="skills-radar-title" class="h5 fw-black mb-1">Radar de Dominio</h3>
+                  <p id="skills-radar-subtitle" class="small text-secondary mb-0">
+                    Avance real (0% a 100%) por unidad en la materia seleccionada.
+                  </p>
+                </div>
+                <div class="skills-radar-toggle" role="group" aria-label="Cambiar enfoque del radar">
+                  <button
+                    type="button"
+                    id="btn-skills-radar-subject"
+                    class="skills-radar-toggle-btn active"
+                    aria-pressed="true"
+                  >
+                    Esta materia
+                  </button>
+                  <button
+                    type="button"
+                    id="btn-skills-radar-groups"
+                    class="skills-radar-toggle-btn"
+                    aria-pressed="false"
+                  >
+                    Áreas globales
+                  </button>
+                </div>
+              </div>
 
               <div class="radar-canvas-wrap skills-radar-wrap mb-4">
                 <canvas
                   id="skills-radar-chart"
-                  aria-label="Gráfico radar de progreso real por tema en Mis Skills"
+                  aria-label="Gráfico radar de progreso real en Mis Skills"
                 ></canvas>
               </div>
 
