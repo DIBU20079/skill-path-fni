@@ -475,6 +475,7 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         "fisica_termo": ("fisica", 4),
         "fisica_electro": ("fisica", 5),
         "estadistica_descriptiva": ("probabilidad_estadistica", 1),
+        "probabilidad_combinatoria": ("probabilidad_estadistica", 2),
     }
 
     for entry in red["materias"]:

@@ -289,6 +289,18 @@
       "orden_en_grupo": 1,
       "archivo": "estadistica_descriptiva.json",
       "descripcion": "Variables y tablas de frecuencia, visualización crítica de gráficos, medidas de tendencia central, posición y dispersión, tipificación, simetría, correlación de Pearson y regresión lineal."
+    },
+    {
+      "id": "probabilidad_combinatoria",
+      "nombre": "Probabilidad y Combinatoria",
+      "codigo": "NIV-2 · PROB",
+      "nivel": 2,
+      "etapa": "facultad",
+      "area": "matematicas",
+      "grupo_id": "probabilidad_estadistica",
+      "orden_en_grupo": 2,
+      "archivo": "probabilidad_combinatoria.json",
+      "descripcion": "Técnicas de conteo y combinatoria, axiomas de probabilidad, condicional e independencia, Probabilidad Total y Bayes, variables discretas (Binomial, Poisson), Normal y Teorema del Límite Central."
     }
   ],
   "conexiones": [
@@ -1309,6 +1321,71 @@
           "materia_id": "algebra_base",
           "nodo_id": "alg1_terminos_semejantes",
           "nombre": "Términos Semejantes y Signos de Agrupación"
+        }
+      ]
+    },
+    {
+      "id": "conn_estd_prob",
+      "origen": "estadistica_descriptiva",
+      "destino": "probabilidad_combinatoria",
+      "tipo": "prerrequisito",
+      "etiqueta": "Frecuencias, tablas de contingencia y tipificación z para probabilidad y Normal",
+      "descripcion": "Las frecuencias relativas, la probabilidad condicional en tablas 2x2 y la estandarización de la distribución Normal extienden las tablas de contingencia y puntuaciones z de Estadística Descriptiva.",
+      "temas_clave": [
+        {
+          "materia_id": "estadistica_descriptiva",
+          "nodo_id": "estd_tablas_frecuencia_simple",
+          "nombre": "Tablas de Frecuencia Simple"
+        },
+        {
+          "materia_id": "estadistica_descriptiva",
+          "nodo_id": "estd_tablas_contingencia_dispersion",
+          "nombre": "Tablas de Contingencia y Dispersión"
+        },
+        {
+          "materia_id": "estadistica_descriptiva",
+          "nodo_id": "estd_coeficiente_variacion_zscore",
+          "nombre": "Coeficiente de Variación y Puntuación z"
+        }
+      ]
+    },
+    {
+      "id": "conn_prec_prob",
+      "origen": "precalculo_funciones",
+      "destino": "probabilidad_combinatoria",
+      "tipo": "prerrequisito",
+      "etiqueta": "Sumatorias, binomio de Newton y exponencial para Binomial y Poisson",
+      "descripcion": "El coeficiente binomial y los desarrollos con notación sumatoria fundamentan la distribución Binomial, mientras que la función exponencial modela las distribuciones de Poisson y Exponencial.",
+      "temas_clave": [
+        {
+          "materia_id": "precalculo_funciones",
+          "nodo_id": "prec_notacion_sigma_binomio",
+          "nombre": "Notación Sumatoria y Binomio de Newton"
+        },
+        {
+          "materia_id": "precalculo_funciones",
+          "nodo_id": "prec_funcion_exponencial",
+          "nombre": "Función Exponencial y Modelos de Crecimiento"
+        }
+      ]
+    },
+    {
+      "id": "conn_cali_prob",
+      "origen": "calculo_integral",
+      "destino": "probabilidad_combinatoria",
+      "tipo": "prerrequisito",
+      "etiqueta": "Integrales definidas e impropias para variables aleatorias continuas",
+      "descripcion": "El cálculo de probabilidades como área bajo la función de densidad, la esperanza continua y la normalización en soportes infinitos aplican el Teorema Fundamental del Cálculo e integrales impropias.",
+      "temas_clave": [
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "materia_id": "calculo_integral",
+          "nodo_id": "calci_integrales_impropias",
+          "nombre": "Integrales Impropias (Tipo I y Tipo II)"
         }
       ]
     }
