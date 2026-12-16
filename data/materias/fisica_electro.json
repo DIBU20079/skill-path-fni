@@ -1,0 +1,1678 @@
+{
+  "id": "fisica_electro",
+  "nombre": "Electromagnetismo",
+  "codigo": "NIV-3 · ELEC",
+  "nivel": 3,
+  "etapa": "facultad",
+  "area": "fisica",
+  "icono": "bi-magnet-fill",
+  "color": "blue",
+  "descripcion": "Domina la electricidad y el magnetismo desde los primeros principios: ley de Coulomb, campo eléctrico y ley de Gauss, potencial eléctrico y capacitancia, circuitos de corriente continua (Ohm, Kirchhoff y RC), fuerza de Lorentz, leyes de Biot-Savart y Ampère, inducción de Faraday-Lenz, inductancia y ecuaciones de Maxwell.",
+  "unidades": [
+    {
+      "id": "elec_u1",
+      "titulo": "Unidad 1: Electrostática y Ley de Gauss",
+      "descripcion": "Cuantización de carga, Ley de Coulomb y superposición vectorial, campo eléctrico de distribuciones continuas, flujo eléctrico y Ley de Gauss en simetrías.",
+      "bases_requeridas": [
+        {
+          "id": "fis1_productos_vectoriales",
+          "nombre": "Producto Escalar y Producto Vectorial"
+        },
+        {
+          "id": "fis2_leyes_newton_dcl",
+          "nombre": "Leyes de Newton y Diagramas de Cuerpo Libre"
+        },
+        {
+          "id": "calcm_superficie_stokes_gauss",
+          "nombre": "Superficie, Flujo, Stokes y Gauss"
+        }
+      ],
+      "nodos_ids": [
+        "elec_carga_ley_coulomb",
+        "elec_campo_electrico_continuo",
+        "elec_flujo_ley_gauss"
+      ]
+    },
+    {
+      "id": "elec_u2",
+      "titulo": "Unidad 2: Potencial Eléctrico y Capacitancia",
+      "descripcion": "Energía potencial eléctrica, potencial V, relación gradiente E = -∇V, capacitores con dieléctricos y asociación en serie y paralelo.",
+      "bases_requeridas": [
+        {
+          "id": "elec_flujo_ley_gauss",
+          "nombre": "Flujo Eléctrico y Ley de Gauss"
+        },
+        {
+          "id": "fis2_conservacion_energia",
+          "nombre": "Conservación de Energía y Balance con Fricción"
+        },
+        {
+          "id": "calcm_gradiente_direccional",
+          "nombre": "Gradiente, Derivada Direccional y Normales"
+        }
+      ],
+      "nodos_ids": [
+        "elec_potencial_energia_electrica",
+        "elec_capacitancia_dielectricos",
+        "elec_combinacion_capacitores"
+      ]
+    },
+    {
+      "id": "elec_u3",
+      "titulo": "Unidad 3: Corriente y Circuitos de Corriente Continua (DC)",
+      "descripcion": "Corriente eléctrica, resistividad y Ley de Ohm, potencia disipada, reglas de Kirchhoff para mallas y nodos, y transitorios en circuitos RC.",
+      "bases_requeridas": [
+        {
+          "id": "elec_combinacion_capacitores",
+          "nombre": "Asociación de Capacitores y Redes"
+        },
+        {
+          "id": "alg2_sistemas_2x2_metodos",
+          "nombre": "Sistemas Lineales 2x2 y Clasificación"
+        },
+        {
+          "id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        }
+      ],
+      "nodos_ids": [
+        "elec_corriente_ohm_potencia",
+        "elec_resistores_kirchhoff",
+        "elec_circuitos_rc"
+      ]
+    },
+    {
+      "id": "elec_u4",
+      "titulo": "Unidad 4: Magnetismo y Fuentes de Campo Magnético",
+      "descripcion": "Fuerza de Lorentz sobre cargas en movimiento, fuerza y torque magnético sobre corrientes, y cálculo de campo magnético con Biot-Savart y Ampère.",
+      "bases_requeridas": [
+        {
+          "id": "elec_corriente_ohm_potencia",
+          "nombre": "Corriente, Ley de Ohm y Potencia"
+        },
+        {
+          "id": "fis1_productos_vectoriales",
+          "nombre": "Producto Escalar y Producto Vectorial"
+        },
+        {
+          "id": "calcm_campos_linea",
+          "nombre": "Campos Vectoriales e Integrales de Línea"
+        }
+      ],
+      "nodos_ids": [
+        "elec_fuerza_magnetica_cargas",
+        "elec_fuerza_conductores_torque",
+        "elec_biot_savart_ampere"
+      ]
+    },
+    {
+      "id": "elec_u5",
+      "titulo": "Unidad 5: Inducción Electromagnética y Ondas EM",
+      "descripcion": "Flujo magnético, leyes de Faraday y Lenz, fem de movimiento, autoinductancia y circuitos RL, transformadores, ecuaciones de Maxwell y ondas EM.",
+      "bases_requeridas": [
+        {
+          "id": "elec_biot_savart_ampere",
+          "nombre": "Leyes de Biot-Savart y Ampère"
+        },
+        {
+          "id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "id": "calcm_superficie_stokes_gauss",
+          "nombre": "Superficie, Flujo, Stokes y Gauss"
+        }
+      ],
+      "nodos_ids": [
+        "elec_faraday_lenz",
+        "elec_inductancia_rl",
+        "elec_maxwell_ondas_em"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "elec_carga_ley_coulomb",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 1: Electrostática y Ley de Gauss",
+      "nombre": "Carga Eléctrica y Ley de Coulomb",
+      "area": "Electrostática y Gauss",
+      "prerrequisito_id": null,
+      "xp": 95,
+      "tip_auxiliar": "En la Ley de Coulomb ($F = k\\frac{|q_1 q_2|}{r^2}$), calcula primero la **magnitud** usando valores absolutos y determina la **dirección y sentido** dibujando atracción (signos opuestos) o repulsión (signos iguales) antes de descomponer en $x$ e $y$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La carga eléctrica está cuantizada en múltiplos enteros de la carga elemental ($q = ne$, con $e = 1.6\\times 10^{-19}\\text{ C}$) y se conserva en todo sistema aislado. Dos cargas puntuales interactúan con una fuerza proporcional al producto de sus cargas e inversamente proporcional al cuadrado de la distancia que las separa.",
+        "formulas": [
+          {
+            "nombre": "Cuantización y Ley de Coulomb",
+            "latex": "$$q = \\pm ne, \\qquad F = k\\frac{|q_1 q_2|}{r^2} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2} \\qquad (k \\approx 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2)$$"
+          },
+          {
+            "nombre": "Principio de superposición vectorial",
+            "latex": "$$\\vec{F}_{\\text{neta}} = \\sum_{i=1}^{n} \\vec{F}_i = \\left(\\sum F_{ix}\\right)\\hat{i} + \\left(\\sum F_{iy}\\right)\\hat{j}$$"
+          }
+        ],
+        "receta": [
+          "Convierte todas las cargas a coulombs ($1\\,\\mu\\text{C} = 10^{-6}\\text{ C}$, $1\\text{ nC} = 10^{-9}\\text{ C}$) y las distancias a metros.",
+          "Calcula la magnitud $F_i = k\\frac{|q_0 q_i|}{r_i^2}$ sin incluir signos negativos dentro de la fórmula de magnitud.",
+          "Asigna dirección vectorial a cada fuerza según atracción o repulsión y suma por componentes ($F_x, F_y$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dos cargas $q_1 = +4\\,\\mu\\text{C}$ en $x = 0$ y $q_2 = -9\\,\\mu\\text{C}$ en $x = 0.30\\text{ m}$ ejercen fuerza sobre $q_3 = +2\\,\\mu\\text{C}$ ubicada en $x = 0.10\\text{ m}$. Calcula la fuerza neta sobre $q_3$ (usa $k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Fuerza de $q_1$ sobre $q_3$ (repulsión hacia $+x$)",
+              "expresion": "$$F_{13} = (9\\times 10^9)\\frac{(4\\times 10^{-6})(2\\times 10^{-6})}{(0.10)^2} = 7.2\\text{ N} \\implies \\vec{F}_{13} = +7.2\\,\\hat{i}\\text{ N}$$",
+              "explicacion": "Ambas son positivas ($q_1, q_3 > 0$), así que $q_1$ empuja a $q_3$ hacia la derecha."
+            },
+            {
+              "titulo": "Paso 2: Fuerza de $q_2$ sobre $q_3$ (atracción hacia $+x$) y suma",
+              "expresion": "$$F_{23} = (9\\times 10^9)\\frac{(9\\times 10^{-6})(2\\times 10^{-6})}{(0.20)^2} = 4.05\\text{ N} \\implies \\vec{F}_{23} = +4.05\\,\\hat{i}\\text{ N}$$",
+              "explicacion": "Como $q_2 < 0$ y está a la derecha, atrae a $q_3$ también hacia $+x$. Sumamos ambos vectores."
+            }
+          ],
+          "resultado_final": "$$\\vec{F}_{\\text{neta}} = (7.2 + 4.05)\\,\\hat{i}\\text{ N} = +11.25\\,\\hat{i}\\text{ N}$$"
+        },
+        "trampas_examen": [
+          "Olvidar elevar al cuadrado la distancia $r$ en $k|q_1 q_2|/r^2$.",
+          "Dejar el signo negativo de $q_2$ dentro de la magnitud y restar vectores que en realidad apuntan en el mismo sentido."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Escalado de la fuerza electrostática",
+        "enunciado_latex": "Dos cargas puntuales se repelen con una fuerza $F_0$ cuando están separadas una distancia $d$. Si una de las cargas se duplica y la distancia se triplica ($3d$), ¿cuál es la nueva fuerza?",
+        "opciones": [
+          "$\\frac{2}{9}F_0$",
+          "$\\frac{2}{3}F_0$",
+          "$\\frac{9}{2}F_0$",
+          "$6F_0$"
+        ],
+        "respuesta_correcta": "$\\frac{2}{9}F_0$",
+        "explicacion": "Por la Ley de Coulomb, $F \\propto \\frac{q_1 q_2}{r^2}$; al duplicar una carga ($\\times 2$) y triplicar la distancia ($\\div 3^2 = \\div 9$), la fuerza queda $\\frac{2}{9}F_0$."
+      },
+      "paso2_practica": {
+        "titulo": "Superposición colineal en 1D",
+        "enunciado_latex": "Una carga $q_1 = +3\\,\\mu\\text{C}$ está en $x = 0$ y $q_2 = +3\\,\\mu\\text{C}$ en $x = 0.60\\text{ m}$. ¿Cuál es la magnitud de la fuerza neta (en $\\text{N}$) sobre $q_3 = +1\\,\\mu\\text{C}$ colocada exactamente en el punto medio $x = 0.30\\text{ m}$?",
+        "respuesta_correcta": "0",
+        "respuestas_aceptadas": [
+          "0",
+          "0 N"
+        ],
+        "pista": "Por simetría, $q_1$ y $q_2$ tienen igual magnitud y signo, y están a la misma distancia de $q_3$ en lados opuestos, por lo que sus fuerzas se cancelan."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Superposición vectorial en 2D en cuaderno",
+        "enunciado_latex": "Tres cargas están en los vértices de un triángulo rectángulo: $q_1 = +2\\,\\mu\\text{C}$ en $(0, 0)$, $q_2 = +4\\,\\mu\\text{C}$ en $(0.30\\text{ m}, 0)$ y $q_3 = -3\\,\\mu\\text{C}$ en $(0, 0.30\\text{ m})$. Calcula las componentes $(F_x, F_y)$ y la magnitud de la fuerza neta sobre $q_1$ (usa $k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$).",
+        "prerrequisito_evaluado": "Descomposición vectorial en 2D y Ley de Coulomb.",
+        "instrucciones": "Dibuja el diagrama de fuerzas sobre $q_1$: $\\vec{F}_{21}$ apunta en $-x$ (repulsión) y $\\vec{F}_{31}$ apunta en $+y$ (atracción). Calcula ambas magnitudes y aplica Pitágoras."
+      }
+    },
+    {
+      "id": "elec_campo_electrico_continuo",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 1: Electrostática y Ley de Gauss",
+      "nombre": "Campo Eléctrico y Distribuciones Continuas",
+      "area": "Electrostática y Gauss",
+      "prerrequisito_id": "elec_carga_ley_coulomb",
+      "xp": 100,
+      "tip_auxiliar": "El campo eléctrico $\\vec{E}$ es una propiedad del espacio que **no depende** de la carga de prueba $q_0$. Si colocas un electrón ($q < 0$) en un campo $\\vec{E}$, la fuerza $\\vec{F} = q\\vec{E}$ apunta en sentido **opuesto** a $\\vec{E}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "El campo eléctrico en un punto se define como la fuerza por unidad de carga de prueba positiva ($\\vec{E} = \\vec{F}/q_0$). Para distribuciones continuas (varillas, anillos, discos), se divide la carga en elementos diferenciales $dq = \\lambda\\,dl$ o $\\sigma\\,dA$ y se integra vectorialmente aprovechando la simetría.",
+        "formulas": [
+          {
+            "nombre": "Campo de carga puntual y movimiento en campo uniforme",
+            "latex": "$$\\vec{E} = k\\frac{q}{r^2}\\hat{r}, \\qquad \\vec{F} = q\\vec{E}, \\qquad \\vec{a} = \\frac{q\\vec{E}}{m}$$"
+          },
+          {
+            "nombre": "Distribuciones continuas (eje de anillo y disco)",
+            "latex": "$$E_{\\text{anillo}}(x) = \\frac{kQx}{(x^2 + R^2)^{3/2}}, \\qquad E_{\\text{varilla }\\infty}(r) = \\frac{2k\\lambda}{r}, \\qquad E_{\\text{plano }\\infty} = \\frac{\\sigma}{2\\varepsilon_0}$$"
+          }
+        ],
+        "receta": [
+          "Para cargas puntuales, dibuja $\\vec{E}_i$ saliendo de cargas positivas y entrando hacia cargas negativas.",
+          "Para distribuciones continuas, expresa $dq$ en términos de la densidad ($\\lambda$, $\\sigma$ o $\\rho$) e identifica qué componentes se cancelan por simetría antes de integrar.",
+          "Para partículas en campo uniforme, aplica $\\vec{a} = q\\vec{E}/m$ y las ecuaciones de cinemática."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un anillo delgado de radio $R = 3\\text{ m}$ posee una carga total uniforme $Q = +12\\,\\mu\\text{C}$. Calcula la magnitud del campo eléctrico en un punto sobre su eje a $x = 4\\text{ m}$ del centro ($k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Cancelación por simetría e integral en el eje",
+              "expresion": "$$dE_x = \\frac{k\\,dq}{r^2}\\cos\\theta = \\frac{k\\,dq}{x^2+R^2}\\cdot\\frac{x}{\\sqrt{x^2+R^2}} \\implies E_x = \\frac{kQx}{(x^2+R^2)^{3/2}}$$",
+              "explicacion": "Las componentes perpendiculares al eje se anulan por pares opuestos del anillo."
+            },
+            {
+              "titulo": "Paso 2: Sustituir valores numéricos",
+              "expresion": "$$x^2 + R^2 = 4^2 + 3^2 = 25 \\implies (x^2+R^2)^{3/2} = 125$$",
+              "explicacion": "Evaluamos el denominador geométrico."
+            },
+            {
+              "titulo": "Paso 3: Calcular $E_x$",
+              "expresion": "$$E_x = \\frac{(9\\times 10^9)(12\\times 10^{-6})(4)}{125} = \\frac{432\\times 10^3}{125} = 3456\\text{ N/C}$$",
+              "explicacion": "El campo apunta a lo largo del eje alejándose del anillo."
+            }
+          ],
+          "resultado_final": "$$E_x = 3456\\text{ N/C}$$"
+        },
+        "trampas_examen": [
+          "Olvidar el factor geométrico $\\cos\\theta = x/\\sqrt{x^2+R^2}$ al integrar el campo de un anillo o varilla.",
+          "Suponer que el campo de un plano infinito disminuye con la distancia $r$ (en realidad es uniforme: $\\sigma/(2\\varepsilon_0)$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dirección de la fuerza sobre un electrón",
+        "enunciado_latex": "Un campo eléctrico uniforme apunta verticalmente hacia arriba ($+\\hat{j}$). Si se libera un electrón desde el reposo dentro de este campo, ¿hacia dónde acelera?",
+        "opciones": [
+          "Hacia abajo ($-\\hat{j}$)",
+          "Hacia arriba ($+\\hat{j}$)",
+          "Permanece en reposo porque es neutro",
+          "En dirección perpendicular ($+\\hat{i}$)"
+        ],
+        "respuesta_correcta": "Hacia abajo ($-\\hat{j}$)",
+        "explicacion": "Como el electrón tiene carga negativa ($q = -e < 0$), la fuerza $\\vec{F} = q\\vec{E}$ tiene sentido opuesto al campo eléctrico $\\vec{E}$."
+      },
+      "paso2_practica": {
+        "titulo": "Campo eléctrico en un punto entre cargas",
+        "enunciado_latex": "Una carga $q_1 = +4\\text{ nC}$ está en $x = 0$ y una carga $q_2 = -4\\text{ nC}$ está en $x = 2\\text{ m}$. Calcula la magnitud del campo eléctrico neto (en $\\text{N/C}$) en el punto medio $x = 1\\text{ m}$ (usa $k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$).",
+        "respuesta_correcta": "72",
+        "respuestas_aceptadas": [
+          "72",
+          "72 N/C"
+        ],
+        "pista": "Ambos campos apuntan hacia $+x$ (sale de $q_1$ y entra a $q_2$): $E = 2\\cdot k\\frac{4\\times 10^{-9}}{1^2} = 72\\text{ N/C}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Deducción del campo de un anillo cargado en cuaderno",
+        "enunciado_latex": "Deduce mediante integración la expresión del campo eléctrico $E_x$ en el eje de un anillo de radio $R$ con carga total uniforme $Q$ a distancia $x$ de su centro, y verifica qué ocurre en los límites $x = 0$ y $x \\gg R$.",
+        "prerrequisito_evaluado": "Integración de elementos diferenciales de carga $dq$ con simetría axial.",
+        "instrucciones": "Plantea $dE_x = \\frac{k\\,dq}{x^2+R^2}\\cos\\theta$, sustituye $\\cos\\theta = \\frac{x}{\\sqrt{x^2+R^2}}$ e integra sobre $Q$. Analiza ambos límites."
+      }
+    },
+    {
+      "id": "elec_flujo_ley_gauss",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 1: Electrostática y Ley de Gauss",
+      "nombre": "Flujo Eléctrico y Ley de Gauss",
+      "area": "Electrostática y Gauss",
+      "prerrequisito_id": "elec_campo_electrico_continuo",
+      "xp": 105,
+      "tip_auxiliar": "El vector área $\\vec{A}$ siempre es **perpendicular (normal)** a la superficie. En la Ley de Gauss ($\\oint \\vec{E}\\cdot d\\vec{A} = Q_{\\text{enc}}/\\varepsilon_0$), solo importa la carga **encerrada dentro** de la superficie gaussiana, ¡nunca las cargas externas!",
+      "guia_aprendizaje": {
+        "idea_clave": "El flujo eléctrico mide cuántas líneas de campo atraviesan una superficie ($\\Phi_E = \\int \\vec{E}\\cdot d\\vec{A}$). La Ley de Gauss establece que el flujo neto a través de cualquier superficie cerrada es proporcional a la carga total encerrada en su interior, permitiendo hallar $\\vec{E}$ fácilmente cuando hay simetría esférica, cilíndrica o plana.",
+        "formulas": [
+          {
+            "nombre": "Flujo eléctrico y Ley de Gauss",
+            "latex": "$$\\Phi_E = \\vec{E}\\cdot\\vec{A} = EA\\cos\\theta, \\qquad \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}$$"
+          },
+          {
+            "nombre": "Resultados clave por simetría y conductores",
+            "latex": "$$E_{\\text{esfera maciza}}(r < R) = \\frac{kQr}{R^3}, \\qquad E_{\\text{cilindro/hilo}}(r) = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}, \\qquad E_{\\text{conductor int}} = 0$$"
+          }
+        ],
+        "receta": [
+          "Elige una superficie gaussiana cerrada que respete la simetría del problema (esfera, cilindro coaxial o caja/cilindro perpendicular al plano).",
+          "Evalúa $\\oint \\vec{E}\\cdot d\\vec{A}$ separando caras donde $\\vec{E} \\parallel d\\vec{A}$ de aquellas donde $\\vec{E} \\perp d\\vec{A}$ (flujo cero).",
+          "Calcula $Q_{\\text{enc}}$ integrando o multiplicando la densidad ($\\rho$, $\\sigma$, $\\lambda$) solo por la región **interior** a la superficie gaussiana."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una esfera sólida aislante de radio $R$ tiene una carga total $Q$ distribuida uniformemente en todo su volumen. Usa la Ley de Gauss para hallar el campo eléctrico $E(r)$ en el interior ($r < R$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Elegir superficie gaussiana esférica concéntrica de radio $r < R$",
+              "expresion": "$$\\oint \\vec{E}\\cdot d\\vec{A} = E(4\\pi r^2)$$",
+              "explicacion": "Por simetría radial, $E$ es constante y paralelo a $d\\vec{A}$ en toda la esfera de radio $r$."
+            },
+            {
+              "titulo": "Paso 2: Calcular la carga encerrada $Q_{\\text{enc}}$",
+              "expresion": "$$Q_{\\text{enc}} = \\rho\\left(\\frac{4}{3}\\pi r^3\\right) = \\frac{Q}{\\frac{4}{3}\\pi R^3}\\left(\\frac{4}{3}\\pi r^3\\right) = Q\\frac{r^3}{R^3}$$",
+              "explicacion": "Solo la fracción de volumen dentro de $r$ contribuye a $Q_{\\text{enc}}$."
+            },
+            {
+              "titulo": "Paso 3: Despejar $E(r)$",
+              "expresion": "$$E(4\\pi r^2) = \\frac{Q r^3}{\\varepsilon_0 R^3} \\implies E(r) = \\frac{Qr}{4\\pi\\varepsilon_0 R^3} = \\frac{kQr}{R^3}$$",
+              "explicacion": "El campo crece linealmente desde $0$ en el centro hasta $kQ/R^2$ en la superficie."
+            }
+          ],
+          "resultado_final": "$$E(r) = \\frac{kQr}{R^3} \\quad (r < R)$$"
+        },
+        "trampas_examen": [
+          "Usar la carga total $Q$ en lugar de $Q_{\\text{enc}}$ al aplicar Gauss dentro de una esfera aislante o cascarón.",
+          "Confundir el ángulo $\\theta$ entre $\\vec{E}$ y la superficie con el ángulo entre $\\vec{E}$ y el vector normal $\\hat{n}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Carga en un conductor en equilibrio electrostático",
+        "enunciado_latex": "Se coloca una carga puntual $+q$ en el centro de una cavidad esférica dentro de un conductor neutro aislado. En equilibrio electrostático, ¿cuál es el campo eléctrico dentro del material del conductor y cuánta carga aparece en la superficie interior de la cavidad?",
+        "opciones": [
+          "$E_{\\text{conductor}} = 0$ y $q_{\\text{int}} = -q$",
+          "$E_{\\text{conductor}} = 0$ y $q_{\\text{int}} = +q$",
+          "$E_{\\text{conductor}} = kq/r^2$ y $q_{\\text{int}} = 0$",
+          "$E_{\\text{conductor}} = 0$ y $q_{\\text{int}} = 0$"
+        ],
+        "respuesta_correcta": "$E_{\\text{conductor}} = 0$ y $q_{\\text{int}} = -q$",
+        "explicacion": "En equilibrio electrostático $E = 0$ dentro del conductor. Una gaussiana trazada dentro del metal debe tener flujo neto cero, por lo que $Q_{\\text{enc}} = q + q_{\\text{int}} = 0 \\implies q_{\\text{int}} = -q$."
+      },
+      "paso2_practica": {
+        "titulo": "Flujo eléctrico neto a través de un cubo",
+        "enunciado_latex": "Un cubo de arista $a = 0.20\\text{ m}$ encierra una carga puntual $Q = 17.7\\text{ nC}$ en su centro. ¿Cuál es el flujo eléctrico neto $\\Phi_E$ (en $\\text{N}\\cdot\\text{m}^2/\\text{C}$) a través de **una sola** de sus seis caras? (Usa $\\varepsilon_0 = 8.85\\times 10^{-12}\\text{ C}^2/(\\text{N}\\cdot\\text{m}^2)$ y redondea al entero).",
+        "respuesta_correcta": "333",
+        "respuestas_aceptadas": [
+          "333",
+          "333.3",
+          "333.33"
+        ],
+        "pista": "El flujo total es $Q/\\varepsilon_0 = 17.7\\times 10^{-9}/(8.85\\times 10^{-12}) = 2000\\text{ N}\\cdot\\text{m}^2/\\text{C}$; por simetría, cada cara recibe $1/6$ del total."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ley de Gauss en cilindro coaxial en cuaderno",
+        "enunciado_latex": "Un cable coaxial largo tiene un núcleo sólido conductor de radio $a$ con densidad lineal $+\\lambda$ y un cascarón conductor exterior de radio interno $b$ y externo $c$ con carga neta nula. Usando la Ley de Gauss, determina el campo eléctrico $E(r)$ en las cuatro regiones: $r < a$, $a < r < b$, $b < r < c$ y $r > c$.",
+        "prerrequisito_evaluado": "Aplicación de superficie gaussiana cilíndrica y propiedades de conductores.",
+        "instrucciones": "Dibuja la sección transversal, traza superficies gaussianas cilíndricas de longitud $L$ en cada región e indica qué carga queda encerrada en cada una."
+      }
+    },
+    {
+      "id": "elec_potencial_energia_electrica",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 2: Potencial Eléctrico y Capacitancia",
+      "nombre": "Potencial y Energía Potencial Eléctrica",
+      "area": "Potencial y Capacitancia",
+      "prerrequisito_id": "elec_flujo_ley_gauss",
+      "xp": 100,
+      "tip_auxiliar": "El potencial $V$ es un **escalar** (se suma algebraicamente con su signo, ¡sin componentes vectoriales!) y cae como $1/r$, mientras que $\\vec{E}$ es un **vector** que cae como $1/r^2$. Las cargas positivas aceleran espontáneamente hacia donde $V$ **disminuye**.",
+      "guia_aprendizaje": {
+        "idea_clave": "El potencial eléctrico $V = U/q_0$ representa la energía potencial por unidad de carga. La diferencia de potencial entre dos puntos es la integral de línea del campo ($\\Delta V = -\\int \\vec{E}\\cdot d\\vec{l}$), y recíprocamente el campo eléctrico se recupera como menos el gradiente del potencial ($\\vec{E} = -\\nabla V$).",
+        "formulas": [
+          {
+            "nombre": "Potencial de cargas puntuales y energía potencial",
+            "latex": "$$V = k\\sum_i \\frac{q_i}{r_i}, \\qquad U = q_0 V = k\\frac{q_1 q_2}{r}, \\qquad W_{\\text{ext}} = q\\Delta V$$"
+          },
+          {
+            "nombre": "Relación integral y diferencial entre E y V",
+            "latex": "$$\\Delta V = -\\int_A^B \\vec{E}\\cdot d\\vec{l}, \\qquad \\vec{E} = -\\nabla V = -\\left(\\frac{\\partial V}{\\partial x}\\hat{i} + \\frac{\\partial V}{\\partial y}\\hat{j} + \\frac{\\partial V}{\\partial z}\\hat{k}\\right)$$"
+          }
+        ],
+        "receta": [
+          "Para hallar $V$ de varias cargas puntuales, suma $k q_i / r_i$ conservando el **signo** de cada $q_i$.",
+          "Para problemas de rapidez tras acelerar desde el reposo, aplica conservación de energía: $\\Delta K + \\Delta U = 0 \\implies \\frac{1}{2}mv^2 = -q\\Delta V$.",
+          "Si te dan $V(x,y,z)$, deriva parcialmente con signo negativo para obtener $\\vec{E}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En cierta región, el potencial eléctrico está dado por $V(x, y) = 3x^2 - 2xy$ (en volts, con $x, y$ en metros). Determina el vector campo eléctrico $\\vec{E}$ en el punto $(2, 1)\\text{ m}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular las derivadas parciales de $V$",
+              "expresion": "$$\\frac{\\partial V}{\\partial x} = 6x - 2y, \\qquad \\frac{\\partial V}{\\partial y} = -2x$$",
+              "explicacion": "Derivamos respecto a cada variable manteniendo la otra constante."
+            },
+            {
+              "titulo": "Paso 2: Aplicar $\\vec{E} = -\\nabla V$ y evaluar en $(2, 1)$",
+              "expresion": "$$E_x(2,1) = -(6(2) - 2(1)) = -10\\text{ V/m}, \\qquad E_y(2,1) = -(-2(2)) = +4\\text{ V/m}$$",
+              "explicacion": "No olvides el signo menos del gradiente."
+            }
+          ],
+          "resultado_final": "$$\\vec{E}(2, 1) = (-10\\hat{i} + 4\\hat{j})\\text{ V/m}$$"
+        },
+        "trampas_examen": [
+          "Confundir $V = kq/r$ con $E = kq/r^2$, o descartar el signo negativo de las cargas al sumar potenciales.",
+          "Olvidar el signo menos en $\\vec{E} = -\\nabla V$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Superficies equipotenciales y trabajo",
+        "enunciado_latex": "¿Cuánto trabajo realiza el campo eléctrico al trasladar una carga de $+5\\,\\mu\\text{C}$ entre dos puntos situados sobre la misma superficie equipotencial de $120\\text{ V}$?",
+        "opciones": [
+          "$0\\text{ J}$",
+          "$6.0\\times 10^{-4}\\text{ J}$",
+          "$-6.0\\times 10^{-4}\\text{ J}$",
+          "$2.4\\times 10^{7}\\text{ J}$"
+        ],
+        "respuesta_correcta": "$0\\text{ J}$",
+        "explicacion": "Sobre una superficie equipotencial $\\Delta V = 0$, por lo que $W_{\\text{campo}} = -q\\Delta V = 0\\text{ J}$."
+      },
+      "paso2_practica": {
+        "titulo": "Potencial eléctrico de dos cargas puntuales",
+        "enunciado_latex": "Una carga $q_1 = +6\\text{ nC}$ está en $x = 0$ y $q_2 = -2\\text{ nC}$ está en $x = 2\\text{ m}$. Calcula el potencial eléctrico total $V$ (en volts, respecto al infinito) en el punto medio $x = 1\\text{ m}$ (usa $k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$).",
+        "respuesta_correcta": "36",
+        "respuestas_aceptadas": [
+          "36",
+          "36 V"
+        ],
+        "pista": "$V = k\\frac{6\\times 10^{-9}}{1} + k\\frac{-2\\times 10^{-9}}{1} = 9\\times 10^9 (4\\times 10^{-9}) = 36\\text{ V}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Conservación de energía en potencial eléctrico en cuaderno",
+        "enunciado_latex": "Un protón ($m = 1.67\\times 10^{-27}\\text{ kg}$, $q = +1.6\\times 10^{-19}\\text{ C}$) parte del reposo en un punto donde $V_A = 500\\text{ V}$ y se mueve hacia un punto donde $V_B = 100\\text{ V}$. Calcula su rapidez final $v_B$ y justifica por qué aumenta su energía cinética.",
+        "prerrequisito_evaluado": "Conservación de energía mecánica y eléctrica $K_A + qV_A = K_B + qV_B$.",
+        "instrucciones": "Plantea $\\frac{1}{2}mv_B^2 = q(V_A - V_B)$, despeja $v_B$ y verifica las unidades."
+      }
+    },
+    {
+      "id": "elec_capacitancia_dielectricos",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 2: Potencial Eléctrico y Capacitancia",
+      "nombre": "Capacitancia, Energía y Dieléctricos",
+      "area": "Potencial y Capacitancia",
+      "prerrequisito_id": "elec_potencial_energia_electrica",
+      "xp": 95,
+      "tip_auxiliar": "Al insertar un dieléctrico ($\\kappa > 1$), la capacitancia **siempre aumenta** ($C = \\kappa C_0$). Para saber qué pasa con $Q$, $V$ y $U$, pregúntate primero: ¿la batería sigue **conectada** ($V$ fijo) o está **desconectada** ($Q$ fijo)?",
+      "guia_aprendizaje": {
+        "idea_clave": "Un capacitor almacena carga y energía en el campo eléctrico entre sus conductores. La capacitancia $C = Q/V$ depende exclusivamente de la geometría y del material dieléctrico entre las placas, no de la carga ni del voltaje aplicado.",
+        "formulas": [
+          {
+            "nombre": "Capacitancia en placas paralelas, cilíndrico y esférico",
+            "latex": "$$C_{\\text{placas}} = \\frac{\\kappa\\varepsilon_0 A}{d}, \\qquad C_{\\text{cil}} = \\frac{2\\pi\\kappa\\varepsilon_0 L}{\\ln(b/a)}, \\qquad C_{\\text{esf}} = 4\\pi\\kappa\\varepsilon_0\\frac{ab}{b-a}$$"
+          },
+          {
+            "nombre": "Energía almacenada y densidad de energía",
+            "latex": "$$U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}QV, \\qquad u_E = \\frac{1}{2}\\kappa\\varepsilon_0 E^2$$"
+          }
+        ],
+        "receta": [
+          "Calcula $C_0$ a partir de la geometría ($A/d$ para placas paralelas).",
+          "Si se inserta un dieléctrico $\\kappa$, actualiza $C = \\kappa C_0$.",
+          "Si la batería permanece conectada: $V = V_0$ constante, $Q = \\kappa Q_0$ y $U = \\kappa U_0$. Si se desconectó: $Q = Q_0$ constante, $V = V_0/\\kappa$ y $U = U_0/\\kappa$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un capacitor de placas paralelas de $C_0 = 10\\,\\mu\\text{F}$ se carga a $V_0 = 12\\text{ V}$ y luego se **desconecta** de la batería. Después se llena el espacio entre placas con un dieléctrico de constante $\\kappa = 3$. Halla el nuevo voltaje $V$ y el cambio en la energía almacenada.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Carga inicial $Q_0$ y energía inicial $U_0$",
+              "expresion": "$$Q_0 = C_0 V_0 = (10\\,\\mu\\text{F})(12\\text{ V}) = 120\\,\\mu\\text{C}, \\qquad U_0 = \\frac{1}{2}(10\\times 10^{-6})(12)^2 = 720\\,\\mu\\text{J}$$",
+              "explicacion": "Como el capacitor se desconecta, $Q = Q_0 = 120\\,\\mu\\text{C}$ queda aislada y constante."
+            },
+            {
+              "titulo": "Paso 2: Nueva capacitancia, voltaje y energía",
+              "expresion": "$$C = \\kappa C_0 = 30\\,\\mu\\text{F}, \\qquad V = \\frac{Q_0}{C} = \\frac{120\\,\\mu\\text{C}}{30\\,\\mu\\text{F}} = 4\\text{ V}, \\qquad U = \\frac{Q_0^2}{2C} = 240\\,\\mu\\text{J}$$",
+              "explicacion": "El voltaje y la energía disminuyen en un factor $\\kappa = 3$ porque el campo polariza al dieléctrico."
+            }
+          ],
+          "resultado_final": "$$V = 4\\text{ V}, \\qquad \\Delta U = 240 - 720 = -480\\,\\mu\\text{J}$$"
+        },
+        "trampas_examen": [
+          "Creer que al insertar un dieléctrico con la batería desconectada el voltaje aumenta o se mantiene constante.",
+          "Olvidar convertir $\\text{cm}^2$ a $\\text{m}^2$ ($1\\text{ cm}^2 = 10^{-4}\\text{ m}^2$) o $\\text{mm}$ a $\\text{m}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Dieléctrico con batería conectada vs. desconectada",
+        "enunciado_latex": "Un capacitor de placas paralelas permanece **conectado** a una batería de voltaje constante $V_0$ mientras se introduce un dieléctrico con $\\kappa = 4$. ¿Qué ocurre con la carga $Q$ y la energía $U$?",
+        "opciones": [
+          "Ambas aumentan por un factor de $4$",
+          "La carga se mantiene constante y la energía disminuye a $U_0/4$",
+          "Ambas disminuyen a la cuarta parte",
+          "La carga aumenta a $4Q_0$ y el voltaje cae a $V_0/4$"
+        ],
+        "respuesta_correcta": "Ambas aumentan por un factor de $4$",
+        "explicacion": "Con la batería conectada, $V = V_0$ es constante. Como $C = \\kappa C_0 = 4C_0$, entonces $Q = CV_0 = 4Q_0$ y $U = \\frac{1}{2}CV_0^2 = 4U_0$."
+      },
+      "paso2_practica": {
+        "titulo": "Energía almacenada en capacitor",
+        "enunciado_latex": "Un capacitor de $C = 4\\,\\mu\\text{F}$ almacena una carga de $Q = 40\\,\\mu\\text{C}$. Calcula la energía almacenada $U$ en microjoules ($\\mu\\text{J}$).",
+        "respuesta_correcta": "200",
+        "respuestas_aceptadas": [
+          "200",
+          "200 uJ",
+          "200 µJ"
+        ],
+        "pista": "Usa $U = \\frac{Q^2}{2C} = \\frac{(40\\times 10^{-6})^2}{2(4\\times 10^{-6})} = 200\\times 10^{-6}\\text{ J} = 200\\,\\mu\\text{J}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Capacitor de placas paralelas y separación variable en cuaderno",
+        "enunciado_latex": "Un capacitor de placas paralelas con área $A = 0.02\\text{ m}^2$ y separación $d_1 = 2\\text{ mm}$ en aire ($\\varepsilon_0 = 8.85\\times 10^{-12}\\text{ F/m}$) se carga a $V_1 = 100\\text{ V}$ y se desconecta. Luego se separan las placas hasta $d_2 = 6\\text{ mm}$. Calcula $C_1$, $C_2$, el nuevo voltaje $V_2$ y el trabajo mecánico realizado al separar las placas.",
+        "prerrequisito_evaluado": "Relación $C = \\varepsilon_0 A/d$ y balance energético con $Q$ constante.",
+        "instrucciones": "Calcula $C_1$, obtén $Q = C_1 V_1$, halla $C_2$ y $V_2$, y calcula $W = U_2 - U_1$."
+      }
+    },
+    {
+      "id": "elec_combinacion_capacitores",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 2: Potencial Eléctrico y Capacitancia",
+      "nombre": "Asociación de Capacitores y Redes",
+      "area": "Potencial y Capacitancia",
+      "prerrequisito_id": "elec_capacitancia_dielectricos",
+      "xp": 95,
+      "tip_auxiliar": "¡Cuidado con la regla inversa respecto a resistores! En **serie**, los capacitores comparten la **misma carga** $Q$ y suman sus inversos ($1/C_{\\text{eq}} = \\sum 1/C_i$); en **paralelo**, comparten el **mismo voltaje** $V$ y se suman directo ($C_{\\text{eq}} = \\sum C_i$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Las redes mixtas de capacitores se resuelven reduciendo bloques en serie y paralelo paso a paso hasta hallar $C_{\\text{eq}}$, y luego devolviéndose desde el circuito equivalente para encontrar la carga $Q_i$ y el voltaje $V_i$ de cada capacitor individual.",
+        "formulas": [
+          {
+            "nombre": "Capacitores en serie y en paralelo",
+            "latex": "$$\\text{Serie: } \\frac{1}{C_{\\text{eq}}} = \\sum \\frac{1}{C_i} \\; (Q_i = Q_{\\text{eq}}), \\qquad \\text{Paralelo: } C_{\\text{eq}} = \\sum C_i \\; (V_i = V_{\\text{eq}})$$"
+          }
+        ],
+        "receta": [
+          "Reduce primero las ramas puramente en serie o puramente en paralelo hasta obtener $C_{\\text{eq}}$.",
+          "Calcula la carga total $Q_{\\text{tot}} = C_{\\text{eq}} V_{\\text{fuente}}$.",
+          "Deshaz los pasos: asigna mismo $V$ a ramas en paralelo y misma $Q$ a elementos en serie."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Dos capacitores $C_1 = 6\\,\\mu\\text{F}$ y $C_2 = 3\\,\\mu\\text{F}$ están conectados en serie, y este conjunto se conecta en paralelo con $C_3 = 4\\,\\mu\\text{F}$ a una fuente de $10\\text{ V}$. Halla $C_{\\text{eq}}$ y la carga en $C_1$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Reducir la rama en serie $C_1$ y $C_2$",
+              "expresion": "$$C_{12} = \\frac{C_1 C_2}{C_1 + C_2} = \\frac{6 \\cdot 3}{6 + 3} = 2\\,\\mu\\text{F}$$",
+              "explicacion": "En serie se suman los inversos."
+            },
+            {
+              "titulo": "Paso 2: Combinar en paralelo con $C_3$ y hallar $Q_1$",
+              "expresion": "$$C_{\\text{eq}} = C_{12} + C_3 = 2 + 4 = 6\\,\\mu\\text{F}, \\qquad Q_1 = Q_{12} = C_{12} V = (2\\,\\mu\\text{F})(10\\text{ V}) = 20\\,\\mu\\text{C}$$",
+              "explicacion": "La rama $C_{12}$ recibe los $10\\text{ V}$ completos por estar en paralelo con la fuente, y en serie $C_1$ y $C_2$ tienen la misma carga $Q_{12}$."
+            }
+          ],
+          "resultado_final": "$$C_{\\text{eq}} = 6\\,\\mu\\text{F}, \\qquad Q_1 = 20\\,\\mu\\text{C}$$"
+        },
+        "trampas_examen": [
+          "Sumar capacitores en serie directamente ($C_1 + C_2$) confundiendo la fórmula con la de resistores.",
+          "Olvidar invertir el resultado final al usar $\\frac{1}{C_{\\text{eq}}} = \\frac{1}{C_1} + \\frac{1}{C_2}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Reparto de voltaje en capacitores en serie",
+        "enunciado_latex": "Dos capacitores $C_1 = 2\\,\\mu\\text{F}$ y $C_2 = 6\\,\\mu\\text{F}$ están conectados en **serie** a una batería de $12\\text{ V}$. ¿Cuál tiene mayor voltaje entre sus placas?",
+        "opciones": [
+          "$C_1$, porque al tener menor capacitancia requiere mayor voltaje para almacenar la misma carga",
+          "$C_2$, porque tiene mayor capacitancia",
+          "Ambos tienen exactamente $6\\text{ V}$",
+          "Ambos tienen $12\\text{ V}$"
+        ],
+        "respuesta_correcta": "$C_1$, porque al tener menor capacitancia requiere mayor voltaje para almacenar la misma carga",
+        "explicacion": "En serie $Q_1 = Q_2 = Q$; como $V = Q/C$, el capacitor más pequeño ($C_1$) soporta mayor diferencia de potencial ($V_1 = 9\\text{ V}$, $V_2 = 3\\text{ V}$)."
+      },
+      "paso2_practica": {
+        "titulo": "Capacitancia equivalente de tres capacitores",
+        "enunciado_latex": "Dos capacitores de $4\\,\\mu\\text{F}$ y $4\\,\\mu\\text{F}$ en paralelo se conectan en serie con un tercero de $8\\,\\mu\\text{F}$. ¿Cuál es la capacitancia equivalente total (en $\\mu\\text{F}$)?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "4 uF",
+          "4 µF"
+        ],
+        "pista": "El paralelo da $4 + 4 = 8\\,\\mu\\text{F}$; luego $8\\,\\mu\\text{F}$ en serie con $8\\,\\mu\\text{F}$ da $\\frac{8\\cdot 8}{8+8} = 4\\,\\mu\\text{F}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Redistribución de carga al conectar dos capacitores en cuaderno",
+        "enunciado_latex": "Un capacitor $C_1 = 6\\,\\mu\\text{F}$ cargado a $V_1 = 20\\text{ V}$ se desconecta de la fuente y se conecta en paralelo con un segundo capacitor $C_2 = 4\\,\\mu\\text{F}$ inicialmente descargado. Calcula el voltaje final común $V_f$, las cargas finales $Q_1'$ y $Q_2'$ y la energía perdida en el proceso.",
+        "prerrequisito_evaluado": "Conservación de la carga total y equilibrio de potencial en paralelo.",
+        "instrucciones": "Plantea $Q_{\\text{tot}} = C_1 V_1 = (C_1 + C_2)V_f$, despeja $V_f$ y compara $U_{\\text{inicial}}$ con $U_{\\text{final}}$."
+      }
+    },
+    {
+      "id": "elec_corriente_ohm_potencia",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 3: Corriente y Circuitos de Corriente Continua (DC)",
+      "nombre": "Corriente, Ley de Ohm y Potencia",
+      "area": "Circuitos DC",
+      "prerrequisito_id": "elec_combinacion_capacitores",
+      "xp": 95,
+      "tip_auxiliar": "Distingue entre **resistividad** $\\rho$ (propiedad del material en $\\Omega\\cdot\\text{m}$) y **resistencia** $R = \\rho\\frac{L}{A}$ (depende de la geometría). Si estiras un alambre al doble de longitud conservando su volumen, su área cae a la mitad y su resistencia se **cuadruplica**.",
+      "guia_aprendizaje": {
+        "idea_clave": "La corriente eléctrica es la tasa de flujo de carga ($I = dQ/dt$). En materiales óhmicos, la corriente es proporcional al voltaje ($V = IR$), y la energía eléctrica entregada se disipa en forma de calor por efecto Joule a razón $P = VI = I^2R = V^2/R$.",
+        "formulas": [
+          {
+            "nombre": "Corriente, densidad de corriente y resistencia",
+            "latex": "$$I = \\frac{dQ}{dt}, \\qquad J = \\frac{I}{A} = \\sigma E, \\qquad R = \\rho\\frac{L}{A}, \\qquad R(T) = R_0[1 + \\alpha(T - T_0)]$$"
+          },
+          {
+            "nombre": "Ley de Ohm y potencia eléctrica",
+            "latex": "$$V = IR, \\qquad P = VI = I^2R = \\frac{V^2}{R}, \\qquad E_{\\text{elec}} = P\\cdot t$$"
+          }
+        ],
+        "receta": [
+          "Si te dan $Q(t)$, deriva respecto al tiempo para hallar $I(t)$; si te dan $I(t)$, integra para hallar $Q$.",
+          "Para cambios geométricos en alambres a volumen constante ($A_1 L_1 = A_2 L_2$), sustituye $A$ en $R = \\rho L/A$.",
+          "Elige la forma de potencia más directa según el dato constante: $I^2R$ en serie ($I$ común) o $V^2/R$ en paralelo ($V$ común)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un alambre cilíndrico de cobre tiene resistencia $R_0 = 2\\,\\Omega$. Si se estira uniformemente hasta duplicar su longitud manteniendo constante su volumen y densidad, ¿cuál es su nueva resistencia $R$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Usar conservación de volumen $V = A_0 L_0 = A L$",
+              "expresion": "$$L = 2L_0 \\implies A = \\frac{A_0}{2}$$",
+              "explicacion": "Al duplicar la longitud a volumen constante, el área transversal se reduce a la mitad."
+            },
+            {
+              "titulo": "Paso 2: Sustituir en $R = \\rho L/A$",
+              "expresion": "$$R = \\rho\\frac{2L_0}{A_0/2} = 4\\left(\\rho\\frac{L_0}{A_0}\\right) = 4R_0 = 8\\,\\Omega$$",
+              "explicacion": "La resistencia aumenta por un factor de $2^2 = 4$."
+            }
+          ],
+          "resultado_final": "$$R = 8\\,\\Omega$$"
+        },
+        "trampas_examen": [
+          "Asumir que al duplicar la longitud de un alambre estirado la resistencia solo se duplica (olvidando que el área también cambia).",
+          "Confundir potencia ($\\text{W} = \\text{J/s}$) con energía consumida ($\\text{J}$ o $\\text{kWh}$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comparación de potencia en resistores en paralelo",
+        "enunciado_latex": "Dos bombillas de resistencias $R_1 = 10\\,\\Omega$ y $R_2 = 20\\,\\Omega$ se conectan en **paralelo** a una fuente ideal de $12\\text{ V}$. ¿Cuál disipa mayor potencia?",
+        "opciones": [
+          "La de $10\\,\\Omega$, porque a igual voltaje $P = V^2/R$ es inversamente proporcional a $R$",
+          "La de $20\\,\\Omega$, porque $P = I^2R$ siempre crece con $R$",
+          "Ambas disipan exactamente la misma potencia",
+          "No se puede saber sin conocer la longitud del cable"
+        ],
+        "respuesta_correcta": "La de $10\\,\\Omega$, porque a igual voltaje $P = V^2/R$ es inversamente proporcional a $R$",
+        "explicacion": "En paralelo ambas tienen $V = 12\\text{ V}$; como $P = V^2/R$, la menor resistencia deja pasar más corriente y disipa el doble de potencia."
+      },
+      "paso2_practica": {
+        "titulo": "Potencia disipada por efecto Joule",
+        "enunciado_latex": "Por un resistor de $R = 15\\,\\Omega$ circula una corriente constante de $I = 2\\text{ A}$ durante $10\\text{ s}$. ¿Cuánta energía térmica (en joules, $\\text{J}$) disipa en ese intervalo?",
+        "respuesta_correcta": "600",
+        "respuestas_aceptadas": [
+          "600",
+          "600 J"
+        ],
+        "pista": "$P = I^2 R = (2)^2(15) = 60\\text{ W}$, y $E = P\\cdot t = 60\\cdot 10 = 600\\text{ J}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Carga transportada por corriente variable en cuaderno",
+        "enunciado_latex": "La corriente en un conductor varía con el tiempo según $I(t) = 4 + 6t$ (con $I$ en amperes y $t$ en segundos). Calcula la carga total $Q$ que atraviesa una sección transversal entre $t = 0$ y $t = 3\\text{ s}$, y determina cuántos electrones equivale esa carga ($e = 1.6\\times 10^{-19}\\text{ C}$).",
+        "prerrequisito_evaluado": "Integración de corriente variable $Q = \\int I(t)\\,dt$ y cuantización de carga.",
+        "instrucciones": "Integra $I(t)$ de $0$ a $3$, halla $Q$ en coulombs y divide $Q/e$."
+      }
+    },
+    {
+      "id": "elec_resistores_kirchhoff",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 3: Corriente y Circuitos de Corriente Continua (DC)",
+      "nombre": "Resistores y Leyes de Kirchhoff",
+      "area": "Circuitos DC",
+      "prerrequisito_id": "elec_corriente_ohm_potencia",
+      "xp": 105,
+      "tip_auxiliar": "Al recorrer una malla de Kirchhoff: si cruzas un resistor **a favor** de la corriente supuesta, el voltaje cae ($-IR$); si lo cruzas **en contra**, sube ($+IR$). Si una corriente resulta negativa al resolver el sistema, su magnitud es correcta pero su sentido real es el opuesto.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando un circuito tiene múltiples mallas y fuentes que no pueden reducirse solo con serie/paralelo, las Leyes de Kirchhoff garantizan la conservación de la carga en los nodos ($\\sum I_{\\text{entran}} = \\sum I_{\\text{salen}}$) y la conservación de la energía en toda malla cerrada ($\\sum \\Delta V = 0$).",
+        "formulas": [
+          {
+            "nombre": "Resistores en serie/paralelo y fem con resistencia interna",
+            "latex": "$$R_{\\text{serie}} = \\sum R_i, \\qquad \\frac{1}{R_{\\text{par}}} = \\sum \\frac{1}{R_i}, \\qquad V_{\\text{terminal}} = \\mathcal{E} - Ir$$"
+          },
+          {
+            "nombre": "Leyes de Kirchhoff",
+            "latex": "$$\\sum_{\\text{nodo}} I = 0, \\qquad \\sum_{\\text{malla}} \\Delta V = 0$$"
+          }
+        ],
+        "receta": [
+          "Simplifica primero resistores evidentes en serie o paralelo.",
+          "Asigna corrientes arbitrarias a cada rama y escribe $N-1$ ecuaciones de nodos independientes.",
+          "Recorre mallas cerradas aplicando $\\pm\\mathcal{E}$ (de $-$ a $+$ suma) y $\\mp IR$ según el sentido elegido, y resuelve el sistema lineal."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una batería de fem $\\mathcal{E} = 12\\text{ V}$ y resistencia interna $r = 1\\,\\Omega$ se conecta a una carga externa de $R = 5\\,\\Omega$. Calcula la corriente $I$ del circuito y el voltaje terminal $V_{\\text{ab}}$ de la batería.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar regla de mallas con la resistencia interna",
+              "expresion": "$$\\mathcal{E} - Ir - IR = 0 \\implies I = \\frac{\\mathcal{E}}{R + r} = \\frac{12}{5 + 1} = 2\\text{ A}$$",
+              "explicacion": "La resistencia interna está en serie con la carga externa."
+            },
+            {
+              "titulo": "Paso 2: Calcular el voltaje terminal",
+              "expresion": "$$V_{\\text{ab}} = \\mathcal{E} - Ir = 12 - (2)(1) = 10\\text{ V}$$",
+              "explicacion": "Parte de la fem cae dentro de la propia batería ($Ir = 2\\text{ V}$)."
+            }
+          ],
+          "resultado_final": "$$I = 2\\text{ A}, \\qquad V_{\\text{ab}} = 10\\text{ V}$$"
+        },
+        "trampas_examen": [
+          "Invertir los signos $\\pm IR$ al recorrer una malla en sentido opuesto a la corriente asignada.",
+          "Confundir el voltaje terminal $V_{\\text{ab}} = \\mathcal{E} - Ir$ con la fem $\\mathcal{E}$ cuando circula corriente."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fundamento físico de las leyes de Kirchhoff",
+        "enunciado_latex": "¿Qué principios fundamentales de la física respaldan respectivamente la regla de nodos ($\\sum I = 0$) y la regla de mallas ($\\sum \\Delta V = 0$) de Kirchhoff?",
+        "opciones": [
+          "Conservación de la carga y conservación de la energía",
+          "Conservación del momento lineal y tercera ley de Newton",
+          "Ley de Gauss y ley de Ampère",
+          "Conservación de la masa y conservación de la carga"
+        ],
+        "respuesta_correcta": "Conservación de la carga y conservación de la energía",
+        "explicacion": "La carga no se acumula ni desaparece en un nodo (conservación de carga) y el potencial electrostático es conservativo en una trayectoria cerrada (conservación de energía)."
+      },
+      "paso2_practica": {
+        "titulo": "Resistencia equivalente y corriente total",
+        "enunciado_latex": "Dos resistores de $6\\,\\Omega$ y $3\\,\\Omega$ en paralelo se conectan en serie con un resistor de $4\\,\\Omega$ a una fuente ideal de $18\\text{ V}$. ¿Cuál es la corriente total (en $\\text{A}$) que entrega la fuente?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "3 A"
+        ],
+        "pista": "El paralelo da $\\frac{6\\cdot 3}{6+3} = 2\\,\\Omega$; en serie con $4\\,\\Omega$ da $R_{\\text{eq}} = 6\\,\\Omega$, por lo que $I = 18/6 = 3\\text{ A}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Sistema de dos mallas con Kirchhoff en cuaderno",
+        "enunciado_latex": "Un circuito tiene dos mallas: en la rama izquierda hay una fuente $\\mathcal{E}_1 = 10\\text{ V}$ (polo $+$ arriba) en serie con $R_1 = 2\\,\\Omega$; en la rama central compartida hay $R_2 = 4\\,\\Omega$; y en la rama derecha hay $R_3 = 2\\,\\Omega$ en serie con $\\mathcal{E}_2 = 6\\text{ V}$ (polo $+$ arriba). Plantea las ecuaciones de Kirchhoff y calcula las corrientes en cada rama.",
+        "prerrequisito_evaluado": "Regla de nodos y mallas de Kirchhoff y resolución de sistema $2\\times 2$.",
+        "instrucciones": "Dibuja el circuito, etiqueta $I_1$, $I_2$, $I_3$ con sus sentidos, escribe la ecuación de nodo y las de dos mallas, y resuelve paso a paso."
+      }
+    },
+    {
+      "id": "elec_circuitos_rc",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 3: Corriente y Circuitos de Corriente Continua (DC)",
+      "nombre": "Circuitos RC (Carga y Descarga)",
+      "area": "Circuitos DC",
+      "prerrequisito_id": "elec_resistores_kirchhoff",
+      "xp": 100,
+      "tip_auxiliar": "Memoriza los dos extremos físicos de un capacitor en DC: en $t = 0^+$ (descargado), actúa como un **cable (cortocircuito)** porque $V_C = 0$; en $t \\to \\infty$ (completamente cargado), actúa como un **interruptor abierto** porque la corriente hacia él se hace cero.",
+      "guia_aprendizaje": {
+        "idea_clave": "Al conectar un resistor y un capacitor en serie con una fuente, la carga y el voltaje en el capacitor evolucionan exponencialmente hacia el equilibrio con una constante de tiempo característica $\\tau = RC$.",
+        "formulas": [
+          {
+            "nombre": "Carga de capacitor desde cero",
+            "latex": "$$q(t) = C\\mathcal{E}\\left(1 - e^{-t/\\tau}\\right), \\qquad I(t) = \\frac{\\mathcal{E}}{R}e^{-t/\\tau}, \\qquad \\tau = RC$$"
+          },
+          {
+            "nombre": "Descarga de capacitor",
+            "latex": "$$q(t) = Q_0 e^{-t/\\tau}, \\qquad V_C(t) = V_0 e^{-t/\\tau}, \\qquad I(t) = -\\frac{Q_0}{RC}e^{-t/\\tau}$$"
+          }
+        ],
+        "receta": [
+          "Calcula primero la constante de tiempo $\\tau = R_{\\text{eq}} C_{\\text{eq}}$ (en segundos, con $\\Omega$ y $\\text{F}$).",
+          "Para $t = 0^+$ o $t \\to \\infty$, usa la equivalencia de cortocircuito (si estaba descargado) o circuito abierto sin necesidad de exponenciales.",
+          "Para un tiempo finito $t$, sustituye en $(1 - e^{-t/\\tau})$ para carga o $e^{-t/\\tau}$ para descarga."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un resistor $R = 50\\text{ k}\\Omega$ y un capacitor descargado $C = 20\\,\\mu\\text{F}$ se conectan en serie a una batería de $\\mathcal{E} = 12\\text{ V}$ en $t = 0$. Calcula la constante de tiempo $\\tau$, la carga máxima $Q_{\\max}$ y el voltaje en el capacitor en $t = \\tau$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\tau$ y $Q_{\\max}$",
+              "expresion": "$$\\tau = RC = (50\\times 10^3\\,\\Omega)(20\\times 10^{-6}\\text{ F}) = 1.0\\text{ s}, \\qquad Q_{\\max} = C\\mathcal{E} = 240\\,\\mu\\text{C}$$",
+              "explicacion": "Convertimos $\\text{k}\\Omega$ y $\\mu\\text{F}$ a unidades SI base."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $V_C(t)$ en $t = \\tau$",
+              "expresion": "$$V_C(\\tau) = \\mathcal{E}(1 - e^{-1}) \\approx 12(1 - 0.368) = 7.58\\text{ V}$$",
+              "explicacion": "Después de una constante de tiempo $\\tau$, el capacitor alcanza el $63.2\\%$ de su voltaje final."
+            }
+          ],
+          "resultado_final": "$$\\tau = 1.0\\text{ s}, \\quad Q_{\\max} = 240\\,\\mu\\text{C}, \\quad V_C(\\tau) \\approx 7.58\\text{ V}$$"
+        },
+        "trampas_examen": [
+          "Invertir el comportamiento límite: tratar el capacitor cargado en $t \\to \\infty$ como cortocircuito en vez de circuito abierto.",
+          "Usar la fórmula de carga $(1 - e^{-t/\\tau})$ para la **corriente** durante la carga (la corriente decae como $e^{-t/\\tau}$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Estado estacionario ($t \\to \\infty$) en circuito RC",
+        "enunciado_latex": "Un circuito consta de una batería de $10\\text{ V}$, un resistor $R_1 = 2\\,\\Omega$ en serie con la batería, y luego dos ramas en paralelo: una con $R_2 = 3\\,\\Omega$ y otra con un capacitor $C = 5\\,\\mu\\text{F}$. Mucho tiempo después de cerrar el interruptor ($t \\to \\infty$), ¿cuál es la corriente por la batería?",
+        "opciones": [
+          "$2\\text{ A}$, porque la rama del capacitor queda como circuito abierto",
+          "$5\\text{ A}$, porque el capacitor actúa como cortocircuito",
+          "$0\\text{ A}$, porque el capacitor bloquea todo el circuito",
+          "$3.33\\text{ A}$, porque solo actúa $R_2$"
+        ],
+        "respuesta_correcta": "$2\\text{ A}$, porque la rama del capacitor queda como circuito abierto",
+        "explicacion": "En $t \\to \\infty$ no circula corriente por la rama del capacitor, así que la corriente pasa solo por $R_1$ y $R_2$ en serie: $I = 10 / (2 + 3) = 2\\text{ A}$."
+      },
+      "paso2_practica": {
+        "titulo": "Constante de tiempo RC",
+        "enunciado_latex": "Un circuito $RC$ está formado por un resistor de $R = 200\\,\\Omega$ y un capacitor de $C = 500\\,\\mu\\text{F}$. ¿Cuál es su constante de tiempo $\\tau$ en segundos?",
+        "respuesta_correcta": "0.1",
+        "respuestas_aceptadas": [
+          "0.1",
+          "0.10",
+          "0.1 s"
+        ],
+        "pista": "$\\tau = RC = 200\\cdot (500\\times 10^{-6}) = 0.1\\text{ s}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tiempo para alcanzar fracción de carga en circuito RC en cuaderno",
+        "enunciado_latex": "Un capacitor inicialmente cargado a $V_0 = 24\\text{ V}$ se descarga a través de un resistor $R = 10\\text{ k}\\Omega$ con $C = 100\\,\\mu\\text{F}$. Determina la constante de tiempo $\\tau$ y calcula el tiempo exacto $t$ necesario para que el voltaje del capacitor caiga a $V_C = 6\\text{ V}$ (expresa el resultado en función de $\\ln 2$ y en valor numérico).",
+        "prerrequisito_evaluado": "Ecuación exponencial de descarga y despeje con logaritmo natural.",
+        "instrucciones": "Plantea $6 = 24 e^{-t/\\tau}$, simplifica a $e^{-t/\\tau} = 1/4$ y aplica $\\ln$ en ambos lados."
+      }
+    },
+    {
+      "id": "elec_fuerza_magnetica_cargas",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 4: Magnetismo y Fuentes de Campo Magnético",
+      "nombre": "Fuerza Magnética y Movimiento de Cargas",
+      "area": "Magnetismo",
+      "prerrequisito_id": "elec_circuitos_rc",
+      "xp": 105,
+      "tip_auxiliar": "La fuerza magnética $\\vec{F}_B = q(\\vec{v}\\times\\vec{B})$ siempre es **perpendicular** a la velocidad $\\vec{v}$, por lo que **nunca realiza trabajo** ($W_B = 0$) y **no cambia la rapidez** de la partícula, solo curva su trayectoria. ¡Y si $q < 0$, invierte el resultado de la regla de la mano derecha!",
+      "guia_aprendizaje": {
+        "idea_clave": "Una carga en movimiento dentro de un campo magnético experimenta la fuerza de Lorentz. Cuando $\\vec{v} \\perp \\vec{B}$ en un campo uniforme, esta fuerza actúa como fuerza centrípeta constante produciendo un movimiento circular uniforme de radio $r = mv/(|q|B)$.",
+        "formulas": [
+          {
+            "nombre": "Fuerza de Lorentz y magnitud magnética",
+            "latex": "$$\\vec{F} = q(\\vec{E} + \\vec{v}\\times\\vec{B}), \\qquad F_B = |q|vB\\sin\\theta$$"
+          },
+          {
+            "nombre": "Ciclotrón y selector de velocidades",
+            "latex": "$$r = \\frac{mv}{|q|B}, \\qquad \\omega = \\frac{|q|B}{m}, \\qquad v_{\\text{selector}} = \\frac{E}{B}$$"
+          }
+        ],
+        "receta": [
+          "Aplica el producto vectorial $\\vec{v}\\times\\vec{B}$ con la regla de la mano derecha (de $\\vec{v}$ hacia $\\vec{B}$).",
+          "Si la carga es negativa (como un electrón), invierte el sentido del vector obtenido.",
+          "Para trayectorias circulares, iguala $qvB = mv^2/r$ y recuerda que la rapidez $v$ y la energía cinética permanecen constantes."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un selector de velocidades posee campos cruzados perpendiculares $E = 6.0\\times 10^3\\text{ N/C}$ y $B = 0.20\\text{ T}$. ¿Qué rapidez debe tener un ion de carga $+e$ para atravesar el selector sin desviarse?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Equilibrar fuerza eléctrica y magnética",
+              "expresion": "$$F_E = F_B \\implies qE = qvB \\implies v = \\frac{E}{B}$$",
+              "explicacion": "La condición de no desviación es independiente de la masa y de la carga $q$ (si $q \\neq 0$)."
+            },
+            {
+              "titulo": "Paso 2: Sustituir valores",
+              "expresion": "$$v = \\frac{6.0\\times 10^3\\text{ N/C}}{0.20\\text{ T}} = 3.0\\times 10^4\\text{ m/s}$$",
+              "explicacion": "Verificamos las unidades: $(\\text{N/C})/\\text{T} = \\text{m/s}$."
+            }
+          ],
+          "resultado_final": "$$v = 3.0\\times 10^4\\text{ m/s}$$"
+        },
+        "trampas_examen": [
+          "Olvidar invertir la dirección de la fuerza de la mano derecha cuando la partícula tiene carga negativa ($q < 0$).",
+          "Suponer que el campo magnético acelera la partícula aumentando su rapidez o energía cinética."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Trabajo y energía cinética en campo magnético",
+        "enunciado_latex": "Un protón entra perpendicularmente a un campo magnético uniforme $\\vec{B}$ con energía cinética inicial $K_0$ y describe media circunferencia dentro del campo. ¿Cuál es su energía cinética al salir?",
+        "opciones": [
+          "$K_0$, porque la fuerza magnética es siempre perpendicular a la velocidad y no realiza trabajo",
+          "Mayor que $K_0$, porque la fuerza centrípeta lo acelera",
+          "Menor que $K_0$, porque pierde energía al curvarse",
+          "Cero, porque queda atrapado en el campo"
+        ],
+        "respuesta_correcta": "$K_0$, porque la fuerza magnética es siempre perpendicular a la velocidad y no realiza trabajo",
+        "explicacion": "Como $\\vec{F}_B \\perp \\vec{v}$ en todo instante, la potencia $P = \\vec{F}_B\\cdot\\vec{v} = 0$, luego $W_B = \\Delta K = 0$."
+      },
+      "paso2_practica": {
+        "titulo": "Fuerza de Lorentz sobre carga en movimiento",
+        "enunciado_latex": "Una carga $q = +2\\,\\mu\\text{C}$ se mueve con velocidad $\\vec{v} = 5\\times 10^4\\,\\hat{i}\\text{ m/s}$ dentro de un campo magnético uniforme $\\vec{B} = 0.40\\,\\hat{k}\\text{ T}$. Calcula la magnitud de la fuerza magnética (en $\\text{N}$).",
+        "respuesta_correcta": "0.04",
+        "respuestas_aceptadas": [
+          "0.04",
+          "0.04 N",
+          "4e-2"
+        ],
+        "pista": "Como $\\hat{i} \\perp \\hat{k}$, $\\sin 90^\\circ = 1$: $F_B = (2\\times 10^{-6})(5\\times 10^4)(0.40) = 0.04\\text{ N}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Dirección vectorial y radio de giro en campo magnético en cuaderno",
+        "enunciado_latex": "Un electrón ($m = 9.11\\times 10^{-31}\\text{ kg}$, $|q| = 1.6\\times 10^{-19}\\text{ C}$) entra con velocidad $\\vec{v} = 2.0\\times 10^6\\,\\hat{i}\\text{ m/s}$ en una región donde $\\vec{B} = 1.0\\times 10^{-3}\\,\\hat{k}\\text{ T}$. Determina el vector fuerza inicial $\\vec{F}_B$ (incluyendo signo correcto) y el radio $r$ de su órbita circular.",
+        "prerrequisito_evaluado": "Producto cruz $\\hat{i}\\times\\hat{k} = -\\hat{j}$, corrección por carga negativa y radio ciclotrón.",
+        "instrucciones": "Calcula $\\vec{v}\\times\\vec{B}$, aplica el signo negativo del electrón para hallar el sentido de $\\vec{F}_B$ y calcula $r = mv/(|q|B)$."
+      }
+    },
+    {
+      "id": "elec_fuerza_conductores_torque",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "80%",
+      "prioridad": "📌 Base clave",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 4: Magnetismo y Fuentes de Campo Magnético",
+      "nombre": "Fuerza sobre Conductores y Torque Magnético",
+      "area": "Magnetismo",
+      "prerrequisito_id": "elec_fuerza_magnetica_cargas",
+      "xp": 90,
+      "tip_auxiliar": "En el torque sobre una espira ($\\tau = NIAB\\sin\\phi$), el ángulo $\\phi$ se mide entre el vector **normal al plano de la espira** ($\\vec{\\mu}$) y $\\vec{B}$, ¡no entre el plano de la espira y $\\vec{B}$!",
+      "guia_aprendizaje": {
+        "idea_clave": "Un alambre con corriente sumergido en un campo magnético experimenta la suma de las fuerzas sobre sus portadores de carga ($\\vec{F} = I\\vec{L}\\times\\vec{B}$). En una espira cerrada en campo uniforme, la fuerza neta es cero, pero aparece un torque $\\vec{\\tau} = \\vec{\\mu}\\times\\vec{B}$ que tiende a alinear su momento dipolar magnético $\\vec{\\mu}$ con $\\vec{B}$.",
+        "formulas": [
+          {
+            "nombre": "Fuerza sobre conductor recto y arbitrario",
+            "latex": "$$\\vec{F} = I\\vec{L}\\times\\vec{B}, \\qquad \\vec{F} = I\\int d\\vec{l}\\times\\vec{B}$$"
+          },
+          {
+            "nombre": "Momento dipolar magnético, torque y energía",
+            "latex": "$$\\vec{\\mu} = NI\\vec{A}, \\qquad \\vec{\\tau} = \\vec{\\mu}\\times\\vec{B} \\; (\\tau = NIAB\\sin\\phi), \\qquad U_B = -\\vec{\\mu}\\cdot\\vec{B}$$"
+          }
+        ],
+        "receta": [
+          "Para un alambre recto, $\\vec{L}$ apunta en el sentido de la corriente $I$ y $F = ILB\\sin\\theta$.",
+          "Para una espira, calcula $\\mu = NIA$ (donde $N$ es el número de vueltas y $A$ el área).",
+          "Verifica si el ángulo dado es respecto a la **normal** ($\\sin\\phi$) o respecto al **plano** de la espira ($\\cos\\alpha$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una bobina rectangular de $N = 20$ vueltas y área $A = 0.05\\text{ m}^2$ transporta una corriente $I = 3.0\\text{ A}$ dentro de un campo magnético uniforme $B = 0.40\\text{ T}$. Calcula el torque máximo que puede experimentar la bobina.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el momento dipolar magnético $\\mu$",
+              "expresion": "$$\\mu = NIA = (20)(3.0)(0.05) = 3.0\\text{ A}\\cdot\\text{m}^2$$",
+              "explicacion": "El momento magnético es proporcional al número de vueltas, corriente y área."
+            },
+            {
+              "titulo": "Paso 2: Evaluar $\\tau_{\\max}$ cuando $\\vec{\\mu} \\perp \\vec{B}$ ($\\phi = 90^\\circ$)",
+              "expresion": "$$\\tau_{\\max} = \\mu B \\sin 90^\\circ = (3.0)(0.40)(1) = 1.2\\text{ N}\\cdot\\text{m}$$",
+              "explicacion": "El torque es máximo cuando el plano de la bobina es paralelo a $\\vec{B}$ (normal perpendicular a $\\vec{B}$)."
+            }
+          ],
+          "resultado_final": "$$\\tau_{\\max} = 1.2\\text{ N}\\cdot\\text{m}$$"
+        },
+        "trampas_examen": [
+          "Usar $\\sin 0^\\circ = 0$ cuando el enunciado dice que el plano de la espira es paralelo al campo (en ese caso la normal está a $90^\\circ$ y el torque es máximo).",
+          "Olvidar multiplicar por el número de vueltas $N$ en $\\mu = NIA$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Fuerza neta sobre una espira cerrada en campo uniforme",
+        "enunciado_latex": "Una espira circular plana por la que circula una corriente constante $I$ se coloca completamente dentro de un campo magnético **uniforme** $\\vec{B}$. ¿Cuál es la fuerza magnética **neta** sobre la espira?",
+        "opciones": [
+          "Cero, aunque el torque magnético puede ser distinto de cero",
+          "Igual a $2\\pi R I B$",
+          "Igual a $\\pi R^2 I B$",
+          "Siempre apunta en la dirección de $\\vec{B}$"
+        ],
+        "respuesta_correcta": "Cero, aunque el torque magnético puede ser distinto de cero",
+        "explicacion": "En un campo uniforme, $\\vec{F}_{\\text{neta}} = I(\\oint d\\vec{l})\\times\\vec{B} = \\vec{0}$ porque el desplazamiento neto de una curva cerrada es cero."
+      },
+      "paso2_practica": {
+        "titulo": "Fuerza sobre un alambre recto con corriente",
+        "enunciado_latex": "Un alambre recto de $0.50\\text{ m}$ transporta $I = 4.0\\text{ A}$ formando un ángulo de $30^\\circ$ con un campo magnético uniforme de $B = 0.80\\text{ T}$. Calcula la magnitud de la fuerza magnética sobre el alambre (en $\\text{N}$).",
+        "respuesta_correcta": "0.8",
+        "respuestas_aceptadas": [
+          "0.8",
+          "0.80",
+          "0.8 N"
+        ],
+        "pista": "$F = ILB\\sin 30^\\circ = (4.0)(0.50)(0.80)(0.5) = 0.80\\text{ N}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Equilibrio de una barra conductora suspendida en cuaderno",
+        "enunciado_latex": "Una barra conductora horizontal de masa $m = 0.20\\text{ kg}$ y longitud $L = 0.50\\text{ m}$ está suspendida por dos resortes ligeros en un campo magnético horizontal uniforme $B = 0.80\\text{ T}$ perpendicular a la barra. ¿Qué corriente $I$ debe circular por la barra para que la tensión en los resortes sea nula? ($g = 9.8\\text{ m/s}^2$).",
+        "prerrequisito_evaluado": "Diagrama de cuerpo libre equilibrando peso $mg$ con fuerza magnética $ILB$.",
+        "instrucciones": "Dibuja el DCL de la barra, iguala $ILB = mg$ y despeja la corriente $I$."
+      }
+    },
+    {
+      "id": "elec_biot_savart_ampere",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 4: Magnetismo y Fuentes de Campo Magnético",
+      "nombre": "Leyes de Biot-Savart y Ampère",
+      "area": "Magnetismo",
+      "prerrequisito_id": "elec_fuerza_conductores_torque",
+      "xp": 110,
+      "tip_auxiliar": "Para dos alambres paralelos, corrientes en el **mismo sentido se atraen** y en **sentidos opuestos se repelen** (¡al revés que las cargas eléctricas!). Y en la Ley de Ampère ($\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}$), solo cuenta la corriente que **atraviesa** la superficie delimitada por el lazo amperiano.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las corrientes eléctricas generan campos magnéticos. La Ley de Biot-Savart permite calcular $d\\vec{B}$ generado por cualquier elemento de corriente $I\\,d\\vec{l}$, mientras que la Ley de Ampère aprovecha simetrías cilíndricas o lineales para hallar $\\vec{B}$ mediante una integral cerrada.",
+        "formulas": [
+          {
+            "nombre": "Biot-Savart, alambre largo y espira circular",
+            "latex": "$$d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\times\\hat{r}}{r^2}, \\qquad B_{\\text{alambre}} = \\frac{\\mu_0 I}{2\\pi r}, \\qquad B_{\\text{centro espira}} = \\frac{\\mu_0 I}{2R}$$"
+          },
+          {
+            "nombre": "Fuerza entre alambres, Ampère y solenoide ideal",
+            "latex": "$$\\frac{F}{L} = \\frac{\\mu_0 I_1 I_2}{2\\pi d}, \\qquad \\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}, \\qquad B_{\\text{solenoide}} = \\mu_0 n I$$"
+          }
+        ],
+        "receta": [
+          "Usa la regla de la mano derecha (pulgar en dirección de $I$) para determinar el sentido circular de $\\vec{B}$ alrededor de cada alambre.",
+          "En simetría cilíndrica o solenoide, elige un lazo amperiano donde $\\vec{B}$ sea paralelo o perpendicular a cada tramo.",
+          "Calcula $I_{\\text{enc}}$ considerando la fracción de área o número de espiras $N = nL$ encerradas."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un solenoide largo tiene $n = 2000\\text{ vueltas/m}$ y transporta una corriente $I = 1.5\\text{ A}$. Calcula la magnitud del campo magnético en su interior ($\\mu_0 = 4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar la fórmula del solenoide deducida por Ampère",
+              "expresion": "$$B = \\mu_0 n I = (4\\pi\\times 10^{-7})(2000)(1.5)$$",
+              "explicacion": "La densidad lineal $n = N/L$ ya está expresada en vueltas por metro."
+            },
+            {
+              "titulo": "Paso 2: Simplificar el resultado",
+              "expresion": "$$B = 1.2\\pi\\times 10^{-3}\\text{ T} \\approx 3.77\\times 10^{-3}\\text{ T} = 3.77\\text{ mT}$$",
+              "explicacion": "En el interior de un solenoide ideal, el campo es uniforme e independiente de la distancia al eje."
+            }
+          ],
+          "resultado_final": "$$B \\approx 3.77\\text{ mT}$$"
+        },
+        "trampas_examen": [
+          "Confundir $N$ (número total de vueltas) con $n = N/L$ (vueltas por unidad de longitud) en $B = \\mu_0 n I$.",
+          "Olvidar el factor $\\pi$ en $B_{\\text{alambre}} = \\frac{\\mu_0 I}{2\\pi r}$ o incluirlo indebidamente en el centro de una espira ($B = \\frac{\\mu_0 I}{2R}$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interacción magnética entre conductores paralelos",
+        "enunciado_latex": "Dos alambres largos y paralelos transportan corrientes $I_1$ e $I_2$ en **sentidos opuestos**. ¿Cómo interactúan entre sí?",
+        "opciones": [
+          "Se repelen con igual magnitud de fuerza por unidad de longitud",
+          "Se atraen con igual magnitud de fuerza por unidad de longitud",
+          "No ejercen fuerza alguna si $I_1 = I_2$",
+          "Giran perpendicularmente hasta quedar ortogonales"
+        ],
+        "respuesta_correcta": "Se repelen con igual magnitud de fuerza por unidad de longitud",
+        "explicacion": "Por la regla de la mano derecha y $\\vec{F} = I\\vec{L}\\times\\vec{B}$, corrientes antiparalelas generan fuerzas repulsivas de igual magnitud (Tercera Ley de Newton)."
+      },
+      "paso2_practica": {
+        "titulo": "Campo magnético de un alambre recto largo",
+        "enunciado_latex": "Calcula la magnitud del campo magnético (en $\\mu\\text{T}$) a una distancia $r = 0.10\\text{ m}$ de un alambre recto muy largo que transporta $I = 5.0\\text{ A}$ (usa $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$).",
+        "respuesta_correcta": "10",
+        "respuestas_aceptadas": [
+          "10",
+          "10 uT",
+          "10 µT"
+        ],
+        "pista": "$B = \\frac{\\mu_0 I}{2\\pi r} = \\frac{(4\\pi\\times 10^{-7})(5.0)}{2\\pi(0.10)} = 10\\times 10^{-6}\\text{ T} = 10\\,\\mu\\text{T}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Ley de Ampère dentro de un conductor cilíndrico sólido en cuaderno",
+        "enunciado_latex": "Un conductor cilíndrico largo de radio $R$ transporta una corriente total $I_0$ distribuida uniformemente en toda su sección transversal. Usa la Ley de Ampère para deducir el campo magnético $B(r)$ tanto en el interior ($r < R$) como en el exterior ($r > R$).",
+        "prerrequisito_evaluado": "Cálculo de $I_{\\text{enc}} = I_0 (r^2/R^2)$ y aplicación de $\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}$.",
+        "instrucciones": "Traza una trayectoria circular de radio $r < R$, calcula la fracción de corriente encerrada por área y despeja $B(r)$."
+      }
+    },
+    {
+      "id": "elec_faraday_lenz",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 5: Inducción Electromagnética y Ondas EM",
+      "nombre": "Inducción de Faraday y Ley de Lenz",
+      "area": "Inducción y Maxwell",
+      "prerrequisito_id": "elec_biot_savart_ampere",
+      "xp": 110,
+      "tip_auxiliar": "La Ley de Lenz **no** se opone al campo magnético $\\vec{B}$ en sí, sino al **cambio** del flujo magnético $\\Delta \\Phi_B$. Si el flujo está disminuyendo, la corriente inducida crea un $\\vec{B}_{\\text{ind}}$ en el **mismo sentido** para compensar la pérdida.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un flujo magnético variable en el tiempo a través de una espira induce una fuerza electromotriz ($\\mathcal{E} = -N\\,d\\Phi_B/dt$). La Ley de Lenz da el sentido físico del signo menos: la corriente inducida genera un campo magnético propio que se opone a la variación de flujo que la produjo.",
+        "formulas": [
+          {
+            "nombre": "Flujo magnético y Ley de Faraday-Lenz",
+            "latex": "$$\\Phi_B = \\int \\vec{B}\\cdot d\\vec{A} = BA\\cos\\theta, \\qquad \\mathcal{E} = -N\\frac{d\\Phi_B}{dt}$$"
+          },
+          {
+            "nombre": "Fem de movimiento en barra deslizante",
+            "latex": "$$|\\mathcal{E}| = BLv, \\qquad I_{\\text{ind}} = \\frac{|\\mathcal{E}|}{R}$$"
+          }
+        ],
+        "receta": [
+          "Identifica qué magnitud varía en $\\Phi_B = BA\\cos\\theta$: el campo $B(t)$, el área $A(t)$ o el ángulo $\\theta(t)$.",
+          "Deriva $\\Phi_B(t)$ respecto al tiempo y multiplica por $N$ para hallar la magnitud de la fem $\\mathcal{E}$.",
+          "Para el sentido de $I_{\\text{ind}}$: determina si el flujo aumenta (crea $\\vec{B}_{\\text{ind}}$ opuesto) o disminuye (crea $\\vec{B}_{\\text{ind}}$ a favor) y aplica la mano derecha."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una bobina circular de $N = 10$ vueltas y área $A = 0.05\\text{ m}^2$ tiene su plano perpendicular a un campo magnético uniforme que varía según $B(t) = 2t^2 + 3$ (en teslas, $t$ en segundos). Calcula la fem inducida en $t = 2\\text{ s}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Escribir el flujo magnético $\\Phi_B(t)$",
+              "expresion": "$$\\Phi_B(t) = B(t)A\\cos 0^\\circ = (2t^2 + 3)(0.05) = 0.10t^2 + 0.15\\text{ Wb}$$",
+              "explicacion": "El vector normal al plano es paralelo a $\\vec{B}$, así que $\\cos\\theta = 1$."
+            },
+            {
+              "titulo": "Paso 2: Derivar y evaluar en $t = 2\\text{ s}$",
+              "expresion": "$$|\\mathcal{E}| = N\\left|\\frac{d\\Phi_B}{dt}\\right| = 10(0.20t) = 2.0t \\implies |\\mathcal{E}(2)| = 4.0\\text{ V}$$",
+              "explicacion": "La derivada de la constante $0.15$ es cero; solo importa la rapidez de cambio."
+            }
+          ],
+          "resultado_final": "$$|\\mathcal{E}| = 4.0\\text{ V}$$"
+        },
+        "trampas_examen": [
+          "Suponer que un campo magnético muy intenso pero constante produce corriente inducida (si $d\\Phi_B/dt = 0$, $\\mathcal{E} = 0$).",
+          "Aplicar Lenz oponiéndose siempre a $\\vec{B}$ incluso cuando el flujo está disminuyendo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Sentido de corriente por Ley de Lenz",
+        "enunciado_latex": "Un campo magnético apunta hacia adentro de la pantalla ($\\otimes$) atravesando una espira conductora circular, y su intensidad **disminuye** rápidamente con el tiempo. ¿En qué sentido circula la corriente inducida?",
+        "opciones": [
+          "Horario, para generar un campo hacia adentro ($\\otimes$) que se oponga a la disminución",
+          "Antihorario, para oponerse al campo hacia adentro",
+          "No se induce corriente porque el campo disminuye",
+          "Alterna cada segundo independientemente de la disminución"
+        ],
+        "respuesta_correcta": "Horario, para generar un campo hacia adentro ($\\otimes$) que se oponga a la disminución",
+        "explicacion": "Como el flujo hacia adentro disminuye, Lenz induce una corriente que refuerza el flujo hacia adentro; con la mano derecha (pulgar $\\otimes$), los dedos giran en sentido horario."
+      },
+      "paso2_practica": {
+        "titulo": "Fem de movimiento en rieles conductores",
+        "enunciado_latex": "Una barra conductora de $L = 0.50\\text{ m}$ se desliza a rapidez constante $v = 4.0\\text{ m/s}$ perpendicularmente sobre rieles paralelos en un campo magnético uniforme $B = 0.60\\text{ T}$ perpendicular al plano. Calcula la fem inducida (en volts).",
+        "respuesta_correcta": "1.2",
+        "respuestas_aceptadas": [
+          "1.2",
+          "1.20",
+          "1.2 V"
+        ],
+        "pista": "$|\\mathcal{E}| = BLv = (0.60)(0.50)(4.0) = 1.2\\text{ V}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Inducción en espira que gira en campo magnético en cuaderno",
+        "enunciado_latex": "Una bobina de $N = 50$ vueltas y área $A = 0.02\\text{ m}^2$ gira con frecuencia angular constante $\\omega = 10\\text{ rad/s}$ dentro de un campo uniforme $B = 0.40\\text{ T}$, de modo que $\\Phi_B(t) = BA\\cos(\\omega t)$. Deduce la expresión de $\\mathcal{E}(t)$ y calcula la fem máxima $\\mathcal{E}_{\\max}$ y la corriente máxima si la resistencia total es $R = 8\\,\\Omega$.",
+        "prerrequisito_evaluado": "Derivación de $\\Phi_B(t) = BA\\cos(\\omega t)$ y Ley de Ohm.",
+        "instrucciones": "Deriva $-N\\frac{d}{dt}[BA\\cos(\\omega t)]$ para obtener $\\mathcal{E}(t) = NBA\\omega\\sin(\\omega t)$ y evalúa los valores máximos."
+      }
+    },
+    {
+      "id": "elec_inductancia_rl",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "84%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 5: Inducción Electromagnética y Ondas EM",
+      "nombre": "Inductancia, Circuitos RL y Transformadores",
+      "area": "Inducción y Maxwell",
+      "prerrequisito_id": "elec_faraday_lenz",
+      "xp": 100,
+      "tip_auxiliar": "El comportamiento límite de un inductor en DC es exactamente **opuesto** al del capacitor: en $t = 0^+$ (sin corriente previa), el inductor se opone al cambio brusco y actúa como **circuito abierto** ($I_L = 0$); en $t \\to \\infty$, actúa como un **cable ideal (cortocircuito)**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un inductor se opone a los cambios bruscos de corriente generando una fem autoinducida $\\mathcal{E}_L = -L\\,dI/dt$ y almacenando energía en su campo magnético ($U_B = \\frac{1}{2}LI^2$). El acoplamiento magnético entre dos bobinas fundamenta el transformador ideal en corriente alterna.",
+        "formulas": [
+          {
+            "nombre": "Autoinductancia, solenoide y energía magnética",
+            "latex": "$$L = \\frac{N\\Phi_B}{I}, \\qquad \\mathcal{E}_L = -L\\frac{dI}{dt}, \\qquad L_{\\text{sol}} = \\mu_0 n^2 A l, \\qquad U_B = \\frac{1}{2}LI^2$$"
+          },
+          {
+            "nombre": "Circuito RL y transformador ideal",
+            "latex": "$$I(t) = \\frac{\\mathcal{E}}{R}\\left(1 - e^{-t/\\tau}\\right), \\qquad \\tau = \\frac{L}{R}, \\qquad \\frac{V_2}{V_1} = \\frac{N_2}{N_1}, \\qquad V_1 I_1 = V_2 I_2$$"
+          }
+        ],
+        "receta": [
+          "Calcula la constante de tiempo inductiva $\\tau = L/R$ (en segundos, con $\\text{H}$ y $\\Omega$).",
+          "Para $t = 0^+$ o $t \\to \\infty$, sustituye el inductor por circuito abierto o cortocircuito respectivamente.",
+          "En transformadores ideales, usa $\\frac{V_2}{V_1} = \\frac{N_2}{N_1}$ y recuerda que solo funcionan con flujo variable (corriente alterna)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un inductor de $L = 0.40\\text{ H}$ y un resistor de $R = 8.0\\,\\Omega$ se conectan en serie a una batería de $\\mathcal{E} = 16\\text{ V}$ en $t = 0$. Halla la constante de tiempo $\\tau$, la corriente estacionaria $I_{\\max}$ y la energía magnética almacenada cuando $t \\to \\infty$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\tau$ e $I_{\\max}$",
+              "expresion": "$$\\tau = \\frac{L}{R} = \\frac{0.40}{8.0} = 0.05\\text{ s}, \\qquad I_{\\max} = \\frac{\\mathcal{E}}{R} = \\frac{16}{8.0} = 2.0\\text{ A}$$",
+              "explicacion": "En estado estacionario el inductor ideal tiene caída de voltaje nula."
+            },
+            {
+              "titulo": "Paso 2: Energía magnética almacenada",
+              "expresion": "$$U_B = \\frac{1}{2}L I_{\\max}^2 = \\frac{1}{2}(0.40)(2.0)^2 = 0.80\\text{ J}$$",
+              "explicacion": "La energía queda almacenada en el campo magnético del inductor."
+            }
+          ],
+          "resultado_final": "$$\\tau = 0.05\\text{ s}, \\quad I_{\\max} = 2.0\\text{ A}, \\quad U_B = 0.80\\text{ J}$$"
+        },
+        "trampas_examen": [
+          "Confundir $\\tau = L/R$ con $LR$ (recuerda que las unidades de henry/ohm dan segundos).",
+          "Intentar usar un transformador para elevar una corriente continua constante (con DC constante $d\\Phi_B/dt = 0$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comportamiento del inductor en $t = 0^+$",
+        "enunciado_latex": "Un circuito contiene una batería $\\mathcal{E}$ en serie con un resistor $R$ y un inductor ideal $L$ inicialmente sin corriente. Justo en el instante $t = 0^+$ en que se cierra el interruptor, ¿cuánto vale la corriente $I(0^+)$ y el voltaje en el inductor $V_L(0^+)$?",
+        "opciones": [
+          "$I(0^+) = 0$ y $V_L(0^+) = \\mathcal{E}$",
+          "$I(0^+) = \\mathcal{E}/R$ y $V_L(0^+) = 0$",
+          "$I(0^+) = \\mathcal{E}/R$ y $V_L(0^+) = \\mathcal{E}$",
+          "$I(0^+) = 0$ y $V_L(0^+) = 0$"
+        ],
+        "respuesta_correcta": "$I(0^+) = 0$ y $V_L(0^+) = \\mathcal{E}$",
+        "explicacion": "El inductor impide saltos instantáneos de corriente ($I(0^+) = 0$), por lo que no hay caída en $R$ ($IR = 0$) y todo el voltaje de la batería cae sobre el inductor."
+      },
+      "paso2_practica": {
+        "titulo": "Transformador ideal reductor",
+        "enunciado_latex": "Un transformador ideal tiene $N_1 = 500$ espiras en el primario conectado a $V_1 = 220\\text{ V}$ (CA) y $N_2 = 50$ espiras en el secundario. ¿Cuál es el voltaje de salida $V_2$ (en volts)?",
+        "respuesta_correcta": "22",
+        "respuestas_aceptadas": [
+          "22",
+          "22 V"
+        ],
+        "pista": "$V_2 = V_1\\frac{N_2}{N_1} = 220\\cdot\\frac{50}{500} = 22\\text{ V}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Fem autoinducida y energía en circuito RL en cuaderno",
+        "enunciado_latex": "La corriente en una bobina de inductancia $L = 0.25\\text{ H}$ disminuye linealmente desde $8.0\\text{ A}$ hasta $2.0\\text{ A}$ en un intervalo de $0.15\\text{ s}$. Calcula la magnitud de la fem autoinducida $\\mathcal{E}_L$ durante ese intervalo y la energía magnética inicial y final almacenada en la bobina.",
+        "prerrequisito_evaluado": "Aplicación de $\\mathcal{E}_L = -L\\,dI/dt$ y $U_B = \\frac{1}{2}LI^2$.",
+        "instrucciones": "Calcula $\\Delta I / \\Delta t$, halla $|\\mathcal{E}_L|$ en volts y evalúa $U_B$ en ambos instantes."
+      }
+    },
+    {
+      "id": "elec_maxwell_ondas_em",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "78%",
+      "prioridad": "📌 Base clave",
+      "materia": "Electromagnetismo",
+      "unidad": "Unidad 5: Inducción Electromagnética y Ondas EM",
+      "nombre": "Ecuaciones de Maxwell y Ondas EM",
+      "area": "Inducción y Maxwell",
+      "prerrequisito_id": "elec_inductancia_rl",
+      "xp": 115,
+      "tip_auxiliar": "En toda onda electromagnética plana en el vacío, los campos $\\vec{E}$ y $\\vec{B}$ oscilan **en fase**, son **perpendiculares entre sí y a la dirección de propagación** ($\\vec{S} \\propto \\vec{E}\\times\\vec{B}$), y cumplen siempre $E = cB$ con $c = 3.0\\times 10^8\\text{ m/s}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Maxwell unificó la electricidad y el magnetismo al incorporar la corriente de desplazamiento ($I_d = \\varepsilon_0\\,d\\Phi_E/dt$) en la Ley de Ampère. Las cuatro ecuaciones de Maxwell predicen que un campo eléctrico variable genera un campo magnético variable y viceversa, propagándose como ondas transversales a la velocidad de la luz $c = 1/\\sqrt{\\mu_0\\varepsilon_0}$.",
+        "formulas": [
+          {
+            "nombre": "Las 4 Ecuaciones de Maxwell (forma integral)",
+            "latex": "$$\\oint \\vec{E}\\cdot d\\vec{A} = \\frac{Q_{\\text{enc}}}{\\varepsilon_0}, \\quad \\oint \\vec{B}\\cdot d\\vec{A} = 0, \\quad \\oint \\vec{E}\\cdot d\\vec{l} = -\\frac{d\\Phi_B}{dt}, \\quad \\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}} + \\mu_0\\varepsilon_0\\frac{d\\Phi_E}{dt}$$"
+          },
+          {
+            "nombre": "Ondas EM, velocidad de la luz y vector de Poynting",
+            "latex": "$$c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\lambda f, \\qquad E = cB, \\qquad \\vec{S} = \\frac{1}{\\mu_0}\\vec{E}\\times\\vec{B}, \\qquad I_{\\text{prom}} = \\frac{E_{\\max} B_{\\max}}{2\\mu_0}$$"
+          }
+        ],
+        "receta": [
+          "Para corriente de desplazamiento entre placas de un capacitor, usa $I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt} = C\\frac{dV}{dt} = I_{\\text{conducción}}$.",
+          "Para ondas EM, relaciona amplitudes mediante $E_{\\max} = c B_{\\max}$ y frecuencia/longitud de onda con $c = \\lambda f$.",
+          "Determina la dirección de propagación mediante la regla de la mano derecha de $\\vec{E}\\times\\vec{B}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una onda electromagnética plana en el vacío se propaga en $+\\hat{k}$ y tiene un campo eléctrico máximo $E_{\\max} = 600\\text{ V/m}$ en dirección $+\\hat{i}$. Determina la amplitud $B_{\\max}$ y dirección de $\\vec{B}$, y la intensidad promedio $I_{\\text{prom}}$ de la onda ($c = 3\\times 10^8\\text{ m/s}$, $\\mu_0 = 4\\pi\\times 10^{-7}\\text{ T}\\cdot\\text{m/A}$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Hallar amplitud y dirección de $\\vec{B}$",
+              "expresion": "$$B_{\\max} = \\frac{E_{\\max}}{c} = \\frac{600}{3\\times 10^8} = 2.0\\times 10^{-6}\\text{ T}, \\qquad \\hat{i}\\times\\hat{j} = \\hat{k} \\implies \\vec{B} \\text{ en } +\\hat{j}$$",
+              "explicacion": "La dirección de propagación sigue $\\vec{E}\\times\\vec{B}$."
+            },
+            {
+              "titulo": "Paso 2: Calcular intensidad promedio",
+              "expresion": "$$I_{\\text{prom}} = \\frac{E_{\\max} B_{\\max}}{2\\mu_0} = \\frac{(600)(2.0\\times 10^{-6})}{2(4\\pi\\times 10^{-7})} \\approx 477.5\\text{ W/m}^2$$",
+              "explicacion": "El vector de Poynting mide la potencia por unidad de área transportada por la onda."
+            }
+          ],
+          "resultado_final": "$$B_{\\max} = 2.0\\,\\mu\\text{T} \\text{ en } +\\hat{j}, \\qquad I_{\\text{prom}} \\approx 477.5\\text{ W/m}^2$$"
+        },
+        "trampas_examen": [
+          "Olvidar el factor $1/2$ en la intensidad promedio $I_{\\text{prom}} = \\frac{E_{\\max}B_{\\max}}{2\\mu_0}$ (promedio de $\\sin^2$).",
+          "Multiplicar por $c$ en lugar de dividir por $c$ al despejar $B = E/c$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Ley de Gauss para el magnetismo",
+        "enunciado_latex": "¿Qué significa físicamente la segunda ecuación de Maxwell, $\\oint \\vec{B}\\cdot d\\vec{A} = 0$?",
+        "opciones": [
+          "No existen monopolos magnéticos aislados; las líneas de campo magnético siempre son cerradas",
+          "El campo magnético en el vacío es siempre nulo",
+          "Las corrientes eléctricas no producen campo magnético",
+          "El flujo eléctrico y el flujo magnético siempre son iguales"
+        ],
+        "respuesta_correcta": "No existen monopolos magnéticos aislados; las líneas de campo magnético siempre son cerradas",
+        "explicacion": "Toda superficie cerrada tiene tantas líneas de $\\vec{B}$ entrando como saliendo, porque los polos norte y sur siempre vienen en pares."
+      },
+      "paso2_practica": {
+        "titulo": "Relación entre amplitudes E y B en una onda EM",
+        "enunciado_latex": "Una onda electromagnética en el vacío tiene una amplitud de campo eléctrico $E_{\\max} = 150\\text{ V/m}$. Calcula la amplitud de su campo magnético $B_{\\max}$ en microteslas ($\\mu\\text{T}$) usando $c = 3.0\\times 10^8\\text{ m/s}$.",
+        "respuesta_correcta": "0.5",
+        "respuestas_aceptadas": [
+          "0.5",
+          "0.50",
+          "0.5 uT",
+          "0.5 µT"
+        ],
+        "pista": "$B_{\\max} = \\frac{E_{\\max}}{c} = \\frac{150}{3.0\\times 10^8} = 0.50\\times 10^{-6}\\text{ T} = 0.5\\,\\mu\\text{T}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Corriente de desplazamiento en un capacitor en carga en cuaderno",
+        "enunciado_latex": "Un capacitor circular de placas paralelas de área $A = 0.10\\text{ m}^2$ se está cargando con una corriente de conducción $I = 2.0\\text{ A}$ en los cables. Demuestra que la corriente de desplazamiento $I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt}$ entre las placas es exactamente igual a $2.0\\text{ A}$ y calcula la tasa de cambio del campo eléctrico $dE/dt$ entre las placas ($\\varepsilon_0 = 8.85\\times 10^{-12}\\text{ F/m}$).",
+        "prerrequisito_evaluado": "Ley de Gauss en placas paralelas ($E = Q/(\\varepsilon_0 A)$) y término de Maxwell.",
+        "instrucciones": "Escribe $\\Phi_E = EA = Q/\\varepsilon_0$, deriva respecto al tiempo para mostrar $I_d = dQ/dt = I$, y despeja $dE/dt = I/(\\varepsilon_0 A)$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_elec_1",
+      "skill_id": "elec_carga_ley_coulomb",
+      "nivel_nodo": 1,
+      "area": "Electrostática y Gauss",
+      "tema": "Cuantización de Carga",
+      "enunciado_latex": "Un cuerpo inicialmente neutro adquiere una carga neta de $-3.2\\times 10^{-17}\\text{ C}$. ¿Cuántos electrones en exceso recibió? ($e = 1.6\\times 10^{-19}\\text{ C}$).",
+      "opciones": [
+        "$200$ electrones",
+        "$20$ electrones",
+        "$500$ electrones",
+        "$5.12\\times 10^{-36}$ electrones"
+      ],
+      "respuesta_correcta": "$200$ electrones",
+      "explicacion_breve": "$n = \\frac{|q|}{e} = \\frac{3.2\\times 10^{-17}}{1.6\\times 10^{-19}} = 200$ electrones.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_elec_2",
+      "skill_id": "elec_carga_ley_coulomb",
+      "nivel_nodo": 1,
+      "area": "Electrostática y Gauss",
+      "tema": "Error en Ley de Coulomb",
+      "enunciado_latex": "Para calcular la fuerza eléctrica entre $q_1 = +2\\,\\mu\\text{C}$ y $q_2 = +3\\,\\mu\\text{C}$ separadas $r = 0.30\\text{ m}$ ($k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$), un estudiante escribe:\nPaso 1: Convierte $q_1 = 2\\times 10^{-6}\\text{ C}$ y $q_2 = 3\\times 10^{-6}\\text{ C}$.\nPaso 2: Sustituye $F = (9\\times 10^9)\\frac{(2\\times 10^{-6})(3\\times 10^{-6})}{0.30}$.\nPaso 3: Obtiene $F = 0.18\\text{ N}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: debía usar $10^{-3}$ para microcoulombs",
+        "En el Paso 2: olvidó elevar la distancia $0.30\\text{ m}$ al cuadrado en el denominador; la fuerza correcta es $0.60\\text{ N}$",
+        "En el Paso 2: la constante $k$ debe multiplicarse por $-1$",
+        "No hay error; la fuerza es $0.18\\text{ N}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó elevar la distancia $0.30\\text{ m}$ al cuadrado en el denominador; la fuerza correcta es $0.60\\text{ N}$",
+      "explicacion_breve": "La Ley de Coulomb es $F = k\\frac{|q_1 q_2|}{r^2}$; al dividir por $0.30^2 = 0.09$ se obtiene $0.60\\text{ N}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_elec_3",
+      "skill_id": "elec_campo_electrico_continuo",
+      "nivel_nodo": 2,
+      "area": "Electrostática y Gauss",
+      "tema": "Campo de Carga Puntual",
+      "enunciado_latex": "¿Cuál es la magnitud del campo eléctrico a $r = 3.0\\text{ m}$ de una carga puntual $q = +5.0\\text{ nC}$? ($k = 9\\times 10^9\\text{ N}\\cdot\\text{m}^2/\\text{C}^2$).",
+      "opciones": [
+        "$15\\text{ N/C}$",
+        "$45\\text{ N/C}$",
+        "$5.0\\text{ N/C}$",
+        "$1.67\\text{ N/C}$"
+      ],
+      "respuesta_correcta": "$5.0\\text{ N/C}$",
+      "explicacion_breve": "$E = k\\frac{|q|}{r^2} = (9\\times 10^9)\\frac{5.0\\times 10^{-9}}{3.0^2} = 5.0\\text{ N/C}$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_elec_4",
+      "skill_id": "elec_flujo_ley_gauss",
+      "nivel_nodo": 3,
+      "area": "Electrostática y Gauss",
+      "tema": "Ley de Gauss en Superficie Cerrada",
+      "enunciado_latex": "Una superficie gaussiana esférica de radio $R$ encierra una carga $+2q$ en su centro, mientras que fuera de la esfera, a distancia $2R$, hay otra carga $+4q$. ¿Cuál es el flujo eléctrico neto $\\Phi_E$ a través de la superficie esférica?",
+      "opciones": [
+        "$6q/\\varepsilon_0$",
+        "$4q/\\varepsilon_0$",
+        "$0$",
+        "$2q/\\varepsilon_0$"
+      ],
+      "respuesta_correcta": "$2q/\\varepsilon_0$",
+      "explicacion_breve": "Según la Ley de Gauss, $\\Phi_E = Q_{\\text{enc}}/\\varepsilon_0$: las cargas externas ($+4q$) aportan flujo neto cero al entrar y salir de la superficie cerrada.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_5",
+      "skill_id": "elec_potencial_energia_electrica",
+      "nivel_nodo": 4,
+      "area": "Potencial y Capacitancia",
+      "tema": "Campo y Potencial de Carga Puntual",
+      "enunciado_latex": "A cierta distancia $r$ de una carga puntual positiva $Q$, el campo eléctrico mide $E = 200\\text{ N/C}$ y el potencial eléctrico mide $V = 600\\text{ V}$ (tomando $V(\\infty)=0$). ¿Cuánto vale la distancia $r$?",
+      "opciones": [
+        "$3.0\\text{ m}$",
+        "$0.33\\text{ m}$",
+        "$12\\text{ m}$",
+        "$300\\text{ m}$"
+      ],
+      "respuesta_correcta": "$3.0\\text{ m}$",
+      "explicacion_breve": "Como $V = kQ/r$ y $E = kQ/r^2$, el cociente es $V/E = r = 600/200 = 3.0\\text{ m}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_elec_6",
+      "skill_id": "elec_potencial_energia_electrica",
+      "nivel_nodo": 4,
+      "area": "Potencial y Capacitancia",
+      "tema": "Recuperación de Campo desde Potencial",
+      "enunciado_latex": "Si el potencial eléctrico en una región depende solo de $x$ como $V(x) = 5x^2 - 10x$ (en volts), ¿cuál es el campo eléctrico $E_x$ en $x = 2\\text{ m}$?",
+      "opciones": [
+        "$+10\\text{ V/m}$",
+        "$-10\\text{ V/m}$",
+        "$0\\text{ V/m}$",
+        "$-20\\text{ V/m}$"
+      ],
+      "respuesta_correcta": "$-10\\text{ V/m}$",
+      "explicacion_breve": "$E_x = -\\frac{dV}{dx} = -(10x - 10)$; evaluado en $x = 2$, $E_x = -(20 - 10) = -10\\text{ V/m}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_7",
+      "skill_id": "elec_capacitancia_dielectricos",
+      "nivel_nodo": 5,
+      "area": "Potencial y Capacitancia",
+      "tema": "Dieléctrico con Batería Desconectada",
+      "enunciado_latex": "Un capacitor de placas paralelas cargado a $V_0 = 20\\text{ V}$ se **desconecta** de la batería y luego se inserta un dieléctrico de constante $\\kappa = 5$ llenando todo el espacio entre placas. ¿Cuál es el nuevo voltaje entre sus placas?",
+      "opciones": [
+        "$100\\text{ V}$",
+        "$20\\text{ V}$",
+        "$4\\text{ V}$",
+        "$0\\text{ V}$"
+      ],
+      "respuesta_correcta": "$4\\text{ V}$",
+      "explicacion_breve": "Al estar desconectado, la carga $Q$ es constante y $C = \\kappa C_0 = 5C_0$, por lo que $V = Q/C = V_0/\\kappa = 20/5 = 4\\text{ V}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_8",
+      "skill_id": "elec_combinacion_capacitores",
+      "nivel_nodo": 6,
+      "area": "Potencial y Capacitancia",
+      "tema": "Error en Capacitores en Serie",
+      "enunciado_latex": "Para hallar la capacitancia equivalente de $C_1 = 3\\,\\mu\\text{F}$ y $C_2 = 6\\,\\mu\\text{F}$ conectados en **serie**, un estudiante escribe:\nPaso 1: Identifica que ambos capacitores comparten la misma carga $Q$.\nPaso 2: Aplica $C_{\\text{eq}} = C_1 + C_2 = 3 + 6 = 9\\,\\mu\\text{F}$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: en serie comparten el mismo voltaje",
+        "En el Paso 2: usó la fórmula de resistores en serie/capacitores en paralelo; en serie de capacitores es $\\frac{1}{C_{\\text{eq}}} = \\frac{1}{3} + \\frac{1}{6}$, dando $2\\,\\mu\\text{F}$",
+        "En el Paso 2: debía multiplicar $3 \\times 6 = 18\\,\\mu\\text{F}$",
+        "No hay error; $C_{\\text{eq}} = 9\\,\\mu\\text{F}$"
+      ],
+      "respuesta_correcta": "En el Paso 2: usó la fórmula de resistores en serie/capacitores en paralelo; en serie de capacitores es $\\frac{1}{C_{\\text{eq}}} = \\frac{1}{3} + \\frac{1}{6}$, dando $2\\,\\mu\\text{F}$",
+      "explicacion_breve": "Los capacitores en serie suman sus inversos: $C_{\\text{eq}} = \\frac{3\\cdot 6}{3+6} = 2\\,\\mu\\text{F}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_elec_9",
+      "skill_id": "elec_corriente_ohm_potencia",
+      "nivel_nodo": 7,
+      "area": "Circuitos DC",
+      "tema": "Ley de Ohm y Potencia",
+      "enunciado_latex": "Un calentador eléctrico conectado a $120\\text{ V}$ consume una potencia de $600\\text{ W}$. ¿Cuál es la resistencia del calentador en funcionamiento?",
+      "opciones": [
+        "$5\\,\\Omega$",
+        "$24\\,\\Omega$",
+        "$0.20\\,\\Omega$",
+        "$72\\,000\\,\\Omega$"
+      ],
+      "respuesta_correcta": "$24\\,\\Omega$",
+      "explicacion_breve": "De $P = V^2/R$, se despeja $R = V^2/P = 120^2/600 = 14\\,400/600 = 24\\,\\Omega$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_elec_10",
+      "skill_id": "elec_resistores_kirchhoff",
+      "nivel_nodo": 8,
+      "area": "Circuitos DC",
+      "tema": "Fem y Resistencia Interna",
+      "enunciado_latex": "Una pila tiene una fem $\\mathcal{E} = 9.0\\text{ V}$ y resistencia interna $r = 0.50\\,\\Omega$. Si entrega una corriente de $I = 2.0\\text{ A}$ a un circuito externo, ¿cuál es la lectura de un voltímetro ideal conectado entre sus terminales?",
+      "opciones": [
+        "$9.0\\text{ V}$",
+        "$10.0\\text{ V}$",
+        "$8.0\\text{ V}$",
+        "$4.5\\text{ V}$"
+      ],
+      "respuesta_correcta": "$8.0\\text{ V}$",
+      "explicacion_breve": "El voltaje terminal es $V_{\\text{ab}} = \\mathcal{E} - Ir = 9.0 - (2.0)(0.50) = 8.0\\text{ V}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_11",
+      "skill_id": "elec_resistores_kirchhoff",
+      "nivel_nodo": 8,
+      "area": "Circuitos DC",
+      "tema": "Regla de Nodos y Mallas",
+      "enunciado_latex": "En una red DC, dos corrientes $I_1 = 3.0\\text{ A}$ e $I_2 = 1.5\\text{ A}$ entran a un nodo, y una sola rama sale con corriente $I_3$ hacia un resistor de $R = 4.0\\,\\Omega$. ¿Cuál es la caída de voltaje en dicho resistor?",
+      "opciones": [
+        "$18.0\\text{ V}$",
+        "$6.0\\text{ V}$",
+        "$12.0\\text{ V}$",
+        "$1.125\\text{ V}$"
+      ],
+      "respuesta_correcta": "$18.0\\text{ V}$",
+      "explicacion_breve": "Por la regla de nodos, $I_3 = I_1 + I_2 = 4.5\\text{ A}$, y por Ohm $V = I_3 R = (4.5)(4.0) = 18.0\\text{ V}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_12",
+      "skill_id": "elec_circuitos_rc",
+      "nivel_nodo": 9,
+      "area": "Circuitos DC",
+      "tema": "Comportamiento RC en t=0 vs t->infinito",
+      "enunciado_latex": "Un circuito tiene una fuente de $24\\text{ V}$, un resistor $R_1 = 4\\,\\Omega$ en serie y luego dos ramas en paralelo: $R_2 = 4\\,\\Omega$ y un capacitor descargado $C = 10\\,\\mu\\text{F}$. ¿Cuál es la corriente que sale de la fuente justo en $t = 0^+$ (al cerrar el interruptor)?",
+      "opciones": [
+        "$3.0\\text{ A}$",
+        "$0\\text{ A}$",
+        "$6.0\\text{ A}$",
+        "$12.0\\text{ A}$"
+      ],
+      "respuesta_correcta": "$6.0\\text{ A}$",
+      "explicacion_breve": "En $t = 0^+$ el capacitor descargado actúa como cortocircuito en paralelo con $R_2$, derivando toda la corriente y dejando solo $R_1 = 4\\,\\Omega$ frente a $24\\text{ V}$: $I = 24/4 = 6.0\\text{ A}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_elec_13",
+      "skill_id": "elec_fuerza_magnetica_cargas",
+      "nivel_nodo": 10,
+      "area": "Magnetismo",
+      "tema": "Error de Signo en Mano Derecha",
+      "enunciado_latex": "Un electrón ($q < 0$) se mueve hacia la derecha ($+\\hat{i}$) en un campo magnético que apunta hacia afuera de la página ($+\\hat{k}$). Un estudiante calcula la dirección de $\\vec{F}_B$ así:\nPaso 1: Calcula $\\hat{i} \\times \\hat{k} = -\\hat{j}$ con la regla de la mano derecha.\nPaso 2: Concluye que la fuerza sobre el electrón apunta hacia abajo ($-\\hat{j}$).\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: $\\hat{i} \\times \\hat{k} = +\\hat{j}$",
+        "En el Paso 2: olvidó multiplicar por el signo negativo del electrón; la fuerza real apunta hacia arriba ($+\\hat{j}$)",
+        "En el Paso 2: la fuerza magnética siempre apunta en $+\\hat{k}$",
+        "No hay error; apunta hacia abajo ($-\\hat{j}$)"
+      ],
+      "respuesta_correcta": "En el Paso 2: olvidó multiplicar por el signo negativo del electrón; la fuerza real apunta hacia arriba ($+\\hat{j}$)",
+      "explicacion_breve": "Como $\\vec{F}_B = q(\\vec{v}\\times\\vec{B})$ y $q = -e < 0$, el sentido se invierte respecto a $\\hat{i}\\times\\hat{k} = -\\hat{j}$, resultando $+\\hat{j}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_elec_14",
+      "skill_id": "elec_fuerza_magnetica_cargas",
+      "nivel_nodo": 10,
+      "area": "Magnetismo",
+      "tema": "Movimiento Circular en Campo Magnético",
+      "enunciado_latex": "Una partícula cargada entra perpendicularmente a un campo magnético uniforme describiendo una órbita circular de radio $R_0$. Si entra una segunda partícula idéntica con el **doble de rapidez** ($2v_0$) en el mismo campo, ¿cuál será su nuevo radio?",
+      "opciones": [
+        "$2R_0$",
+        "$4R_0$",
+        "$R_0/2$",
+        "$R_0$"
+      ],
+      "respuesta_correcta": "$2R_0$",
+      "explicacion_breve": "De $r = \\frac{mv}{|q|B}$, el radio es directamente proporcional a la rapidez $v$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_elec_15",
+      "skill_id": "elec_fuerza_conductores_torque",
+      "nivel_nodo": 11,
+      "area": "Magnetismo",
+      "tema": "Torque sobre Espira con Corriente",
+      "enunciado_latex": "Una espira cuadrada de lado $0.20\\text{ m}$ con $N = 10$ vueltas conduce $I = 2.0\\text{ A}$ en un campo uniforme $B = 0.50\\text{ T}$. Si la **normal** al plano de la espira forma $30^\\circ$ con $\\vec{B}$, ¿cuál es el torque magnético?",
+      "opciones": [
+        "$0.40\\text{ N}\\cdot\\text{m}$",
+        "$0.35\\text{ N}\\cdot\\text{m}$",
+        "$0.20\\text{ N}\\cdot\\text{m}$",
+        "$1.00\\text{ N}\\cdot\\text{m}$"
+      ],
+      "respuesta_correcta": "$0.20\\text{ N}\\cdot\\text{m}$",
+      "explicacion_breve": "$A = 0.20^2 = 0.04\\text{ m}^2$, luego $\\tau = NIAB\\sin 30^\\circ = (10)(2.0)(0.04)(0.50)(0.5) = 0.20\\text{ N}\\cdot\\text{m}$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_elec_16",
+      "skill_id": "elec_biot_savart_ampere",
+      "nivel_nodo": 12,
+      "area": "Magnetismo",
+      "tema": "Ley de Ampère con Múltiples Corrientes",
+      "enunciado_latex": "Una trayectoria amperiana cerrada rodea dos conductores paralelos: uno lleva $I_1 = 5.0\\text{ A}$ saliendo de la página y el otro lleva $I_2 = 2.0\\text{ A}$ entrando a la página. Un tercer conductor con $I_3 = 8.0\\text{ A}$ queda fuera de la trayectoria. ¿Cuánto vale $|\\oint \\vec{B}\\cdot d\\vec{l}|$?",
+      "opciones": [
+        "$3.0\\mu_0$",
+        "$7.0\\mu_0$",
+        "$15.0\\mu_0$",
+        "$11.0\\mu_0$"
+      ],
+      "respuesta_correcta": "$3.0\\mu_0$",
+      "explicacion_breve": "Solo cuentan las corrientes encerradas con su signo relativo: $|I_{\\text{enc}}| = |5.0 - 2.0| = 3.0\\text{ A}$, luego la integral vale $3.0\\mu_0$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_17",
+      "skill_id": "elec_faraday_lenz",
+      "nivel_nodo": 13,
+      "area": "Inducción y Maxwell",
+      "tema": "Error en Ley de Faraday-Lenz",
+      "enunciado_latex": "Una espira de $1$ vuelta y área $A = 0.10\\text{ m}^2$ es perpendicular a un campo magnético que **disminuye** de $0.80\\text{ T}$ a $0.20\\text{ T}$ en $0.30\\text{ s}$ apuntando hacia afuera ($\\odot$). Un estudiante razona:\nPaso 1: Calcula $|\\mathcal{E}| = \\frac{\\Delta \\Phi_B}{\\Delta t} = \\frac{(0.60)(0.10)}{0.30} = 0.20\\text{ V}$.\nPaso 2: Como el campo externo apunta hacia afuera ($\\odot$), concluye por Ley de Lenz que el campo inducido debe apuntar hacia adentro ($\\otimes$).\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: debía multiplicar por $0.30\\text{ s}$ en vez de dividir",
+        "En el Paso 2: Lenz se opone al *cambio* de flujo; como el flujo hacia afuera disminuye, el campo inducido debe reforzarlo apuntando también hacia afuera ($\\odot$)",
+        "En el Paso 1: falta el factor $\\mu_0$",
+        "No hay error en ninguno de los pasos"
+      ],
+      "respuesta_correcta": "En el Paso 2: Lenz se opone al *cambio* de flujo; como el flujo hacia afuera disminuye, el campo inducido debe reforzarlo apuntando también hacia afuera ($\\odot$)",
+      "explicacion_breve": "La Ley de Lenz siempre se opone a la variación $\\Delta \\Phi_B$, no al vector $\\vec{B}$ original.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_elec_18",
+      "skill_id": "elec_inductancia_rl",
+      "nivel_nodo": 14,
+      "area": "Inducción y Maxwell",
+      "tema": "Circuito RL en Estado Estacionario",
+      "enunciado_latex": "Un inductor de $L = 2.0\\text{ H}$ y un resistor de $R = 4.0\\,\\Omega$ están en serie con una batería de $12\\text{ V}$. ¿Cuánta energía magnética almacena el inductor una vez alcanzado el estado estacionario ($t \\to \\infty$)?",
+      "opciones": [
+        "$9.0\\text{ J}$",
+        "$18.0\\text{ J}$",
+        "$3.0\\text{ J}$",
+        "$0\\text{ J}$"
+      ],
+      "respuesta_correcta": "$9.0\\text{ J}$",
+      "explicacion_breve": "En $t \\to \\infty$, $I = \\mathcal{E}/R = 12/4.0 = 3.0\\text{ A}$, y $U_B = \\frac{1}{2}LI^2 = \\frac{1}{2}(2.0)(3.0)^2 = 9.0\\text{ J}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_19",
+      "skill_id": "elec_inductancia_rl",
+      "nivel_nodo": 14,
+      "area": "Inducción y Maxwell",
+      "tema": "Potencia y Corriente en Transformador Ideal",
+      "enunciado_latex": "Un transformador ideal eleva un voltaje alterno de $V_1 = 100\\text{ V}$ a $V_2 = 500\\text{ V}$. Si el secundario entrega una corriente $I_2 = 2.0\\text{ A}$, ¿cuál es la corriente $I_1$ en el primario?",
+      "opciones": [
+        "$0.40\\text{ A}$",
+        "$2.0\\text{ A}$",
+        "$10.0\\text{ A}$",
+        "$50.0\\text{ A}$"
+      ],
+      "respuesta_correcta": "$10.0\\text{ A}$",
+      "explicacion_breve": "Por conservación de potencia ($V_1 I_1 = V_2 I_2$), $I_1 = \\frac{500\\cdot 2.0}{100} = 10.0\\text{ A}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_elec_20",
+      "skill_id": "elec_maxwell_ondas_em",
+      "nivel_nodo": 15,
+      "area": "Inducción y Maxwell",
+      "tema": "Propagación de Ondas Electromagnéticas",
+      "enunciado_latex": "En cierto instante, una onda electromagnética en el vacío tiene su campo eléctrico $\\vec{E}$ apuntando en $+\\hat{j}$ y su campo magnético $\\vec{B}$ apuntando en $+\\hat{k}$. ¿En qué dirección se propaga la onda?",
+      "opciones": [
+        "$+\\hat{i}$",
+        "$-\\hat{i}$",
+        "$+\\hat{k}$",
+        "$-\\hat{j}$"
+      ],
+      "respuesta_correcta": "$+\\hat{i}$",
+      "explicacion_breve": "La dirección de propagación sigue el vector de Poynting $\\vec{S} \\propto \\vec{E}\\times\\vec{B}$, y $\\hat{j}\\times\\hat{k} = +\\hat{i}$.",
+      "tiempo_segundos": 40
+    }
+  ]
+}
