@@ -1,0 +1,1641 @@
+{
+  "id": "probabilidad_combinatoria",
+  "nombre": "Probabilidad y Combinatoria",
+  "codigo": "NIV-2 · PROB",
+  "nivel": 2,
+  "etapa": "facultad",
+  "area": "matematicas",
+  "icono": "bi-dice-5-fill",
+  "color": "coral",
+  "descripcion": "Domina el conteo combinatorio y el modelado de la incertidumbre: principios multiplicativo y aditivo, permutaciones y combinaciones, axiomas de probabilidad, Bayes y matrices de confusión, variables aleatorias discretas (Binomial, Geométrica, Poisson, Hipergeométrica), distribuciones continuas (Normal, Exponencial) y Teorema del Límite Central.",
+  "unidades": [
+    {
+      "id": "prob_u1",
+      "titulo": "Unidad 1: Técnicas de Conteo y Combinatoria",
+      "descripcion": "Principios multiplicativo y aditivo, diagramas de árbol, notación factorial, permutaciones (simples, con repetición, circulares) y combinaciones.",
+      "bases_requeridas": [
+        {
+          "id": "prec_notacion_sigma_binomio",
+          "nombre": "Notación Sumatoria y Binomio de Newton"
+        },
+        {
+          "id": "alg1_lenguaje_evaluacion",
+          "nombre": "Lenguaje Algebraico y Evaluación Numérica"
+        }
+      ],
+      "nodos_ids": [
+        "prob_principios_conteo",
+        "prob_permutaciones_variaciones",
+        "prob_combinaciones_multinomial"
+      ]
+    },
+    {
+      "id": "prob_u2",
+      "titulo": "Unidad 2: Fundamentos de Probabilidad y Reglas",
+      "descripcion": "Espacio muestral, eventos, regla de Laplace y axiomas de Kolmogorov; regla de la adición, complemento, probabilidad condicional e independencia.",
+      "bases_requeridas": [
+        {
+          "id": "prob_combinaciones_multinomial",
+          "nombre": "Combinaciones y Coeficiente Multinomial"
+        },
+        {
+          "id": "estd_tablas_frecuencia_simple",
+          "nombre": "Tablas de Frecuencia Simple"
+        },
+        {
+          "id": "estd_tablas_contingencia_dispersion",
+          "nombre": "Tablas de Contingencia y Dispersión"
+        }
+      ],
+      "nodos_ids": [
+        "prob_espacio_muestral_axiomas",
+        "prob_reglas_adicion_complemento",
+        "prob_condicional_independencia"
+      ]
+    },
+    {
+      "id": "prob_u3",
+      "titulo": "Unidad 3: Probabilidad Total y Teorema de Bayes",
+      "descripcion": "Particiones del espacio muestral, árboles de probabilidad, Ley de Probabilidad Total, Teorema de Bayes y aplicaciones con matrices de confusión.",
+      "bases_requeridas": [
+        {
+          "id": "prob_condicional_independencia",
+          "nombre": "Probabilidad Condicional e Independencia"
+        },
+        {
+          "id": "estd_tablas_contingencia_dispersion",
+          "nombre": "Tablas de Contingencia y Dispersión"
+        }
+      ],
+      "nodos_ids": [
+        "prob_particiones_probabilidad_total",
+        "prob_teorema_bayes",
+        "prob_bayes_aplicado_diagnostico"
+      ]
+    },
+    {
+      "id": "prob_u4",
+      "titulo": "Unidad 4: Variables Aleatorias y Distribuciones Discretas",
+      "descripcion": "Función de masa y acumulada, esperanza y varianza, transformaciones lineales, distribuciones de Bernoulli, Binomial, Geométrica, Poisson e Hipergeométrica.",
+      "bases_requeridas": [
+        {
+          "id": "prob_combinaciones_multinomial",
+          "nombre": "Combinaciones y Coeficiente Multinomial"
+        },
+        {
+          "id": "prob_particiones_probabilidad_total",
+          "nombre": "Particiones y Ley de Probabilidad Total"
+        },
+        {
+          "id": "prec_funcion_exponencial",
+          "nombre": "Función Exponencial y Modelos de Crecimiento"
+        }
+      ],
+      "nodos_ids": [
+        "prob_variables_discretas_esperanza",
+        "prob_bernoulli_binomial_geometrica",
+        "prob_poisson_hipergeometrica"
+      ]
+    },
+    {
+      "id": "prob_u5",
+      "titulo": "Unidad 5: Variables Continuas y Teorema del Límite Central",
+      "descripcion": "Funciones de densidad, distribuciones Uniforme y Exponencial, distribución Normal estándar y general, suma de variables independientes y TLC.",
+      "bases_requeridas": [
+        {
+          "id": "prob_variables_discretas_esperanza",
+          "nombre": "Variables Discretas, Esperanza y Varianza"
+        },
+        {
+          "id": "calci_teorema_fundamental",
+          "nombre": "Teorema Fundamental del Cálculo"
+        },
+        {
+          "id": "calci_integrales_impropias",
+          "nombre": "Integrales Impropias (Tipo I y Tipo II)"
+        },
+        {
+          "id": "estd_coeficiente_variacion_zscore",
+          "nombre": "Coeficiente de Variación y Puntuación z"
+        }
+      ],
+      "nodos_ids": [
+        "prob_variables_continuas_densidad",
+        "prob_distribucion_normal",
+        "prob_tcl_sumas_variables"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "prob_principios_conteo",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 1: Técnicas de Conteo y Combinatoria",
+      "nombre": "Principios Multiplicativo, Aditivo y Factorial",
+      "area": "Técnicas de Conteo",
+      "prerrequisito_id": null,
+      "xp": 85,
+      "tip_auxiliar": "Usa la palabra clave como brújula: **\"y\"** (etapas secuenciales que ocurren todas) → **multiplica**; **\"o\"** (casos excluyentes alternativos) → **suma**. Y si hay restricciones en una posición (como el primer dígito $\\neq 0$), llena **esa casilla primero**.",
+      "guia_aprendizaje": {
+        "idea_clave": "El **principio multiplicativo** establece que si una tarea consta de $k$ etapas sucesivas con $n_1, n_2, \\dots, n_k$ opciones cada una, hay $n_1 \\cdot n_2 \\cdots n_k$ resultados posibles. El **principio aditivo** suma las opciones cuando se elige entre alternativas mutuamente excluyentes.",
+        "formulas": [
+          {
+            "nombre": "Principios de conteo y notación factorial",
+            "latex": "$$\\text{Secuencial (y): } N = \\prod_{i=1}^{k} n_i, \\qquad \\text{Excluyente (o): } N = \\sum_{i=1}^{k} n_i, \\qquad n! = n(n-1)\\cdots 1 \\; (0! = 1)$$"
+          }
+        ],
+        "receta": [
+          "Dibuja una casilla por cada decisión secuencial que deba tomarse.",
+          "Llena primero las casillas con restricciones especiales (ej. dígito par al final o distinto de cero al inicio).",
+          "Multiplica las opciones dentro de un mismo caso y suma los totales si dividiste en casos disjuntos."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "¿Cuántos códigos de $3$ dígitos distintos pueden formarse con $\\{0, 1, 2, 3, 4, 5\\}$ de modo que el código sea **mayor que $200$** y **par**?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Separar en casos según el primer dígito (par vs. impar) para evitar conflicto con el último",
+              "expresion": "$$\\text{Caso A (1.º dígito } \\in \\{2, 4\\} \\text{): } 2 \\times 4 \\times 2 = 16 \\text{ códigos}$$",
+              "explicacion": "Si el 1.º dígito es $2$ o $4$ ($2$ opciones), quedan $2$ pares posibles para el último lugar ($\\{0,2,4\\}$ menos el usado), y luego $4$ opciones para el centro."
+            },
+            {
+              "titulo": "Paso 2: Caso B (1.º dígito $\\in \\{3, 5\\}$) y sumar por principio aditivo",
+              "expresion": "$$\\text{Caso B: } 2 \\times 4 \\times 3 = 24 \\implies \\text{Total} = 16 + 24 = 40$$",
+              "explicacion": "Si el 1.º dígito es impar ($3$ o $5$), quedan intactos los $3$ pares para el final y $4$ dígitos para el centro."
+            }
+          ],
+          "resultado_final": "$$40 \\text{ códigos}$$"
+        },
+        "trampas_examen": [
+          "No separar en casos cuando una misma restricción (ej. ser par sin repetir) compite por los mismos dígitos en dos posiciones.",
+          "Olvidar que $0! = 1$ al simplificar expresiones factoriales."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elección entre principio multiplicativo y aditivo",
+        "enunciado_latex": "Para viajar de la ciudad A a la B hay $3$ rutas de tren o $4$ rutas de autobús. Para ir de B a C hay $2$ aerolíneas. ¿Cuántas maneras distintas hay de viajar de A hasta C pasando por B?",
+        "opciones": [
+          "$14$ maneras",
+          "$9$ maneras",
+          "$24$ maneras",
+          "$10$ maneras"
+        ],
+        "respuesta_correcta": "$14$ maneras",
+        "explicacion": "De A a B hay $3 + 4 = 7$ opciones excluyentes (principio aditivo), y luego $2$ opciones de B a C (principio multiplicativo): $7 \\times 2 = 14$."
+      },
+      "paso2_practica": {
+        "titulo": "Conteo de contraseñas sin repetición",
+        "enunciado_latex": "¿Cuántas claves de $3$ letras distintas se pueden formar usando las $5$ vocales $\\{\\text{A, E, I, O, U}\\}$?",
+        "respuesta_correcta": "60",
+        "respuestas_aceptadas": [
+          "60"
+        ],
+        "pista": "Para la 1.ª posición hay $5$ opciones, para la 2.ª hay $4$ y para la 3.ª hay $3$: $5 \\times 4 \\times 3 = 60$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Conteo con restricciones y separación en casos en cuaderno",
+        "enunciado_latex": "¿Cuántos números enteros de $3$ cifras distintas pueden formarse con los dígitos $\\{0, 1, 2, 3, 4\\}$ de manera que sean **múltiplos de $5$** (terminen en $0$ o $5$, aquí solo $0$ está disponible) o **impares**? Resuelve por casos en tu cuaderno.",
+        "prerrequisito_evaluado": "Separación en casos excluyentes y llenado de casillas con restricción de cero inicial.",
+        "instrucciones": "Separa en Caso 1 (termina en $0$) y Caso 2 (termina en $1$ o $3$, recordando que el primer dígito no puede ser $0$)."
+      }
+    },
+    {
+      "id": "prob_permutaciones_variaciones",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 1: Técnicas de Conteo y Combinatoria",
+      "nombre": "Permutaciones y Ordenamientos",
+      "area": "Técnicas de Conteo",
+      "prerrequisito_id": "prob_principios_conteo",
+      "xp": 95,
+      "tip_auxiliar": "En todas las **permutaciones** (o variaciones), el **orden sí importa** (ABC $\\neq$ BAC). Si ordenas objetos en **círculo** (mesa redonda), fija uno como referencia para evitar rotaciones repetidas: $(n - 1)!$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una permutación es un arreglo ordenado de elementos. Según si se toman todos o una parte, si hay repetición permitida, elementos idénticos o disposición circular, se ajusta la fórmula para no contar configuraciones equivalentes.",
+        "formulas": [
+          {
+            "nombre": "Permutaciones sin repetición y con repetición",
+            "latex": "$$P(n, r) = \\frac{n!}{(n-r)!}, \\qquad P_{\\text{rep}}(n, r) = n^r, \\qquad P_{\\text{circ}}(n) = (n-1)!$$"
+          },
+          {
+            "nombre": "Permutaciones con elementos indistinguibles",
+            "latex": "$$P(n; n_1, n_2, \\dots, n_k) = \\frac{n!}{n_1!\\,n_2!\\cdots n_k!}$$"
+          }
+        ],
+        "receta": [
+          "Confirma que el orden de los elementos genera resultados distintos.",
+          "Si hay elementos repetidos idénticos (como letras en una palabra), divide $n!$ entre los factoriales de cada grupo repetido.",
+          "Si el arreglo es circular sin asientos numerados, usa $(n - 1)!$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "¿Cuántas palabras distintas (con o sin sentido) pueden formarse reordenando todas las letras de la palabra **\"STATISTICS\"** ($10$ letras: $3\\text{ S}$, $3\\text{ T}$, $2\\text{ I}$, $1\\text{ A}$, $1\\text{ C}$)?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar la fórmula de elementos indistinguibles",
+              "expresion": "$$P = \\frac{10!}{3!\\,3!\\,2!\\,1!\\,1!}$$",
+              "explicacion": "Dividimos entre $3!$, $3!$ y $2!$ porque intercambiar letras idénticas no produce palabras nuevas."
+            },
+            {
+              "titulo": "Paso 2: Simplificar numéricamente",
+              "expresion": "$$P = \\frac{3\\,628\\,800}{6 \\cdot 6 \\cdot 2} = \\frac{3\\,628\\,800}{72} = 50\\,400$$",
+              "explicacion": "Existen $50\\,400$ anagramas distintos."
+            }
+          ],
+          "resultado_final": "$$50\\,400 \\text{ ordenamientos distintos}$$"
+        },
+        "trampas_examen": [
+          "Usar $n!$ en lugar de $(n-1)!$ cuando $n$ personas se sientan alrededor de una mesa redonda.",
+          "Olvidar dividir por $n_i!$ cuando hay letras o fichas idénticas."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Permutaciones circulares",
+        "enunciado_latex": "¿De cuántas formas distintas pueden sentarse $6$ amigos alrededor de una mesa circular si solo importa su posición relativa entre sí?",
+        "opciones": [
+          "$120$",
+          "$720$",
+          "$360$",
+          "$30$"
+        ],
+        "respuesta_correcta": "$120$",
+        "explicacion": "En una mesa circular se fija una persona como referencia y se permutan las otras $5$: $(6 - 1)! = 5! = 120$."
+      },
+      "paso2_practica": {
+        "titulo": "Anagramas con letras repetidas",
+        "enunciado_latex": "¿Cuántas cadenas distintas de $5$ letras se pueden formar reordenando todas las letras de la palabra **\"DATOS\"** si la \"A\" apareciera dos veces en **\"DATAA\"**? Calcula el total de arreglos distintos de **\"DATAA\"**.",
+        "respuesta_correcta": "20",
+        "respuestas_aceptadas": [
+          "20"
+        ],
+        "pista": "Hay $5$ letras donde la A se repite $3$ veces: $\\frac{5!}{3!} = 5 \\times 4 = 20$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Permutaciones con bloques juntos en cuaderno",
+        "enunciado_latex": "En un estante se deben ordenar $4$ libros distintos de Física y $3$ libros distintos de Cálculo. Calcula en tu cuaderno de cuántas maneras pueden ordenarse si: (a) no hay restricciones, y (b) todos los libros de Física deben quedar juntos en un bloque.",
+        "prerrequisito_evaluado": "Permutaciones simples y técnica del súper-elemento (bloque).",
+        "instrucciones": "Para (b), trata el bloque de $4$ libros de Física como $1$ unidad junto con los $3$ de Cálculo ($4!$ arreglos) y multiplica por las $4!$ permutaciones internas."
+      }
+    },
+    {
+      "id": "prob_combinaciones_multinomial",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 1: Técnicas de Conteo y Combinatoria",
+      "nombre": "Combinaciones y Coeficiente Multinomial",
+      "area": "Técnicas de Conteo",
+      "prerrequisito_id": "prob_permutaciones_variaciones",
+      "xp": 100,
+      "tip_auxiliar": "Pregúntate siempre: **\"¿Si cambio el orden de los elegidos, tengo un grupo diferente?\"** Si es **no** (comités, manos de cartas, subconjuntos sin cargos), usa **combinaciones** $\\binom{n}{r}$. Y recuerda: $\\binom{n}{r} = \\binom{n}{n-r}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una **combinación** cuenta subconjuntos de tamaño $r$ elegidos de $n$ elementos distintos donde el orden **no** importa. Cuando se reparten $n$ elementos en varios grupos etiquetados de tamaños $n_1, n_2, \\dots, n_k$ (con $\\sum n_i = n$), se usa el **coeficiente multinomial**.",
+        "formulas": [
+          {
+            "nombre": "Combinaciones y coeficiente multinomial",
+            "latex": "$$\\binom{n}{r} = \\frac{n!}{r!(n-r)!}, \\qquad \\binom{n}{n_1, n_2, \\dots, n_k} = \\frac{n!}{n_1!\\,n_2!\\cdots n_k!}$$"
+          }
+        ],
+        "receta": [
+          "Verifica si el problema asigna roles distintos (presidente/tesorero → permutación) o forma un grupo homogéneo (comité → combinación).",
+          "Para restricciones de \"al menos $k$\", suma los casos válidos o resta al total los casos prohibidos (estrategia del complemento).",
+          "Para repartir en $k$ grupos distintos de tamaños fijos, multiplica combinaciones sucesivas o usa el coeficiente multinomial."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "De un grupo de $6$ mujeres y $4$ hombres se quiere formar un comité de $4$ personas que incluya **al menos $3$ mujeres**. ¿Cuántos comités distintos se pueden formar?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar casos válidos (3 mujeres + 1 hombre, o 4 mujeres)",
+              "expresion": "$$\\text{Caso 1 (3M, 1H): } \\binom{6}{3}\\binom{4}{1} = 20 \\cdot 4 = 80$$",
+              "explicacion": "Elegimos $3$ mujeres de $6$ y $1$ hombre de $4$."
+            },
+            {
+              "titulo": "Paso 2: Caso 2 (4 mujeres) y sumar",
+              "expresion": "$$\\text{Caso 2 (4M, 0H): } \\binom{6}{4}\\binom{4}{0} = 15 \\cdot 1 = 15 \\implies \\text{Total} = 80 + 15 = 95$$",
+              "explicacion": "Por principio aditivo, sumamos ambos tipos de comités."
+            }
+          ],
+          "resultado_final": "$$95 \\text{ comités posibles}$$"
+        },
+        "trampas_examen": [
+          "Usar $P(n, r)$ cuando no hay jerarquía ni orden entre los elegidos (inflando el conteo por $r!$).",
+          "Multiplicar en lugar de sumar al combinar casos alternativos como \"3 mujeres O 4 mujeres\"."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Criterio decisivo: permutación vs. combinación",
+        "enunciado_latex": "Un club de $10$ miembros debe elegir: (I) un comité de $3$ representantes sin cargos diferenciados, y (II) una directiva con Presidente, Vicepresidente y Secretario. ¿Qué fórmula corresponde a (I) y a (II)?",
+        "opciones": [
+          "(I) $\\binom{10}{3} = 120$ y (II) $P(10,3) = 720$",
+          "(I) $P(10,3) = 720$ y (II) $\\binom{10}{3} = 120$",
+          "En ambos casos $\\binom{10}{3} = 120$",
+          "En ambos casos $10^3 = 1000$"
+        ],
+        "respuesta_correcta": "(I) $\\binom{10}{3} = 120$ y (II) $P(10,3) = 720$",
+        "explicacion": "En el comité no importa el orden (combinación); en la directiva los cargos distinguen el orden (permutación)."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de combinaciones simples",
+        "enunciado_latex": "¿De cuántas maneras se pueden elegir $3$ temas de una lista de $8$ temas disponibles para preparar una exposición (sin importar el orden)?",
+        "respuesta_correcta": "56",
+        "respuestas_aceptadas": [
+          "56"
+        ],
+        "pista": "$\\binom{8}{3} = \\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 56$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reparto multinomial y conteo por complemento en cuaderno",
+        "enunciado_latex": "Se tienen $9$ proyectos distintos para asignar a $3$ equipos: $4$ proyectos al Equipo A, $3$ al Equipo B y $2$ al Equipo C. Calcula en tu cuaderno de cuántas formas puede hacerse la asignación usando: (a) combinaciones sucesivas $\\binom{9}{4}\\binom{5}{3}\\binom{2}{2}$, y (b) el coeficiente multinomial $\\frac{9!}{4!\\,3!\\,2!}$, comprobando que coinciden.",
+        "prerrequisito_evaluado": "Equivalencia entre combinaciones encadenadas y coeficiente multinomial.",
+        "instrucciones": "Desarrolla ambos cálculos paso a paso en tu cuaderno y simplifica hasta el valor entero final."
+      }
+    },
+    {
+      "id": "prob_espacio_muestral_axiomas",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 2: Fundamentos de Probabilidad y Reglas",
+      "nombre": "Espacio Muestral, Laplace y Axiomas",
+      "area": "Fundamentos de Probabilidad",
+      "prerrequisito_id": "prob_combinaciones_multinomial",
+      "xp": 90,
+      "tip_auxiliar": "La regla de Laplace ($P(A) = \\frac{|A|}{|\\Omega|}$) **solo es válida si todos los resultados de $\\Omega$ son equiprobables**. Por ejemplo, al lanzar dos monedas, los resultados posibles equiprobables son $\\{CC, CS, SC, SS\\}$ (4 casos, no 3).",
+      "guia_aprendizaje": {
+        "idea_clave": "El **espacio muestral** $\\Omega$ reúne todos los resultados posibles de un experimento aleatorio, y un **evento** $A$ es un subconjunto de $\\Omega$. Los axiomas de Kolmogorov garantizan que toda probabilidad esté entre $0$ y $1$, que $P(\\Omega) = 1$ y que la probabilidad de eventos disjuntos se sume.",
+        "formulas": [
+          {
+            "nombre": "Axiomas de Kolmogorov y regla de Laplace",
+            "latex": "$$0 \\le P(A) \\le 1, \\qquad P(\\Omega) = 1, \\qquad P(A \\cup B) = P(A) + P(B) \\text{ si } A \\cap B = \\emptyset, \\qquad P(A) = \\frac{\\text{casos favorables}}{\\text{casos totales}}$$"
+          }
+        ],
+        "receta": [
+          "Define claramente el espacio muestral $\\Omega$ asegurando que sus elementos elementales tengan igual probabilidad.",
+          "Traduce el evento pedido a operaciones de conjuntos ($\\cup$ para \"o\", $\\cap$ para \"y\", $A^c$ para \"no\").",
+          "Cuenta los casos favorables y totales usando combinatoria cuando $|\\Omega|$ sea grande."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una urna contiene $4$ bolas rojas y $6$ azules. Si se extraen $2$ bolas al azar sin reemplazo, ¿cuál es la probabilidad de obtener exactamente una roja y una azul?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Contar el espacio muestral equiprobable $\\Omega$",
+              "expresion": "$$|\\Omega| = \\binom{10}{2} = \\frac{10 \\cdot 9}{2} = 45$$",
+              "explicacion": "Cualquier par de bolas tiene la misma probabilidad de ser elegido."
+            },
+            {
+              "titulo": "Paso 2: Contar los pares favorables (1 roja y 1 azul) y dividir",
+              "expresion": "$$|A| = \\binom{4}{1}\\binom{6}{1} = 24 \\implies P(A) = \\frac{24}{45} = \\frac{8}{15} \\approx 0.533$$",
+              "explicacion": "Aplicamos la regla de Laplace."
+            }
+          ],
+          "resultado_final": "$$P(A) = \\frac{8}{15} \\approx 0.533$$"
+        },
+        "trampas_examen": [
+          "Asumir equiprobabilidad sobre resúmenes agrupados (ej. decir que al lanzar dos dados la suma $2$ y la suma $7$ tienen igual probabilidad).",
+          "Obtener una probabilidad mayor que $1$ o negativa por error de conteo."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Validez de la equiprobabilidad en el lanzamiento de dos dados",
+        "enunciado_latex": "Al lanzar dos dados equilibrados de $6$ caras, ¿cuál de los siguientes eventos tiene mayor probabilidad?",
+        "opciones": [
+          "Que la suma de las caras sea $7$",
+          "Que la suma de las caras sea $2$",
+          "Que la suma de las caras sea $12$",
+          "Todas las sumas del $2$ al $12$ tienen exactamente la misma probabilidad"
+        ],
+        "respuesta_correcta": "Que la suma de las caras sea $7$",
+        "explicacion": "Hay $36$ pares ordenados equiprobables; la suma $7$ tiene $6$ pares favorables ($6/36$), mientras que $2$ y $12$ solo tienen $1$ par cada uno ($1/36$)."
+      },
+      "paso2_practica": {
+        "titulo": "Probabilidad mediante combinaciones",
+        "enunciado_latex": "En una caja hay $5$ bombillas buenas y $3$ defectuosas. Si se toman $2$ al azar, ¿cuál es la probabilidad (en fracción simplificada `a/b`) de que **ambas** sean buenas?",
+        "respuesta_correcta": "5/14",
+        "respuestas_aceptadas": [
+          "5/14",
+          "0.357"
+        ],
+        "pista": "$\\frac{\\binom{5}{2}}{\\binom{8}{2}} = \\frac{10}{28} = \\frac{5}{14}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Verificación de axiomas y eventos de conjuntos en cuaderno",
+        "enunciado_latex": "En un espacio muestral $\\Omega = \\{1, 2, 3, 4, 5, 6\\}$ con dado trucado se asignan $P(1)=P(3)=P(5)=0.10$ y $P(2)=P(4)=0.20$. Determina en tu cuaderno cuánto debe valer $P(6)$ para cumplir los axiomas de Kolmogorov y calcula $P(A \\cup B)$ si $A = \\{2, 4, 6\\}$ y $B = \\{1, 2\\}$.",
+        "prerrequisito_evaluado": "Uso de $P(\\Omega) = 1$ y unión de eventos en espacios no equiprobables.",
+        "instrucciones": "Suma las probabilidades dadas, resta de $1$ para hallar $P(6)$ y luego suma las probabilidades de los elementos distintos en $A \\cup B$."
+      }
+    },
+    {
+      "id": "prob_reglas_adicion_complemento",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 2: Fundamentos de Probabilidad y Reglas",
+      "nombre": "Regla de la Adición y Complemento",
+      "area": "Fundamentos de Probabilidad",
+      "prerrequisito_id": "prob_espacio_muestral_axiomas",
+      "xp": 95,
+      "tip_auxiliar": "Cada vez que leas **\"al menos uno\"** (o \"por lo menos uno\"), piensa de inmediato en su complemento: $P(\\text{al menos uno}) = 1 - P(\\text{ninguno})$. ¡Te ahorrará sumar muchos casos!",
+      "guia_aprendizaje": {
+        "idea_clave": "Para calcular $P(A \\cup B)$ cuando $A$ y $B$ pueden ocurrir simultáneamente, se resta la intersección $P(A \\cap B)$ para no contarla dos veces. Las leyes de De Morgan conectan el complemento de una unión con la intersección de complementos.",
+        "formulas": [
+          {
+            "nombre": "Adición, complemento y leyes de De Morgan",
+            "latex": "$$P(A \\cup B) = P(A) + P(B) - P(A \\cap B), \\qquad P(A^c) = 1 - P(A)$$"
+          },
+          {
+            "nombre": "Leyes de De Morgan en probabilidad",
+            "latex": "$$P\\big((A \\cup B)^c\\big) = P(A^c \\cap B^c) = 1 - P(A \\cup B), \\qquad P\\big((A \\cap B)^c\\big) = P(A^c \\cup B^c)$$"
+          }
+        ],
+        "receta": [
+          "Identifica si $A$ y $B$ son mutuamente excluyentes ($P(A \\cap B) = 0$) o pueden solaparse.",
+          "Aplica $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$ (o despeja $P(A \\cap B)$ si conoces la unión).",
+          "Si piden \"ninguno de los dos\", calcula $1 - P(A \\cup B)$; si piden \"al menos uno\", calcula $1 - P(\\text{ninguno})$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En una clase, el $60\\%$ aprueba Cálculo ($C$), el $50\\%$ aprueba Física ($F$) y el $30\\%$ aprueba ambas. ¿Cuál es la probabilidad de que un estudiante elegido al azar no apruebe **ninguna** de las dos materias?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular la unión $P(C \\cup F)$",
+              "expresion": "$$P(C \\cup F) = 0.60 + 0.50 - 0.30 = 0.80$$",
+              "explicacion": "Restamos el $0.30$ que aprueban ambas para no contarlos dos veces."
+            },
+            {
+              "titulo": "Paso 2: Tomar el complemento por De Morgan",
+              "expresion": "$$P(C^c \\cap F^c) = 1 - P(C \\cup F) = 1 - 0.80 = 0.20 \\; (20\\%)$$",
+              "explicacion": "Quienes no aprueban ninguna son el complemento de quienes aprueban al menos una."
+            }
+          ],
+          "resultado_final": "$$P(\\text{ninguna}) = 0.20 \\; (20\\%)$$"
+        },
+        "trampas_examen": [
+          "Sumar $P(A) + P(B)$ sin restar $P(A \\cap B)$ cuando los eventos no son excluyentes (a veces da $> 1$, señal segura de error).",
+          "Confundir \"solo A\" ($P(A) - P(A \\cap B)$) con $P(A)$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Estrategia del complemento para 'al menos uno'",
+        "enunciado_latex": "Si se lanzan $3$ monedas equilibradas, ¿cuál es la probabilidad de obtener **al menos una cara**?",
+        "opciones": [
+          "$\\frac{7}{8}$",
+          "$\\frac{1}{8}$",
+          "$\\frac{3}{8}$",
+          "$\\frac{1}{2}$"
+        ],
+        "respuesta_correcta": "$\\frac{7}{8}$",
+        "explicacion": "El complemento de \"al menos una cara\" es \"ninguna cara\" (todo sellos, $1/8$), por lo que $1 - 1/8 = 7/8$."
+      },
+      "paso2_practica": {
+        "titulo": "Despeje de la intersección en la regla de la adición",
+        "enunciado_latex": "Si $P(A) = 0.55$, $P(B) = 0.45$ y $P(A \\cup B) = 0.75$, ¿cuánto vale $P(A \\cap B)$?",
+        "respuesta_correcta": "0.25",
+        "respuestas_aceptadas": [
+          "0.25",
+          "0,25",
+          "1/4"
+        ],
+        "pista": "$P(A \\cap B) = P(A) + P(B) - P(A \\cup B) = 0.55 + 0.45 - 0.75 = 0.25$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Diagrama de Venn y regla de la adición en cuaderno",
+        "enunciado_latex": "En un grupo de $100$ personas: $48$ leen noticias en móvil ($M$), $35$ en computadora ($C$) y $27$ en ninguno de los dos medios. Dibuja el diagrama de Venn en tu cuaderno y calcula: (a) $P(M \\cup C)$, (b) $P(M \\cap C)$ y (c) la probabilidad de leer **solo** en móvil.",
+        "prerrequisito_evaluado": "Complemento de la unión, regla de la adición y partición en diagrama de Venn.",
+        "instrucciones": "Halla primero $P(M \\cup C) = 1 - 0.27$, despeja $P(M \\cap C)$ y resta esa intersección de $0.48$."
+      }
+    },
+    {
+      "id": "prob_condicional_independencia",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 2: Fundamentos de Probabilidad y Reglas",
+      "nombre": "Probabilidad Condicional e Independencia",
+      "area": "Fundamentos de Probabilidad",
+      "prerrequisito_id": "prob_reglas_adicion_complemento",
+      "xp": 100,
+      "tip_auxiliar": "¡No caigas en la confusión clásica! Si $A$ y $B$ tienen probabilidad positiva y son **mutuamente excluyentes** ($A \\cap B = \\emptyset$), entonces **NO son independientes** (si ocurre $A$, $B$ ya no puede ocurrir). Dos eventos independientes cumplen $P(A \\cap B) = P(A)P(B)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La **probabilidad condicional** $P(A \\mid B)$ actualiza la probabilidad de $A$ sabiendo que $B$ ya ocurrió, restringiendo el universo a $B$. Dos eventos son **independientes** si saber que ocurrió $B$ no altera la probabilidad de $A$, es decir, $P(A \\mid B) = P(A)$.",
+        "formulas": [
+          {
+            "nombre": "Probabilidad condicional y regla de la multiplicación",
+            "latex": "$$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} \\; (P(B) > 0), \\qquad P(A \\cap B) = P(B)\\cdot P(A \\mid B)$$"
+          },
+          {
+            "nombre": "Criterio de independencia",
+            "latex": "$$A \\text{ y } B \\text{ independientes} \\iff P(A \\cap B) = P(A)\\cdot P(B) \\iff P(A \\mid B) = P(A)$$"
+          }
+        ],
+        "receta": [
+          "Para $P(A \\mid B)$, divide la probabilidad de la intersección $P(A \\cap B)$ entre la probabilidad del evento **condicionante** $P(B)$.",
+          "En extracciones **sin reemplazo**, actualiza numerador y denominador en el segundo paso ($P(A \\cap B) = P(A)\\cdot P(B \\mid A)$).",
+          "Para probar independencia numéricamente, compara si $P(A \\cap B)$ es exactamente igual a $P(A)\\cdot P(B)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una baraja simplificada tiene $4$ cartas rojas y $6$ negras ($10$ en total). Se extraen $2$ cartas **sin reemplazo**. ¿Cuál es la probabilidad de que ambas sean rojas?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Probabilidad de la primera roja",
+              "expresion": "$$P(R_1) = \\frac{4}{10}$$",
+              "explicacion": "Inicialmente hay $4$ rojas de $10$ cartas."
+            },
+            {
+              "titulo": "Paso 2: Multiplicar por la condicional de la segunda roja",
+              "expresion": "$$P(R_2 \\mid R_1) = \\frac{3}{9} \\implies P(R_1 \\cap R_2) = \\frac{4}{10}\\cdot\\frac{3}{9} = \\frac{12}{90} = \\frac{2}{15}$$",
+              "explicacion": "Al no devolver la primera carta, quedan $3$ rojas entre $9$ cartas."
+            }
+          ],
+          "resultado_final": "$$P(R_1 \\cap R_2) = \\frac{2}{15} \\approx 0.133$$"
+        },
+        "trampas_examen": [
+          "Confundir $P(A \\mid B)$ con $P(B \\mid A)$ (cambiar el denominador).",
+          "Afirmar que dos eventos mutuamente excluyentes con $P(A), P(B) > 0$ son independientes."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Mutuamente excluyentes vs. independientes",
+        "enunciado_latex": "Sean $A$ y $B$ dos eventos con $P(A) = 0.3$ y $P(B) = 0.4$. Si $A$ y $B$ son **mutuamente excluyentes**, ¿son independientes?",
+        "opciones": [
+          "No, porque $P(A \\cap B) = 0 \\neq P(A)P(B) = 0.12$",
+          "Sí, porque no tienen elementos en común",
+          "Sí, porque $0.3 + 0.4 < 1$",
+          "No se puede saber sin conocer $\\Omega$"
+        ],
+        "respuesta_correcta": "No, porque $P(A \\cap B) = 0 \\neq P(A)P(B) = 0.12$",
+        "explicacion": "Al ser excluyentes, $P(A \\cap B) = 0$, pero si fueran independientes su intersección debería valer $0.3 \\times 0.4 = 0.12$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de probabilidad condicional",
+        "enunciado_latex": "Si $P(A \\cap B) = 0.18$ y $P(B) = 0.60$, ¿cuánto vale $P(A \\mid B)$?",
+        "respuesta_correcta": "0.3",
+        "respuestas_aceptadas": [
+          "0.3",
+          "0.30",
+          "0,3",
+          "3/10"
+        ],
+        "pista": "$P(A \\mid B) = \\frac{0.18}{0.60} = 0.30$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Verificación de independencia y sistema en serie/paralelo en cuaderno",
+        "enunciado_latex": "Dos sensores independientes A y B tienen probabilidades de funcionar correctamente de $P(A) = 0.90$ y $P(B) = 0.80$. Calcula en tu cuaderno la probabilidad de que: (a) funcionen ambos (conexión en serie), y (b) funcione **al menos uno** (conexión en paralelo de respaldo).",
+        "prerrequisito_evaluado": "Regla de multiplicación para eventos independientes y complemento.",
+        "instrucciones": "Usa $P(A \\cap B) = P(A)P(B)$ para (a) y $1 - P(A^c)P(B^c)$ para (b)."
+      }
+    },
+    {
+      "id": "prob_particiones_probabilidad_total",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "88%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 3: Probabilidad Total y Teorema de Bayes",
+      "nombre": "Particiones y Ley de Probabilidad Total",
+      "area": "Bayes y Probabilidad Total",
+      "prerrequisito_id": "prob_condicional_independencia",
+      "xp": 100,
+      "tip_auxiliar": "En un árbol de probabilidad: las ramas que salen de un mismo nodo deben sumar siempre **$1$**; para hallar la probabilidad de una hoja final, **multiplica** a lo largo de la ruta; para hallar $P(B)$, **suma** las rutas que terminan en $B$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una **partición** $\\{A_1, A_2, \\dots, A_k\\}$ divide el espacio muestral en escenarios disjuntos que suman $1$. La **Ley de Probabilidad Total** calcula la probabilidad global de un evento $B$ promediando sus probabilidades condicionales $P(B \\mid A_i)$ ponderadas por las probabilidades $P(A_i)$ de cada escenario.",
+        "formulas": [
+          {
+            "nombre": "Ley de Probabilidad Total",
+            "latex": "$$P(B) = \\sum_{i=1}^{k} P(B \\mid A_i)\\,P(A_i) \\qquad \\text{con } \\sum_{i=1}^{k} P(A_i) = 1$$"
+          }
+        ],
+        "receta": [
+          "Identifica la partición inicial $A_1, \\dots, A_k$ (ej. proveedores, máquinas, urnas) y verifica que $\\sum P(A_i) = 1$.",
+          "Dibuja el árbol con las condicionales $P(B \\mid A_i)$ en el segundo nivel.",
+          "Multiplica cada rama $P(A_i)\\cdot P(B \\mid A_i)$ y suma todas las ramas que conducen a $B$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una fábrica produce el $60\\%$ de sus piezas en la Máquina 1 (con $2\\%$ de defectos) y el $40\\%$ en la Máquina 2 (con $5\\%$ de defectos). Si se toma una pieza al azar, ¿cuál es la probabilidad total de que sea defectuosa ($D$)?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Plantear los aportes de cada máquina",
+              "expresion": "$$P(M_1)P(D \\mid M_1) = (0.60)(0.02) = 0.012, \\qquad P(M_2)P(D \\mid M_2) = (0.40)(0.05) = 0.020$$",
+              "explicacion": "Multiplicamos la participación de cada máquina por su tasa de defecto."
+            },
+            {
+              "titulo": "Paso 2: Sumar por Probabilidad Total",
+              "expresion": "$$P(D) = 0.012 + 0.020 = 0.032 \\; (3.2\\%)$$",
+              "explicacion": "El $3.2\\%$ de toda la producción resulta defectuosa."
+            }
+          ],
+          "resultado_final": "$$P(D) = 0.032 \\; (3.2\\%)$$"
+        },
+        "trampas_examen": [
+          "Promediar simplemente $(0.02 + 0.05)/2 = 3.5\\%$ ignorando que las máquinas producen proporciones distintas ($60\\%$ vs. $40\\%$).",
+          "Sumar probabilidades a lo largo de una misma rama del árbol en vez de multiplicarlas."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Condición de partición del espacio muestral",
+        "enunciado_latex": "¿Cuándo forman los eventos $A_1, A_2, A_3$ una **partición** válida de $\\Omega$ para aplicar la Ley de Probabilidad Total?",
+        "opciones": [
+          "Cuando son mutuamente excluyentes dos a dos y su unión es todo $\\Omega$ ($P(A_1)+P(A_2)+P(A_3)=1$)",
+          "Cuando los tres tienen exactamente la misma probabilidad $1/3$",
+          "Cuando son independientes entre sí",
+          "Cuando su intersección es igual a $0.5$"
+        ],
+        "respuesta_correcta": "Cuando son mutuamente excluyentes dos a dos y su unión es todo $\\Omega$ ($P(A_1)+P(A_2)+P(A_3)=1$)",
+        "explicacion": "Una partición cubre todo el espacio muestral sin solapamientos."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de probabilidad total con dos urnas",
+        "enunciado_latex": "Se elige al azar una urna entre U1 ($P=0.5$, contiene $3$ blancas y $7$ negras) y U2 ($P=0.5$, contiene $7$ blancas y $3$ negras), y se saca una bola. ¿Cuál es la probabilidad de que sea blanca?",
+        "respuesta_correcta": "0.5",
+        "respuestas_aceptadas": [
+          "0.5",
+          "0.50",
+          "0,5",
+          "1/2"
+        ],
+        "pista": "$P(B) = 0.5(0.3) + 0.5(0.7) = 0.15 + 0.35 = 0.50$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Árbol de probabilidad con tres proveedores en cuaderno",
+        "enunciado_latex": "Una empresa compra chips a tres proveedores: P1 ($50\\%$, $1\\%$ fallos), P2 ($30\\%$, $3\\%$ fallos) y P3 ($20\\%$, $6\\%$ fallos). Dibuja el árbol de probabilidad completo en tu cuaderno y calcula la probabilidad total $P(F)$ de que un chip seleccionado al azar falle.",
+        "prerrequisito_evaluado": "Construcción de árbol de 3 ramas y Ley de Probabilidad Total.",
+        "instrucciones": "Verifica que $0.50 + 0.30 + 0.20 = 1$, multiplica cada rama por su tasa de fallo y suma los tres productos."
+      }
+    },
+    {
+      "id": "prob_teorema_bayes",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 3: Probabilidad Total y Teorema de Bayes",
+      "nombre": "Teorema de Bayes",
+      "area": "Bayes y Probabilidad Total",
+      "prerrequisito_id": "prob_particiones_probabilidad_total",
+      "xp": 110,
+      "tip_auxiliar": "El Teorema de Bayes sirve para **invertir la flecha condicional**: conoces $P(\\text{síntoma} \\mid \\text{causa})$ y quieres hallar $P(\\text{causa} \\mid \\text{síntoma})$. En el numerador va la rama específica de esa causa, y en el denominador va la **probabilidad total** de ese síntoma.",
+      "guia_aprendizaje": {
+        "idea_clave": "El **Teorema de Bayes** actualiza la probabilidad inicial (**a priori**) $P(A_k)$ de una hipótesis a una probabilidad actualizada (**a posteriori**) $P(A_k \\mid B)$ tras observar nueva evidencia $B$.",
+        "formulas": [
+          {
+            "nombre": "Teorema de Bayes",
+            "latex": "$$P(A_k \\mid B) = \\frac{P(B \\mid A_k)\\,P(A_k)}{\\sum_{i=1}^{m} P(B \\mid A_i)\\,P(A_i)} = \\frac{P(A_k \\cap B)}{P(B)}$$"
+          }
+        ],
+        "receta": [
+          "Identifica la evidencia observada $B$ (va después de la barra \"$\\mid$\") y la causa buscada $A_k$.",
+          "Calcula el denominador $P(B)$ mediante la Ley de Probabilidad Total (suma de todas las ramas que producen $B$).",
+          "Divide la rama favorable $P(B \\mid A_k)P(A_k)$ entre el total $P(B)$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Retomando las máquinas del tema anterior: $M_1$ produce $60\\%$ ($2\\%$ defectos) y $M_2$ produce $40\\%$ ($5\\%$ defectos). Si se toma una pieza y resulta **defectuosa** ($D$), ¿cuál es la probabilidad de que provenga de $M_2$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Usar la probabilidad total $P(D)$ ya calculada",
+              "expresion": "$$P(D) = (0.60)(0.02) + (0.40)(0.05) = 0.012 + 0.020 = 0.032$$",
+              "explicacion": "Este es el denominador de Bayes."
+            },
+            {
+              "titulo": "Paso 2: Dividir la rama de $M_2$ entre $P(D)$",
+              "expresion": "$$P(M_2 \\mid D) = \\frac{0.020}{0.032} = \\frac{20}{32} = \\frac{5}{8} = 0.625 \\; (62.5\\%)$$",
+              "explicacion": "Aunque $M_2$ produce menos volumen ($40\\%$), aporta el $62.5\\%$ de los defectos por tener mayor tasa de fallo."
+            }
+          ],
+          "resultado_final": "$$P(M_2 \\mid D) = 0.625 \\; (62.5\\%)$$"
+        },
+        "trampas_examen": [
+          "Responder $P(B \\mid A_k)$ en lugar de $P(A_k \\mid B)$ (olvidar ponderar por las probabilidades a priori $P(A_i)$).",
+          "Poner solo $P(B \\mid A_k)$ en el numerador sin multiplicarlo por $P(A_k)$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de probabilidad a priori vs. a posteriori",
+        "enunciado_latex": "En el Teorema de Bayes $P(A_k \\mid B) = \\frac{P(B \\mid A_k)P(A_k)}{P(B)}$, ¿qué representa $P(A_k \\mid B)$?",
+        "opciones": [
+          "La probabilidad a posteriori de la causa $A_k$ tras observar la evidencia $B$",
+          "La probabilidad a priori de la causa $A_k$ antes de observar $B$",
+          "La verosimilitud de observar $B$ si fuera cierta $A_k$",
+          "La probabilidad conjunta de que ocurran $A_k$ y $B$"
+        ],
+        "respuesta_correcta": "La probabilidad a posteriori de la causa $A_k$ tras observar la evidencia $B$",
+        "explicacion": "Representa la creencia actualizada sobre $A_k$ condicionada al dato observado $B$."
+      },
+      "paso2_practica": {
+        "titulo": "Aplicación numérica directa de Bayes",
+        "enunciado_latex": "Dos rutas A ($P(A)=0.70$, tasa de retraso $0.10$) y B ($P(B)=0.30$, tasa de retraso $0.40$) llegan a una estación. Si un envío llegó con **retraso**, ¿cuál es la probabilidad (aproximada a 3 decimales) de que haya venido por la ruta B?",
+        "respuesta_correcta": "0.632",
+        "respuestas_aceptadas": [
+          "0.632",
+          "0.63",
+          "12/19"
+        ],
+        "pista": "$P(R) = 0.70(0.10) + 0.30(0.40) = 0.07 + 0.12 = 0.19$; $P(B \\mid R) = 0.12 / 0.19 \\approx 0.632$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Actualización bayesiana con dos cajas en cuaderno",
+        "enunciado_latex": "La Caja I tiene $2$ monedas de oro y $3$ de plata; la Caja II tiene $4$ de oro y $1$ de plata. Se elige una caja al azar ($50\\%$ cada una) y se extrae una moneda que resulta ser de **oro**. Usa el Teorema de Bayes en tu cuaderno para calcular la probabilidad exacta (en fracción) de que haya salido de la Caja II.",
+        "prerrequisito_evaluado": "Cálculo de $P(\\text{Oro})$ y aplicación de Bayes.",
+        "instrucciones": "Plantea $P(\\text{II} \\mid \\text{Oro}) = \\frac{P(\\text{Oro} \\mid \\text{II})P(\\text{II})}{P(\\text{Oro})}$ y simplifica la fracción."
+      }
+    },
+    {
+      "id": "prob_bayes_aplicado_diagnostico",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 3: Probabilidad Total y Teorema de Bayes",
+      "nombre": "Bayes Aplicado y Matrices de Confusión",
+      "area": "Bayes y Probabilidad Total",
+      "prerrequisito_id": "prob_teorema_bayes",
+      "xp": 100,
+      "tip_auxiliar": "Cuando una condición es muy rara (prevalencia baja, ej. $1\\%$), incluso una prueba con $95\\%$ de precisión puede dar muchos **falsos positivos** en números absolutos. ¡Transformar los porcentajes a una **población ficticia de $10\\,000$ casos** en una tabla $2\\times 2$ hace trivial el cálculo de Bayes!",
+      "guia_aprendizaje": {
+        "idea_clave": "En diagnóstico médico, filtros de spam o control de calidad, las pruebas tienen **sensibilidad** $P(+ \\mid E)$ y **especificidad** $P(- \\mid E^c)$. Ignorar la prevalencia inicial $P(E)$ al interpretar un resultado positivo se conoce como la **falacia de la tasa base**.",
+        "formulas": [
+          {
+            "nombre": "Métricas de clasificación y Valor Predictivo Positivo (VPP)",
+            "latex": "$$\\text{Sensibilidad} = P(+ \\mid E), \\quad \\text{Especificidad} = P(- \\mid E^c), \\quad \\text{VPP} = P(E \\mid +) = \\frac{VP}{VP + FP}$$"
+          }
+        ],
+        "receta": [
+          "Construye una tabla de frecuencias esperadas para $N = 10\\,000$ (o $1000$) individuos.",
+          "Divide $N$ según la prevalencia en Enfermos ($E$) y Sanos ($E^c$).",
+          "Aplica sensibilidad a $E$ (Verdaderos Positivos, $VP$) y $1 - \\text{especificidad}$ a $E^c$ (Falsos Positivos, $FP$), y calcula $\\text{VPP} = \\frac{VP}{VP + FP}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una condición afecta al $1\\%$ de la población. Una prueba tiene $90\\%$ de sensibilidad y $90\\%$ de especificidad ($10\\%$ de falsos positivos). Si una persona da positivo, ¿cuál es la probabilidad real de que tenga la condición (VPP)?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Llenar tabla para $N = 1000$ personas",
+              "expresion": "$$\\text{Enfermos: } 10 \\implies VP = 9; \\qquad \\text{Sanos: } 990 \\implies FP = 0.10(990) = 99$$",
+              "explicacion": "Observa que los $99$ falsos positivos superan ampliamente a los $9$ verdaderos positivos."
+            },
+            {
+              "titulo": "Paso 2: Calcular VPP",
+              "expresion": "$$P(E \\mid +) = \\frac{VP}{VP + FP} = \\frac{9}{9 + 99} = \\frac{9}{108} = \\frac{1}{12} \\approx 8.33\\%$$",
+              "explicacion": "A pesar del $90\\%$ de sensibilidad/especificidad, un positivo solo implica $8.33\\%$ de probabilidad real por la baja tasa base ($1\\%$)."
+            }
+          ],
+          "resultado_final": "$$\\text{VPP} = \\frac{1}{12} \\approx 8.33\\%$$"
+        },
+        "trampas_examen": [
+          "Creer que porque una prueba tiene $95\\%$ de sensibilidad, un resultado positivo significa $95\\%$ de probabilidad de estar enfermo (falacia de la tasa base).",
+          "Confundir especificidad $P(- \\mid E^c)$ con la tasa de falsos positivos $P(+ \\mid E^c) = 1 - \\text{especificidad}$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "La falacia de la tasa base",
+        "enunciado_latex": "¿En qué consiste la **falacia de la tasa base** al interpretar una prueba diagnóstica o un filtro de spam?",
+        "opciones": [
+          "En igualar $P(\\text{Enfermo} \\mid +)$ con $P(+ \\mid \\text{Enfermo})$, ignorando la baja prevalencia previa $P(\\text{Enfermo})$",
+          "En usar una muestra demasiado grande para la matriz de confusión",
+          "En sumar sensibilidad y especificidad para obtener $1$",
+          "En calcular el complemento de la probabilidad total"
+        ],
+        "respuesta_correcta": "En igualar $P(\\text{Enfermo} \\mid +)$ con $P(+ \\mid \\text{Enfermo})$, ignorando la baja prevalencia previa $P(\\text{Enfermo})$",
+        "explicacion": "Cuando la prevalencia es muy baja, los falsos positivos de la gran mayoría sana dominan el denominador de Bayes."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de VPP desde matriz de confusión",
+        "enunciado_latex": "Un filtro de correos clasifica $1000$ mensajes: detecta $180$ correos spam reales ($VP = 180$), deja pasar $20$ spam ($FN = 20$), marca por error $20$ correos legítimos como spam ($FP = 20$) y deja pasar $780$ legítimos ($VN = 780$). ¿Cuál es el Valor Predictivo Positivo (precisión del filtro, en porcentaje) cuando marca un correo como spam?",
+        "respuesta_correcta": "90",
+        "respuestas_aceptadas": [
+          "90",
+          "90%",
+          "0.9",
+          "0.90"
+        ],
+        "pista": "$\\text{VPP} = \\frac{VP}{VP + FP} = \\frac{180}{180 + 20} = \\frac{180}{200} = 0.90 = 90\\%$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Tabla 2x2 de frecuencias esperadas y Bayes en cuaderno",
+        "enunciado_latex": "El $2\\%$ de los paquetes de una línea de montaje tiene un fallo interno. Un escáner automático tiene sensibilidad del $95\\%$ y especificidad del $90\\%$. Construye en tu cuaderno la matriz de confusión $2\\times 2$ para $N = 10\\,000$ paquetes y calcula la probabilidad de que un paquete rechazado por el escáner tenga realmente el fallo.",
+        "prerrequisito_evaluado": "Conversión de sensibilidad, especificidad y prevalencia a tabla $2\\times 2$.",
+        "instrucciones": "Calcula $200$ con fallo ($190\\text{ VP}$, $10\\text{ FN}$) y $9800$ sin fallo ($980\\text{ FP}$, $8820\\text{ VN}$), y divide $VP/(VP+FP)$."
+      }
+    },
+    {
+      "id": "prob_variables_discretas_esperanza",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 4: Variables Aleatorias y Distribuciones Discretas",
+      "nombre": "Variables Discretas, Esperanza y Varianza",
+      "area": "Distribuciones Discretas",
+      "prerrequisito_id": "prob_bayes_aplicado_diagnostico",
+      "xp": 105,
+      "tip_auxiliar": "Atento a las transformaciones lineales $Y = aX + b$: la esperanza traslada y escala ($E[aX+b] = aE[X] + b$), pero la varianza **ignora la constante $b$** y **eleva $a$ al cuadrado**: $\\text{Var}(aX+b) = a^2\\text{Var}(X)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una **variable aleatoria discreta** $X$ asigna un número real a cada resultado de $\\Omega$. Su **función de masa** $p(x) = P(X=x)$ cumple $p(x) \\ge 0$ y $\\sum p(x) = 1$. El **valor esperado** $E[X]$ es su promedio teórico a largo plazo y la **varianza** $\\text{Var}(X)$ mide su dispersión.",
+        "formulas": [
+          {
+            "nombre": "Esperanza y varianza discreta",
+            "latex": "$$E[X] = \\sum x\\,p(x), \\qquad E[X^2] = \\sum x^2\\,p(x), \\qquad \\text{Var}(X) = E[X^2] - (E[X])^2$$"
+          },
+          {
+            "nombre": "Transformaciones lineales",
+            "latex": "$$E[aX + b] = aE[X] + b, \\qquad \\text{Var}(aX + b) = a^2\\,\\text{Var}(X), \\qquad \\sigma_{aX+b} = |a|\\sigma_X$$"
+          }
+        ],
+        "receta": [
+          "Verifica que $\\sum p(x) = 1$ para validar la PMF.",
+          "Calcula $E[X] = \\sum x\\,p(x)$ y $E[X^2] = \\sum x^2\\,p(x)$, luego usa la fórmula rápida $\\text{Var}(X) = E[X^2] - (E[X])^2$.",
+          "Para $Y = aX + b$, aplica $aE[X]+b$ para la media y $a^2\\text{Var}(X)$ para la varianza."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una variable $X$ toma los valores $0, 1, 2$ con probabilidades $0.2, 0.5, 0.3$. Calcula $E[X]$, $\\text{Var}(X)$ y $\\text{Var}(3X - 5)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $E[X]$ y $E[X^2]$",
+              "expresion": "$$E[X] = 0(0.2) + 1(0.5) + 2(0.3) = 1.1, \\qquad E[X^2] = 0^2(0.2) + 1^2(0.5) + 2^2(0.3) = 1.7$$",
+              "explicacion": "Elevamos al cuadrado solo los valores de $x$, no las probabilidades."
+            },
+            {
+              "titulo": "Paso 2: Calcular $\\text{Var}(X)$ y $\\text{Var}(3X - 5)$",
+              "expresion": "$$\\text{Var}(X) = 1.7 - (1.1)^2 = 1.7 - 1.21 = 0.49, \\qquad \\text{Var}(3X - 5) = 3^2(0.49) = 4.41$$",
+              "explicacion": "La constante $-5$ traslada la distribución sin cambiar su dispersión, y el factor $3$ sale al cuadrado."
+            }
+          ],
+          "resultado_final": "$$E[X] = 1.1, \\quad \\text{Var}(X) = 0.49, \\quad \\text{Var}(3X-5) = 4.41$$"
+        },
+        "trampas_examen": [
+          "Olvidar elevar $a$ al cuadrado en $\\text{Var}(aX+b) = a^2\\text{Var}(X)$, o sumar $b$ a la varianza.",
+          "Restar $E[X]$ en vez de $(E[X])^2$ en $\\text{Var}(X) = E[X^2] - (E[X])^2$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Varianza de una transformación lineal",
+        "enunciado_latex": "Si una variable aleatoria $X$ tiene $E[X] = 10$ y $\\text{Var}(X) = 4$, ¿cuáles son la esperanza y la varianza de $Y = 2X + 7$?",
+        "opciones": [
+          "$E[Y] = 27$ y $\\text{Var}(Y) = 16$",
+          "$E[Y] = 27$ y $\\text{Var}(Y) = 8$",
+          "$E[Y] = 27$ y $\\text{Var}(Y) = 23$",
+          "$E[Y] = 20$ y $\\text{Var}(Y) = 16$"
+        ],
+        "respuesta_correcta": "$E[Y] = 27$ y $\\text{Var}(Y) = 16$",
+        "explicacion": "$E[2X+7] = 2(10)+7 = 27$ y $\\text{Var}(2X+7) = 2^2\\text{Var}(X) = 4(4) = 16$."
+      },
+      "paso2_practica": {
+        "titulo": "Valor esperado de una distribución discreta",
+        "enunciado_latex": "Un juego cuesta $\\$5$ por participar y paga $\\$12$ con probabilidad $0.25$, $\\$4$ con probabilidad $0.50$ y $\\$0$ con probabilidad $0.25$. ¿Cuál es el premio bruto esperado $E[\\text{Premio}]$ en pesos/dólares?",
+        "respuesta_correcta": "5",
+        "respuestas_aceptadas": [
+          "5",
+          "5.0",
+          "$5"
+        ],
+        "pista": "$E[\\text{Premio}] = 12(0.25) + 4(0.50) + 0(0.25) = 3 + 2 + 0 = 5$ (juego justo: ganancia neta esperada $0$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "PMF con constante k, CDF y varianza en cuaderno",
+        "enunciado_latex": "Una variable discreta $X \\in \\{1, 2, 3, 4\\}$ tiene función de masa $p(x) = k\\cdot x$. Determina en tu cuaderno el valor de la constante $k$, construye la tabla con $p(x)$ y la acumulada $F(x)$, y calcula $E[X]$ y $\\text{Var}(X)$.",
+        "prerrequisito_evaluado": "Normalización $\\sum p(x) = 1$, CDF escalonada y fórmula $E[X^2] - (E[X])^2$.",
+        "instrucciones": "Plantea $k(1+2+3+4) = 1 \\implies k = 0.1$, arma la tabla completa y calcula ambos momentos."
+      }
+    },
+    {
+      "id": "prob_bernoulli_binomial_geometrica",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "93%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 4: Variables Aleatorias y Distribuciones Discretas",
+      "nombre": "Distribuciones Binomial y Geométrica",
+      "area": "Distribuciones Discretas",
+      "prerrequisito_id": "prob_variables_discretas_esperanza",
+      "xp": 105,
+      "tip_auxiliar": "Distingue el objetivo del experimento: si el número de intentos $n$ es **fijo** y cuentas cuántos éxitos hay → **Binomial** $\\text{Bin}(n, p)$. Si repites hasta lograr el **primer éxito** y cuentas cuántos intentos tomó → **Geométrica** $\\text{Geo}(p)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un ensayo de **Bernoulli** tiene solo dos resultados (éxito con probabilidad $p$, fracaso con $1-p$). Al repetir $n$ ensayos independientes, el número total de éxitos sigue una distribución **Binomial**, mientras que el número de ensayos necesarios hasta el primer éxito sigue una distribución **Geométrica**.",
+        "formulas": [
+          {
+            "nombre": "Distribución Binomial",
+            "latex": "$$P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}, \\qquad \\mu = np, \\qquad \\sigma^2 = np(1 - p)$$"
+          },
+          {
+            "nombre": "Distribución Geométrica (hasta el 1.º éxito)",
+            "latex": "$$P(Y = k) = (1 - p)^{k - 1} p \\; (k = 1, 2, \\dots), \\qquad E[Y] = \\frac{1}{p}, \\qquad \\text{Var}(Y) = \\frac{1 - p}{p^2}$$"
+          }
+        ],
+        "receta": [
+          "Verifica las 4 condiciones de la Binomial: $n$ fijo, 2 resultados, ensayos independientes y $p$ constante.",
+          "Si piden \"al menos $1$ éxito\" en una Binomial, usa $P(X \\ge 1) = 1 - P(X = 0) = 1 - (1 - p)^n$.",
+          "Si preguntan por el primer éxito en el intento $k$, usa $(1-p)^{k-1}p$ (no lleva coeficiente binomial $\\binom{n}{k}$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un tirador tiene probabilidad $p = 0.8$ de acertar cada tiro de forma independiente. (a) En $n = 3$ tiros, halla $P(X = 2)$ aciertos. (b) ¿Cuál es el número esperado de tiros hasta su primer acierto?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Aplicar la fórmula Binomial para $n = 3, k = 2, p = 0.8$",
+              "expresion": "$$P(X = 2) = \\binom{3}{2}(0.8)^2(0.2)^1 = 3(0.64)(0.2) = 0.384$$",
+              "explicacion": "El factor $\\binom{3}{2} = 3$ cuenta las posiciones posibles del fallo."
+            },
+            {
+              "titulo": "Paso 2: Esperanza Geométrica para el primer acierto",
+              "expresion": "$$E[Y] = \\frac{1}{p} = \\frac{1}{0.8} = 1.25 \\text{ tiros}$$",
+              "explicacion": "En promedio necesita $1.25$ intentos para lograr el primer acierto."
+            }
+          ],
+          "resultado_final": "$$P(X=2) = 0.384, \\qquad E[Y] = 1.25$$"
+        },
+        "trampas_examen": [
+          "Olvidar el coeficiente combinatorio $\\binom{n}{k}$ en la Binomial (o agregarlo indebidamente en la Geométrica).",
+          "Aplicar Binomial a muestreos sin reemplazo en poblaciones pequeñas (ahí $p$ cambia y se usa Hipergeométrica)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Identificación de modelo Binomial vs. Geométrico",
+        "enunciado_latex": "Un inspector revisa piezas independientes (tasa de defecto $p = 0.05$) hasta encontrar la **primera pieza defectuosa**, registrando cuántas piezas inspeccionó en total. ¿Qué distribución modela esta variable?",
+        "opciones": [
+          "Geométrica",
+          "Binomial",
+          "Uniforme continua",
+          "Hipergeométrica"
+        ],
+        "respuesta_correcta": "Geométrica",
+        "explicacion": "El número de ensayos no es fijo sino que se detiene al ocurrir el primer éxito (hallar la primera pieza defectuosa)."
+      },
+      "paso2_practica": {
+        "titulo": "Media y varianza de una distribución Binomial",
+        "enunciado_latex": "Si $X \\sim \\text{Bin}(n = 20, p = 0.4)$, ¿cuál es su desviación estándar $\\sigma$ (redondeada a dos decimales o exacta si lo es)? Calcula $\\sigma^2 = np(1-p)$ y saca raíz.",
+        "respuesta_correcta": "2.19",
+        "respuestas_aceptadas": [
+          "2.19",
+          "2.191",
+          "2,19"
+        ],
+        "pista": "$\\sigma^2 = 20(0.4)(0.6) = 4.8$, luego $\\sigma = \\sqrt{4.8} \\approx 2.19$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cálculo Binomial con complemento y probabilidad acumulada en cuaderno",
+        "enunciado_latex": "En una prueba de $5$ preguntas de opción múltiple con $4$ opciones cada una ($p = 0.25$ al azar), calcula en tu cuaderno la probabilidad de acertar: (a) ninguna ($X = 0$), (b) al menos una ($X \\ge 1$), y (c) exactamente $2$ ($X = 2$).",
+        "prerrequisito_evaluado": "Fórmula Binomial $\\binom{n}{k}p^k(1-p)^{n-k}$ y estrategia del complemento.",
+        "instrucciones": "Calcula $(0.75)^5$, réstalo de $1$ para $X \\ge 1$, y evalúa $\\binom{5}{2}(0.25)^2(0.75)^3$."
+      }
+    },
+    {
+      "id": "prob_poisson_hipergeometrica",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 4: Variables Aleatorias y Distribuciones Discretas",
+      "nombre": "Distribuciones de Poisson e Hipergeométrica",
+      "area": "Distribuciones Discretas",
+      "prerrequisito_id": "prob_bernoulli_binomial_geometrica",
+      "xp": 100,
+      "tip_auxiliar": "En la distribución de **Poisson**, **¡reescala siempre $\\lambda$ al intervalo que pide la pregunta!** Si llegan $3$ llamadas por hora y te preguntan por $2$ horas, usa $\\lambda = 6$. Y recuerda que en Poisson la media y la varianza son iguales: $\\mu = \\sigma^2 = \\lambda$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La distribución de **Poisson** modela el número de eventos aleatorios independientes que ocurren en un intervalo fijo de tiempo o espacio a una tasa promedio $\\lambda$. La distribución **Hipergeométrica** modela extracciones **sin reemplazo** desde una población finita de tamaño $N$ con $K$ éxitos.",
+        "formulas": [
+          {
+            "nombre": "Distribución de Poisson",
+            "latex": "$$P(X = k) = \\frac{e^{-\\lambda}\\lambda^k}{k!} \\; (k = 0, 1, 2, \\dots), \\qquad \\mu = \\lambda, \\qquad \\sigma^2 = \\lambda$$"
+          },
+          {
+            "nombre": "Distribución Hipergeométrica (muestreo finito sin reemplazo)",
+            "latex": "$$P(X = k) = \\frac{\\binom{K}{k}\\binom{N - K}{n - k}}{\\binom{N}{n}}, \\qquad E[X] = n\\frac{K}{N}$$"
+          }
+        ],
+        "receta": [
+          "Para Poisson, ajusta $\\lambda$ proporcionalmente a la duración o tamaño del intervalo de la pregunta.",
+          "Para aproximar $\\text{Bin}(n, p)$ con $n$ grande ($n \\ge 20$) y $p$ pequeño ($p \\le 0.05$), usa Poisson con $\\lambda = np$.",
+          "Si extraes $n$ elementos **sin reemplazo** de un lote pequeño $N$, usa la fórmula Hipergeométrica."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un servidor recibe en promedio $4$ peticiones por minuto. ¿Cuál es la probabilidad de recibir exactamente $2$ peticiones en un intervalo de **30 segundos**? (Deja en función de $e$ y aproxima con $e^{-2} \\approx 0.1353$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Reescalar $\\lambda$ a 30 segundos (0.5 minutos)",
+              "expresion": "$$\\lambda_{30\\text{s}} = 4 \\cdot 0.5 = 2$$",
+              "explicacion": "La tasa es proporcional al tiempo del intervalo."
+            },
+            {
+              "titulo": "Paso 2: Evaluar la fórmula de Poisson en $k = 2$",
+              "expresion": "$$P(X = 2) = \\frac{e^{-2}\\cdot 2^2}{2!} = \\frac{4e^{-2}}{2} = 2e^{-2} \\approx 0.2707$$",
+              "explicacion": "Sustituimos $\\lambda = 2$ y $k = 2$."
+            }
+          ],
+          "resultado_final": "$$P(X = 2) = 2e^{-2} \\approx 0.2707$$"
+        },
+        "trampas_examen": [
+          "Usar $\\lambda = 4$ sin reescalar cuando el enunciado cambia el intervalo de $1$ minuto a $30$ segundos o $2$ minutos.",
+          "Usar Binomial en un lote pequeño de $10$ piezas donde se extraen $4$ sin reemplazo (debe ser Hipergeométrica)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Propiedad media = varianza en Poisson",
+        "enunciado_latex": "El número de errores por página en un manuscrito sigue una distribución de Poisson con media $\\mu = 3$. ¿Cuánto vale su varianza $\\sigma^2$?",
+        "opciones": [
+          "$3$",
+          "$\\sqrt{3}$",
+          "$9$",
+          "$1.5$"
+        ],
+        "respuesta_correcta": "$3$",
+        "explicacion": "En una distribución de Poisson, tanto la esperanza como la varianza son iguales al parámetro $\\lambda = 3$."
+      },
+      "paso2_practica": {
+        "titulo": "Probabilidad hipergeométrica",
+        "enunciado_latex": "De un lote de $10$ baterías ($4$ dañadas y $6$ buenas), se eligen $3$ al azar **sin reemplazo**. ¿Cuál es la probabilidad (en fracción simplificada `a/b`) de que exactamente $1$ esté dañada?",
+        "respuesta_correcta": "1/2",
+        "respuestas_aceptadas": [
+          "1/2",
+          "0.5",
+          "0.50"
+        ],
+        "pista": "$P(X=1) = \\frac{\\binom{4}{1}\\binom{6}{2}}{\\binom{10}{3}} = \\frac{4 \\cdot 15}{120} = \\frac{60}{120} = \\frac{1}{2}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Poisson con reescalado y complemento en cuaderno",
+        "enunciado_latex": "En una intersección ocurren en promedio $0.5$ fallos de semáforo por semana siguiendo una distribución de Poisson. Calcula en tu cuaderno la probabilidad de que en un período de **$4$ semanas** ocurran: (a) cero fallos, y (b) **al menos $2$ fallos** (expresa en función de $e^{-2}$).",
+        "prerrequisito_evaluado": "Reescalado $\\lambda = 0.5 \\times 4 = 2$ y complemento $1 - [P(0)+P(1)]$.",
+        "instrucciones": "Halla $\\lambda = 2$, calcula $P(X=0) = e^{-2}$ y $P(X=1) = 2e^{-2}$, y luego resta su suma de $1$."
+      }
+    },
+    {
+      "id": "prob_variables_continuas_densidad",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 5: Variables Continuas y Teorema del Límite Central",
+      "nombre": "Densidad Continua, Uniforme y Exponencial",
+      "area": "Variables Continuas y TLC",
+      "prerrequisito_id": "prob_poisson_hipergeometrica",
+      "xp": 105,
+      "tip_auxiliar": "Para cualquier variable aleatoria **continua**, la probabilidad en un punto exacto es siempre **cero** ($P(X = c) = 0$), por lo que $P(a \\le X \\le b) = P(a < X < b)$. La probabilidad es siempre el **área bajo la curva** de densidad $f(x)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Una variable aleatoria continua toma valores en intervalos reales y se describe mediante una **función de densidad** $f(x) \\ge 0$ cuya área total vale $1$. La distribución **Uniforme** $U(a, b)$ asigna densidad constante, y la **Exponencial** $\\text{Exp}(\\lambda)$ modela tiempos de espera entre eventos de Poisson.",
+        "formulas": [
+          {
+            "nombre": "Axiomas de densidad continua y Uniforme U(a,b)",
+            "latex": "$$\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1, \\qquad P(c \\le X \\le d) = \\int_c^d f(x)\\,dx, \\qquad U(a,b): \\; f(x)=\\frac{1}{b-a}, \\; E[X]=\\frac{a+b}{2}$$"
+          },
+          {
+            "nombre": "Distribución Exponencial (falta de memoria)",
+            "latex": "$$f(x) = \\lambda e^{-\\lambda x} \\; (x \\ge 0), \\qquad P(X > x) = e^{-\\lambda x}, \\qquad E[X] = \\frac{1}{\\lambda}, \\qquad P(X > s+t \\mid X > s) = P(X > t)$$"
+          }
+        ],
+        "receta": [
+          "Para validar o hallar una constante $k$ en $f(x)$, integra $f(x)$ en todo su soporte e iguala a $1$.",
+          "En $U(a, b)$, calcula probabilidades geométricamente como $\\frac{\\text{longitud del subintervalo}}{b - a}$.",
+          "En la Exponencial, identifica si el dato dado es la tasa $\\lambda$ o la media $\\mu = 1/\\lambda$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una variable continua tiene densidad $f(x) = c\\,x^2$ en $[0, 3]$ y $0$ fuera. Halla el valor de $c$ y calcula $P(1 \\le X \\le 2)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Normalizar el área total a $1$",
+              "expresion": "$$\\int_0^3 c x^2\\,dx = c\\left[\\frac{x^3}{3}\\right]_0^3 = 9c = 1 \\implies c = \\frac{1}{9}$$",
+              "explicacion": "La integral sobre todo el dominio debe valer $1$."
+            },
+            {
+              "titulo": "Paso 2: Integrar en $[1, 2]$",
+              "expresion": "$$P(1 \\le X \\le 2) = \\int_1^2 \\frac{1}{9}x^2\\,dx = \\frac{1}{27}(2^3 - 1^3) = \\frac{7}{27}$$",
+              "explicacion": "El área bajo $f(x)$ entre $1$ y $2$ da la probabilidad pedida."
+            }
+          ],
+          "resultado_final": "$$c = \\frac{1}{9}, \\qquad P(1 \\le X \\le 2) = \\frac{7}{27}$$"
+        },
+        "trampas_examen": [
+          "Evaluar $f(x)$ en un punto creyendo que $f(x)$ es una probabilidad (en continuas $f(x)$ puede ser $> 1$; solo su integral es probabilidad).",
+          "Confundir la media $\\mu = 1/\\lambda$ con la tasa $\\lambda$ en la distribución Exponencial."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Propiedad de falta de memoria en la Exponencial",
+        "enunciado_latex": "El tiempo de espera de un autobús sigue una distribución Exponencial con media $10$ minutos. Si ya esperaste $8$ minutos y el autobús no ha llegado, ¿cuál es el tiempo promedio **adicional** que te falta esperar desde este instante?",
+        "opciones": [
+          "$10$ minutos, por la propiedad de falta de memoria",
+          "$2$ minutos ($10 - 8$)",
+          "$18$ minutos",
+          "$5$ minutos"
+        ],
+        "respuesta_correcta": "$10$ minutos, por la propiedad de falta de memoria",
+        "explicacion": "La distribución Exponencial no tiene memoria: $P(X > s + t \\mid X > s) = P(X > t)$, por lo que el proceso se reinicia."
+      },
+      "paso2_practica": {
+        "titulo": "Probabilidad en distribución Uniforme continua",
+        "enunciado_latex": "El tiempo de llegada de un tren sigue una distribución Uniforme $U(0, 20)$ minutos. ¿Cuál es la probabilidad de esperar entre $5$ y $11$ minutos?",
+        "respuesta_correcta": "0.3",
+        "respuestas_aceptadas": [
+          "0.3",
+          "0.30",
+          "0,3",
+          "3/10"
+        ],
+        "pista": "$P(5 \\le X \\le 11) = \\frac{11 - 5}{20 - 0} = \\frac{6}{20} = 0.30$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Esperanza y varianza de densidad continua en cuaderno",
+        "enunciado_latex": "Dada la función de densidad $f(x) = \\frac{3}{8}x^2$ para $x \\in [0, 2]$ (y $0$ en otro caso), calcula en tu cuaderno mediante integrales definidas: (a) $E[X] = \\int_0^2 x f(x)\\,dx$, y (b) $P(X > 1)$.",
+        "prerrequisito_evaluado": "Integración definida de $x f(x)$ y área en cola.",
+        "instrucciones": "Evalúa $\\frac{3}{8}\\int_0^2 x^3\\,dx$ y $\\frac{3}{8}\\int_1^2 x^2\\,dx$ mostrando todos los límites."
+      }
+    },
+    {
+      "id": "prob_distribucion_normal",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 5: Variables Continuas y Teorema del Límite Central",
+      "nombre": "Distribución Normal y Estandarización",
+      "area": "Variables Continuas y TLC",
+      "prerrequisito_id": "prob_variables_continuas_densidad",
+      "xp": 110,
+      "tip_auxiliar": "Dibuja siempre una pequeña campana y sombrea el área pedida antes de usar $\\Phi(z) = P(Z \\le z)$. Recuerda la simetría: $P(Z > z) = 1 - \\Phi(z)$ y $P(Z < -z) = 1 - \\Phi(z)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cualquier distribución Normal $X \\sim N(\\mu, \\sigma^2)$ se transforma en la **Normal Estándar** $Z \\sim N(0, 1)$ mediante la estandarización $Z = \\frac{X - \\mu}{\\sigma}$. Esto permite usar la función acumulada estándar $\\Phi(z)$ para hallar probabilidades y percentiles.",
+        "formulas": [
+          {
+            "nombre": "Estandarización y despeje inverso",
+            "latex": "$$Z = \\frac{X - \\mu}{\\sigma}, \\qquad P(a \\le X \\le b) = \\Phi\\left(\\frac{b-\\mu}{\\sigma}\\right) - \\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right), \\qquad x = \\mu + z\\sigma$$"
+          }
+        ],
+        "receta": [
+          "Convierte los límites de $X$ a valores $z = \\frac{x - \\mu}{\\sigma}$.",
+          "Usa $\\Phi(z)$ para colas izquierdas, $1 - \\Phi(z)$ para colas derechas y $\\Phi(z_2) - \\Phi(z_1)$ para intervalos.",
+          "En problemas inversos (hallar un percentil), busca el $z$ correspondiente y despeja $x = \\mu + z\\sigma$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Las notas de un examen siguen $X \\sim N(\\mu = 70, \\sigma = 10)$. Sabiendo que $\\Phi(1.5) = 0.9332$ y $\\Phi(0.5) = 0.6915$, calcula $P(75 \\le X \\le 85)$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Estandarizar ambos extremos",
+              "expresion": "$$z_1 = \\frac{75 - 70}{10} = 0.5, \\qquad z_2 = \\frac{85 - 70}{10} = 1.5$$",
+              "explicacion": "Convertimos el intervalo $[75, 85]$ a $[0.5, 1.5]$ en la escala estándar."
+            },
+            {
+              "titulo": "Paso 2: Restar las acumuladas $\\Phi(z_2) - \\Phi(z_1)$",
+              "expresion": "$$P(0.5 \\le Z \\le 1.5) = 0.9332 - 0.6915 = 0.2417 \\; (24.17\\%)$$",
+              "explicacion": "El área entre ambos puntos es $24.17\\%$."
+            }
+          ],
+          "resultado_final": "$$P(75 \\le X \\le 85) = 0.2417$$"
+        },
+        "trampas_examen": [
+          "Usar la varianza $\\sigma^2$ en el denominador de $Z = (X - \\mu)/\\sigma$ en vez de la desviación estándar $\\sigma$.",
+          "Leer $\\Phi(z)$ directo cuando la pregunta pide $P(X > x)$ (cola derecha, que requiere $1 - \\Phi(z)$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Simetría de la Normal estándar",
+        "enunciado_latex": "Si $Z \\sim N(0, 1)$ y se sabe que $\\Phi(1.28) = P(Z \\le 1.28) = 0.90$, ¿cuánto vale $P(-1.28 \\le Z \\le 1.28)$?",
+        "opciones": [
+          "$0.80$",
+          "$0.90$",
+          "$0.10$",
+          "$0.95$"
+        ],
+        "respuesta_correcta": "$0.80$",
+        "explicacion": "Cada cola fuera de $[-1.28, 1.28]$ mide $1 - 0.90 = 0.10$; entre ambas suman $0.20$, dejando $1 - 0.20 = 0.80$ en el centro."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de percentil en distribución Normal",
+        "enunciado_latex": "Los pesos de paquetes siguen $X \\sim N(\\mu = 500\\text{ g}, \\sigma = 20\\text{ g})$. Si el percentil $95$ corresponde a $z = 1.645$, ¿a partir de qué peso (en gramos) se ubica el $5\\%$ más pesado?",
+        "respuesta_correcta": "532.9",
+        "respuestas_aceptadas": [
+          "532.9",
+          "532.9 g",
+          "532,9"
+        ],
+        "pista": "$x = \\mu + z\\sigma = 500 + 1.645(20) = 500 + 32.9 = 532.9\\text{ g}$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Estandarización y cola negativa en cuaderno",
+        "enunciado_latex": "La duración de una batería sigue $X \\sim N(\\mu = 40\\text{ h}, \\sigma = 5\\text{ h})$. Sabiendo que $\\Phi(1.2) = 0.8849$ y $\\Phi(0.8) = 0.7881$, dibuja la campana en tu cuaderno y calcula: (a) $P(X < 34)$ y (b) $P(34 \\le X \\le 44)$.",
+        "prerrequisito_evaluado": "Uso de simetría $\\Phi(-z) = 1 - \\Phi(z)$ e intervalos.",
+        "instrucciones": "Estandariza $34$ ($z = -1.2$) y $44$ ($z = 0.8$), aplica $\\Phi(-1.2) = 1 - \\Phi(1.2)$ y resta."
+      }
+    },
+    {
+      "id": "prob_tcl_sumas_variables",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Probabilidad y Combinatoria",
+      "unidad": "Unidad 5: Variables Continuas y Teorema del Límite Central",
+      "nombre": "Sumas de Variables y Límite Central",
+      "area": "Variables Continuas y TLC",
+      "prerrequisito_id": "prob_distribucion_normal",
+      "xp": 115,
+      "tip_auxiliar": "¡Dos reglas vitales! (1) Para variables independientes $X$ e $Y$, las **varianzas siempre se suman** incluso cuando restas las variables: $\\text{Var}(X - Y) = \\text{Var}(X) + \\text{Var}(Y)$. (2) En el Teorema del Límite Central, la desviación estándar de la media muestral $\\bar{X}$ es el **error estándar** $\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}$ (¡no $\\sigma$ ni $\\sigma/n$!).",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando sumamos o restamos variables aleatorias independientes, sus esperanzas se operan linealmente pero sus varianzas siempre se acumulan. El **Teorema del Límite Central (TLC)** garantiza que, para muestras grandes ($n \\ge 30$), la media muestral $\\bar{X}$ se distribuye aproximadamente Normal $N(\\mu, \\sigma^2/n)$ sin importar la forma de la población original.",
+        "formulas": [
+          {
+            "nombre": "Combinación lineal de variables independientes",
+            "latex": "$$E[aX \\pm bY] = aE[X] \\pm bE[Y], \\qquad \\text{Var}(aX \\pm bY) = a^2\\text{Var}(X) + b^2\\text{Var}(Y)$$"
+          },
+          {
+            "nombre": "Teorema del Límite Central (TLC)",
+            "latex": "$$\\bar{X} \\approx N\\left(\\mu, \\frac{\\sigma^2}{n}\\right), \\qquad \\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}}, \\qquad Z = \\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}}$$"
+          }
+        ],
+        "receta": [
+          "Si combinas dos variables independientes ($X - Y$ o $X + Y$), suma siempre sus varianzas para hallar la varianza resultante y luego saca raíz.",
+          "Si la pregunta trata sobre el **promedio** $\\bar{X}$ de $n$ observaciones, calcula primero el error estándar $\\sigma_{\\bar{X}} = \\sigma/\\sqrt{n}$.",
+          "Estandariza $\\bar{X}$ usando $Z = \\frac{\\bar{X} - \\mu}{\\sigma/\\sqrt{n}}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "El tiempo de atención en ventanilla tiene $\\mu = 12\\text{ min}$ y $\\sigma = 4\\text{ min}$. Si se toma una muestra aleatoria de $n = 64$ clientes, halla el error estándar $\\sigma_{\\bar{X}}$ y la probabilidad de que el promedio $\\bar{X}$ supere $13\\text{ min}$ (usa $\\Phi(2) = 0.9772$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el error estándar $\\sigma_{\\bar{X}}$",
+              "expresion": "$$\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{4}{\\sqrt{64}} = \\frac{4}{8} = 0.5\\text{ min}$$",
+              "explicacion": "La variabilidad del promedio muestral disminuye con $\\sqrt{n}$."
+            },
+            {
+              "titulo": "Paso 2: Estandarizar por TLC y hallar la cola derecha",
+              "expresion": "$$Z = \\frac{13 - 12}{0.5} = 2.0 \\implies P(\\bar{X} > 13) = 1 - \\Phi(2) = 1 - 0.9772 = 0.0228$$",
+              "explicacion": "Solo hay un $2.28\\%$ de probabilidad de que la media de $64$ clientes supere $13\\text{ min}$."
+            }
+          ],
+          "resultado_final": "$$\\sigma_{\\bar{X}} = 0.5\\text{ min}, \\qquad P(\\bar{X} > 13) = 0.0228$$"
+        },
+        "trampas_examen": [
+          "Restar las varianzas en $\\text{Var}(X - Y)$ obteniendo incluso varianzas menores o cero.",
+          "Usar $\\sigma$ en vez de $\\sigma/\\sqrt{n}$ al estandarizar la media muestral $\\bar{X}$ en problemas del TLC."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Varianza de la diferencia de dos variables independientes",
+        "enunciado_latex": "Sean $X$ e $Y$ dos variables aleatorias independientes con $\\text{Var}(X) = 9$ y $\\text{Var}(Y) = 16$. ¿Cuál es la desviación estándar de la diferencia $D = X - Y$?",
+        "opciones": [
+          "$5$",
+          "$\\sqrt{7}$",
+          "$25$",
+          "$1$"
+        ],
+        "respuesta_correcta": "$5$",
+        "explicacion": "Para variables independientes las varianzas se suman: $\\text{Var}(X - Y) = 9 + 16 = 25$, y su desviación estándar es $\\sqrt{25} = 5$."
+      },
+      "paso2_practica": {
+        "titulo": "Error estándar de la media muestral",
+        "enunciado_latex": "Una población tiene media $\\mu = 100$ y desviación estándar $\\sigma = 15$. Si se extrae una muestra de tamaño $n = 25$, ¿cuál es el error estándar $\\sigma_{\\bar{X}}$ de la media muestral?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "3.0"
+        ],
+        "pista": "$\\sigma_{\\bar{X}} = \\frac{\\sigma}{\\sqrt{n}} = \\frac{15}{\\sqrt{25}} = \\frac{15}{5} = 3$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Aplicación del Teorema del Límite Central a sumas y promedios en cuaderno",
+        "enunciado_latex": "Las cajas de un envío pesan en promedio $\\mu = 20\\text{ kg}$ con $\\sigma = 3\\text{ kg}$. Se cargan $n = 36$ cajas independientes en un camión. Calcula en tu cuaderno: (a) la media y desviación estándar del **peso total** $T = \\sum_{i=1}^{36} X_i$, y (b) la probabilidad aproximada de que el peso promedio $\\bar{X}$ sea menor que $19.25\\text{ kg}$ (usa $\\Phi(1.5) = 0.9332$).",
+        "prerrequisito_evaluado": "Suma de $n$ varianzas independientes ($n\\sigma^2$) y estandarización del TLC.",
+        "instrucciones": "Usa $E[T] = 36\\mu$ y $\\sigma_T = \\sqrt{36}\\sigma = 6\\sigma$; luego estandariza $\\bar{X} = 19.25$ con $\\sigma/\\sqrt{36} = 0.5$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_prob_1",
+      "skill_id": "prob_principios_conteo",
+      "nivel_nodo": 1,
+      "area": "Técnicas de Conteo",
+      "tema": "Principio Multiplicativo",
+      "enunciado_latex": "Un menú ofrece $4$ entradas, $5$ platos principales y $3$ postres. ¿Cuántos almuerzos distintos de $1$ entrada, $1$ plato principal y $1$ postre se pueden armar?",
+      "opciones": [
+        "$60$",
+        "$12$",
+        "$23$",
+        "$120$"
+      ],
+      "respuesta_correcta": "$60$",
+      "explicacion_breve": "Por el principio multiplicativo: $4 \\times 5 \\times 3 = 60$.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_prob_2",
+      "skill_id": "prob_permutaciones_variaciones",
+      "nivel_nodo": 2,
+      "area": "Técnicas de Conteo",
+      "tema": "Permutaciones con Repetición",
+      "enunciado_latex": "¿De cuántas maneras distintas pueden ordenarse en fila todas las letras de la palabra **\"MAMA\"**?",
+      "opciones": [
+        "$24$",
+        "$6$",
+        "$12$",
+        "$4$"
+      ],
+      "respuesta_correcta": "$6$",
+      "explicacion_breve": "Con $4$ letras ($2\\text{ M}$ y $2\\text{ A}$): $\\frac{4!}{2!\\,2!} = \\frac{24}{4} = 6$.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_prob_3",
+      "skill_id": "prob_combinaciones_multinomial",
+      "nivel_nodo": 3,
+      "area": "Técnicas de Conteo",
+      "tema": "Error de Orden en Combinaciones",
+      "enunciado_latex": "Para contar cuántos equipos distintos de $3$ personas pueden formarse de un grupo de $7$ voluntarios, un estudiante resuelve:\nPaso 1: Identifica $n = 7$ y $r = 3$.\nPaso 2: Aplica $P(7, 3) = \\frac{7!}{(7-3)!} = 7 \\times 6 \\times 5 = 210$ equipos.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: $n$ debe ser $10$",
+        "En el Paso 2: en un equipo sin cargos el orden no importa; debe usar combinaciones $\\binom{7}{3} = \\frac{210}{3!} = 35$",
+        "En el Paso 2: debía calcular $7^3 = 343$",
+        "No hay error; hay $210$ equipos"
+      ],
+      "respuesta_correcta": "En el Paso 2: en un equipo sin cargos el orden no importa; debe usar combinaciones $\\binom{7}{3} = \\frac{210}{3!} = 35$",
+      "explicacion_breve": "Como los $3$ integrantes no tienen roles distintos, $P(7,3)$ cuenta cada equipo $3! = 6$ veces.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_4",
+      "skill_id": "prob_combinaciones_multinomial",
+      "nivel_nodo": 3,
+      "area": "Técnicas de Conteo",
+      "tema": "Combinaciones con Restricción",
+      "enunciado_latex": "De $5$ matemáticos y $4$ físicos se elige una comisión de $3$ personas con **exactamente $2$ matemáticos y $1$ físico**. ¿Cuántas comisiones distintas existen?",
+      "opciones": [
+        "$14$",
+        "$84$",
+        "$40$",
+        "$20$"
+      ],
+      "respuesta_correcta": "$40$",
+      "explicacion_breve": "$\\binom{5}{2}\\binom{4}{1} = 10 \\times 4 = 40$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_prob_5",
+      "skill_id": "prob_espacio_muestral_axiomas",
+      "nivel_nodo": 4,
+      "area": "Fundamentos de Probabilidad",
+      "tema": "Regla de Laplace en Dados",
+      "enunciado_latex": "Se lanzan dos dados equilibrados de $6$ caras. ¿Cuál es la probabilidad de que la suma de sus puntos sea exactamente $9$?",
+      "opciones": [
+        "$\\frac{1}{9}$",
+        "$\\frac{1}{12}$",
+        "$\\frac{1}{6}$",
+        "$\\frac{4}{11}$"
+      ],
+      "respuesta_correcta": "$\\frac{1}{9}$",
+      "explicacion_breve": "Los pares que suman $9$ son $(3,6), (4,5), (5,4), (6,3)$ ($4$ de $36$): $4/36 = 1/9$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_prob_6",
+      "skill_id": "prob_reglas_adicion_complemento",
+      "nivel_nodo": 5,
+      "area": "Fundamentos de Probabilidad",
+      "tema": "Error en Regla de la Adición",
+      "enunciado_latex": "Sabiendo que $P(A) = 0.60$, $P(B) = 0.50$ y $P(A \\cap B) = 0.25$, un estudiante calcula $P(A \\cup B)$ así:\nPaso 1: Suma $P(A) + P(B) = 0.60 + 0.50 = 1.10$.\nPaso 2: Concluye que como una probabilidad no puede pasar de $1$, entonces $P(A \\cup B) = 1.00$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: olvidó restar $P(A \\cap B) = 0.25$; lo correcto es $0.60 + 0.50 - 0.25 = 0.85$",
+        "En el Paso 1: debía multiplicar $0.60 \\times 0.50 = 0.30$",
+        "En el Paso 2: la probabilidad sí puede ser $1.10$",
+        "No hay error en ninguno de los pasos"
+      ],
+      "respuesta_correcta": "En el Paso 1: olvidó restar $P(A \\cap B) = 0.25$; lo correcto es $0.60 + 0.50 - 0.25 = 0.85$",
+      "explicacion_breve": "Al no ser excluyentes ($P(A\\cap B) > 0$), la regla general exige restar la intersección.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_7",
+      "skill_id": "prob_reglas_adicion_complemento",
+      "nivel_nodo": 5,
+      "area": "Fundamentos de Probabilidad",
+      "tema": "Estrategia del Complemento",
+      "enunciado_latex": "La probabilidad de que un sensor falle en un día es $0.10$ de forma independiente en cada uno de $3$ sensores en paralelo. ¿Cuál es la probabilidad de que **al menos uno** falle?",
+      "opciones": [
+        "$0.300$",
+        "$0.271$",
+        "$0.729$",
+        "$0.001$"
+      ],
+      "respuesta_correcta": "$0.271$",
+      "explicacion_breve": "$P(\\text{al menos 1 falle}) = 1 - P(\\text{ninguno falle}) = 1 - (0.90)^3 = 1 - 0.729 = 0.271$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_8",
+      "skill_id": "prob_condicional_independencia",
+      "nivel_nodo": 6,
+      "area": "Fundamentos de Probabilidad",
+      "tema": "Condicional e Independencia",
+      "enunciado_latex": "Si $A$ y $B$ son eventos **independientes** con $P(A) = 0.40$ y $P(B) = 0.50$, ¿cuánto vale $P(A \\cup B)$?",
+      "opciones": [
+        "$0.90$",
+        "$0.20$",
+        "$0.70$",
+        "$0.50$"
+      ],
+      "respuesta_correcta": "$0.70$",
+      "explicacion_breve": "Por independencia, $P(A \\cap B) = (0.40)(0.50) = 0.20$; luego $P(A \\cup B) = 0.40 + 0.50 - 0.20 = 0.70$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_9",
+      "skill_id": "prob_particiones_probabilidad_total",
+      "nivel_nodo": 7,
+      "area": "Bayes y Probabilidad Total",
+      "tema": "Ley de Probabilidad Total",
+      "enunciado_latex": "El $70\\%$ de los estudiantes de un curso estudia con resúmenes (aprobando el $80\\%$) y el $30\\%$ restante estudia solo de apuntes (aprobando el $50\\%$). ¿Cuál es la probabilidad total de aprobar el curso?",
+      "opciones": [
+        "$0.65$",
+        "$0.71$",
+        "$0.56$",
+        "$0.85$"
+      ],
+      "respuesta_correcta": "$0.71$",
+      "explicacion_breve": "$P(\\text{Aprobar}) = 0.70(0.80) + 0.30(0.50) = 0.56 + 0.15 = 0.71$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_10",
+      "skill_id": "prob_teorema_bayes",
+      "nivel_nodo": 8,
+      "area": "Bayes y Probabilidad Total",
+      "tema": "Teorema de Bayes",
+      "enunciado_latex": "Con los mismos datos ($70\\%$ usa resúmenes con $80\\%$ de aprobación; $30\\%$ usa apuntes con $50\\%$ de aprobación), si un estudiante elegido al azar **aprobó**, ¿cuál es la probabilidad de que haya estudiado con resúmenes?",
+      "opciones": [
+        "$\\frac{56}{71} \\approx 0.789$",
+        "$0.560$",
+        "$0.800$",
+        "$\\frac{15}{71} \\approx 0.211$"
+      ],
+      "respuesta_correcta": "$\\frac{56}{71} \\approx 0.789$",
+      "explicacion_breve": "$P(\\text{Resúmenes} \\mid \\text{Aprobó}) = \\frac{0.70(0.80)}{0.71} = \\frac{0.56}{0.71} = \\frac{56}{71}$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_prob_11",
+      "skill_id": "prob_bayes_aplicado_diagnostico",
+      "nivel_nodo": 9,
+      "area": "Bayes y Probabilidad Total",
+      "tema": "Error por Falacia de la Tasa Base",
+      "enunciado_latex": "Una enfermedad rara afecta al $1\\%$ de la población. Una prueba tiene sensibilidad $P(+ \\mid E) = 99\\%$ y tasa de falsos positivos $P(+ \\mid E^c) = 5\\%$. Un estudiante concluye:\nPaso 1: Toma $P(+ \\mid E) = 0.99$.\nPaso 2: Afirma que si una persona da positivo, tiene $99\\%$ de probabilidad de estar enferma.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: la sensibilidad es $1 - 0.99 = 0.01$",
+        "En el Paso 2: confundió $P(+ \\mid E)$ con $P(E \\mid +)$ (falacia de la tasa base); con prevalencia $1\\%$, el VPP real es $\\frac{0.01(0.99)}{0.01(0.99) + 0.99(0.05)} \\approx 16.7\\%$",
+        "En el Paso 2: la probabilidad real es $94\\%$",
+        "No hay error; $P(E \\mid +) = 99\\%$"
+      ],
+      "respuesta_correcta": "En el Paso 2: confundió $P(+ \\mid E)$ con $P(E \\mid +)$ (falacia de la tasa base); con prevalencia $1\\%$, el VPP real es $\\frac{0.01(0.99)}{0.01(0.99) + 0.99(0.05)} \\approx 16.7\\%$",
+      "explicacion_breve": "En $10\\,000$ personas hay $99$ verdaderos positivos y $495$ falsos positivos, por lo que $P(E \\mid +) = 99/594 \\approx 16.7\\%$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_prob_12",
+      "skill_id": "prob_bayes_aplicado_diagnostico",
+      "nivel_nodo": 9,
+      "area": "Bayes y Probabilidad Total",
+      "tema": "Matriz de Confusión 2x2",
+      "enunciado_latex": "En una matriz de confusión de $500$ piezas: $VP = 40$, $FN = 10$, $FP = 10$ y $VN = 440$. ¿Cuál es el Valor Predictivo Positivo (VPP)?",
+      "opciones": [
+        "$80\\%$",
+        "$40\\%$",
+        "$90\\%$",
+        "$8\\%$"
+      ],
+      "respuesta_correcta": "$80\\%$",
+      "explicacion_breve": "$\\text{VPP} = \\frac{VP}{VP + FP} = \\frac{40}{40 + 10} = \\frac{40}{50} = 0.80 = 80\\%$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_prob_13",
+      "skill_id": "prob_variables_discretas_esperanza",
+      "nivel_nodo": 10,
+      "area": "Distribuciones Discretas",
+      "tema": "Error en Varianza de Transformación Lineal",
+      "enunciado_latex": "Dada una variable aleatoria $X$ con $\\text{Var}(X) = 5$, un estudiante calcula $\\text{Var}(3X + 4)$ así:\nPaso 1: Ignora la constante $+4$ porque sumar una constante no cambia la dispersión.\nPaso 2: Multiplica por $3$ y concluye $\\text{Var}(3X + 4) = 3 \\cdot 5 = 15$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: debía sumar $+4$ a la varianza",
+        "En el Paso 2: la constante multiplicativa sale al cuadrado: $\\text{Var}(3X+4) = 3^2 \\cdot 5 = 45$",
+        "En el Paso 2: debía dividir entre $3$",
+        "No hay error en ninguno de los pasos"
+      ],
+      "respuesta_correcta": "En el Paso 2: la constante multiplicativa sale al cuadrado: $\\text{Var}(3X+4) = 3^2 \\cdot 5 = 45$",
+      "explicacion_breve": "La propiedad correcta es $\\text{Var}(aX + b) = a^2\\text{Var}(X)$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_14",
+      "skill_id": "prob_bernoulli_binomial_geometrica",
+      "nivel_nodo": 11,
+      "area": "Distribuciones Discretas",
+      "tema": "Distribución Binomial",
+      "enunciado_latex": "En $n = 4$ lanzamientos de una moneda equilibrada ($p = 0.5$), ¿cuál es la probabilidad de obtener exactamente $3$ caras?",
+      "opciones": [
+        "$\\frac{1}{16}$",
+        "$\\frac{3}{4}$",
+        "$\\frac{1}{4}$",
+        "$\\frac{3}{16}$"
+      ],
+      "respuesta_correcta": "$\\frac{1}{4}$",
+      "explicacion_breve": "$P(X=3) = \\binom{4}{3}(0.5)^3(0.5)^1 = 4 \\cdot \\frac{1}{16} = \\frac{1}{4}$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_prob_15",
+      "skill_id": "prob_bernoulli_binomial_geometrica",
+      "nivel_nodo": 11,
+      "area": "Distribuciones Discretas",
+      "tema": "Distribución Geométrica",
+      "enunciado_latex": "La probabilidad de acertar un tiro libre es $p = 0.70$ en intentos independientes. ¿Cuál es la probabilidad de que el **primer acierto** ocurra exactamente en el **tercer intento**?",
+      "opciones": [
+        "$0.063$",
+        "$0.343$",
+        "$0.189$",
+        "$0.441$"
+      ],
+      "respuesta_correcta": "$0.063$",
+      "explicacion_breve": "Debe fallar los $2$ primeros y acertar el $3$.º: $(0.30)^2(0.70) = 0.09 \\times 0.70 = 0.063$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_16",
+      "skill_id": "prob_poisson_hipergeometrica",
+      "nivel_nodo": 12,
+      "area": "Distribuciones Discretas",
+      "tema": "Reescalado de Poisson",
+      "enunciado_latex": "Un centro de atención recibe en promedio $6$ consultas por **hora** siguiendo un proceso de Poisson. ¿Cuál es la probabilidad de no recibir **ninguna** consulta ($X = 0$) en un lapso de **$20$ minutos**?",
+      "opciones": [
+        "$e^{-6}$",
+        "$e^{-2}$",
+        "$e^{-3}$",
+        "$2e^{-2}$"
+      ],
+      "respuesta_correcta": "$e^{-2}$",
+      "explicacion_breve": "Como $20\\text{ min} = 1/3\\text{ h}$, la tasa reescalada es $\\lambda = 6(1/3) = 2$, luego $P(X=0) = e^{-2}$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_prob_17",
+      "skill_id": "prob_variables_continuas_densidad",
+      "nivel_nodo": 13,
+      "area": "Variables Continuas y TLC",
+      "tema": "Probabilidad Puntual y Densidad Continua",
+      "enunciado_latex": "Si $X$ es una variable aleatoria continua con función de densidad $f(x) = 0.5$ para $x \\in [0, 2]$, ¿cuánto vale $P(X = 1) + P(0.5 \\le X \\le 1.5)$?",
+      "opciones": [
+        "$1.00$",
+        "$0.50$",
+        "$0.75$",
+        "$0.25$"
+      ],
+      "respuesta_correcta": "$0.50$",
+      "explicacion_breve": "En continuas $P(X = 1) = 0$, y $P(0.5 \\le X \\le 1.5) = 0.5(1.5 - 0.5) = 0.50$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_prob_18",
+      "skill_id": "prob_distribucion_normal",
+      "nivel_nodo": 14,
+      "area": "Variables Continuas y TLC",
+      "tema": "Estandarización en Distribución Normal",
+      "enunciado_latex": "El diámetro de ciertos pernos sigue $X \\sim N(\\mu = 10\\text{ mm}, \\sigma = 0.2\\text{ mm})$. Sabiendo que $\\Phi(1.5) = 0.9332$, ¿qué porcentaje de pernos mide **más** de $10.3\\text{ mm}$?",
+      "opciones": [
+        "$93.32\\%$",
+        "$6.68\\%$",
+        "$13.36\\%$",
+        "$1.50\\%$"
+      ],
+      "respuesta_correcta": "$6.68\\%$",
+      "explicacion_breve": "$z = \\frac{10.3 - 10}{0.2} = 1.5$; luego $P(Z > 1.5) = 1 - \\Phi(1.5) = 1 - 0.9332 = 0.0668 = 6.68\\%$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_prob_19",
+      "skill_id": "prob_tcl_sumas_variables",
+      "nivel_nodo": 15,
+      "area": "Variables Continuas y TLC",
+      "tema": "Error en Teorema del Límite Central",
+      "enunciado_latex": "Una población tiene $\\mu = 50$ y $\\sigma = 12$. Para una muestra de tamaño $n = 36$, un estudiante calcula $P(\\bar{X} > 54)$ así:\nPaso 1: Estandariza usando $Z = \\frac{54 - 50}{12} = 0.33$.\nPaso 2: Busca $1 - \\Phi(0.33) \\approx 0.3707$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: debe dividir por el error estándar $\\sigma/\\sqrt{n} = 12/\\sqrt{36} = 2$, obteniendo $Z = \\frac{54-50}{2} = 2.0$",
+        "En el Paso 1: el numerador debe ser $50 - 54$",
+        "En el Paso 2: debía usar $\\Phi(0.33)$ sin restar de $1$",
+        "No hay error en ninguno de los pasos"
+      ],
+      "respuesta_correcta": "En el Paso 1: debe dividir por el error estándar $\\sigma/\\sqrt{n} = 12/\\sqrt{36} = 2$, obteniendo $Z = \\frac{54-50}{2} = 2.0$",
+      "explicacion_breve": "Por el TLC, $\\sigma_{\\bar{X}} = \\sigma/\\sqrt{n} = 12/6 = 2$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_prob_20",
+      "skill_id": "prob_tcl_sumas_variables",
+      "nivel_nodo": 15,
+      "area": "Variables Continuas y TLC",
+      "tema": "Probabilidad con TLC",
+      "enunciado_latex": "Con $\\mu = 80$, $\\sigma = 10$ y una muestra aleatoria de $n = 25$ (asumiendo normalidad de $\\bar{X}$), si $\\Phi(1.5) = 0.9332$, ¿cuál es $P(\\bar{X} \\le 83)$?",
+      "opciones": [
+        "$0.0668$",
+        "$0.6179$",
+        "$0.9332$",
+        "$0.8664$"
+      ],
+      "respuesta_correcta": "$0.9332$",
+      "explicacion_breve": "$\\sigma_{\\bar{X}} = 10/\\sqrt{25} = 2$; $Z = \\frac{83 - 80}{2} = 1.5$, por lo que $P(\\bar{X} \\le 83) = \\Phi(1.5) = 0.9332$.",
+      "tiempo_segundos": 50
+    }
+  ]
+}
