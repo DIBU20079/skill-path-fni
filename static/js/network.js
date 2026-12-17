@@ -11,6 +11,8 @@ import {
   findGroupForMateria,
   findMateriaById,
   findSkillGlobal,
+  getActiveCurriculumGroups,
+  getActiveMateria,
   getAllMaterias,
   getKnowledgeNetwork,
   getMateriaSkills,
@@ -72,16 +74,7 @@ function getMateriaVisualStatus(mat) {
 }
 
 function getShortNetworkTitle(mat) {
-  const map = {
-    aritmetica_inicial: "Aritmética\nInicial",
-    aritmetica: "Aritmética",
-    algebra_base: "Álgebra de\nSupervivencia",
-    trigonometria: "Trigonometría\nAplicada",
-    geometria_analitica: "Geometría\nAnalítica",
-    calculo_1: "Cálculo I",
-    fisica_1: "Física I",
-  };
-  return map[mat.id] || mat.nombre;
+  return String(mat?.nombre || mat?.id || "Materia").trim();
 }
 
 function isDarkThemeActive() {
@@ -97,12 +90,13 @@ function getNetworkThemeColors() {
       physText: "#ffedd5",
       edgeDefault: "#94a3b8",
       edgeCoreq: "#818cf8",
+      edgeRestOpacity: 0.42,
       selectedBorder: "#38bdf8",
       doneColor: "#4ade80",
       pendingColor: "#fbbf24",
       alertColor: "#f87171",
       unlockColor: "#38bdf8",
-      dimOpacity: 0.28,
+      dimOpacity: 0.18,
     };
   }
   return {
@@ -112,22 +106,169 @@ function getNetworkThemeColors() {
     physText: "#7c2d12",
     edgeDefault: "#64748b",
     edgeCoreq: "#6366f1",
+    edgeRestOpacity: 0.4,
     selectedBorder: "#0284c7",
     doneColor: "#16a34a",
     pendingColor: "#d97706",
     alertColor: "#dc2626",
     unlockColor: "#0284c7",
-    dimOpacity: 0.22,
+    dimOpacity: 0.18,
   };
 }
 
-function buildCytoscapeElements() {
-  const materias = getAllMaterias();
+function getNormalizedNetworkMode() {
+  const mode = appContext.networkFilterMode;
+  if (mode === "group" || mode === "global") return mode;
+  return "my_route";
+}
+
+function getFilteredNetworkData() {
+  const allMaterias = getAllMaterias();
   const network = getKnowledgeNetwork();
+  const allConnections = Array.isArray(network.conexiones) ? network.conexiones : [];
+  const mode = getNormalizedNetworkMode();
+
+  if (mode === "global") {
+    return {
+      mode,
+      anchorId: getActiveMateria()?.id || allMaterias[0]?.id || null,
+      materias: allMaterias,
+      conexiones: allConnections,
+    };
+  }
+
+  if (mode === "group") {
+    const activeGroups = getActiveCurriculumGroups();
+    const targetGroup =
+      activeGroups.find((g) => g.id === appContext.networkFilterGroupId) ||
+      activeGroups[0] ||
+      null;
+    if (targetGroup) {
+      appContext.networkFilterGroupId = targetGroup.id;
+      const groupMaterias = [...(targetGroup.materias || [])].sort((a, b) => {
+        const oa = Number(a.orden_en_grupo ?? 999);
+        const ob = Number(b.orden_en_grupo ?? 999);
+        if (oa !== ob) return oa - ob;
+        return Number(a.nivel ?? 0) - Number(b.nivel ?? 0);
+      });
+      const idSet = new Set(groupMaterias.map((m) => m.id));
+      const internalConns = allConnections.filter(
+        (c) => idSet.has(c.origen) && idSet.has(c.destino)
+      );
+      const anchorInGroup =
+        groupMaterias.find((m) => m.id === state.materia_activa)?.id ||
+        groupMaterias[0]?.id ||
+        null;
+      return {
+        mode,
+        anchorId: anchorInGroup,
+        materias: groupMaterias,
+        conexiones: internalConns,
+      };
+    }
+  }
+
+  // Modo por defecto: "my_route" (materia activa + prerrequisitos directos + desbloqueos directos a 1 salto)
+  const anchorMat = getActiveMateria() || allMaterias[0] || null;
+  if (!anchorMat) {
+    return { mode: "my_route", anchorId: null, materias: [], conexiones: [] };
+  }
+
+  const neighborIds = new Set([anchorMat.id]);
+  const directConns = [];
+
+  allConnections.forEach((conn) => {
+    if (conn.origen === anchorMat.id || conn.destino === anchorMat.id) {
+      neighborIds.add(conn.origen);
+      neighborIds.add(conn.destino);
+      directConns.push(conn);
+    }
+  });
+
+  const filteredMaterias = allMaterias.filter((m) => neighborIds.has(m.id));
+  return {
+    mode: "my_route",
+    anchorId: anchorMat.id,
+    materias: filteredMaterias,
+    conexiones: directConns,
+  };
+}
+
+export function setNetworkFilterMode(mode = "my_route", groupId = null) {
+  const validMode = mode === "group" || mode === "global" ? mode : "my_route";
+  appContext.networkFilterMode = validMode;
+  appContext.networkFilterGroupId = validMode === "group" ? groupId : null;
+  appContext.networkSelectedType = null;
+  appContext.networkSelectedId = null;
+  renderKnowledgeNetwork();
+}
+
+function renderNetworkModeBar() {
+  const bar = dom["network-mode-bar"];
+  if (!bar) return;
+
+  const activeGroups = getActiveCurriculumGroups();
+  const mode = getNormalizedNetworkMode();
+  const activeGroupId = appContext.networkFilterGroupId;
+
+  bar.innerHTML = "";
+
+  const makeChip = ({ label, icon, chipMode, groupId = null, isActive = false }) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `network-mode-chip${isActive ? " active" : ""}`;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(Boolean(isActive)));
+    btn.dataset.netMode = chipMode;
+    if (groupId) btn.dataset.netGroupId = groupId;
+    btn.innerHTML = `${
+      icon ? `<i class="bi ${escapeHtml(icon)}" aria-hidden="true"></i>` : ""
+    }<span>${escapeHtml(label)}</span>`;
+    btn.addEventListener("click", () => {
+      setNetworkFilterMode(chipMode, groupId);
+    });
+    return btn;
+  };
+
+  // 1. Modo por defecto: Mi ruta
+  bar.appendChild(
+    makeChip({
+      label: "Mi ruta",
+      icon: "bi-compass-fill",
+      chipMode: "my_route",
+      isActive: mode === "my_route",
+    })
+  );
+
+  // 2. Chips dinámicos por cada Materia Grande (desde red_conocimientos.grupos)
+  activeGroups.forEach((group) => {
+    bar.appendChild(
+      makeChip({
+        label: group.nombre,
+        icon: group.icono || "bi-journals",
+        chipMode: "group",
+        groupId: group.id,
+        isActive: mode === "group" && activeGroupId === group.id,
+      })
+    );
+  });
+
+  // 3. Modo Mapa global
+  bar.appendChild(
+    makeChip({
+      label: "Mapa global",
+      icon: "bi-diagram-3-fill",
+      chipMode: "global",
+      isActive: mode === "global",
+    })
+  );
+}
+
+function buildCytoscapeElements(filteredData) {
   const palette = getNetworkThemeColors();
   const elements = [];
 
-  materias.forEach((mat) => {
+  (filteredData.materias || []).forEach((mat) => {
     const vis = getMateriaVisualStatus(mat);
     const isPhysics = mat.area === "fisica";
     elements.push({
@@ -136,6 +277,7 @@ function buildCytoscapeElements() {
         label: getShortNetworkTitle(mat),
         area: mat.area || "matematicas",
         nivel: Number(mat.nivel || 0),
+        orden: Number(mat.orden_en_grupo || 0),
         bgColor: isPhysics ? palette.physBg : palette.mathBg,
         textColor: isPhysics ? palette.physText : palette.mathText,
         borderColor: vis.borderColor,
@@ -144,7 +286,7 @@ function buildCytoscapeElements() {
     });
   });
 
-  (network.conexiones || []).forEach((conn, idx) => {
+  (filteredData.conexiones || []).forEach((conn, idx) => {
     elements.push({
       data: {
         id: conn.id || `edge_${idx}_${conn.origen}_${conn.destino}`,
@@ -166,19 +308,19 @@ function getCytoscapeStylesheet() {
       selector: "node",
       style: {
         shape: "round-rectangle",
-        width: "152px",
-        height: "66px",
+        width: "168px",
+        height: "68px",
         label: "data(label)",
         "text-valign": "center",
         "text-halign": "center",
         "text-wrap": "wrap",
-        "text-max-width": "136px",
+        "text-max-width": "150px",
         "font-family": "Nunito, Inter, sans-serif",
-        "font-size": "12px",
+        "font-size": "11.5px",
         "font-weight": "800",
         color: "data(textColor)",
         "background-color": "data(bgColor)",
-        "border-width": "4px",
+        "border-width": "3.5px",
         "border-color": "data(borderColor)",
         "transition-property": "opacity, border-width, background-color, border-color",
         "transition-duration": "0.18s",
@@ -187,11 +329,12 @@ function getCytoscapeStylesheet() {
     {
       selector: "edge",
       style: {
-        width: 3,
+        width: 2.2,
+        opacity: palette.edgeRestOpacity,
         "line-color": palette.edgeDefault,
         "target-arrow-color": palette.edgeDefault,
         "target-arrow-shape": "triangle",
-        "arrow-scale": 1.15,
+        "arrow-scale": 1.05,
         "curve-style": "bezier",
         "transition-property": "opacity, line-color, target-arrow-color, width",
         "transition-duration": "0.18s",
@@ -217,13 +360,15 @@ function getCytoscapeStylesheet() {
     {
       selector: "node.is-selected-main",
       style: {
-        "border-width": "6px",
+        opacity: 1,
+        "border-width": "5.5px",
         "border-color": palette.selectedBorder,
       },
     },
     {
       selector: "node.is-req-done",
       style: {
+        opacity: 1,
         "border-width": "5px",
         "border-color": palette.doneColor,
       },
@@ -231,6 +376,7 @@ function getCytoscapeStylesheet() {
     {
       selector: "node.is-req-pending",
       style: {
+        opacity: 1,
         "border-width": "5px",
         "border-color": palette.pendingColor,
       },
@@ -238,6 +384,7 @@ function getCytoscapeStylesheet() {
     {
       selector: "node.is-req-alert",
       style: {
+        opacity: 1,
         "border-width": "5px",
         "border-color": palette.alertColor,
       },
@@ -245,6 +392,7 @@ function getCytoscapeStylesheet() {
     {
       selector: "node.is-supported",
       style: {
+        opacity: 1,
         "border-width": "5px",
         "border-color": palette.unlockColor,
       },
@@ -252,7 +400,8 @@ function getCytoscapeStylesheet() {
     {
       selector: "edge.is-edge-done",
       style: {
-        width: 4.5,
+        opacity: 1,
+        width: 4,
         "line-color": palette.doneColor,
         "target-arrow-color": palette.doneColor,
       },
@@ -260,7 +409,8 @@ function getCytoscapeStylesheet() {
     {
       selector: "edge.is-edge-pending",
       style: {
-        width: 4.5,
+        opacity: 1,
+        width: 4,
         "line-color": palette.pendingColor,
         "target-arrow-color": palette.pendingColor,
       },
@@ -268,7 +418,8 @@ function getCytoscapeStylesheet() {
     {
       selector: "edge.is-edge-alert",
       style: {
-        width: 4.5,
+        opacity: 1,
+        width: 4,
         "line-color": palette.alertColor,
         "target-arrow-color": palette.alertColor,
       },
@@ -276,7 +427,8 @@ function getCytoscapeStylesheet() {
     {
       selector: "edge.is-edge-unlock",
       style: {
-        width: 4.5,
+        opacity: 1,
+        width: 4,
         "line-color": palette.unlockColor,
         "target-arrow-color": palette.unlockColor,
         "source-arrow-color": palette.unlockColor,
@@ -655,14 +807,38 @@ export function renderEdgeInspector(conn) {
   }
 }
 
-function getLayoutConfig(isMobile) {
+function getLayoutConfig(isMobile, mode = "my_route") {
+  if (mode === "group") {
+    return {
+      name: "dagre",
+      rankDir: "TB",
+      nodeSep: isMobile ? 34 : 52,
+      rankSep: isMobile ? 64 : 84,
+      edgeSep: 22,
+      padding: isMobile ? 18 : 26,
+      animate: false,
+      fit: true,
+    };
+  }
+  if (mode === "global") {
+    return {
+      name: "dagre",
+      rankDir: isMobile ? "TB" : "LR",
+      nodeSep: isMobile ? 42 : 58,
+      rankSep: isMobile ? 76 : 112,
+      edgeSep: 26,
+      padding: isMobile ? 20 : 28,
+      animate: false,
+      fit: true,
+    };
+  }
   return {
     name: "dagre",
     rankDir: isMobile ? "TB" : "LR",
-    nodeSep: isMobile ? 28 : 44,
-    rankSep: isMobile ? 54 : 88,
-    edgeSep: 18,
-    padding: isMobile ? 16 : 24,
+    nodeSep: isMobile ? 34 : 52,
+    rankSep: isMobile ? 66 : 96,
+    edgeSep: 22,
+    padding: isMobile ? 18 : 26,
     animate: false,
     fit: true,
   };
@@ -681,7 +857,7 @@ function bindResizeListener() {
       cyInstance.resize();
       if (isMobileNow !== currentLayoutIsMobile) {
         currentLayoutIsMobile = isMobileNow;
-        cyInstance.layout(getLayoutConfig(isMobileNow)).run();
+        cyInstance.layout(getLayoutConfig(isMobileNow, getNormalizedNetworkMode())).run();
       }
       cyInstance.fit(undefined, isMobileNow ? 16 : 24);
     }, 180);
@@ -758,11 +934,13 @@ export function fitNetworkAll() {
 }
 
 export function renderKnowledgeNetwork() {
+  renderNetworkModeBar();
+
   const container = dom["knowledge-network-canvas"];
   if (!container || typeof window.cytoscape !== "function") {
     if (dom["inspector-body"]) {
       dom["inspector-body"].innerHTML =
-        '<div class="alert alert-warning small mb-0">No se pudo cargar Cytoscape.js. Cambia a <strong>Vista por Niveles</strong> para navegar tus materias.</div>';
+        '<div class="alert alert-warning small mb-0">No se pudo cargar Cytoscape.js. Cambia a <strong>Materias</strong> para navegar tus rutas.</div>';
     }
     return;
   }
@@ -773,18 +951,19 @@ export function renderKnowledgeNetwork() {
   const isMobile = window.innerWidth < 768;
   currentLayoutIsMobile = isMobile;
   const network = getKnowledgeNetwork();
-  const elements = buildCytoscapeElements();
+  const filteredData = getFilteredNetworkData();
+  const elements = buildCytoscapeElements(filteredData);
 
   cyInstance = window.cytoscape({
     container,
     elements,
     style: getCytoscapeStylesheet(),
-    layout: getLayoutConfig(isMobile),
+    layout: getLayoutConfig(isMobile, filteredData.mode),
     userZoomingEnabled: false,
     userPanningEnabled: true,
     boxSelectionEnabled: false,
     autoungrabify: true,
-    minZoom: 0.45,
+    minZoom: 0.38,
     maxZoom: 2.2,
   });
 
@@ -819,18 +998,25 @@ export function renderKnowledgeNetwork() {
   window.requestAnimationFrame(() => {
     if (!cyInstance) return;
     cyInstance.resize();
-    cyInstance.fit(undefined, isMobile ? 16 : 24);
+    cyInstance.fit(undefined, isMobile ? 18 : 26);
   });
 
   // Poblar inicialmente el Inspector con la materia seleccionada o activa
+  const visibleNodeIds = new Set((filteredData.materias || []).map((m) => m.id));
+  const selectedNodeVisible =
+    appContext.networkSelectedType === "node" &&
+    appContext.networkSelectedId &&
+    visibleNodeIds.has(appContext.networkSelectedId);
+
   const initialMatId =
-    (appContext.networkSelectedType === "node" && appContext.networkSelectedId) ||
+    (selectedNodeVisible && appContext.networkSelectedId) ||
+    filteredData.anchorId ||
     state.materia_activa ||
-    "calculo_1";
+    getAllMaterias()[0]?.id;
   const initialMat = findMateriaById(initialMatId)?.materia || getAllMaterias()[0];
 
   if (appContext.networkSelectedType === "edge" && appContext.networkSelectedId) {
-    const conn = (network.conexiones || []).find(
+    const conn = (filteredData.conexiones || []).find(
       (c) => c.id === appContext.networkSelectedId
     );
     if (conn) {
@@ -841,8 +1027,12 @@ export function renderKnowledgeNetwork() {
   }
 
   if (initialMat) {
-    if (appContext.networkSelectedType === "node" && appContext.networkSelectedId) {
+    if (selectedNodeVisible) {
       highlightNodeAndNeighbors(initialMat.id);
+    } else if (filteredData.mode === "my_route") {
+      // En modo "Mi ruta", marcar sutilmente la materia activa sin atenuar sus conexiones
+      const anchorNode = cyInstance.getElementById(initialMat.id);
+      anchorNode?.addClass("is-selected-main");
     }
     renderNodeInspector(initialMat.id);
   }

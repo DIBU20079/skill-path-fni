@@ -283,7 +283,10 @@ export const appContext = {
   skillsDB: null,
   activeSection: "materias",
   materiasViewMode: "levels", // "levels" | "network"
+  materiasSearchQuery: "",
   selectedMateriaGroupId: null, // null = Nivel 1 (Materias Grandes), string = Nivel 2 (Submaterias)
+  networkFilterMode: "my_route", // "my_route" | "group" | "global"
+  networkFilterGroupId: null,
   networkSelectedType: null, // "node" | "edge" | null
   networkSelectedId: null,
   skillsSelectedMateriaId: null,
@@ -418,6 +421,9 @@ export function clearSessionLocalState() {
     cloudSyncTimerId = null;
   }
   appContext.currentUser = null;
+  appContext.materiasSearchQuery = "";
+  appContext.networkFilterMode = "my_route";
+  appContext.networkFilterGroupId = null;
   appContext.skillsSelectedMateriaId = null;
   appContext.skillsSelectedGroupId = null;
   appContext.skillsTopicFilter = "all";
@@ -1431,6 +1437,9 @@ export function cacheDom() {
     "btn-materias-view-levels",
     "materias-network-view",
     "materias-levels-view",
+    "materias-search-input",
+    "btn-materias-search-clear",
+    "network-mode-bar",
     "knowledge-network-canvas",
     "btn-net-zoom-in",
     "btn-net-zoom-out",

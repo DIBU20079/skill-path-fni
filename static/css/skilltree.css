@@ -831,6 +831,124 @@
 }
 
 /* ==========================================================================
+   Buscador Rápido en Materias
+   ========================================================================== */
+
+.materias-search-bar {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.materias-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+.materias-search-icon {
+  position: absolute;
+  left: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.materias-search-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.55rem 2.75rem 0.55rem 2.5rem;
+  border-radius: 14px;
+  border: 2px solid var(--border-soft);
+  background-color: var(--bg-input);
+  color: var(--text-strong);
+  font-family: "Inter", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.materias-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.materias-search-input:focus {
+  outline: none;
+  border-color: var(--duo-blue);
+  box-shadow: 0 0 0 3px rgba(28, 176, 246, 0.2);
+}
+
+.materias-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.materias-search-clear {
+  position: absolute;
+  right: 0.45rem;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.materias-search-clear:hover {
+  background-color: var(--border-strong);
+  color: var(--text-strong);
+}
+
+.materias-search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.materias-search-result-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.materias-search-result-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.materias-search-result-action {
+  flex: 0 0 auto;
+  min-width: 120px;
+}
+
+.materias-search-progress {
+  max-width: 360px;
+}
+
+.materias-search-match-hint {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.materias-search-empty {
+  border-style: dashed;
+}
+
+/* ==========================================================================
    Red de Conocimientos (Cytoscape.js) y Panel Inspector
    ========================================================================== */
 
@@ -852,6 +970,7 @@
   font-family: "Nunito", sans-serif;
   font-weight: 800;
   font-size: 0.88rem;
+  min-height: 40px;
   padding: 0.45rem 0.9rem;
   border-radius: 10px;
   cursor: pointer;
@@ -869,31 +988,84 @@
   max-width: 100%;
 }
 
+.network-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.network-mode-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  max-width: 100%;
+  padding: 0.34rem 0.72rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--bg-surface-alt);
+  color: var(--text-body);
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.network-mode-chip:hover {
+  border-color: var(--duo-blue);
+  background-color: var(--duo-blue-tint);
+  color: var(--text-strong);
+}
+
+.network-mode-chip:focus-visible {
+  outline: 3px solid rgba(28, 176, 246, 0.35);
+  outline-offset: 1px;
+}
+
+.network-mode-chip.active {
+  background-color: var(--duo-blue);
+  border-color: var(--duo-blue-dark);
+  color: #ffffff;
+}
+
 .network-legend-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  gap: 0.4rem 0.75rem;
   background-color: var(--bg-surface-alt);
   border: 1px solid var(--border-soft);
   border-radius: 12px;
-  padding: 0.5rem 0.8rem;
+  padding: 0.42rem 0.7rem;
+  max-width: 100%;
+}
+
+.network-legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
 }
 
 .net-legend-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   font-weight: 700;
   color: var(--text-body);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
 }
 
 .net-line-solid,
 .net-line-dashed {
   display: inline-block;
-  width: 22px;
+  width: 18px;
   height: 0;
 }
 
@@ -906,13 +1078,14 @@
 }
 
 .net-ring-tag {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  padding: 0.12rem 0.5rem;
+  padding: 0.1rem 0.44rem;
   border-radius: 999px;
   background-color: var(--bg-surface);
   border: 2px solid #94a3b8;
   color: var(--text-body);
+  white-space: nowrap;
 }
 
 .net-ring-amber {
@@ -942,25 +1115,41 @@
 
 .knowledge-network-canvas {
   width: 100%;
-  height: 500px;
+  height: 480px;
   touch-action: pan-y;
 }
 
-.network-controls-bar {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
+.network-controls-toolbar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.85rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 14px;
+  background-color: var(--bg-surface-alt);
+  border: 1.5px solid var(--border-soft);
+  max-width: 100%;
+}
+
+.network-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem;
-  z-index: 10;
-  max-width: calc(100% - 24px);
+  max-width: 100%;
+}
+
+.network-hint-text {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  min-width: 0;
 }
 
 .btn-net-ctrl {
-  min-width: 36px;
-  height: 34px;
-  padding: 0 0.65rem;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 0.68rem;
   border-radius: 10px;
   border: 1.5px solid var(--border-strong);
   background-color: var(--bg-surface);
@@ -968,13 +1157,17 @@
   font-family: "Nunito", sans-serif;
   font-weight: 800;
   font-size: 0.82rem;
-  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
   cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .btn-net-ctrl:hover {
   border-color: var(--duo-blue);
   background-color: var(--bg-subtle);
+}
+
+.inspector-progress-bar-init {
+  width: 0%;
 }
 
 .network-inspector-card {
@@ -1085,8 +1278,53 @@
 }
 
 @media (max-width: 767.98px) {
+  .materias-search-result-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.78rem 0.85rem;
+  }
+
+  .materias-search-result-action {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .materias-search-progress {
+    max-width: 100%;
+  }
+
   .knowledge-network-canvas {
-    height: 400px;
+    height: 360px;
+  }
+
+  .network-mode-chip {
+    font-size: 0.74rem;
+    padding: 0.3rem 0.6rem;
+    min-height: 36px;
+  }
+
+  .network-legend-bar {
+    padding: 0.36rem 0.55rem;
+    gap: 0.3rem 0.5rem;
+  }
+
+  .network-controls-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem 0.55rem;
+  }
+
+  .network-controls-bar {
+    display: grid;
+    grid-template-columns: auto auto 1fr 1fr;
+    width: 100%;
+  }
+
+  .btn-net-ctrl {
+    min-height: 40px;
+    font-size: 0.78rem;
+    padding: 0 0.5rem;
   }
 
   .materias-view-switcher {
