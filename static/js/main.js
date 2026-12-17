@@ -74,7 +74,9 @@ import {
   renderSkillsSection,
   scrollToPathNode,
   setSkillsRadarMode,
+  setSkillsTopicFilter,
   setVaultFilterScope,
+  toggleAllSkillsUnits,
 } from "./skilltree.js";
 import {
   appContext,
@@ -85,6 +87,7 @@ import {
   ensureConsistentNodeStatesForStage,
   ensureMateriaFirstNodeActive,
   escapeHtml,
+  findGroupForMateria,
   findMateriaById,
   findSkillGlobal,
   getActiveCurriculumGroups,
@@ -244,6 +247,9 @@ function renderTopbarSubjectMenu() {
         state.etapa = matStageKey;
         state.materia_activa = mat.id;
         appContext.skillsSelectedMateriaId = mat.id;
+        appContext.skillsSelectedGroupId = findGroupForMateria(mat)?.id || null;
+        appContext.skillsOpenUnitIds = null;
+        appContext.skillsOpenUnitsMateriaId = null;
         ensureMateriaFirstNodeActive(mat, {
           markInitiated: Boolean(state.is_tester),
           persist: false,
@@ -253,7 +259,11 @@ function renderTopbarSubjectMenu() {
         }
         saveState();
         closeTopbarSubjectMenu();
-        enterAppSection("camino");
+        if (appContext.activeSection === "skills") {
+          enterAppSection("skills");
+        } else {
+          enterAppSection("camino");
+        }
       });
       groupSection.appendChild(itemBtn);
     });
@@ -323,6 +333,7 @@ export function enterAppSection(sectionName) {
 
   if (target === "skills" && activeMat) {
     appContext.skillsSelectedMateriaId = activeMat.id;
+    appContext.skillsSelectedGroupId = findGroupForMateria(activeMat)?.id || null;
   }
 
   document.querySelectorAll(".nav-section-btn[data-section]").forEach((btn) => {
@@ -891,6 +902,14 @@ function bindEvents() {
   dom["btn-skills-radar-groups"]?.addEventListener("click", () =>
     setSkillsRadarMode("groups")
   );
+
+  // Filtros rápidos y acordeones de unidades en Mis Skills
+  dom["btn-skills-toggle-all-units"]?.addEventListener("click", toggleAllSkillsUnits);
+  dom["skills-topic-filters"]?.addEventListener("click", (event) => {
+    const chip = event.target.closest(".skills-filter-chip[data-topic-filter]");
+    if (!chip) return;
+    setSkillsTopicFilter(chip.dataset.topicFilter || "all");
+  });
 
   // Baúl de Errores Activo (filtros + limpieza)
   dom["btn-vault-scope-subject"]?.addEventListener("click", () =>

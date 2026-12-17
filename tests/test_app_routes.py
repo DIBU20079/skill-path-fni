@@ -727,3 +727,80 @@ def test_barajado_opciones_radar_materia_y_ux_movil_mis_skills(client) -> None:
     assert 'id="diag-result-metrics"' in html
     assert 'id="btn-skills-radar-subject"' in html
     assert 'id="btn-skills-radar-groups"' in html
+
+
+def test_mis_skills_selector_agrupado_acordeones_filtros_y_orden_prioritario(client) -> None:
+    """Valida el rediseño escalable de Mis Skills: selector en 2 niveles, orden prioritario, acordeones y filtros."""
+    root_dir = Path(__file__).resolve().parent.parent
+    skills_html = (root_dir / "templates" / "partials" / "skills_stats.html").read_text(
+        encoding="utf-8"
+    )
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(encoding="utf-8")
+    main_js = (root_dir / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+    skilltree_css = (root_dir / "static" / "css" / "skilltree.css").read_text(encoding="utf-8")
+
+    # Cero JS o CSS inline en HTML
+    assert "onclick=" not in skills_html.lower()
+    assert "style=" not in skills_html.lower()
+
+    # 1. Selector agrupado en 2 niveles (Materias Grandes -> Submaterias)
+    assert 'id="skills-subject-selector"' in skills_html
+    assert 'id="skills-group-selector"' in skills_html
+    assert 'id="skills-subsubject-selector"' in skills_html
+    assert "skills-group-chip" in skilltree_js
+    assert "skills-subsubject-pill" in skilltree_js
+    assert "selectSkillsMateria" in skilltree_js
+    assert "skillsSelectedGroupId" in state_js
+    assert "skillsSelectedGroupId" in main_js
+
+    # 2. Orden vertical prioritario:
+    # Selector -> KPIs -> Radar -> Puntos clave + Baúl de Errores -> Desglose por Unidades
+    idx_selector = skills_html.index('id="skills-subject-selector"')
+    idx_kpis = skills_html.index('id="skills-kpi-mastery"')
+    idx_radar = skills_html.index('id="card-skills-radar"')
+    idx_warnings = skills_html.index('id="card-pre-exam-warnings"')
+    idx_vault = skills_html.index('id="card-error-vault"')
+    idx_breakdown = skills_html.index('id="card-skills-breakdown"')
+    assert idx_selector < idx_kpis < idx_radar < idx_warnings < idx_vault < idx_breakdown
+
+    # 3. Acordeones por unidad, botón Expandir/Colapsar y filtros rápidos de estado
+    assert 'id="btn-skills-toggle-all-units"' in skills_html
+    assert 'id="skills-topic-filters"' in skills_html
+    for filter_key, label in (
+        ("all", "Todos"),
+        ("pending", "Pendientes"),
+        ("unlocked", "Dominados"),
+        ("error", "Con error"),
+    ):
+        assert f'data-topic-filter="{filter_key}"' in skills_html
+        assert label in skills_html
+
+    assert "export function setSkillsTopicFilter(" in skilltree_js
+    assert "export function toggleAllSkillsUnits(" in skilltree_js
+    assert "skills-unit-accordion" in skilltree_js
+    assert "skills-topic-row" in skilltree_js
+    assert "setSkillsTopicFilter" in main_js
+    assert "toggleAllSkillsUnits" in main_js
+
+    # 4. CSS responsivo sin desbordamiento horizontal y controles táctiles >= 44px
+    assert ".skills-group-selector {" in skilltree_css
+    assert ".skills-subsubject-selector {" in skilltree_css
+    assert ".skills-unit-accordion {" in skilltree_css
+    assert ".skills-topic-row {" in skilltree_css
+    assert ".skills-filter-chip {" in skilltree_css
+    assert "min-height: 44px;" in skilltree_css
+
+    # 5. Renderizado completo en GET /
+    resp = client.get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    for required_id in (
+        "skills-group-selector",
+        "skills-subsubject-selector",
+        "btn-skills-toggle-all-units",
+        "skills-topic-filters",
+        "card-error-vault",
+        "card-skills-breakdown",
+    ):
+        assert f'id="{required_id}"' in html

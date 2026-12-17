@@ -287,6 +287,10 @@ export const appContext = {
   networkSelectedType: null, // "node" | "edge" | null
   networkSelectedId: null,
   skillsSelectedMateriaId: null,
+  skillsSelectedGroupId: null,
+  skillsTopicFilter: "all", // "all" | "pending" | "unlocked" | "error"
+  skillsOpenUnitIds: null, // Set<string> | null (auto-open first incomplete unit)
+  skillsOpenUnitsMateriaId: null,
   skillsRadarMode: "subject", // "subject" | "groups"
   vaultFilterScope: "subject", // "subject" | "all"
   diagRadarChartInstance: null,
@@ -415,6 +419,10 @@ export function clearSessionLocalState() {
   }
   appContext.currentUser = null;
   appContext.skillsSelectedMateriaId = null;
+  appContext.skillsSelectedGroupId = null;
+  appContext.skillsTopicFilter = "all";
+  appContext.skillsOpenUnitIds = null;
+  appContext.skillsOpenUnitsMateriaId = null;
   appContext.vaultFilterScope = "subject";
   resetState("");
   try {
@@ -1440,6 +1448,8 @@ export function cacheDom() {
     "view-skills",
     "skills-selected-badge",
     "skills-subject-selector",
+    "skills-group-selector",
+    "skills-subsubject-selector",
     "skills-kpi-mastery",
     "skills-kpi-mastery-bar",
     "skills-kpi-mastery-sub",
@@ -1459,6 +1469,8 @@ export function cacheDom() {
     "skills-radar-chart",
     "skills-topics-heading",
     "skills-topics-count",
+    "btn-skills-toggle-all-units",
+    "skills-topic-filters",
     "skills-topics-breakdown",
     "error-vault-count",
     "btn-vault-scope-subject",
