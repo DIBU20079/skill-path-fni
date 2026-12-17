@@ -491,3 +491,23 @@ def test_red_conocimientos_grupos_y_asignacion_materias() -> None:
         )
         if mat_id in asignacion_esperada:
             assert (grupo_id, orden_en_grupo) == asignacion_esperada[mat_id]
+
+
+def test_red_conocimientos_nombres_sincronizados_con_materias() -> None:
+    """Verifica que cada materia en red_conocimientos.json tenga exactamente el mismo nombre que su JSON oficial."""
+    red = _cargar_json(RED_PATH)
+    materias_red = red.get("materias", [])
+    assert len(materias_red) > 0
+
+    for entry in materias_red:
+        mat_id = entry["id"]
+        archivo = MATERIAS_DIR / entry["archivo"]
+        assert archivo.exists(), f"No existe el archivo {entry['archivo']} para {mat_id}."
+        mat_oficial = _cargar_json(archivo)
+        assert mat_oficial["id"] == mat_id, (
+            f"ID desalineado entre red_conocimientos.json ({mat_id}) y {archivo.name} ({mat_oficial['id']})."
+        )
+        assert entry["nombre"] == mat_oficial["nombre"], (
+            f"Nombre desincronizado para '{mat_id}': "
+            f"red_conocimientos.json tiene {entry['nombre']!r}, pero {archivo.name} define {mat_oficial['nombre']!r}."
+        )

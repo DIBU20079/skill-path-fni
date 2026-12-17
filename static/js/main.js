@@ -73,6 +73,7 @@ import {
   renderRankCard,
   renderSkillsSection,
   scrollToPathNode,
+  setMateriasSearchQuery,
   setSkillsRadarMode,
   setSkillsTopicFilter,
   setVaultFilterScope,
@@ -261,6 +262,13 @@ function renderTopbarSubjectMenu() {
         closeTopbarSubjectMenu();
         if (appContext.activeSection === "skills") {
           enterAppSection("skills");
+        } else if (
+          appContext.activeSection === "materias" &&
+          appContext.materiasViewMode === "network"
+        ) {
+          appContext.networkSelectedType = null;
+          appContext.networkSelectedId = null;
+          enterAppSection("materias");
         } else {
           enterAppSection("camino");
         }
@@ -1014,6 +1022,15 @@ function bindEvents() {
   dom["btn-return-to-node"]?.addEventListener("click", handleReturnToOriginalNodeClick);
   dom["btn-complete-node"]?.addEventListener("click", () => {
     hideBootstrapModal(dom["nodeLessonModal"]);
+  });
+
+  // Buscador rápido en Materias
+  dom["materias-search-input"]?.addEventListener("input", (event) => {
+    setMateriasSearchQuery(event.target.value);
+  });
+  dom["btn-materias-search-clear"]?.addEventListener("click", () => {
+    setMateriasSearchQuery("");
+    dom["materias-search-input"]?.focus();
   });
 
   // Selector de Vista en Materias (Red de Conocimientos vs Vista por Niveles) y Controles Cytoscape

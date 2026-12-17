@@ -878,6 +878,174 @@ function renderMateriaGroupDetail(container, group) {
   container.appendChild(detailWrap);
 }
 
+function normalizeMateriasSearchText(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+export function setMateriasSearchQuery(rawQuery = "") {
+  appContext.materiasSearchQuery = String(rawQuery || "");
+  if (dom["materias-search-input"] && dom["materias-search-input"].value !== appContext.materiasSearchQuery) {
+    dom["materias-search-input"].value = appContext.materiasSearchQuery;
+  }
+  dom["btn-materias-search-clear"]?.classList.toggle(
+    "d-none",
+    appContext.materiasSearchQuery.trim().length === 0
+  );
+  if (appContext.activeSection === "materias" && appContext.materiasViewMode !== "network") {
+    renderMateriasSection();
+  }
+}
+
+function renderMateriasSearchResults(container, activeGroups, rawQuery) {
+  const normQuery = normalizeMateriasSearchText(rawQuery);
+  const groupById = new Map(activeGroups.map((g) => [g.id, g]));
+  const matches = [];
+
+  activeGroups.forEach((group) => {
+    const groupNorm = normalizeMateriasSearchText(group.nombre);
+    (group.materias || []).forEach((mat) => {
+      const skills = getMateriaSkills(mat);
+      const units = getMateriaUnidades(mat);
+
+      const directHaystack = normalizeMateriasSearchText(
+        `${mat.nombre || ""} ${mat.codigo || ""} ${mat.descripcion || ""} ${group.nombre || ""}`
+      );
+      const directMatch = directHaystack.includes(normQuery) || groupNorm.includes(normQuery);
+
+      let matchedTopic = "";
+      if (!directMatch) {
+        const unitMatch = units.find((u) =>
+          normalizeMateriasSearchText(u.titulo).includes(normQuery)
+        );
+        const skillMatch = skills.find((s) =>
+          normalizeMateriasSearchText(s.nombre).includes(normQuery)
+        );
+        if (skillMatch) {
+          matchedTopic = `Tema: ${skillMatch.nombre}`;
+        } else if (unitMatch) {
+          matchedTopic = `Unidad: ${unitMatch.titulo}`;
+        } else {
+          return;
+        }
+      }
+
+      matches.push({
+        mat,
+        group: groupById.get(mat.grupo_id) || group,
+        skills,
+        matchedTopic,
+      });
+    });
+  });
+
+  const headerRow = document.createElement("div");
+  headerRow.className = "materias-search-summary d-flex flex-wrap align-items-center justify-content-between gap-2";
+  headerRow.innerHTML = `
+    <span class="small fw-bold text-secondary">
+      ${matches.length === 1 ? "1 resultado" : `${matches.length} resultados`} para «${escapeHtml(rawQuery.trim())}»
+    </span>
+  `;
+  container.appendChild(headerRow);
+
+  if (matches.length === 0) {
+    const emptyBox = document.createElement("div");
+    emptyBox.className = "duo-card materias-search-empty text-center p-4";
+    emptyBox.innerHTML = `
+      <i class="bi bi-search fs-3 text-secondary d-block mb-2" aria-hidden="true"></i>
+      <div class="fw-bold text-dark mb-1">Sin coincidencias para «${escapeHtml(rawQuery.trim())}»</div>
+      <p class="small text-secondary mb-3">
+        Prueba con otro nombre de materia, código o tema (por ejemplo: derivadas, vectores o fracciones).
+      </p>
+      <button type="button" class="btn btn-duo btn-duo-outline-secondary btn-sm btn-clear-materias-search-empty">
+        Limpiar búsqueda
+      </button>
+    `;
+    emptyBox.querySelector(".btn-clear-materias-search-empty")?.addEventListener("click", () => {
+      setMateriasSearchQuery("");
+      dom["materias-search-input"]?.focus();
+    });
+    container.appendChild(emptyBox);
+    return;
+  }
+
+  const listWrap = document.createElement("div");
+  listWrap.className = "materias-search-results-list";
+
+  matches.forEach(({ mat, group, skills, matchedTopic }) => {
+    const doneMat = skills.filter((s) => state.nodos_estado?.[s.id] === "unlocked").length;
+    const pctMat = calcularDominioMateria(mat, state);
+    const initiated = Boolean(state.is_tester) || isMateriaIniciada(mat.id);
+    const isCurrentActive = state.materia_activa === mat.id;
+    const nivel = Number(mat.nivel ?? (mat.etapa === "facultad" ? 1 : 0));
+    const iconColorClassMat = getSubjectIconClass(mat.color || group?.color);
+    const levelText = mat.codigo ? `Nivel ${nivel} · ${mat.codigo}` : `Nivel ${nivel}`;
+
+    const item = document.createElement("article");
+    item.className = `duo-card materias-search-result-card${isCurrentActive ? " is-active-subject" : ""}`;
+    item.dataset.materiaId = mat.id;
+
+    item.innerHTML = `
+      <div class="materias-search-result-main min-w-0">
+        <div class="d-flex align-items-start gap-2 gap-sm-3 min-w-0">
+          <span class="subject-icon-box subject-icon-box-sm ${iconColorClassMat}">
+            <i class="bi ${escapeHtml(mat.icono || "bi-book-fill")}" aria-hidden="true"></i>
+          </span>
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex flex-wrap align-items-center gap-1 gap-sm-2 mb-1">
+              <span class="badge rounded-pill text-bg-light border text-secondary">
+                <i class="bi ${escapeHtml(group?.icono || "bi-journals")} me-1" aria-hidden="true"></i>${escapeHtml(group?.nombre || "Materia")}
+              </span>
+              <span class="small fw-bold text-secondary">${escapeHtml(levelText)}</span>
+              ${
+                isCurrentActive
+                  ? '<span class="badge rounded-pill subject-active-badge">Activa</span>'
+                  : ""
+              }
+            </div>
+            <h4 class="h6 fw-black mb-1">${escapeHtml(mat.nombre)}</h4>
+            ${
+              matchedTopic
+                ? `<div class="materias-search-match-hint small text-primary fw-semibold mb-1">${escapeHtml(matchedTopic)}</div>`
+                : ""
+            }
+            <div class="materias-search-progress">
+              <div class="d-flex justify-content-between align-items-center small fw-bold mb-1 gap-2">
+                <span class="text-secondary">${doneMat}/${skills.length} temas</span>
+                <span class="text-success flex-shrink-0">${pctMat}%</span>
+              </div>
+              <div class="duo-progress-track duo-progress-track-slim">
+                <div class="duo-progress-fill materias-search-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="materias-search-result-action">
+        <button type="button" class="btn btn-duo btn-duo-green btn-sm w-100 btn-go-subject-path">
+          ${initiated ? "Continuar" : "Entrar"}
+        </button>
+      </div>
+    `;
+
+    const fillEl = item.querySelector(".materias-search-progress-fill");
+    if (fillEl) {
+      fillEl.style.width = `${pctMat}%`;
+    }
+
+    item.querySelector(".btn-go-subject-path")?.addEventListener("click", () => {
+      openSubmateriaCamino(mat);
+    });
+
+    listWrap.appendChild(item);
+  });
+
+  container.appendChild(listWrap);
+}
+
 export function renderMateriasSection() {
   const container = dom["subjects-catalog-container"];
   if (!appContext.skillsDB) return;
@@ -909,6 +1077,17 @@ export function renderMateriasSection() {
 
   if (!container) return;
   container.innerHTML = "";
+
+  const searchQuery = String(appContext.materiasSearchQuery || "");
+  if (dom["materias-search-input"] && dom["materias-search-input"].value !== searchQuery) {
+    dom["materias-search-input"].value = searchQuery;
+  }
+  dom["btn-materias-search-clear"]?.classList.toggle("d-none", searchQuery.trim().length === 0);
+
+  if (searchQuery.trim().length > 0) {
+    renderMateriasSearchResults(container, activeGroups, searchQuery);
+    return;
+  }
 
   const selectedGroup = appContext.selectedMateriaGroupId
     ? activeGroups.find((g) => g.id === appContext.selectedMateriaGroupId) || null

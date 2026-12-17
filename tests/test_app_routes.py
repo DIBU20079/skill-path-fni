@@ -804,3 +804,70 @@ def test_mis_skills_selector_agrupado_acordeones_filtros_y_orden_prioritario(cli
         "card-skills-breakdown",
     ):
         assert f'id="{required_id}"' in html
+
+
+def test_materias_buscador_rapido_y_grafo_tres_modos_controles_externos(client) -> None:
+    """Valida el buscador rápido en Materias, modos del grafo (Mi ruta/Grupo/Global) y controles fuera del canvas."""
+    root_dir = Path(__file__).resolve().parent.parent
+    materias_html = (root_dir / "templates" / "partials" / "materias.html").read_text(
+        encoding="utf-8"
+    )
+    skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(encoding="utf-8")
+    network_js = (root_dir / "static" / "js" / "network.js").read_text(encoding="utf-8")
+    main_js = (root_dir / "static" / "js" / "main.js").read_text(encoding="utf-8")
+    state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
+    skilltree_css = (root_dir / "static" / "css" / "skilltree.css").read_text(encoding="utf-8")
+
+    # Cero JS o CSS inline en materias.html
+    assert "onclick=" not in materias_html.lower()
+    assert "style=" not in materias_html.lower()
+
+    # 1. Buscador rápido en Materias
+    assert 'id="materias-search-input"' in materias_html
+    assert 'id="btn-materias-search-clear"' in materias_html
+    assert "export function setMateriasSearchQuery(" in skilltree_js
+    assert "renderMateriasSearchResults" in skilltree_js
+    assert "setMateriasSearchQuery" in main_js
+    assert "materiasSearchQuery" in state_js
+    assert ".materias-search-input {" in skilltree_css
+
+    # 2. Barra de modos del grafo (Mi ruta / Materias Grandes / Mapa global) y Focus & Dimming
+    assert 'id="network-mode-bar"' in materias_html
+    assert 'networkFilterMode: "my_route"' in state_js
+    assert "export function setNetworkFilterMode(" in network_js
+    assert "getFilteredNetworkData" in network_js
+    assert "renderNetworkModeBar" in network_js
+    assert '"Mi ruta"' in network_js
+    assert '"Mapa global"' in network_js
+    assert "getActiveCurriculumGroups" in network_js
+    assert "dimOpacity: 0.18" in network_js
+
+    # Sin nombres legacy hardcodeados en network.js
+    assert "Álgebra de\\nSupervivencia" not in network_js
+    assert "Trigonometría\\nAplicada" not in network_js
+
+    # 3. Controles de zoom/navegación ubicados FUERA del contenedor .network-canvas-shell
+    idx_shell_open = materias_html.index('<div class="network-canvas-shell">')
+    idx_canvas = materias_html.index('id="knowledge-network-canvas"')
+    idx_controls_toolbar = materias_html.index('<div class="network-controls-toolbar')
+    idx_btn_zoom = materias_html.index('id="btn-net-zoom-in"')
+    assert idx_shell_open < idx_canvas < idx_controls_toolbar < idx_btn_zoom
+    # Verificar que .network-canvas-shell se cierra antes de .network-controls-toolbar
+    shell_segment = materias_html[idx_shell_open:idx_controls_toolbar]
+    assert 'id="btn-net-zoom-in"' not in shell_segment
+    assert ".network-controls-toolbar {" in skilltree_css
+    assert ".network-mode-bar {" in skilltree_css
+
+    # 4. Renderizado completo en GET /
+    resp = client.get("/")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    for required_id in (
+        "materias-search-input",
+        "btn-materias-search-clear",
+        "network-mode-bar",
+        "knowledge-network-canvas",
+        "btn-net-zoom-in",
+        "btn-net-fit",
+    ):
+        assert f'id="{required_id}"' in html
