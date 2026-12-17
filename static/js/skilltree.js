@@ -14,6 +14,7 @@ import {
   ensureMateriaFirstNodeActive,
   errorMatchesMateria,
   escapeHtml,
+  findGroupForMateria,
   findMateriaById,
   findSkillGlobal,
   formatMathTitleHtml,
@@ -38,6 +39,7 @@ import {
   saveState,
   showBootstrapModal,
   state,
+  updateGreetingUI,
   updateTopbar,
 } from "./state.js";
 
@@ -1060,35 +1062,141 @@ export function getSkillsSelectedMateria() {
   return chosen || null;
 }
 
-function renderSkillsSubjectSelector(materias, selectedMat) {
-  const selectorEl = dom["skills-subject-selector"];
-  if (!selectorEl) return;
+function normalizeSkillsCompareText(text) {
+  return String(text || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
-  selectorEl.innerHTML = "";
-  materias.forEach((mat) => {
-    const isSelected = selectedMat && mat.id === selectedMat.id;
+function getPendingErrorsForSkill(skill, selectedMat) {
+  const history = Array.isArray(state.historial_errores) ? state.historial_errores : [];
+  if (!skill || history.length === 0) return [];
+  const skillNorm = normalizeSkillsCompareText(skill.nombre);
+  if (!skillNorm) return [];
+
+  return history.filter((entry) => {
+    if (!entry || entry.superado) return false;
+    if (selectedMat && !errorMatchesMateria(entry, selectedMat)) return false;
+    const temaNorm = normalizeSkillsCompareText(entry.tema);
+    if (!temaNorm) return false;
+    return (
+      temaNorm === skillNorm ||
+      temaNorm.includes(skillNorm) ||
+      skillNorm.includes(temaNorm)
+    );
+  });
+}
+
+function getSkillsUnitsWithFallback(selectedMat, skills) {
+  const rawUnits = getMateriaUnidades(selectedMat);
+  if (rawUnits.length > 0) return rawUnits;
+  return [
+    {
+      id: `${selectedMat?.id || "materia"}_temas`,
+      titulo: "Temas",
+      descripcion: "",
+      bases_requeridas: [],
+      nodos_ids: skills.map((s) => s.id),
+    },
+  ];
+}
+
+function selectSkillsMateria(mat) {
+  if (!mat) return;
+  const matStageKey =
+    mat.etapa || (Number(mat.nivel ?? 0) === 0 ? "pre_u" : "facultad");
+
+  state.etapa = matStageKey;
+  state.materia_activa = mat.id;
+  appContext.skillsSelectedMateriaId = mat.id;
+  appContext.skillsSelectedGroupId = findGroupForMateria(mat)?.id || null;
+  appContext.skillsOpenUnitIds = null;
+  appContext.skillsOpenUnitsMateriaId = null;
+
+  ensureMateriaFirstNodeActive(mat, {
+    markInitiated: Boolean(state.is_tester),
+    persist: false,
+  });
+  if (state.is_tester || isMateriaIniciada(mat.id)) {
+    ensureConsistentNodeStatesForStage(matStageKey, { persist: false });
+  }
+
+  saveState();
+  updateGreetingUI();
+  updateTopbar();
+  renderSkillsSection();
+}
+
+function renderSkillsSubjectSelector(selectedMat) {
+  const groupContainer = dom["skills-group-selector"];
+  const subContainer = dom["skills-subsubject-selector"];
+  if (!groupContainer || !subContainer) return;
+
+  const activeGroups = getActiveCurriculumGroups();
+  groupContainer.innerHTML = "";
+  subContainer.innerHTML = "";
+
+  if (activeGroups.length === 0) return;
+
+  const groupFromSelected = selectedMat
+    ? activeGroups.find((g) => g.materias.some((m) => m.id === selectedMat.id)) || null
+    : null;
+  const activeGroup =
+    groupFromSelected ||
+    activeGroups.find((g) => g.id === appContext.skillsSelectedGroupId) ||
+    activeGroups[0];
+
+  appContext.skillsSelectedGroupId = activeGroup?.id || null;
+
+  // Nivel 1: Chips compactos de Materias Grandes
+  activeGroups.forEach((group) => {
+    const isSelectedGroup = activeGroup && group.id === activeGroup.id;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `subject-selector-pill${isSelected ? " active" : ""}`;
+    btn.className = `skills-group-chip${isSelectedGroup ? " active" : ""}`;
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", String(Boolean(isSelectedGroup)));
+    btn.dataset.groupId = group.id;
+    btn.innerHTML = `
+      <i class="bi ${escapeHtml(group.icono || "bi-journals")}" aria-hidden="true"></i>
+      <span class="skills-group-chip-label">${escapeHtml(group.nombre)}</span>
+    `;
+    btn.addEventListener("click", () => {
+      if (isSelectedGroup) return;
+      const targetMat =
+        group.materias.find((m) => m.id === state.materia_activa) ||
+        group.materias.find((m) => isMateriaIniciada(m.id)) ||
+        group.materias[0];
+      if (targetMat) {
+        selectSkillsMateria(targetMat);
+      }
+    });
+    groupContainer.appendChild(btn);
+  });
+
+  // Nivel 2: Submaterias del grupo seleccionado con indicador de avance
+  const subMaterias = Array.isArray(activeGroup?.materias) ? activeGroup.materias : [];
+  subMaterias.forEach((mat) => {
+    const isSelected = selectedMat && mat.id === selectedMat.id;
+    const pct = calcularDominioMateria(mat, state);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `skills-subsubject-pill${isSelected ? " active" : ""}`;
     btn.setAttribute("role", "tab");
     btn.setAttribute("aria-selected", String(Boolean(isSelected)));
     btn.dataset.materiaId = mat.id;
     btn.innerHTML = `
-      <i class="bi ${escapeHtml(mat.icono || "bi-book-fill")}"></i>
-      <span>${escapeHtml(mat.nombre)}</span>
+      <span class="skills-subsubject-name">${escapeHtml(mat.nombre)}</span>
+      <span class="skills-subsubject-pct">${pct}%</span>
     `;
     btn.addEventListener("click", () => {
-      if (appContext.skillsSelectedMateriaId === mat.id) return;
-      appContext.skillsSelectedMateriaId = mat.id;
-      renderSkillsSection();
+      if (selectedMat && mat.id === selectedMat.id) return;
+      selectSkillsMateria(mat);
     });
-    selectorEl.appendChild(btn);
+    subContainer.appendChild(btn);
   });
-
-  const activePill = selectorEl.querySelector(".subject-selector-pill.active");
-  if (activePill && typeof activePill.scrollIntoView === "function" && window.innerWidth <= 767) {
-    activePill.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  }
 }
 
 function renderSkillsKpis(selectedMat, skills) {
@@ -1200,98 +1308,327 @@ function renderPreExamWarnings(selectedMat) {
   });
 }
 
+function skillMatchesTopicFilter(prog, pendingErrors, filterKey) {
+  if (filterKey === "pending") return prog.status !== "unlocked";
+  if (filterKey === "unlocked") return prog.status === "unlocked";
+  if (filterKey === "error") {
+    return prog.status === "blocker" || pendingErrors.length > 0;
+  }
+  return true;
+}
+
+export function setSkillsTopicFilter(filterKey = "all") {
+  const valid = new Set(["all", "pending", "unlocked", "error"]);
+  const nextFilter = valid.has(filterKey) ? filterKey : "all";
+  appContext.skillsTopicFilter = nextFilter;
+
+  const selectedMat = getSkillsSelectedMateria();
+  if (!selectedMat) return;
+  const skills = getMateriaSkills(selectedMat);
+
+  if (nextFilter === "error" || nextFilter === "unlocked") {
+    const units = getSkillsUnitsWithFallback(selectedMat, skills);
+    const skillById = new Map(skills.map((s) => [s.id, s]));
+    const matchingUnitIds = new Set();
+    units.forEach((unit) => {
+      const hasMatch = (unit.nodos_ids || []).some((nid) => {
+        const skill = skillById.get(nid);
+        if (!skill) return false;
+        const prog = obtenerProgresoNodo(skill.id, state);
+        const pendingErrors = getPendingErrorsForSkill(skill, selectedMat);
+        return skillMatchesTopicFilter(prog, pendingErrors, nextFilter);
+      });
+      if (hasMatch) matchingUnitIds.add(unit.id);
+    });
+    appContext.skillsOpenUnitIds = matchingUnitIds;
+    appContext.skillsOpenUnitsMateriaId = selectedMat.id;
+  } else {
+    appContext.skillsOpenUnitIds = null;
+    appContext.skillsOpenUnitsMateriaId = null;
+  }
+
+  renderSkillsTopicsBreakdown(selectedMat, skills);
+}
+
+export function toggleAllSkillsUnits() {
+  const selectedMat = getSkillsSelectedMateria();
+  if (!selectedMat) return;
+  const skills = getMateriaSkills(selectedMat);
+  const units = getSkillsUnitsWithFallback(selectedMat, skills);
+  const skillById = new Map(skills.map((s) => [s.id, s]));
+  const filterKey = appContext.skillsTopicFilter || "all";
+
+  const visibleUnitIds = units
+    .filter((unit) =>
+      (unit.nodos_ids || []).some((nid) => {
+        const skill = skillById.get(nid);
+        if (!skill) return false;
+        const prog = obtenerProgresoNodo(skill.id, state);
+        const pendingErrors = getPendingErrorsForSkill(skill, selectedMat);
+        return skillMatchesTopicFilter(prog, pendingErrors, filterKey);
+      })
+    )
+    .map((u) => u.id);
+
+  if (visibleUnitIds.length === 0) return;
+
+  const currentOpen =
+    appContext.skillsOpenUnitIds instanceof Set ? appContext.skillsOpenUnitIds : new Set();
+  const allOpen = visibleUnitIds.every((id) => currentOpen.has(id));
+
+  appContext.skillsOpenUnitIds = allOpen ? new Set() : new Set(visibleUnitIds);
+  appContext.skillsOpenUnitsMateriaId = selectedMat.id;
+  renderSkillsTopicsBreakdown(selectedMat, skills);
+}
+
 function renderSkillsTopicsBreakdown(selectedMat, skills) {
   const listEl = dom["skills-topics-breakdown"];
   if (!listEl) return;
 
+  const filterKey = appContext.skillsTopicFilter || "all";
+  const units = getSkillsUnitsWithFallback(selectedMat, skills);
+  const skillById = new Map(skills.map((s) => [s.id, s]));
+
   if (dom["skills-topics-heading"]) {
-    dom["skills-topics-heading"].textContent = `Desglose por Tema · ${selectedMat.nombre}`;
+    dom["skills-topics-heading"].textContent = `Desglose por Unidades · ${selectedMat.nombre}`;
   }
   if (dom["skills-topics-count"]) {
     dom["skills-topics-count"].textContent = `${skills.length} temas`;
   }
 
-  listEl.innerHTML = "";
+  const skillMetaMap = new Map();
+  const counts = { all: skills.length, pending: 0, unlocked: 0, error: 0 };
+
   skills.forEach((skill) => {
     const prog = obtenerProgresoNodo(skill.id, state);
-    const priority = obtenerPrioridadTema(skill);
-    const prereqFound = skill.prerrequisito_id
-      ? findSkillGlobal(skill.prerrequisito_id)
-      : null;
+    const pendingErrors = getPendingErrorsForSkill(skill, selectedMat);
+    const hasError = prog.status === "blocker" || pendingErrors.length > 0;
+    if (prog.status === "unlocked") counts.unlocked += 1;
+    else counts.pending += 1;
+    if (hasError) counts.error += 1;
+    skillMetaMap.set(skill.id, { prog, pendingErrors, hasError });
+  });
 
-    const item = document.createElement("div");
-    const extraCls =
-      prog.status === "blocker"
-        ? " is-blocker"
-        : prog.status === "active"
-          ? " is-active"
-          : "";
-    item.className = `topic-breakdown-item${extraCls}`;
+  // Actualizar chips de filtro rápido
+  const filtersContainer = dom["skills-topic-filters"];
+  if (filtersContainer) {
+    const labels = {
+      all: "Todos",
+      pending: "Pendientes",
+      unlocked: "Dominados",
+      error: "Con error",
+    };
+    filtersContainer.querySelectorAll(".skills-filter-chip[data-topic-filter]").forEach((btn) => {
+      const key = btn.dataset.topicFilter || "all";
+      const isActive = key === filterKey;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-pressed", String(isActive));
+      const countVal = counts[key] ?? 0;
+      btn.innerHTML = `<span>${escapeHtml(labels[key] || key)}</span><span class="skills-filter-count">${countVal}</span>`;
+    });
+  }
 
-    const isTester = Boolean(state.is_tester);
-    const isPracticeAction =
-      isTester || prog.status === "active" || prog.status === "blocker";
-    const btnText = isPracticeAction ? "Practicar" : "Ver en Camino";
-    const btnIcon = isPracticeAction ? "bi-play-fill" : "bi-signpost-split-fill";
-    const btnStyleClass =
-      prog.status === "blocker"
-        ? "btn-duo-red"
-        : prog.status === "active"
-          ? "btn-duo-amber"
-          : "btn-duo-outline-secondary";
+  // Filtrar unidades y temas
+  const visibleUnits = [];
+  units.forEach((unit) => {
+    const unitSkills = (unit.nodos_ids || [])
+      .map((nid) => skillById.get(nid))
+      .filter(Boolean);
+    if (unitSkills.length === 0) return;
 
-    item.innerHTML = `
-      <div class="topic-breakdown-header d-flex flex-wrap justify-content-between align-items-start gap-2">
-        <div class="flex-grow-1 min-w-0">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="fw-bold text-dark small">#${escapeHtml(skill.ranking_criticidad)} · ${formatMathTitleHtml(skill.nombre)}</span>
-            <span class="badge rounded-pill ${prog.badgeClass}">${escapeHtml(prog.badgeText)}</span>
-          </div>
-          <div class="d-flex flex-wrap align-items-center gap-2 mt-1">
-            <span class="priority-pill ${priority.badgeClass}">${escapeHtml(priority.label)}</span>
-            ${
-              prereqFound
-                ? `<span class="text-secondary topic-base-label">Base: #${escapeHtml(prereqFound.skill.ranking_criticidad)} ${formatMathTitleHtml(prereqFound.skill.nombre)}</span>`
-                : `<span class="text-secondary topic-base-label">Módulo inicial</span>`
-            }
-          </div>
-        </div>
-        <button type="button" class="btn btn-duo ${btnStyleClass} btn-sm flex-shrink-0 btn-topic-action">
-          <i class="bi ${btnIcon} me-1"></i>${btnText}
-        </button>
-      </div>
-      <div class="d-flex align-items-center gap-2 mt-2">
-        <div class="ranking-progress-bar flex-grow-1 mt-0" aria-hidden="true">
-          <div class="ranking-progress-fill ${prog.barClass}" style="width: ${prog.barWidth}%;"></div>
-        </div>
-        <span class="fw-bold small flex-shrink-0 ${
-          prog.status === "blocker"
-            ? "progress-label-blocker"
-            : prog.status === "unlocked"
-              ? "progress-label-unlocked"
-              : "progress-label-default"
-        }">${escapeHtml(prog.label)}</span>
-      </div>
-    `;
-
-    item.querySelector(".btn-topic-action")?.addEventListener("click", () => {
-      state.materia_activa = selectedMat.id;
-      ensureMateriaFirstNodeActive(selectedMat, {
-        markInitiated: isPracticeAction || Boolean(state.is_tester),
-        persist: false,
-      });
-      if (isPracticeAction) {
-        saveState();
-        openNodeHandler(skill.id);
-      } else {
-        saveState();
-        enterSectionHandler("camino");
-        window.requestAnimationFrame(() => scrollToPathNode(skill.id));
-      }
+    const doneInUnit = unitSkills.filter(
+      (s) => skillMetaMap.get(s.id)?.prog.status === "unlocked"
+    ).length;
+    const filteredSkills = unitSkills.filter((s) => {
+      const meta = skillMetaMap.get(s.id);
+      return meta && skillMatchesTopicFilter(meta.prog, meta.pendingErrors, filterKey);
     });
 
-    listEl.appendChild(item);
+    if (filteredSkills.length > 0) {
+      visibleUnits.push({
+        unit,
+        totalInUnit: unitSkills.length,
+        doneInUnit,
+        filteredSkills,
+      });
+    }
   });
+
+  // Inicializar estado de acordeones abiertos (primera unidad incompleta por defecto)
+  if (
+    !(appContext.skillsOpenUnitIds instanceof Set) ||
+    appContext.skillsOpenUnitsMateriaId !== selectedMat.id
+  ) {
+    const defaultOpen = new Set();
+    if (filterKey === "error" || filterKey === "unlocked") {
+      visibleUnits.forEach((entry) => defaultOpen.add(entry.unit.id));
+    } else {
+      const firstIncomplete =
+        visibleUnits.find((entry) => entry.doneInUnit < entry.totalInUnit) ||
+        visibleUnits[0] ||
+        null;
+      if (firstIncomplete) {
+        defaultOpen.add(firstIncomplete.unit.id);
+      }
+    }
+    appContext.skillsOpenUnitIds = defaultOpen;
+    appContext.skillsOpenUnitsMateriaId = selectedMat.id;
+  }
+
+  const openSet = appContext.skillsOpenUnitIds;
+  const toggleAllBtn = dom["btn-skills-toggle-all-units"];
+  if (toggleAllBtn) {
+    if (visibleUnits.length === 0) {
+      toggleAllBtn.classList.add("d-none");
+    } else {
+      toggleAllBtn.classList.remove("d-none");
+      const allOpen = visibleUnits.every((entry) => openSet.has(entry.unit.id));
+      toggleAllBtn.textContent = allOpen ? "Colapsar todo" : "Expandir todo";
+      toggleAllBtn.setAttribute("aria-expanded", String(allOpen));
+    }
+  }
+
+  listEl.innerHTML = "";
+
+  if (visibleUnits.length === 0) {
+    const emptyMessages = {
+      error: "No tienes temas con errores pendientes en esta materia.",
+      unlocked: "Aún no tienes temas dominados en esta materia.",
+      pending: "¡Felicidades! Ya dominaste todos los temas de esta materia.",
+      all: "No hay temas disponibles para esta materia.",
+    };
+    const emptyIcon =
+      filterKey === "error" || filterKey === "pending"
+        ? "bi-check-circle text-success"
+        : "bi-inbox text-secondary";
+    const emptyBox = document.createElement("div");
+    emptyBox.className = "skills-topics-empty text-center p-4";
+    emptyBox.innerHTML = `
+      <i class="bi ${emptyIcon} fs-3 d-block mb-2" aria-hidden="true"></i>
+      <div class="small text-secondary">${escapeHtml(emptyMessages[filterKey] || emptyMessages.all)}</div>
+    `;
+    listEl.appendChild(emptyBox);
+    return;
+  }
+
+  visibleUnits.forEach(({ unit, totalInUnit, doneInUnit, filteredSkills }) => {
+    const isOpen = openSet.has(unit.id);
+    const unitPct = totalInUnit > 0 ? Math.round((doneInUnit / totalInUnit) * 100) : 0;
+
+    const accordion = document.createElement("div");
+    accordion.className = `skills-unit-accordion${isOpen ? " is-open" : ""}`;
+    accordion.dataset.unitId = unit.id;
+
+    const triggerBtn = document.createElement("button");
+    triggerBtn.type = "button";
+    triggerBtn.className = "skills-unit-accordion-trigger";
+    triggerBtn.setAttribute("aria-expanded", String(isOpen));
+    triggerBtn.innerHTML = `
+      <div class="skills-unit-trigger-main min-w-0 flex-grow-1">
+        <div class="skills-unit-trigger-top">
+          <span class="skills-unit-title">${escapeHtml(unit.titulo)}</span>
+          <span class="skills-unit-count">${doneInUnit}/${totalInUnit}</span>
+        </div>
+        <div class="skills-unit-mini-track" aria-hidden="true">
+          <div class="skills-unit-mini-fill${unitPct === 100 ? " is-complete" : ""}"></div>
+        </div>
+      </div>
+      <i class="bi bi-chevron-down skills-unit-chevron" aria-hidden="true"></i>
+    `;
+    const miniFill = triggerBtn.querySelector(".skills-unit-mini-fill");
+    if (miniFill) {
+      miniFill.style.width = `${unitPct}%`;
+    }
+
+    const bodyEl = document.createElement("div");
+    bodyEl.className = `skills-unit-accordion-body${isOpen ? "" : " d-none"}`;
+
+    triggerBtn.addEventListener("click", () => {
+      if (openSet.has(unit.id)) {
+        openSet.delete(unit.id);
+      } else {
+        openSet.add(unit.id);
+      }
+      renderSkillsTopicsBreakdown(selectedMat, skills);
+    });
+
+    filteredSkills.forEach((skill) => {
+      const { prog, pendingErrors, hasError } = skillMetaMap.get(skill.id);
+
+      let statusLabel = "Pendiente";
+      let statusCls = "is-locked";
+      if (hasError) {
+        statusLabel = prog.status === "blocker" ? "Refuerzo" : "Con error";
+        statusCls = "is-error";
+      } else if (prog.status === "unlocked") {
+        statusLabel = "Dominado";
+        statusCls = "is-unlocked";
+      } else if (prog.status === "active") {
+        statusLabel = "En curso";
+        statusCls = "is-active";
+      }
+
+      let secondaryHtml = "";
+      if (pendingErrors.length > 0) {
+        secondaryHtml = `<span class="skills-topic-sub is-error">⚠️ ${escapeHtml(pendingErrors[0].resumen)}</span>`;
+      } else if (prog.status === "blocker") {
+        secondaryHtml = `<span class="skills-topic-sub is-error">⚠️ Refuerzo prioritario pendiente</span>`;
+      } else if (prog.status === "active") {
+        const stepInfo = prog.steps > 0 ? ` · Paso ${prog.steps}/3` : "";
+        secondaryHtml = `<span class="skills-topic-sub is-next">Siguiente recomendado${stepInfo}</span>`;
+      }
+
+      const rowBtn = document.createElement("button");
+      rowBtn.type = "button";
+      rowBtn.className = `skills-topic-row ${statusCls}`;
+      rowBtn.dataset.skillId = skill.id;
+      rowBtn.setAttribute(
+        "aria-label",
+        `Ir al tema #${skill.ranking_criticidad} ${skill.nombre} en Camino (${statusLabel})`
+      );
+      rowBtn.innerHTML = `
+        <span class="skills-topic-row-main min-w-0">
+          <span class="skills-topic-headline">
+            <span class="skills-topic-num">#${escapeHtml(skill.ranking_criticidad)}</span>
+            <span class="skills-topic-title">${formatMathTitleHtml(skill.nombre)}</span>
+          </span>
+          ${secondaryHtml}
+        </span>
+        <span class="skills-topic-row-meta flex-shrink-0">
+          <span class="skills-status-pill ${statusCls}">${escapeHtml(statusLabel)}</span>
+          <i class="bi bi-arrow-right skills-topic-arrow" aria-hidden="true"></i>
+        </span>
+      `;
+
+      rowBtn.addEventListener("click", () => {
+        const matStageKey =
+          selectedMat.etapa || (Number(selectedMat.nivel ?? 0) === 0 ? "pre_u" : "facultad");
+        state.etapa = matStageKey;
+        state.materia_activa = selectedMat.id;
+        appContext.skillsSelectedMateriaId = selectedMat.id;
+        appContext.skillsSelectedGroupId = findGroupForMateria(selectedMat)?.id || null;
+        ensureMateriaFirstNodeActive(selectedMat, {
+          markInitiated: Boolean(state.is_tester),
+          persist: false,
+        });
+        if (state.is_tester || isMateriaIniciada(selectedMat.id)) {
+          ensureConsistentNodeStatesForStage(matStageKey, { persist: false });
+        }
+        saveState();
+        updateGreetingUI();
+        updateTopbar();
+        enterSectionHandler("camino");
+        window.requestAnimationFrame(() => scrollToPathNode(skill.id));
+      });
+
+      bodyEl.appendChild(rowBtn);
+    });
+
+    accordion.appendChild(triggerBtn);
+    accordion.appendChild(bodyEl);
+    listEl.appendChild(accordion);
+  });
+
   renderMath(listEl);
 }
 
@@ -1370,24 +1707,23 @@ export function setSkillsRadarMode(mode = "subject") {
 }
 
 export function renderSkillsSection() {
-  const materias = getAllMaterias();
   const selectedMat = getSkillsSelectedMateria();
   if (!selectedMat) return;
 
   const skills = getMateriaSkills(selectedMat);
 
   if (dom["skills-selected-badge"]) {
-    dom["skills-selected-badge"].textContent = selectedMat.codigo
-      ? `${selectedMat.codigo} · ${selectedMat.nombre}`
-      : selectedMat.nombre;
+    const nivel = Number(selectedMat.nivel ?? (selectedMat.etapa === "facultad" ? 1 : 0));
+    const badgeParts = [selectedMat.codigo, `Nivel ${nivel}`].filter(Boolean);
+    dom["skills-selected-badge"].textContent = badgeParts.join(" · ") || selectedMat.nombre;
   }
 
-  renderSkillsSubjectSelector(materias, selectedMat);
+  renderSkillsSubjectSelector(selectedMat);
   renderSkillsKpis(selectedMat, skills);
-  renderPreExamWarnings(selectedMat);
   renderSkillsRadarChart(selectedMat);
-  renderSkillsTopicsBreakdown(selectedMat, skills);
+  renderPreExamWarnings(selectedMat);
   renderErrorVault();
+  renderSkillsTopicsBreakdown(selectedMat, skills);
 }
 
 export function refreshSkillsRadarForTheme() {

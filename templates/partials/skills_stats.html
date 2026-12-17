@@ -2,51 +2,66 @@
            SECCIÓN C: MIS SKILLS (ANALÍTICA 100% POR MATERIA Y BAÚL ACTIVO)
            ========================================================= -->
       <section id="view-skills" class="app-view d-none">
-        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
-          <div>
+        <!-- 1. Cabecera compacta + Badge de código/nivel + Selector agrupado en 2 niveles -->
+        <div class="skills-header-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div class="min-w-0">
             <span class="path-kicker">ANALÍTICA POR MATERIA Y MEMORIA IA</span>
-            <h2 class="h3 fw-black mb-1">Mis Skills por Materia</h2>
-            <p class="text-secondary small mb-0">
-              Progreso real tema por tema, radar dinámico de dominio, precisión con el auditor IA y Baúl de Errores.
-            </p>
+            <h2 class="h4 fw-black mb-0">Mis Skills por Materia</h2>
           </div>
-          <span id="skills-selected-badge" class="badge rounded-pill text-bg-primary px-3 py-2 align-self-center">
+          <span id="skills-selected-badge" class="badge rounded-pill text-bg-primary px-3 py-2">
             Materia
           </span>
         </div>
 
-        <!-- Selector de Materia (etapa actual, sin desbordamiento) -->
         <div
           id="skills-subject-selector"
-          class="skills-subject-selector mb-4"
-          role="tablist"
-          aria-label="Seleccionar materia para analizar"
-        ></div>
+          class="skills-subject-selector duo-card p-2 p-sm-3 mb-3"
+          aria-label="Selector agrupado de materia para analizar"
+        >
+          <div class="skills-selector-level">
+            <span class="skills-selector-label">Área</span>
+            <div
+              id="skills-group-selector"
+              class="skills-group-selector"
+              role="tablist"
+              aria-label="Seleccionar materia grande"
+            ></div>
+          </div>
+          <div class="skills-selector-level skills-selector-level-sub">
+            <span class="skills-selector-label">Ruta</span>
+            <div
+              id="skills-subsubject-selector"
+              class="skills-subsubject-selector"
+              role="tablist"
+              aria-label="Seleccionar submateria del área activa"
+            ></div>
+          </div>
+        </div>
 
-        <!-- 4 Tarjetas KPI específicas de la materia seleccionada -->
-        <div class="row g-2 g-sm-3 mb-4">
+        <!-- 2. Cuadrícula 2x2 de KPIs compactos -->
+        <div class="row g-2 g-sm-3 mb-3">
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
-              <div class="skills-kpi-label">Dominio en la materia</div>
+            <div class="duo-card skills-kpi-card h-100">
+              <div class="skills-kpi-label">Dominio</div>
               <div id="skills-kpi-mastery" class="skills-kpi-value text-success">0%</div>
-              <div class="duo-progress-track duo-progress-track-slim mt-2 mb-1">
-                <div id="skills-kpi-mastery-bar" class="duo-progress-fill" style="width: 0%;"></div>
+              <div class="duo-progress-track duo-progress-track-slim mt-1 mb-1">
+                <div id="skills-kpi-mastery-bar" class="duo-progress-fill skills-kpi-bar-init"></div>
               </div>
               <div id="skills-kpi-mastery-sub" class="skills-kpi-sub">Progreso real en nodos</div>
             </div>
           </div>
 
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
-              <div class="skills-kpi-label">Temas completados</div>
+            <div class="duo-card skills-kpi-card h-100">
+              <div class="skills-kpi-label">Completados</div>
               <div id="skills-kpi-completed" class="skills-kpi-value text-primary">0/0</div>
               <div id="skills-kpi-completed-sub" class="skills-kpi-sub mt-1">Nodos dominados</div>
             </div>
           </div>
 
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
-              <div class="skills-kpi-label">Precisión auditoría IA</div>
+            <div class="duo-card skills-kpi-card h-100">
+              <div class="skills-kpi-label">Precisión IA</div>
               <div id="skills-kpi-ai-accuracy" class="skills-kpi-value skills-kpi-value-sm text-dark">
                 Sin intentos aún
               </div>
@@ -55,89 +70,78 @@
           </div>
 
           <div class="col-6 col-md-3">
-            <div class="duo-card skills-kpi-card p-2 p-sm-3 h-100">
-              <div class="skills-kpi-label">Alertas / Errores activos</div>
+            <div class="duo-card skills-kpi-card h-100">
+              <div class="skills-kpi-label">Alertas / Errores</div>
               <div id="skills-kpi-alerts" class="skills-kpi-value text-danger">0</div>
               <div id="skills-kpi-alerts-sub" class="skills-kpi-sub mt-1">Baúl pendiente + críticos</div>
             </div>
           </div>
         </div>
 
-        <!-- Resumen Pre-Examen (Top 3 de la materia seleccionada) -->
-        <div class="duo-card pre-exam-card p-3 p-sm-4 mb-4">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-            <h3 class="h5 fw-black mb-0">⚠️ Puntos clave que debes reforzar:</h3>
-            <span id="pre-exam-warnings-badge" class="badge rounded-pill text-bg-warning text-dark">
-              Top 3 Alertas
-            </span>
-          </div>
-          <div id="pre-exam-warnings-empty" class="small text-secondary mb-0">
-            ¡Excelente historial en esta materia! No tienes fallas pendientes registradas; cuando la IA audite errores, verás aquí tus alertas clave.
-          </div>
-          <div id="pre-exam-warnings-list" class="d-flex flex-column gap-2 d-none"></div>
-        </div>
-
-        <div class="row g-4 align-items-start">
-          <!-- Radar dinámico por unidades/áreas + Desglose por tema -->
-          <div class="col-12 col-lg-7">
-            <div class="duo-card p-3 p-sm-4 h-100">
-              <div class="skills-radar-header d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
-                <div class="min-w-0">
-                  <h3 id="skills-radar-title" class="h5 fw-black mb-1">Radar de Dominio</h3>
-                  <p id="skills-radar-subtitle" class="small text-secondary mb-0">
-                    Avance real (0% a 100%) por unidad en la materia seleccionada.
-                  </p>
-                </div>
-                <div class="skills-radar-toggle" role="group" aria-label="Cambiar enfoque del radar">
-                  <button
-                    type="button"
-                    id="btn-skills-radar-subject"
-                    class="skills-radar-toggle-btn active"
-                    aria-pressed="true"
-                  >
-                    Esta materia
-                  </button>
-                  <button
-                    type="button"
-                    id="btn-skills-radar-groups"
-                    class="skills-radar-toggle-btn"
-                    aria-pressed="false"
-                  >
-                    Áreas globales
-                  </button>
-                </div>
-              </div>
-
-              <div class="radar-canvas-wrap skills-radar-wrap mb-4">
-                <canvas
-                  id="skills-radar-chart"
-                  aria-label="Gráfico radar de progreso real en Mis Skills"
-                ></canvas>
-              </div>
-
-              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <h4 id="skills-topics-heading" class="h6 fw-black text-uppercase text-secondary mb-0">
-                  Desglose por Tema
-                </h4>
-                <span id="skills-topics-count" class="badge rounded-pill text-bg-light border">
-                  0 temas
-                </span>
-              </div>
-              <div id="skills-topics-breakdown" class="d-flex flex-column gap-2"></div>
+        <!-- 3. Radar de dominio de la materia activa -->
+        <div id="card-skills-radar" class="duo-card p-3 p-sm-4 mb-3">
+          <div class="skills-radar-header d-flex flex-wrap align-items-start justify-content-between gap-2 mb-2">
+            <div class="min-w-0">
+              <h3 id="skills-radar-title" class="h5 fw-black mb-1">Radar de Dominio</h3>
+              <p id="skills-radar-subtitle" class="small text-secondary mb-0">
+                Avance real (0% a 100%) por unidad en la materia seleccionada.
+              </p>
+            </div>
+            <div class="skills-radar-toggle" role="group" aria-label="Cambiar enfoque del radar">
+              <button
+                type="button"
+                id="btn-skills-radar-subject"
+                class="skills-radar-toggle-btn active"
+                aria-pressed="true"
+              >
+                Esta materia
+              </button>
+              <button
+                type="button"
+                id="btn-skills-radar-groups"
+                class="skills-radar-toggle-btn"
+                aria-pressed="false"
+              >
+                Áreas globales
+              </button>
             </div>
           </div>
 
-          <!-- Baúl de Errores Activo filtrado por materia -->
+          <div class="radar-canvas-wrap skills-radar-wrap">
+            <canvas
+              id="skills-radar-chart"
+              aria-label="Gráfico radar de progreso real en Mis Skills"
+            ></canvas>
+          </div>
+        </div>
+
+        <!-- 4. Puntos clave que debes reforzar + Baúl de Errores Activo (antes del desglose) -->
+        <div class="row g-3 align-items-start mb-3">
           <div class="col-12 col-lg-5">
+            <div id="card-pre-exam-warnings" class="duo-card pre-exam-card p-3 p-sm-4 h-100">
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                <h3 class="h6 fw-black mb-0">⚠️ Puntos clave que debes reforzar:</h3>
+                <span id="pre-exam-warnings-badge" class="badge rounded-pill text-bg-warning text-dark">
+                  Top 3 Alertas
+                </span>
+              </div>
+              <div id="pre-exam-warnings-empty" class="small text-secondary mb-0">
+                ¡Excelente historial en esta materia! No tienes fallas pendientes registradas; cuando la IA audite errores, verás aquí tus alertas clave.
+              </div>
+              <div id="pre-exam-warnings-list" class="d-flex flex-column gap-2 d-none"></div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-7">
             <div id="card-error-vault" class="duo-card panel-card p-3 p-sm-4 h-100">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h3 class="h5 fw-black mb-0 d-flex align-items-center gap-2">
-                  <span class="panel-icon panel-icon-red">
-                    <i class="bi bi-journal-medical"></i>
+              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                <h3 class="h5 fw-black mb-0 d-flex align-items-center gap-2 min-w-0">
+                  <span class="panel-icon panel-icon-red flex-shrink-0">
+                    <i class="bi bi-journal-medical" aria-hidden="true"></i>
                   </span>
-                  Baúl de Errores Activo
+                  <span class="text-truncate">Baúl de Errores Activo</span>
                 </h3>
-                <span id="error-vault-count" class="badge rounded-pill text-bg-danger">0</span>
+                <span id="error-vault-count" class="badge rounded-pill text-bg-danger flex-shrink-0">0</span>
               </div>
               <p class="small text-secondary mb-3">
                 Supera fallas con un reto focalizado (+30 XP) o deja que Gemini consulte este historial al auditar.
@@ -162,8 +166,8 @@
                 </button>
               </div>
 
-              <div id="error-vault-empty" class="vault-empty-state text-center p-4">
-                <i class="bi bi-shield-check fs-3 text-success d-block mb-2"></i>
+              <div id="error-vault-empty" class="vault-empty-state text-center p-3 p-sm-4">
+                <i class="bi bi-shield-check fs-3 text-success d-block mb-2" aria-hidden="true"></i>
                 <span id="error-vault-empty-text" class="small text-secondary">
                   Aún no hay errores guardados para esta materia. Resuelve retos en el Paso 3 para activar la memoria longitudinal.
                 </span>
@@ -177,10 +181,73 @@
                   id="btn-clear-vault"
                   class="btn btn-link btn-sm text-decoration-none text-secondary p-0 d-none"
                 >
-                  <i class="bi bi-trash3 me-1"></i>Limpiar historial de errores
+                  <i class="bi bi-trash3 me-1" aria-hidden="true"></i>Limpiar historial de errores
                 </button>
               </div>
             </div>
           </div>
+        </div>
+
+        <!-- 5. Desglose por Unidades y Temas (Acordeones + Filas compactas + Filtros rápidos) -->
+        <div id="card-skills-breakdown" class="duo-card p-3 p-sm-4">
+          <div class="skills-breakdown-top d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex flex-wrap align-items-center gap-2 min-w-0">
+              <h3 id="skills-topics-heading" class="h5 fw-black mb-0">
+                Desglose por Unidades y Temas
+              </h3>
+              <span id="skills-topics-count" class="badge rounded-pill text-bg-light border">
+                0 temas
+              </span>
+            </div>
+            <button
+              type="button"
+              id="btn-skills-toggle-all-units"
+              class="btn btn-duo btn-duo-outline-secondary btn-sm skills-toggle-all-btn"
+            >
+              Expandir todo
+            </button>
+          </div>
+
+          <div
+            id="skills-topic-filters"
+            class="skills-topic-filters mb-3"
+            role="group"
+            aria-label="Filtrar temas por estado"
+          >
+            <button
+              type="button"
+              class="skills-filter-chip active"
+              data-topic-filter="all"
+              aria-pressed="true"
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              class="skills-filter-chip"
+              data-topic-filter="pending"
+              aria-pressed="false"
+            >
+              Pendientes
+            </button>
+            <button
+              type="button"
+              class="skills-filter-chip"
+              data-topic-filter="unlocked"
+              aria-pressed="false"
+            >
+              Dominados
+            </button>
+            <button
+              type="button"
+              class="skills-filter-chip"
+              data-topic-filter="error"
+              aria-pressed="false"
+            >
+              Con error
+            </button>
+          </div>
+
+          <div id="skills-topics-breakdown" class="skills-units-accordion-list"></div>
         </div>
       </section>
