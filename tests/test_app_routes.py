@@ -657,9 +657,10 @@ def test_vista_materias_dos_niveles_y_selector_agrupado(client) -> None:
     assert "subject-group-detail-topbar" in skilltree_js
     assert "subject-group-context-panel" in skilltree_js
     assert "subject-group-routes-divider" in skilltree_js
-    assert "onboarding-topic-chip" in skilltree_js
+    assert "onboarding-syllabus-unit" in skilltree_js
+    assert "onboarding-meta-chip" in skilltree_js
     assert ".subject-group-context-panel {" in skilltree_css
-    assert ".onboarding-topic-chip," in skilltree_css
+    assert ".onboarding-syllabus-details {" in skilltree_css
     assert "renderTopbarSubjectMenu" in main_js
     assert "findGroupForMateria" in network_js
     assert mapa_md.exists()
@@ -806,10 +807,13 @@ def test_mis_skills_selector_agrupado_acordeones_filtros_y_orden_prioritario(cli
         assert f'id="{required_id}"' in html
 
 
-def test_materias_buscador_rapido_y_grafo_tres_modos_controles_externos(client) -> None:
-    """Valida el buscador rápido en Materias, modos del grafo (Mi ruta/Grupo/Global) y controles fuera del canvas."""
+def test_materias_buscador_rapido_y_grafo_enfocado_controles_externos(client) -> None:
+    """Valida buscador rápido en Materias, grafo enfocado (Mi ruta + grupos sin Mapa global) y punto de partida colapsable."""
     root_dir = Path(__file__).resolve().parent.parent
     materias_html = (root_dir / "templates" / "partials" / "materias.html").read_text(
+        encoding="utf-8"
+    )
+    skilltree_html = (root_dir / "templates" / "partials" / "skilltree.html").read_text(
         encoding="utf-8"
     )
     skilltree_js = (root_dir / "static" / "js" / "skilltree.js").read_text(encoding="utf-8")
@@ -818,11 +822,32 @@ def test_materias_buscador_rapido_y_grafo_tres_modos_controles_externos(client) 
     state_js = (root_dir / "static" / "js" / "state.js").read_text(encoding="utf-8")
     skilltree_css = (root_dir / "static" / "css" / "skilltree.css").read_text(encoding="utf-8")
 
-    # Cero JS o CSS inline en materias.html
+    # Cero JS o CSS inline en materias.html y en el bloque de inicio de materia
     assert "onclick=" not in materias_html.lower()
     assert "style=" not in materias_html.lower()
+    assert "onclick=" not in skilltree_html.lower()
+    onboarding_start = skilltree_html.index('id="subject-onboarding-card"')
+    onboarding_end = skilltree_html.index('id="camino-main-row"')
+    onboarding_block = skilltree_html[onboarding_start:onboarding_end]
+    assert "style=" not in onboarding_block.lower()
 
-    # 1. Buscador rápido en Materias
+    # 1. Rediseño de "Configura tu punto de partida": hero compacto + 2 tarjetas arriba + temario colapsable abajo
+    assert 'id="onboarding-meta-row"' in onboarding_block
+    assert '<details id="onboarding-syllabus-details"' in onboarding_block
+    assert 'id="onboarding-syllabus-content"' in onboarding_block
+    assert 'id="onboarding-topics-preview"' not in onboarding_block
+    assert onboarding_block.index('id="btn-start-from-scratch"') < onboarding_block.index(
+        'id="onboarding-syllabus-details"'
+    )
+    assert onboarding_block.index('id="btn-start-placement-exam"') < onboarding_block.index(
+        'id="onboarding-syllabus-details"'
+    )
+    assert "Ver temario del curso" in skilltree_js
+    assert "is-subject-onboarding" in skilltree_js
+    assert "max-width: 820px;" in skilltree_css
+    assert "#view-camino.is-subject-onboarding #camino-main-row {" in skilltree_css
+
+    # 2. Buscador rápido en Materias
     assert 'id="materias-search-input"' in materias_html
     assert 'id="btn-materias-search-clear"' in materias_html
     assert "export function setMateriasSearchQuery(" in skilltree_js
@@ -831,14 +856,17 @@ def test_materias_buscador_rapido_y_grafo_tres_modos_controles_externos(client) 
     assert "materiasSearchQuery" in state_js
     assert ".materias-search-input {" in skilltree_css
 
-    # 2. Barra de modos del grafo (Mi ruta / Materias Grandes / Mapa global) y Focus & Dimming
+    # 3. Barra de modos del grafo enfocados (Mi ruta + Materias Grandes, SIN Mapa global)
     assert 'id="network-mode-bar"' in materias_html
     assert 'networkFilterMode: "my_route"' in state_js
     assert "export function setNetworkFilterMode(" in network_js
     assert "getFilteredNetworkData" in network_js
     assert "renderNetworkModeBar" in network_js
+    assert "fitNetworkComfortably" in network_js
     assert '"Mi ruta"' in network_js
-    assert '"Mapa global"' in network_js
+    assert 'chipMode: "group"' in network_js
+    assert '"Mapa global"' not in network_js
+    assert 'chipMode: "global"' not in network_js
     assert "getActiveCurriculumGroups" in network_js
     assert "dimOpacity: 0.18" in network_js
 
@@ -846,7 +874,7 @@ def test_materias_buscador_rapido_y_grafo_tres_modos_controles_externos(client) 
     assert "Álgebra de\\nSupervivencia" not in network_js
     assert "Trigonometría\\nAplicada" not in network_js
 
-    # 3. Controles de zoom/navegación ubicados FUERA del contenedor .network-canvas-shell
+    # 4. Controles de zoom/navegación ubicados FUERA del contenedor .network-canvas-shell
     idx_shell_open = materias_html.index('<div class="network-canvas-shell">')
     idx_canvas = materias_html.index('id="knowledge-network-canvas"')
     idx_controls_toolbar = materias_html.index('<div class="network-controls-toolbar')
@@ -858,11 +886,14 @@ def test_materias_buscador_rapido_y_grafo_tres_modos_controles_externos(client) 
     assert ".network-controls-toolbar {" in skilltree_css
     assert ".network-mode-bar {" in skilltree_css
 
-    # 4. Renderizado completo en GET /
+    # 5. Renderizado completo en GET /
     resp = client.get("/")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
     for required_id in (
+        "onboarding-meta-row",
+        "onboarding-syllabus-details",
+        "onboarding-syllabus-content",
         "materias-search-input",
         "btn-materias-search-clear",
         "network-mode-bar",

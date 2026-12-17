@@ -285,7 +285,7 @@ export const appContext = {
   materiasViewMode: "levels", // "levels" | "network"
   materiasSearchQuery: "",
   selectedMateriaGroupId: null, // null = Nivel 1 (Materias Grandes), string = Nivel 2 (Submaterias)
-  networkFilterMode: "my_route", // "my_route" | "group" | "global"
+  networkFilterMode: "my_route", // "my_route" | "group"
   networkFilterGroupId: null,
   networkSelectedType: null, // "node" | "edge" | null
   networkSelectedId: null,
@@ -1407,7 +1407,10 @@ export function cacheDom() {
     "onboarding-subject-icon",
     "onboarding-subject-title",
     "onboarding-subject-desc",
-    "onboarding-topics-preview",
+    "onboarding-meta-row",
+    "onboarding-syllabus-details",
+    "onboarding-syllabus-label",
+    "onboarding-syllabus-content",
     "btn-start-from-scratch",
     "btn-start-placement-exam",
     "camino-main-row",
