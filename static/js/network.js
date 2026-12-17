@@ -90,7 +90,7 @@ function getNetworkThemeColors() {
       physText: "#ffedd5",
       edgeDefault: "#94a3b8",
       edgeCoreq: "#818cf8",
-      edgeRestOpacity: 0.42,
+      edgeRestOpacity: 0.56,
       selectedBorder: "#38bdf8",
       doneColor: "#4ade80",
       pendingColor: "#fbbf24",
@@ -106,7 +106,7 @@ function getNetworkThemeColors() {
     physText: "#7c2d12",
     edgeDefault: "#64748b",
     edgeCoreq: "#6366f1",
-    edgeRestOpacity: 0.4,
+    edgeRestOpacity: 0.54,
     selectedBorder: "#0284c7",
     doneColor: "#16a34a",
     pendingColor: "#d97706",
@@ -117,9 +117,7 @@ function getNetworkThemeColors() {
 }
 
 function getNormalizedNetworkMode() {
-  const mode = appContext.networkFilterMode;
-  if (mode === "group" || mode === "global") return mode;
-  return "my_route";
+  return appContext.networkFilterMode === "group" ? "group" : "my_route";
 }
 
 function getFilteredNetworkData() {
@@ -127,15 +125,6 @@ function getFilteredNetworkData() {
   const network = getKnowledgeNetwork();
   const allConnections = Array.isArray(network.conexiones) ? network.conexiones : [];
   const mode = getNormalizedNetworkMode();
-
-  if (mode === "global") {
-    return {
-      mode,
-      anchorId: getActiveMateria()?.id || allMaterias[0]?.id || null,
-      materias: allMaterias,
-      conexiones: allConnections,
-    };
-  }
 
   if (mode === "group") {
     const activeGroups = getActiveCurriculumGroups();
@@ -195,7 +184,7 @@ function getFilteredNetworkData() {
 }
 
 export function setNetworkFilterMode(mode = "my_route", groupId = null) {
-  const validMode = mode === "group" || mode === "global" ? mode : "my_route";
+  const validMode = mode === "group" ? "group" : "my_route";
   appContext.networkFilterMode = validMode;
   appContext.networkFilterGroupId = validMode === "group" ? groupId : null;
   appContext.networkSelectedType = null;
@@ -252,16 +241,6 @@ function renderNetworkModeBar() {
       })
     );
   });
-
-  // 3. Modo Mapa global
-  bar.appendChild(
-    makeChip({
-      label: "Mapa global",
-      icon: "bi-diagram-3-fill",
-      chipMode: "global",
-      isActive: mode === "global",
-    })
-  );
 }
 
 function buildCytoscapeElements(filteredData) {
@@ -301,22 +280,23 @@ function buildCytoscapeElements(filteredData) {
   return elements;
 }
 
-function getCytoscapeStylesheet() {
+function getCytoscapeStylesheet(isMobile = window.innerWidth < 768) {
   const palette = getNetworkThemeColors();
   return [
     {
       selector: "node",
       style: {
         shape: "round-rectangle",
-        width: "168px",
-        height: "68px",
+        width: isMobile ? "184px" : "198px",
+        height: isMobile ? "72px" : "78px",
         label: "data(label)",
         "text-valign": "center",
         "text-halign": "center",
         "text-wrap": "wrap",
-        "text-max-width": "150px",
+        "text-max-width": isMobile ? "160px" : "172px",
+        "line-height": 1.24,
         "font-family": "Nunito, Inter, sans-serif",
-        "font-size": "11.5px",
+        "font-size": isMobile ? "12.5px" : "13px",
         "font-weight": "800",
         color: "data(textColor)",
         "background-color": "data(bgColor)",
@@ -329,12 +309,12 @@ function getCytoscapeStylesheet() {
     {
       selector: "edge",
       style: {
-        width: 2.2,
+        width: 2.6,
         opacity: palette.edgeRestOpacity,
         "line-color": palette.edgeDefault,
         "target-arrow-color": palette.edgeDefault,
         "target-arrow-shape": "triangle",
-        "arrow-scale": 1.05,
+        "arrow-scale": 1.15,
         "curve-style": "bezier",
         "transition-property": "opacity, line-color, target-arrow-color, width",
         "transition-duration": "0.18s",
@@ -807,27 +787,16 @@ export function renderEdgeInspector(conn) {
   }
 }
 
-function getLayoutConfig(isMobile, mode = "my_route") {
+function getLayoutConfig(isMobile, mode = "my_route", nodeCount = 5) {
   if (mode === "group") {
+    const useHorizontal = !isMobile && nodeCount <= 4;
     return {
       name: "dagre",
-      rankDir: "TB",
-      nodeSep: isMobile ? 34 : 52,
-      rankSep: isMobile ? 64 : 84,
-      edgeSep: 22,
-      padding: isMobile ? 18 : 26,
-      animate: false,
-      fit: true,
-    };
-  }
-  if (mode === "global") {
-    return {
-      name: "dagre",
-      rankDir: isMobile ? "TB" : "LR",
-      nodeSep: isMobile ? 42 : 58,
-      rankSep: isMobile ? 76 : 112,
-      edgeSep: 26,
-      padding: isMobile ? 20 : 28,
+      rankDir: useHorizontal ? "LR" : "TB",
+      nodeSep: isMobile ? 42 : 64,
+      rankSep: isMobile ? 74 : useHorizontal ? 104 : 84,
+      edgeSep: 28,
+      padding: isMobile ? 24 : 34,
       animate: false,
       fit: true,
     };
@@ -835,13 +804,24 @@ function getLayoutConfig(isMobile, mode = "my_route") {
   return {
     name: "dagre",
     rankDir: isMobile ? "TB" : "LR",
-    nodeSep: isMobile ? 34 : 52,
-    rankSep: isMobile ? 66 : 96,
-    edgeSep: 22,
-    padding: isMobile ? 18 : 26,
+    nodeSep: isMobile ? 44 : 66,
+    rankSep: isMobile ? 76 : 112,
+    edgeSep: 28,
+    padding: isMobile ? 24 : 34,
     animate: false,
     fit: true,
   };
+}
+
+function fitNetworkComfortably(isMobile = window.innerWidth < 768) {
+  if (!cyInstance) return;
+  const padding = isMobile ? 24 : 36;
+  cyInstance.fit(undefined, padding);
+  const maxAutoZoom = isMobile ? 1.12 : 1.18;
+  if (cyInstance.zoom() > maxAutoZoom) {
+    cyInstance.zoom(maxAutoZoom);
+    cyInstance.center();
+  }
 }
 
 function bindResizeListener() {
@@ -857,9 +837,13 @@ function bindResizeListener() {
       cyInstance.resize();
       if (isMobileNow !== currentLayoutIsMobile) {
         currentLayoutIsMobile = isMobileNow;
-        cyInstance.layout(getLayoutConfig(isMobileNow, getNormalizedNetworkMode())).run();
+        const nodeCount = cyInstance.nodes().length;
+        cyInstance.style(getCytoscapeStylesheet(isMobileNow)).update();
+        cyInstance
+          .layout(getLayoutConfig(isMobileNow, getNormalizedNetworkMode(), nodeCount))
+          .run();
       }
-      cyInstance.fit(undefined, isMobileNow ? 16 : 24);
+      fitNetworkComfortably(isMobileNow);
     }, 180);
   });
 }
@@ -925,12 +909,12 @@ export function centerNetworkSelection() {
       return;
     }
   }
-  cyInstance.fit(undefined, window.innerWidth < 768 ? 16 : 24);
+  fitNetworkComfortably(window.innerWidth < 768);
 }
 
 export function fitNetworkAll() {
   if (!cyInstance) return;
-  cyInstance.fit(undefined, window.innerWidth < 768 ? 16 : 24);
+  fitNetworkComfortably(window.innerWidth < 768);
 }
 
 export function renderKnowledgeNetwork() {
@@ -957,13 +941,17 @@ export function renderKnowledgeNetwork() {
   cyInstance = window.cytoscape({
     container,
     elements,
-    style: getCytoscapeStylesheet(),
-    layout: getLayoutConfig(isMobile, filteredData.mode),
+    style: getCytoscapeStylesheet(isMobile),
+    layout: getLayoutConfig(
+      isMobile,
+      filteredData.mode,
+      (filteredData.materias || []).length
+    ),
     userZoomingEnabled: false,
     userPanningEnabled: true,
     boxSelectionEnabled: false,
     autoungrabify: true,
-    minZoom: 0.38,
+    minZoom: 0.45,
     maxZoom: 2.2,
   });
 
@@ -998,7 +986,7 @@ export function renderKnowledgeNetwork() {
   window.requestAnimationFrame(() => {
     if (!cyInstance) return;
     cyInstance.resize();
-    cyInstance.fit(undefined, isMobile ? 18 : 26);
+    fitNetworkComfortably(isMobile);
   });
 
   // Poblar inicialmente el Inspector con la materia seleccionada o activa

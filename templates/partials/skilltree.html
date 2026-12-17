@@ -4,58 +4,68 @@
       <section id="view-camino" class="app-view d-none">
 
         <!-- Tarjeta de Inicio de Materia (aparece cuando la materia aún NO ha sido iniciada) -->
-        <div id="subject-onboarding-card" class="duo-card subject-onboarding-shell mx-auto p-4 p-lg-5 d-none">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <span id="onboarding-subject-code" class="badge rounded-pill text-bg-light border px-3 py-2">MATERIA NUEVA</span>
+        <div id="subject-onboarding-card" class="duo-card subject-onboarding-shell mx-auto d-none">
+          <div class="subject-onboarding-topbar">
+            <span id="onboarding-subject-code" class="badge rounded-pill text-bg-light border onboarding-code-badge">MATERIA NUEVA</span>
             <button type="button" id="btn-onboarding-back-subjects" class="btn btn-duo btn-duo-outline-secondary btn-sm">
-              <i class="bi bi-journals me-1"></i>Elegir otra materia
+              <i class="bi bi-journals me-1" aria-hidden="true"></i>Elegir otra materia
             </button>
           </div>
 
-          <div class="text-center mb-4">
-            <div id="onboarding-subject-icon" class="subject-icon-box subject-icon-blue mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.8rem;">
-              <i class="bi bi-book-fill"></i>
+          <header class="subject-onboarding-hero">
+            <div id="onboarding-subject-icon" class="subject-icon-box subject-onboarding-icon subject-icon-blue">
+              <i class="bi bi-book-fill" aria-hidden="true"></i>
             </div>
-            <span class="path-kicker">CONFIGURA TU PUNTO DE PARTIDA</span>
-            <h2 id="onboarding-subject-title" class="h3 fw-black mt-1 mb-2">Nombre de la Materia</h2>
-            <p id="onboarding-subject-desc" class="text-secondary mx-auto mb-0" style="max-width: 580px;">
-              Elige cómo quieres comenzar esta asignatura: paso a paso desde el primer tema o con un examen rápido de ubicación para desbloquear lo que ya dominas.
+            <span class="path-kicker onboarding-kicker">CONFIGURA TU PUNTO DE PARTIDA</span>
+            <h2 id="onboarding-subject-title" class="onboarding-subject-title">Nombre de la Materia</h2>
+            <p id="onboarding-subject-desc" class="onboarding-subject-desc">
+              Elige cómo quieres comenzar esta materia: paso a paso desde el primer tema o con una evaluación rápida para desbloquear lo que ya dominas.
             </p>
-          </div>
+            <div id="onboarding-meta-row" class="onboarding-meta-row" aria-label="Resumen del curso"></div>
+          </header>
 
-          <div id="onboarding-topics-preview" class="d-flex flex-wrap justify-content-center gap-2 mb-4"></div>
-
-          <div class="row g-3">
+          <div class="row g-3 onboarding-options-grid">
             <div class="col-12 col-md-6">
-              <div class="onboarding-option-card h-100 p-3 p-sm-4 d-flex flex-column justify-content-between">
-                <div>
-                  <span class="badge rounded-pill text-bg-success mb-2">PASO A PASO</span>
-                  <h3 class="h5 fw-black mb-2">🚀 Empezar desde cero</h3>
-                  <p class="small text-secondary mb-3">
-                    Activa el Nodo #1 en amarillo y avanza tema por tema construyendo una base sólida desde el inicio.
+              <article class="onboarding-option-card onboarding-option-scratch h-100">
+                <div class="onboarding-option-body">
+                  <span class="onboarding-option-badge onboarding-badge-scratch">PASO A PASO</span>
+                  <h3 class="onboarding-option-title">🚀 Empezar desde cero</h3>
+                  <p class="onboarding-option-copy">
+                    Activa el tema #1 y avanza nodo por nodo construyendo una base sólida desde el inicio.
                   </p>
                 </div>
-                <button type="button" id="btn-start-from-scratch" class="btn btn-duo btn-duo-green w-100 py-2">
+                <button type="button" id="btn-start-from-scratch" class="btn btn-duo btn-duo-green w-100 onboarding-option-cta">
                   🚀 Empezar desde cero
                 </button>
-              </div>
+              </article>
             </div>
 
             <div class="col-12 col-md-6">
-              <div class="onboarding-option-card onboarding-option-placement h-100 p-3 p-sm-4 d-flex flex-column justify-content-between">
-                <div>
-                  <span class="badge rounded-pill text-bg-light border text-secondary mb-2">RECOMENDADO SI TIENES BASE</span>
-                  <h3 class="h5 fw-black mb-2">🎯 Hacer Examen de Ubicación</h3>
-                  <p class="small text-secondary mb-3">
-                    Responde 5 preguntas de básico a avanzado de esta materia para desbloquear en verde los nodos que ya dominas.
+              <article class="onboarding-option-card onboarding-option-placement h-100">
+                <div class="onboarding-option-body">
+                  <span class="onboarding-option-badge onboarding-badge-placement">RECOMENDADO SI TIENES BASE</span>
+                  <h3 class="onboarding-option-title">🎯 Hacer Examen de Ubicación</h3>
+                  <p class="onboarding-option-copy">
+                    Toma una evaluación rápida de básico a avanzado para desbloquear en verde los temas que ya dominas.
                   </p>
                 </div>
-                <button type="button" id="btn-start-placement-exam" class="btn btn-duo btn-duo-outline-secondary w-100 py-2">
+                <button type="button" id="btn-start-placement-exam" class="btn btn-duo btn-duo-blue w-100 onboarding-option-cta">
                   🎯 Hacer Examen de Ubicación
                 </button>
-              </div>
+              </article>
             </div>
           </div>
+
+          <details id="onboarding-syllabus-details" class="onboarding-syllabus-details">
+            <summary class="onboarding-syllabus-summary">
+              <span class="onboarding-syllabus-summary-main">
+                <i class="bi bi-list-ul onboarding-syllabus-icon" aria-hidden="true"></i>
+                <span id="onboarding-syllabus-label">Ver temario del curso</span>
+              </span>
+              <i class="bi bi-chevron-down onboarding-syllabus-chevron" aria-hidden="true"></i>
+            </summary>
+            <div id="onboarding-syllabus-content" class="onboarding-syllabus-content"></div>
+          </details>
         </div>
 
         <!-- Camino vertical + Ranking (visible cuando la materia ya fue iniciada) -->

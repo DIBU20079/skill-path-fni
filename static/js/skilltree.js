@@ -278,9 +278,21 @@ export function scrollToPathNode(skillId) {
    ======================================================================== */
 
 function renderSubjectOnboardingCard(materia, skills) {
+  const unidades = getMateriaUnidades(materia);
+  const unitsCount = unidades.length;
+  const topicsCount = skills.length;
+  const diagBankCount = Array.isArray(materia?.preguntas_examen)
+    ? materia.preguntas_examen.length
+    : 0;
+
   if (dom["onboarding-subject-code"]) {
-    dom["onboarding-subject-code"].textContent =
-      `${materia.codigo || "CURSO"} · ${skills.length} TEMAS CRÍTICOS`;
+    const nivelLabel =
+      Number(materia?.nivel ?? (materia?.etapa === "facultad" ? 1 : 0)) === 0
+        ? "NIVEL 0 · FUNDAMENTOS"
+        : `NIVEL ${Number(materia?.nivel || 1)}`;
+    dom["onboarding-subject-code"].textContent = materia.codigo
+      ? `${materia.codigo} · ${nivelLabel}`
+      : nivelLabel;
   }
   if (dom["onboarding-subject-title"]) {
     dom["onboarding-subject-title"].textContent = materia.nombre;
@@ -288,22 +300,110 @@ function renderSubjectOnboardingCard(materia, skills) {
   if (dom["onboarding-subject-desc"]) {
     dom["onboarding-subject-desc"].textContent =
       materia.descripcion ||
-      "Elige si deseas comenzar desde el Nodo #1 o realizar un Examen de Ubicación para desbloquear lo que ya sabes.";
+      "Elige si deseas comenzar desde el tema #1 o tomar una evaluación rápida para desbloquear lo que ya dominas.";
   }
   if (dom["onboarding-subject-icon"]) {
     const colorClass = getSubjectIconClass(materia.color);
     dom["onboarding-subject-icon"].className =
-      `subject-icon-box ${colorClass} mx-auto mb-3`;
+      `subject-icon-box subject-onboarding-icon ${colorClass}`;
     dom["onboarding-subject-icon"].innerHTML =
-      `<i class="bi ${escapeHtml(materia.icono || "bi-book-fill")}"></i>`;
+      `<i class="bi ${escapeHtml(materia.icono || "bi-book-fill")}" aria-hidden="true"></i>`;
   }
-  if (dom["onboarding-topics-preview"]) {
-    dom["onboarding-topics-preview"].innerHTML = skills
-      .map(
-        (s) =>
-          `<span class="onboarding-topic-chip">#${escapeHtml(s.ranking_criticidad)} ${escapeHtml(s.nombre)}</span>`
-      )
-      .join("");
+
+  if (dom["onboarding-meta-row"]) {
+    const unitsText = unitsCount === 1 ? "1 unidad" : `${unitsCount} unidades`;
+    const topicsText = topicsCount === 1 ? "1 tema" : `${topicsCount} temas`;
+    const diagText =
+      diagBankCount > 0
+        ? `${diagBankCount} ${diagBankCount === 1 ? "pregunta" : "preguntas"} de diagnóstico`
+        : "Diagnóstico disponible";
+
+    dom["onboarding-meta-row"].innerHTML = `
+      <span class="onboarding-meta-chip">
+        <i class="bi bi-layers-fill" aria-hidden="true"></i>
+        <span>${escapeHtml(unitsText)}</span>
+      </span>
+      <span class="onboarding-meta-chip">
+        <i class="bi bi-bookmark-check-fill" aria-hidden="true"></i>
+        <span>${escapeHtml(topicsText)}</span>
+      </span>
+      <span class="onboarding-meta-chip">
+        <i class="bi bi-bullseye" aria-hidden="true"></i>
+        <span>${escapeHtml(diagText)}</span>
+      </span>
+    `;
+  }
+
+  if (dom["onboarding-syllabus-details"]) {
+    dom["onboarding-syllabus-details"].open = false;
+  }
+  if (dom["onboarding-syllabus-label"]) {
+    const unitsText = unitsCount === 1 ? "1 unidad" : `${unitsCount} unidades`;
+    const topicsText = topicsCount === 1 ? "1 tema" : `${topicsCount} temas`;
+    dom["onboarding-syllabus-label"].textContent =
+      `Ver temario del curso (${unitsText} · ${topicsText})`;
+  }
+
+  const syllabusContent = dom["onboarding-syllabus-content"];
+  if (syllabusContent) {
+    syllabusContent.innerHTML = "";
+    const skillById = new Map(skills.map((s) => [s.id, s]));
+
+    if (unidades.length > 0) {
+      unidades.forEach((unit, idx) => {
+        const unitSkills = (Array.isArray(unit.nodos_ids) ? unit.nodos_ids : [])
+          .map((nid) => skillById.get(nid))
+          .filter(Boolean);
+        if (unitSkills.length === 0) return;
+
+        const unitCard = document.createElement("div");
+        unitCard.className = "onboarding-syllabus-unit";
+        const countLabel =
+          unitSkills.length === 1 ? "1 tema" : `${unitSkills.length} temas`;
+
+        unitCard.innerHTML = `
+          <div class="onboarding-syllabus-unit-head">
+            <span class="onboarding-syllabus-unit-title">${escapeHtml(unit.titulo || `Unidad ${idx + 1}`)}</span>
+            <span class="onboarding-syllabus-unit-count">${escapeHtml(countLabel)}</span>
+          </div>
+          <ol class="onboarding-syllabus-topics">
+            ${unitSkills
+              .map(
+                (s) => `
+              <li class="onboarding-syllabus-topic-item">
+                <span class="onboarding-syllabus-topic-num">#${escapeHtml(s.ranking_criticidad)}</span>
+                <span class="onboarding-syllabus-topic-name">${escapeHtml(s.nombre)}</span>
+              </li>`
+              )
+              .join("")}
+          </ol>
+        `;
+        syllabusContent.appendChild(unitCard);
+      });
+    }
+
+    if (syllabusContent.children.length === 0 && skills.length > 0) {
+      const fallbackCard = document.createElement("div");
+      fallbackCard.className = "onboarding-syllabus-unit";
+      fallbackCard.innerHTML = `
+        <div class="onboarding-syllabus-unit-head">
+          <span class="onboarding-syllabus-unit-title">Temas del curso</span>
+          <span class="onboarding-syllabus-unit-count">${escapeHtml(skills.length === 1 ? "1 tema" : `${skills.length} temas`)}</span>
+        </div>
+        <ol class="onboarding-syllabus-topics">
+          ${skills
+            .map(
+              (s) => `
+            <li class="onboarding-syllabus-topic-item">
+              <span class="onboarding-syllabus-topic-num">#${escapeHtml(s.ranking_criticidad)}</span>
+              <span class="onboarding-syllabus-topic-name">${escapeHtml(s.nombre)}</span>
+            </li>`
+            )
+            .join("")}
+        </ol>
+      `;
+      syllabusContent.appendChild(fallbackCard);
+    }
   }
 }
 
@@ -315,11 +415,13 @@ export function renderCaminoSection() {
 
   const isTester = Boolean(state.is_tester);
   const initiated = isTester || isMateriaIniciada(materia.id);
+  dom["view-camino"]?.classList.toggle("is-subject-onboarding", !initiated);
   dom["subject-onboarding-card"]?.classList.toggle("d-none", initiated);
   dom["camino-main-row"]?.classList.toggle("d-none", !initiated);
 
   if (!initiated) {
     renderSubjectOnboardingCard(materia, skills);
+    window.scrollTo(0, 0);
     return;
   }
 
