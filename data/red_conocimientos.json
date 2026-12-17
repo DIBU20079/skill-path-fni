@@ -301,6 +301,18 @@
       "orden_en_grupo": 2,
       "archivo": "probabilidad_combinatoria.json",
       "descripcion": "Técnicas de conteo y combinatoria, axiomas de probabilidad, condicional e independencia, Probabilidad Total y Bayes, variables discretas (Binomial, Poisson), Normal y Teorema del Límite Central."
+    },
+    {
+      "id": "estadistica_inferencial",
+      "nombre": "Estadística Inferencial",
+      "codigo": "NIV-3 · ESTI",
+      "nivel": 3,
+      "etapa": "facultad",
+      "area": "matematicas",
+      "grupo_id": "probabilidad_estadistica",
+      "orden_en_grupo": 3,
+      "archivo": "estadistica_inferencial.json",
+      "descripcion": "Muestreo y estimación puntual, distribuciones t, Chi-cuadrado y F, intervalos de confianza, pruebas de hipótesis, comparación de grupos, ANOVA, regresión inferencial y pruebas no paramétricas."
     }
   ],
   "conexiones": [
@@ -1386,6 +1398,56 @@
           "materia_id": "calculo_integral",
           "nodo_id": "calci_integrales_impropias",
           "nombre": "Integrales Impropias (Tipo I y Tipo II)"
+        }
+      ]
+    },
+    {
+      "id": "conn_prob_esti",
+      "origen": "probabilidad_combinatoria",
+      "destino": "estadistica_inferencial",
+      "tipo": "prerrequisito",
+      "etiqueta": "Distribución Normal, variables aleatorias y Teorema del Límite Central",
+      "descripcion": "Los intervalos de confianza, las pruebas de hipótesis Z y t, el error estándar de la media y el análisis de potencia se fundamentan en la distribución Normal, las propiedades de esperanza/varianza y el Teorema del Límite Central.",
+      "temas_clave": [
+        {
+          "materia_id": "probabilidad_combinatoria",
+          "nodo_id": "prob_distribucion_normal",
+          "nombre": "Distribución Normal y Estandarización"
+        },
+        {
+          "materia_id": "probabilidad_combinatoria",
+          "nodo_id": "prob_tcl_sumas_variables",
+          "nombre": "Sumas de Variables y Límite Central"
+        },
+        {
+          "materia_id": "probabilidad_combinatoria",
+          "nodo_id": "prob_condicional_independencia",
+          "nombre": "Probabilidad Condicional e Independencia"
+        }
+      ]
+    },
+    {
+      "id": "conn_estd_esti",
+      "origen": "estadistica_descriptiva",
+      "destino": "estadistica_inferencial",
+      "tipo": "prerrequisito",
+      "etiqueta": "Varianza muestral, tablas de contingencia y regresión por mínimos cuadrados",
+      "descripcion": "Las pruebas Chi-cuadrado de independencia, los intervalos para varianza y las pruebas de significancia sobre la pendiente de regresión extienden la estadística descriptiva de dispersión, contingencia y regresión lineal.",
+      "temas_clave": [
+        {
+          "materia_id": "estadistica_descriptiva",
+          "nodo_id": "estd_rango_varianza_desviacion",
+          "nombre": "Rango, Varianza y Desviación Estándar"
+        },
+        {
+          "materia_id": "estadistica_descriptiva",
+          "nodo_id": "estd_tablas_contingencia_dispersion",
+          "nombre": "Tablas de Contingencia y Dispersión"
+        },
+        {
+          "materia_id": "estadistica_descriptiva",
+          "nodo_id": "estd_regresion_lineal_minimos_cuadrados",
+          "nombre": "Regresión Lineal y Mínimos Cuadrados"
         }
       ]
     }

@@ -1,0 +1,1606 @@
+{
+  "id": "estadistica_inferencial",
+  "nombre": "Estadística Inferencial",
+  "codigo": "NIV-3 · ESTI",
+  "nivel": 3,
+  "etapa": "facultad",
+  "area": "matematicas",
+  "icono": "bi-bullseye",
+  "color": "purple",
+  "descripcion": "Domina la inferencia estadística desde los primeros principios: muestreo y distribuciones muestrales (Z, t, Chi-cuadrado y F), estimación puntual, intervalos de confianza y tamaño de muestra, pruebas de hipótesis (valor p, potencia, una y dos muestras, pareadas, ANOVA), Chi-cuadrado, regresión inferencial y métodos no paramétricos.",
+  "unidades": [
+    {
+      "id": "esti_u1",
+      "titulo": "Unidad 1: Muestreo y Estimación Puntual",
+      "descripcion": "Muestreo probabilístico y sesgos, distribuciones muestrales y error estándar, propiedades de estimadores (insesgadez, eficiencia, consistencia) y distribuciones t, Chi-cuadrado y F.",
+      "bases_requeridas": [
+        {
+          "id": "prob_tcl_sumas_variables",
+          "nombre": "Sumas de Variables y Límite Central"
+        },
+        {
+          "id": "prob_distribucion_normal",
+          "nombre": "Distribución Normal y Estandarización"
+        },
+        {
+          "id": "estd_rango_varianza_desviacion",
+          "nombre": "Rango, Varianza y Desviación Estándar"
+        }
+      ],
+      "nodos_ids": [
+        "esti_muestreo_distribuciones_muestrales",
+        "esti_estimacion_puntual_propiedades",
+        "esti_distribuciones_t_chi_f"
+      ]
+    },
+    {
+      "id": "esti_u2",
+      "titulo": "Unidad 2: Intervalos de Confianza",
+      "descripcion": "Intervalos de confianza para la media (Z y t), para una proporción, cálculo de tamaño mínimo de muestra n, diferencia de medias/proporciones y varianza con Chi-cuadrado.",
+      "bases_requeridas": [
+        {
+          "id": "esti_distribuciones_t_chi_f",
+          "nombre": "Distribuciones Muestrales t, Chi-cuadrado y F"
+        },
+        {
+          "id": "prob_distribucion_normal",
+          "nombre": "Distribución Normal y Estandarización"
+        },
+        {
+          "id": "alg2_despeje_formulas",
+          "nombre": "Ecuaciones Literales y Despeje de Fórmulas"
+        }
+      ],
+      "nodos_ids": [
+        "esti_ic_media_z_t",
+        "esti_ic_proporcion_tamano_muestra",
+        "esti_ic_diferencias_varianza"
+      ]
+    },
+    {
+      "id": "esti_u3",
+      "titulo": "Unidad 3: Fundamentos de Pruebas de Hipótesis",
+      "descripcion": "Formulación de hipótesis nula y alternativa, errores Tipo I y II, potencia estadística, interpretación del p-valor, regiones críticas y pruebas para una muestra.",
+      "bases_requeridas": [
+        {
+          "id": "esti_ic_media_z_t",
+          "nombre": "Intervalos de Confianza para la Media"
+        },
+        {
+          "id": "esti_ic_proporcion_tamano_muestra",
+          "nombre": "IC para Proporción y Tamaño de Muestra"
+        },
+        {
+          "id": "prob_condicional_independencia",
+          "nombre": "Probabilidad Condicional e Independencia"
+        }
+      ],
+      "nodos_ids": [
+        "esti_hipotesis_errores_potencia",
+        "esti_valor_p_decision",
+        "esti_pruebas_una_muestra"
+      ]
+    },
+    {
+      "id": "esti_u4",
+      "titulo": "Unidad 4: Comparación de Dos o Más Grupos",
+      "descripcion": "Pruebas t y Z para dos muestras independientes, diseños dependientes/pareados y Análisis de Varianza (ANOVA) de un factor con razón F.",
+      "bases_requeridas": [
+        {
+          "id": "esti_pruebas_una_muestra",
+          "nombre": "Pruebas de Hipótesis para Una Muestra"
+        },
+        {
+          "id": "esti_ic_diferencias_varianza",
+          "nombre": "IC para Diferencias y Varianza"
+        },
+        {
+          "id": "esti_distribuciones_t_chi_f",
+          "nombre": "Distribuciones Muestrales t, Chi-cuadrado y F"
+        }
+      ],
+      "nodos_ids": [
+        "esti_pruebas_dos_muestras_independientes",
+        "esti_pruebas_muestras_pareadas",
+        "esti_anova_un_factor"
+      ]
+    },
+    {
+      "id": "esti_u5",
+      "titulo": "Unidad 5: Chi-Cuadrado, Regresión Inferencial y Buenas Prácticas",
+      "descripcion": "Pruebas Chi-cuadrado de bondad de ajuste e independencia, inferencia sobre pendiente en regresión lineal, pruebas no paramétricas, tamaño del efecto y prevención de p-hacking.",
+      "bases_requeridas": [
+        {
+          "id": "estd_tablas_contingencia_dispersion",
+          "nombre": "Tablas de Contingencia y Dispersión"
+        },
+        {
+          "id": "estd_regresion_lineal_minimos_cuadrados",
+          "nombre": "Regresión Lineal y Mínimos Cuadrados"
+        },
+        {
+          "id": "esti_anova_un_factor",
+          "nombre": "ANOVA de Un Factor"
+        }
+      ],
+      "nodos_ids": [
+        "esti_chi_cuadrado_bondad_independencia",
+        "esti_inferencia_regresion_correlacion",
+        "esti_no_parametricas_buenas_practicas"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "esti_muestreo_distribuciones_muestrales",
+      "ranking_criticidad": 1,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 1: Muestreo y Estimación Puntual",
+      "nombre": "Muestreo y Error Estándar",
+      "area": "Muestreo y Estimación",
+      "prerrequisito_id": null,
+      "xp": 90,
+      "tip_auxiliar": "El **error estándar** ($SE$) mide cuánto varía un **estadístico** ($\\bar{X}$ o $\\hat{p}$) de una muestra a otra, y siempre disminuye como $1/\\sqrt{n}$. Para reducir el error estándar a la **mitad**, necesitas **cuadruplicar** ($4\\times$) el tamaño de muestra $n$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Para inferir sobre una población sin sesgos se emplea **muestreo probabilístico** (aleatorio simple, estratificado para subgrupos homogéneos o por conglomerados para grupos geográficos). Cada muestra genera un estadístico distinto cuya distribución tiene una desviación estándar llamada **error estándar**.",
+        "formulas": [
+          {
+            "nombre": "Error estándar de la media y de la proporción",
+            "latex": "$$SE(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}}, \\qquad SE(\\hat{p}) = \\sqrt{\\frac{p(1 - p)}{n}} \\qquad (n\\hat{p} \\ge 10, \\; n(1-\\hat{p}) \\ge 10)$$"
+          }
+        ],
+        "receta": [
+          "Elige muestreo **estratificado** cuando la población se divide en estratos homogéneos distintos (ej. edades) y quieres muestrear dentro de todos ellos; elige **conglomerados** cuando tomas grupos naturales completos al azar.",
+          "Para $\\bar{X}$, calcula $SE = \\sigma/\\sqrt{n}$; para $\\hat{p}$, calcula $SE = \\sqrt{p(1-p)/n}$.",
+          "Verifica si piden reducir $SE$ por un factor $k$: entonces $n$ debe multiplicarse por $k^2$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En una ciudad, la proporción real de votantes a favor de una propuesta es $p = 0.40$. Se extrae una muestra aleatoria simple de $n = 600$ personas. Calcula el error estándar de la proporción muestral $\\hat{p}$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Verificar condiciones de normalidad ($np \\ge 10$ y $n(1-p) \\ge 10$)",
+              "expresion": "$$600(0.40) = 240 \\ge 10, \\qquad 600(0.60) = 360 \\ge 10$$",
+              "explicacion": "La distribución muestral de $\\hat{p}$ es aproximadamente normal."
+            },
+            {
+              "titulo": "Paso 2: Calcular $SE(\\hat{p})$",
+              "expresion": "$$SE(\\hat{p}) = \\sqrt{\\frac{(0.40)(0.60)}{600}} = \\sqrt{\\frac{0.24}{600}} = \\sqrt{0.0004} = 0.02$$",
+              "explicacion": "El error estándar es de $0.02$ ($2$ puntos porcentuales)."
+            }
+          ],
+          "resultado_final": "$$SE(\\hat{p}) = 0.02 \\; (2\\%)$$"
+        },
+        "trampas_examen": [
+          "Confundir muestreo estratificado (se toman elementos de **todos** los estratos) con muestreo por conglomerados (se eligen **algunos** grupos completos).",
+          "Dividir $p(1-p)$ por $n$ sin sacar la raíz cuadrada al calcular el error estándar."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Muestreo estratificado vs. por conglomerados",
+        "enunciado_latex": "Un estudio divide a los estudiantes de un país por región geográfica, selecciona al azar $15$ escuelas completas de entre cientos y encuesta a **todos** los alumnos dentro de esas $15$ escuelas. ¿Qué tipo de muestreo aplicó?",
+        "opciones": [
+          "Muestreo por conglomerados",
+          "Muestreo estratificado",
+          "Muestreo aleatorio simple",
+          "Muestreo por conveniencia"
+        ],
+        "respuesta_correcta": "Muestreo por conglomerados",
+        "explicacion": "Se seleccionaron grupos naturales completos (escuelas) al azar y se incluyó a todos sus integrantes, lo cual define al muestreo por conglomerados."
+      },
+      "paso2_practica": {
+        "titulo": "Error estándar de la proporción muestral",
+        "enunciado_latex": "Si $p = 0.50$ y se toma una muestra aleatoria de tamaño $n = 100$, ¿cuál es el error estándar $SE(\\hat{p})$?",
+        "respuesta_correcta": "0.05",
+        "respuestas_aceptadas": [
+          "0.05",
+          "0,05",
+          "5%"
+        ],
+        "pista": "$SE(\\hat{p}) = \\sqrt{\\frac{0.50 \\cdot 0.50}{100}} = \\sqrt{\\frac{0.25}{100}} = \\frac{0.50}{10} = 0.05$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Escalado del tamaño muestral respecto al error estándar en cuaderno",
+        "enunciado_latex": "Con una muestra de $n_1 = 100$ datos de una población con $\\sigma = 20$, se obtiene cierto error estándar $SE_1$. Calcula en tu cuaderno $SE_1$ y demuestra algebraicamente qué tamaño de muestra $n_2$ se necesita para reducir el error estándar a la **tercera parte** ($SE_2 = SE_1/3$).",
+        "prerrequisito_evaluado": "Relación inversa $SE \\propto 1/\\sqrt{n}$ y despeje cuadrático.",
+        "instrucciones": "Calcula $SE_1 = 20/\\sqrt{100} = 2$, plantea $20/\\sqrt{n_2} = 2/3$ y despeja $n_2$."
+      }
+    },
+    {
+      "id": "esti_estimacion_puntual_propiedades",
+      "ranking_criticidad": 2,
+      "frecuencia_examen": "82%",
+      "prioridad": "📌 Base clave",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 1: Muestreo y Estimación Puntual",
+      "nombre": "Estimadores Puntuales y Grados de Libertad",
+      "area": "Muestreo y Estimación",
+      "prerrequisito_id": "esti_muestreo_distribuciones_muestrales",
+      "xp": 85,
+      "tip_auxiliar": "Un estimador es **insesgado** si apunta al blanco en promedio ($E[\\hat{\\theta}] = \\theta$), **eficiente** si tiene la menor varianza posible entre los insesgados, y **consistente** si converge a $\\theta$ cuando $n \\to \\infty$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un **estimador puntual** es una regla que produce un único número ($\\bar{x}, s^2, \\hat{p}$) para aproximar un parámetro poblacional desconocido ($\\mu, \\sigma^2, p$). Los **grados de libertad** ($gl$) representan el número de datos independientes que quedan tras imponer restricciones lineales (como fijar $\\bar{x}$).",
+        "formulas": [
+          {
+            "nombre": "Insesgadez, sesgo y error cuadrático medio (ECM)",
+            "latex": "$$\\text{Sesgo}(\\hat{\\theta}) = E[\\hat{\\theta}] - \\theta, \\qquad \\text{ECM}(\\hat{\\theta}) = \\text{Var}(\\hat{\\theta}) + [\\text{Sesgo}(\\hat{\\theta})]^2$$"
+          }
+        ],
+        "receta": [
+          "Para verificar insesgadez, comprueba si $E[\\hat{\\theta}] = \\theta$ (ej. $E[\\bar{X}] = \\mu$ y $E[s^2] = \\sigma^2$).",
+          "Entre dos estimadores insesgados, elige como más eficiente al de menor varianza.",
+          "Recuerda que $s^2$ divide por $gl = n - 1$ porque al calcular $(x_i - \\bar{x})$, la suma de las $n$ desviaciones siempre es $0$ (una restricción)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Para estimar la media $\\mu$ de $3$ observaciones independientes $X_1, X_2, X_3$ con varianza $\\sigma^2$, compara $\\hat{\\mu}_1 = \\frac{X_1 + X_2 + X_3}{3}$ y $\\hat{\\mu}_2 = \\frac{X_1 + 2X_2 + X_3}{4}$ en términos de insesgadez y eficiencia.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Verificar insesgadez de ambos",
+              "expresion": "$$E[\\hat{\\mu}_1] = \\frac{3\\mu}{3} = \\mu, \\qquad E[\\hat{\\mu}_2] = \\frac{1\\mu + 2\\mu + 1\\mu}{4} = \\mu$$",
+              "explicacion": "Ambos son estimadores insesgados porque sus pesos suman $1$."
+            },
+            {
+              "titulo": "Paso 2: Comparar sus varianzas (eficiencia)",
+              "expresion": "$$\\text{Var}(\\hat{\\mu}_1) = \\frac{1^2+1^2+1^2}{9}\\sigma^2 = \\frac{1}{3}\\sigma^2 \\approx 0.333\\sigma^2, \\qquad \\text{Var}(\\hat{\\mu}_2) = \\frac{1^2+2^2+1^2}{16}\\sigma^2 = \\frac{6}{16}\\sigma^2 = 0.375\\sigma^2$$",
+              "explicacion": "Como $\\text{Var}(\\hat{\\mu}_1) < \\text{Var}(\\hat{\\mu}_2)$, la media aritmética $\\hat{\\mu}_1$ es más eficiente."
+            }
+          ],
+          "resultado_final": "$$\\text{Ambos insesgados; } \\hat{\\mu}_1 \\text{ es más eficiente } (0.333\\sigma^2 < 0.375\\sigma^2)$$"
+        },
+        "trampas_examen": [
+          "Creer que un estimador insesgado garantiza que en **una** muestra particular $\\hat{\\theta}$ sea exactamente igual a $\\theta$.",
+          "Olvidar elevar los coeficientes al cuadrado al calcular la varianza de una combinación lineal."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Propiedad de consistencia de un estimador",
+        "enunciado_latex": "¿Qué significa que la media muestral $\\bar{X}$ sea un estimador **consistente** de $\\mu$?",
+        "opciones": [
+          "Que al aumentar el tamaño de muestra $n$, $\\bar{X}$ se concentra cada vez más cerca de $\\mu$ (su error estándar tiende a $0$)",
+          "Que $\\bar{X}$ siempre es igual a $\\mu$ incluso para $n = 5$",
+          "Que su varianza aumenta al crecer $n$",
+          "Que solo funciona cuando la población es uniforme"
+        ],
+        "respuesta_correcta": "Que al aumentar el tamaño de muestra $n$, $\\bar{X}$ se concentra cada vez más cerca de $\\mu$ (su error estándar tiende a $0$)",
+        "explicacion": "La consistencia implica que la probabilidad de que $|\\hat{\\theta}_n - \\theta| > \\varepsilon$ tiende a $0$ cuando $n \\to \\infty$."
+      },
+      "paso2_practica": {
+        "titulo": "Grados de libertad en desviación estándar muestral",
+        "enunciado_latex": "Una muestra de $n = 5$ datos tiene media $\\bar{x} = 10$, y las primeras cuatro desviaciones $(x_i - \\bar{x})$ son $+3, -2, +1$ y $-4$. ¿Cuál debe ser obligatoriamente el valor de la quinta desviación $(x_5 - \\bar{x})$?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "+2"
+        ],
+        "pista": "Como $\\sum(x_i - \\bar{x}) = 0$, se cumple $(3 - 2 + 1 - 4) + d_5 = 0 \\implies -2 + d_5 = 0 \\implies d_5 = 2$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Verificación de insesgadez y varianza de estimador lineal en cuaderno",
+        "enunciado_latex": "Sean $X_1, X_2$ dos observaciones independientes con media $\\mu$ y varianza $\\sigma^2$. Considera el estimador $\\hat{\\theta} = 0.25 X_1 + 0.75 X_2$. Calcula en tu cuaderno $E[\\hat{\\theta}]$ para verificar si es insesgado y calcula $\\text{Var}(\\hat{\\theta})$ en función de $\\sigma^2$, comparándola con $\\text{Var}(\\bar{X}) = 0.5\\sigma^2$.",
+        "prerrequisito_evaluado": "Linealidad de la esperanza y varianza de suma de variables independientes.",
+        "instrucciones": "Evalúa $0.25\\mu + 0.75\\mu$ y $(0.25^2 + 0.75^2)\\sigma^2$."
+      }
+    },
+    {
+      "id": "esti_distribuciones_t_chi_f",
+      "ranking_criticidad": 3,
+      "frecuencia_examen": "86%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 1: Muestreo y Estimación Puntual",
+      "nombre": "Distribuciones t, Chi-cuadrado y F",
+      "area": "Muestreo y Estimación",
+      "prerrequisito_id": "esti_estimacion_puntual_propiedades",
+      "xp": 95,
+      "tip_auxiliar": "Asocia cada distribución con su uso: **$t$ de Student** (medias con $\\sigma$ desconocida, simétrica con colas más gruesas que $Z$), **$\\chi^2$** (varianzas y tablas de conteos, siempre $\\ge 0$ y asimétrica a la derecha), y **$F$ de Fisher** (razón de dos varianzas en ANOVA, con $gl_1$ y $gl_2$).",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando $\\sigma$ es desconocida y se estima con $s$, el estadístico estandarizado ya no sigue una Normal estándar $Z$ sino una distribución **$t$ de Student**, cuyas colas son más anchas para reflejar la incertidumbre extra. Para varianzas y pruebas de frecuencias surgen las distribuciones positivas **$\\chi^2$** y **$F$**.",
+        "formulas": [
+          {
+            "nombre": "Estadísticos fundamentales t, Chi-cuadrado y F",
+            "latex": "$$t = \\frac{\\bar{X} - \\mu}{s / \\sqrt{n}} \\sim t_{n-1}, \\qquad \\chi^2 = \\frac{(n - 1)s^2}{\\sigma^2} \\sim \\chi^2_{n-1}, \\qquad F = \\frac{s_1^2 / \\sigma_1^2}{s_2^2 / \\sigma_2^2} \\sim F_{gl_1, gl_2}$$"
+          }
+        ],
+        "receta": [
+          "Si trabajas con medias y conoces $\\sigma$, usa $Z$; si usas $s$ muestral, usa $t$ con $gl = n - 1$.",
+          "Para varianzas de una muestra o pruebas de frecuencias categóricas, usa $\\chi^2$ (valores $\\ge 0$, asimétrica a la derecha).",
+          "Para comparar dos varianzas o evaluar ANOVA, usa $F$ con grados de libertad $(gl_{\\text{num}}, gl_{\\text{den}})$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una muestra de $n = 16$ observaciones de una población normal con varianza real $\\sigma^2 = 10$ arrojó una varianza muestral $s^2 = 12$. Calcula el valor del estadístico $\\chi^2$ y sus grados de libertad.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Identificar $gl = n - 1$ y evaluar $\\chi^2$",
+              "expresion": "$$gl = 16 - 1 = 15, \\qquad \\chi^2 = \\frac{(16 - 1)(12)}{10} = \\frac{180}{10} = 18.0$$",
+              "explicacion": "Observa que la media teórica de $\\chi^2_{15}$ es $gl = 15$, por lo que $18.0$ es un valor cercano al centro."
+            }
+          ],
+          "resultado_final": "$$\\chi^2 = 18.0 \\text{ con } gl = 15$$"
+        },
+        "trampas_examen": [
+          "Usar $n$ en lugar de $n - 1$ en los grados de libertad de $t$ o $\\chi^2$.",
+          "Suponer que la distribución $\\chi^2$ es simétrica alrededor de cero (es $\\ge 0$ y asimétrica a la derecha)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Comparación entre t de Student y Normal estándar Z",
+        "enunciado_latex": "¿En qué se diferencia la distribución $t$ de Student con pocos grados de libertad (ej. $gl = 5$) respecto a la Normal estándar $Z$?",
+        "opciones": [
+          "Es simétrica respecto a $0$, pero tiene colas más pesadas (mayor dispersión) que $Z$",
+          "Es fuertemente asimétrica hacia la derecha y solo toma valores positivos",
+          "Tiene colas más delgadas que $Z$ porque usa $s$ en lugar de $\\sigma$",
+          "Su media es $n - 1$ en lugar de $0$"
+        ],
+        "respuesta_correcta": "Es simétrica respecto a $0$, pero tiene colas más pesadas (mayor dispersión) que $Z$",
+        "explicacion": "Estimar $\\sigma$ mediante $s$ añade variabilidad, ensanchando las colas; conforme $gl \\to \\infty$, $t$ converge a $Z$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de estadístico t de una muestra",
+        "enunciado_latex": "Una muestra de $n = 25$ datos tiene $\\bar{x} = 54$ y $s = 10$. Si la media poblacional hipotética es $\\mu = 50$, ¿cuál es el valor del estadístico $t$?",
+        "respuesta_correcta": "2",
+        "respuestas_aceptadas": [
+          "2",
+          "2.0",
+          "+2"
+        ],
+        "pista": "$t = \\frac{54 - 50}{10 / \\sqrt{25}} = \\frac{4}{10/5} = \\frac{4}{2} = 2.0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Cálculo de estadístico F y gl en cuaderno",
+        "enunciado_latex": "Dos muestras independientes normales tienen tamaños $n_1 = 10$ (con $s_1^2 = 24$) y $n_2 = 13$ (con $s_2^2 = 8$). Asumiendo $\\sigma_1^2 = \\sigma_2^2$, calcula en tu cuaderno el estadístico $F = s_1^2 / s_2^2$ y especifica sus grados de libertad $(gl_1, gl_2)$.",
+        "prerrequisito_evaluado": "Razón de varianzas muestrales y grados de libertad de Fisher.",
+        "instrucciones": "Calcula $F = 24/8 = 3.0$ e indica $gl_1 = n_1 - 1 = 9$ y $gl_2 = n_2 - 1 = 12$."
+      }
+    },
+    {
+      "id": "esti_ic_media_z_t",
+      "ranking_criticidad": 4,
+      "frecuencia_examen": "95%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 2: Intervalos de Confianza",
+      "nombre": "Intervalos de Confianza para la Media",
+      "area": "Intervalos de Confianza",
+      "prerrequisito_id": "esti_distribuciones_t_chi_f",
+      "xp": 100,
+      "tip_auxiliar": "¡Cuidado con la interpretación! Un IC del $95\\%$ **NO** significa \"hay un $95\\%$ de probabilidad de que $\\mu$ esté en este intervalo concreto\" ($\\mu$ es un número fijo, no aleatorio). Significa que el **$95\\%$ de los intervalos** construidos con este método en muestras repetidas contendrán a $\\mu$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Un **intervalo de confianza** entrega un rango plausible para un parámetro desconocido: $\\text{Estimador} \\pm \\text{Margen de Error}$. Para la media poblacional $\\mu$, el valor crítico es $z_{\\alpha/2}$ si $\\sigma$ es conocida o $t_{\\alpha/2, n-1}$ si se usa $s$.",
+        "formulas": [
+          {
+            "nombre": "Intervalo de confianza para la media (Z y t)",
+            "latex": "$$\\text{Con } \\sigma \\text{ conocida: } \\bar{x} \\pm z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}, \\qquad \\text{Con } \\sigma \\text{ desconocida: } \\bar{x} \\pm t_{\\alpha/2, \\, n-1}\\frac{s}{\\sqrt{n}}$$"
+          }
+        ],
+        "receta": [
+          "Identifica si conoces $\\sigma$ poblacional (usa $Z$) o solo $s$ muestral (usa $t$ con $gl = n - 1$).",
+          "Calcula el error estándar $SE = s/\\sqrt{n}$ y multiplícalo por el valor crítico ($z_{\\alpha/2}$ o $t_{\\alpha/2}$) para hallar el margen de error $E$.",
+          "Construye $[\\bar{x} - E, \\; \\bar{x} + E]$; recuerda que aumentar la confianza ($90\\% \\to 99\\%$) **ensancha** el intervalo y aumentar $n$ lo **estrecha**."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una muestra de $n = 16$ mediciones normales dio $\\bar{x} = 82$ y $s = 8$. Sabiendo que para $gl = 15$ al $95\\%$ el valor crítico es $t_{0.025, 15} = 2.131$, construye el IC del $95\\%$ para $\\mu$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el error estándar y el margen de error $E$",
+              "expresion": "$$SE = \\frac{8}{\\sqrt{16}} = 2, \\qquad E = 2.131 \\times 2 = 4.262$$",
+              "explicacion": "Usamos $t$ porque $\\sigma$ es desconocida."
+            },
+            {
+              "titulo": "Paso 2: Sumar y restar $E$ a $\\bar{x}$",
+              "expresion": "$$\\text{IC}_{95\\%} = 82 \\pm 4.262 = [77.738, \\; 86.262]$$",
+              "explicacion": "Con $95\\%$ de confianza, la media poblacional $\\mu$ se encuentra entre $77.74$ y $86.26$."
+            }
+          ],
+          "resultado_final": "$$[77.74, \\; 86.26]$$"
+        },
+        "trampas_examen": [
+          "Interpretar el IC del $95\\%$ como probabilidad sobre el parámetro fijo $\\mu$ tras calcular los extremos.",
+          "Creer que aumentar el nivel de confianza del $95\\%$ al $99\\%$ hace el intervalo más preciso/angosto (en realidad lo hace más **ancho**)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Efecto de cambiar confianza y tamaño muestral en el ancho del IC",
+        "enunciado_latex": "¿Cuál de los siguientes cambios produce un intervalo de confianza más **estrecho** (menor margen de error), manteniendo todo lo demás constante?",
+        "opciones": [
+          "Aumentar el tamaño de muestra $n$ o reducir el nivel de confianza (ej. de $99\\%$ a $90\\%$)",
+          "Aumentar el nivel de confianza de $90\\%$ a $99\\%$",
+          "Reducir el tamaño de muestra $n$ a la mitad",
+          "Aumentar la desviación estándar $s$"
+        ],
+        "respuesta_correcta": "Aumentar el tamaño de muestra $n$ o reducir el nivel de confianza (ej. de $99\\%$ a $90\\%$)",
+        "explicacion": "Al crecer $n$, $SE = s/\\sqrt{n}$ disminuye; al bajar la confianza, el valor crítico $z_{\\alpha/2}$ o $t_{\\alpha/2}$ también disminuye."
+      },
+      "paso2_practica": {
+        "titulo": "Margen de error de un IC con Z",
+        "enunciado_latex": "Una muestra de $n = 36$ datos de una población con $\\sigma = 12$ tiene $\\bar{x} = 75$. Usando $z_{0.025} = 1.96$ para un IC del $95\\%$, ¿cuál es el **margen de error** $E$?",
+        "respuesta_correcta": "3.92",
+        "respuestas_aceptadas": [
+          "3.92",
+          "3,92"
+        ],
+        "pista": "$E = z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}} = 1.96 \\cdot \\frac{12}{6} = 1.96 \\times 2 = 3.92$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Construcción e interpretación de IC con t de Student en cuaderno",
+        "enunciado_latex": "Se mide el tiempo de reacción en $n = 9$ participantes obteniendo $\\bar{x} = 240\\text{ ms}$ y $s = 15\\text{ ms}$. Sabiendo que $t_{0.025, 8} = 2.306$, calcula en tu cuaderno el intervalo de confianza del $95\\%$ para $\\mu$ y redacta una frase de interpretación correcta (sin atribuir probabilidad al parámetro $\\mu$).",
+        "prerrequisito_evaluado": "Cálculo de $E = t_{\\alpha/2}(s/\\sqrt{n})$ y redacción estadística rigurosa.",
+        "instrucciones": "Calcula $SE = 15/3 = 5$, multiplica por $2.306$ para hallar $[228.47, 251.53]$ y explica el $95\\%$ en términos de muestreo repetido."
+      }
+    },
+    {
+      "id": "esti_ic_proporcion_tamano_muestra",
+      "ranking_criticidad": 5,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 2: Intervalos de Confianza",
+      "nombre": "IC para Proporción y Tamaño de Muestra",
+      "area": "Intervalos de Confianza",
+      "prerrequisito_id": "esti_ic_media_z_t",
+      "xp": 100,
+      "tip_auxiliar": "Al calcular el tamaño mínimo de muestra $n$, **redondea SIEMPRE hacia arriba** (función techo $\\lceil n \\rceil$, incluso si da $384.16 \\to 385$) para garantizar que el margen de error no supere $E$. Y si no hay estudio previo de $\\hat{p}$, usa el caso más conservador $\\hat{p} = 0.50$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Para estimar una proporción poblacional $p$ (porcentaje de apoyo, tasa de éxito), se usa $\\hat{p} = x/n$ junto con la distribución Normal estándar $Z$. Despejando $n$ de la fórmula del margen de error $E$, se planifica cuántas encuestas o mediciones son necesarias antes de recolectar datos.",
+        "formulas": [
+          {
+            "nombre": "IC para proporción y tamaño de muestra n",
+            "latex": "$$\\hat{p} \\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}(1 - \\hat{p})}{n}}, \\qquad n_{\\text{prop}} = \\left\\lceil \\frac{z_{\\alpha/2}^2\\,\\hat{p}(1-\\hat{p})}{E^2} \\right\\rceil, \\qquad n_{\\text{media}} = \\left\\lceil \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2 \\right\\rceil$$"
+          }
+        ],
+        "receta": [
+          "Para el IC, calcula $\\hat{p} = x/n$, luego el margen $E = z_{\\alpha/2}\\sqrt{\\hat{p}(1-\\hat{p})/n}$.",
+          "Para determinar $n$ con margen máximo $E$: si no conoces $\\hat{p}$, sustituye $\\hat{p}(1-\\hat{p}) = 0.25$ (máximo producto posible).",
+          "Redondea siempre el resultado de $n$ **hacia arriba** al siguiente entero."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se desea estimar la proporción de usuarios satisfechos con un margen de error máximo $E = 0.04$ ($4\\%$) y un $95\\%$ de confianza ($z_{0.025} = 1.96$), sin estimación previa. ¿Cuál es el tamaño mínimo de muestra $n$?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Usar $\\hat{p} = 0.50$ (máxima variabilidad) y sustituir",
+              "expresion": "$$n = \\frac{(1.96)^2 (0.50)(0.50)}{(0.04)^2} = \\frac{3.8416 \\times 0.25}{0.0016} = \\frac{0.9604}{0.0016} = 600.25$$",
+              "explicacion": "El valor $\\hat{p} = 0.50$ maximiza $p(1-p) = 0.25$, asegurando cobertura en el peor caso."
+            },
+            {
+              "titulo": "Paso 2: Redondear hacia arriba al entero superior",
+              "expresion": "$$n = \\lceil 600.25 \\rceil = 601$$",
+              "explicacion": "Con $600$ el margen sería ligeramente mayor a $0.04$; con $601$ queda garantizado."
+            }
+          ],
+          "resultado_final": "$$n = 601 \\text{ observaciones}$$"
+        },
+        "trampas_examen": [
+          "Redondear $600.25$ hacia abajo a $600$ por costumbre aritmética (en tamaño de muestra siempre se redondea hacia arriba).",
+          "Olvidar elevar $z_{\\alpha/2}$ y $E$ al cuadrado al despejar $n$."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Elección conservadora de p̂ = 0.5 en tamaño de muestra",
+        "enunciado_latex": "¿Por qué se usa $\\hat{p} = 0.5$ cuando no existe un estudio piloto previo para calcular el tamaño de muestra de una proporción?",
+        "opciones": [
+          "Porque $p(1-p)$ alcanza su valor máximo ($0.25$) en $p = 0.5$, garantizando un tamaño muestral suficiente en el peor caso",
+          "Porque todas las poblaciones tienen exactamente un $50\\%$ de éxitos",
+          "Porque minimiza el valor de $n$ para ahorrar costos",
+          "Porque $z_{\\alpha/2}$ solo es válido cuando $p = 0.5$"
+        ],
+        "respuesta_correcta": "Porque $p(1-p)$ alcanza su valor máximo ($0.25$) en $p = 0.5$, garantizando un tamaño muestral suficiente en el peor caso",
+        "explicacion": "La parábola $p(1-p)$ tiene su máximo en $p = 0.5$, lo que produce la cota superior conservadora de $n$."
+      },
+      "paso2_practica": {
+        "titulo": "Tamaño mínimo de muestra para la media",
+        "enunciado_latex": "Una población tiene $\\sigma = 10$. Si quieres estimar $\\mu$ con un margen de error máximo $E = 2$ y una confianza del $95\\%$ (usa $z_{0.025} = 1.96$), ¿cuál es el tamaño mínimo de muestra entero $n$?",
+        "respuesta_correcta": "97",
+        "respuestas_aceptadas": [
+          "97"
+        ],
+        "pista": "$n = \\left(\\frac{1.96 \\times 10}{2}\\right)^2 = (9.8)^2 = 96.04 \\implies \\lceil 96.04 \\rceil = 97$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "IC para proporción desde encuesta en cuaderno",
+        "enunciado_latex": "En una encuesta aleatoria a $n = 400$ personas, $240$ respondieron \"Sí\". Calcula en tu cuaderno la proporción muestral $\\hat{p}$, el error estándar $SE(\\hat{p})$ y el intervalo de confianza del $95\\%$ para la proporción poblacional $p$ (usa $z_{0.025} = 1.96$).",
+        "prerrequisito_evaluado": "Cálculo de $\\hat{p}$, $SE$ y límites $[\\hat{p}-E, \\hat{p}+E]$.",
+        "instrucciones": "Halla $\\hat{p} = 0.60$, $SE = \\sqrt{0.24/400} \\approx 0.0245$, multiplica por $1.96$ y reporta el intervalo."
+      }
+    },
+    {
+      "id": "esti_ic_diferencias_varianza",
+      "ranking_criticidad": 6,
+      "frecuencia_examen": "84%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 2: Intervalos de Confianza",
+      "nombre": "IC para Diferencias y Varianza",
+      "area": "Intervalos de Confianza",
+      "prerrequisito_id": "esti_ic_proporcion_tamano_muestra",
+      "xp": 100,
+      "tip_auxiliar": "Cuando construyas un IC para $\\mu_1 - \\mu_2$ o $p_1 - p_2$, mira de inmediato si el **$0$ está dentro del intervalo**: si el $0$ está incluido (ej. $[-2.1, +4.5]$), **no hay evidencia de diferencia**; si todo el intervalo es positivo o todo negativo, sí hay diferencia significativa.",
+      "guia_aprendizaje": {
+        "idea_clave": "Para comparar dos poblaciones independientes se estima la diferencia $\\mu_1 - \\mu_2$ o $p_1 - p_2$, sumando siempre las varianzas muestrales en el error estándar. En cambio, el intervalo de confianza para una varianza $\\sigma^2$ usa la distribución asimétrica $\\chi^2$, por lo que **no** es simétrico respecto a $s^2$.",
+        "formulas": [
+          {
+            "nombre": "IC para diferencia de medias y proporciones",
+            "latex": "$$(\\bar{x}_1 - \\bar{x}_2) \\pm t^*\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}, \\qquad (\\hat{p}_1 - \\hat{p}_2) \\pm z_{\\alpha/2}\\sqrt{\\frac{\\hat{p}_1(1-\\hat{p}_1)}{n_1} + \\frac{\\hat{p}_2(1-\\hat{p}_2)}{n_2}}$$"
+          },
+          {
+            "nombre": "IC asimétrico para la varianza poblacional",
+            "latex": "$$\\frac{(n - 1)s^2}{\\chi^2_{\\alpha/2, \\, n-1}} \\le \\sigma^2 \\le \\frac{(n - 1)s^2}{\\chi^2_{1 - \\alpha/2, \\, n-1}}$$"
+          }
+        ],
+        "receta": [
+          "En diferencias de grupos independientes, suma siempre las varianzas ($SE_1^2 + SE_2^2$) dentro de la raíz.",
+          "Revisa el signo de ambos extremos del IC de diferencia: si tienen signos opuestos, el $0$ es un valor plausible.",
+          "En el IC para $\\sigma^2$, coloca el valor crítico $\\chi^2$ **más grande** en el denominador izquierdo y el **más pequeño** en el derecho."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Para comparar dos métodos A y B, se obtiene un IC del $95\\%$ para $\\mu_A - \\mu_B$ igual a $[+1.4, +6.8]$ puntos. ¿Qué puedes concluir sobre ambos métodos?",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Verificar si el cero pertenece al intervalo",
+              "expresion": "$$0 \\notin [+1.4, +6.8] \\implies \\mu_A - \\mu_B > 0 \\implies \\mu_A > \\mu_B$$",
+              "explicacion": "Todo el intervalo es estrictamente positivo, descartando que $\\mu_A = \\mu_B$ al $95\\%$ de confianza."
+            }
+          ],
+          "resultado_final": "$$\\text{El método A supera significativamente al B (en promedio entre } 1.4 \\text{ y } 6.8 \\text{ puntos)}$$"
+        },
+        "trampas_examen": [
+          "Restar los errores estándar al construir un IC de diferencia de medias o proporciones.",
+          "Invertir los denominadores $\\chi^2_{\\alpha/2}$ y $\\chi^2_{1-\\alpha/2}$ en el IC de la varianza."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación del cero en IC de diferencia de proporciones",
+        "enunciado_latex": "Un estudio compara dos tratamientos obteniendo un IC del $95\\%$ para $p_1 - p_2$ de $[-0.03, +0.11]$. ¿Qué indica este intervalo?",
+        "opciones": [
+          "Como el $0$ está dentro del intervalo, no hay evidencia suficiente al $95\\%$ para afirmar que $p_1 \\neq p_2$",
+          "El tratamiento $1$ es definitivamente mejor porque $+0.11$ es mayor en magnitud que $-0.03$",
+          "El $95\\%$ de los pacientes mejoró entre $-3\\%$ y $+11\\%$",
+          "Hubo un error de cálculo porque un IC nunca puede tener un extremo negativo"
+        ],
+        "respuesta_correcta": "Como el $0$ está dentro del intervalo, no hay evidencia suficiente al $95\\%$ para afirmar que $p_1 \\neq p_2$",
+        "explicacion": "La presencia del $0$ dentro de $[-0.03, +0.11]$ hace plausible la igualdad $p_1 = p_2$."
+      },
+      "paso2_practica": {
+        "titulo": "Cota superior del IC para la varianza con Chi-cuadrado",
+        "enunciado_latex": "Para una muestra de $n = 11$ datos con varianza $s^2 = 16$, usando $\\chi^2_{0.975, 10} = 3.247$ y $\\chi^2_{0.025, 10} = 20.483$, calcula la **cota inferior** del IC del $95\\%$ para $\\sigma^2$ (redondeada a dos decimales).",
+        "respuesta_correcta": "7.81",
+        "respuestas_aceptadas": [
+          "7.81",
+          "7,81"
+        ],
+        "pista": "La cota inferior usa el $\\chi^2$ mayor en el denominador: $\\frac{10 \\times 16}{20.483} = \\frac{160}{20.483} \\approx 7.81$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "IC completo para diferencia de proporciones en cuaderno",
+        "enunciado_latex": "En el Grupo 1 ($n_1 = 200$), $120$ tuvieron éxito ($\\hat{p}_1 = 0.60$); en el Grupo 2 ($n_2 = 200$), $90$ tuvieron éxito ($\\hat{p}_2 = 0.45$). Calcula en tu cuaderno el IC del $95\\%$ para $p_1 - p_2$ (usa $z_{0.025} = 1.96$) e indica si existe diferencia significativa.",
+        "prerrequisito_evaluado": "Error estándar de dos proporciones independientes y criterio del cero.",
+        "instrucciones": "Calcula $SE = \\sqrt{\\frac{0.60(0.40)}{200} + \\frac{0.45(0.55)}{200}}$, multiplica por $1.96$ y verifica si $0$ cae fuera de $[0.15 - E, 0.15 + E]$."
+      }
+    },
+    {
+      "id": "esti_hipotesis_errores_potencia",
+      "ranking_criticidad": 7,
+      "frecuencia_examen": "94%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 3: Fundamentos de Pruebas de Hipótesis",
+      "nombre": "Hipótesis, Errores Tipo I/II y Potencia",
+      "area": "Pruebas de Hipótesis",
+      "prerrequisito_id": "esti_ic_diferencias_varianza",
+      "xp": 100,
+      "tip_auxiliar": "La **hipótesis nula ($H_0$)** siempre lleva el signo de **igualdad** ($=, \\le, \\ge$) y representa el estado base o \"inocencia\". La **alternativa ($H_1$)** lleva lo que se busca demostrar ($\\neq, >, <$). Recuerda: **Error Tipo I ($\\alpha$)** = falsa alarma (rechazar $H_0$ siendo cierta); **Error Tipo II ($\\beta$)** = no detectar un efecto real (no rechazar $H_0$ siendo falsa).",
+      "guia_aprendizaje": {
+        "idea_clave": "Una prueba de hipótesis contrasta una afirmación base ($H_0$) contra una alternativa ($H_1$) usando evidencia muestral. Como decidimos con una muestra, existen dos riesgos: rechazar una $H_0$ verdadera (Error Tipo I, probabilidad $\\alpha$) o no rechazar una $H_0$ falsa (Error Tipo II, probabilidad $\\beta$). La **potencia** ($1 - \\beta$) mide la capacidad de detectar un efecto real.",
+        "formulas": [
+          {
+            "nombre": "Matriz de decisiones y potencia estadística",
+            "latex": "$$\\alpha = P(\\text{Rechazar } H_0 \\mid H_0 \\text{ cierta}), \\qquad \\beta = P(\\text{No rechazar } H_0 \\mid H_0 \\text{ falsa}), \\qquad \\text{Potencia} = 1 - \\beta$$"
+          }
+        ],
+        "receta": [
+          "Escribe siempre $H_0$ con igualdad sobre el parámetro ($\\mu = \\mu_0$ o $p = p_0$), nunca sobre estadísticos muestrales ($\\bar{x}$ o $\\hat{p}$).",
+          "Elige $H_1$ bilateral ($\\neq$) si importa cualquier cambio, o unilateral ($>$ o $<$) si la pregunta especifica dirección.",
+          "Para aumentar la potencia ($1 - \\beta$) sin aumentar $\\alpha$, **incrementa el tamaño de muestra $n$**."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un fabricante afirma que el contenido medio de una botella es $\\mu = 500\\text{ mL}$. Un inspector sospecha que el llenado promedio es **menor** que $500\\text{ mL}$. Plantea $H_0$ y $H_1$ y describe qué significaría cometer un Error Tipo I.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Formular $H_0$ y $H_1$ unilateral izquierda",
+              "expresion": "$$H_0: \\mu = 500\\text{ mL}, \\qquad H_1: \\mu < 500\\text{ mL}$$",
+              "explicacion": "La sospecha de \"menor que\" define la cola izquierda en $H_1$."
+            },
+            {
+              "titulo": "Paso 2: Identificar el Error Tipo I",
+              "expresion": "$$\\text{Error Tipo I: concluir que } \\mu < 500\\text{ mL cuando en realidad sí llena } 500\\text{ mL}$$",
+              "explicacion": "Es una falsa alarma o sanción injusta cuando el proceso cumplía la norma."
+            }
+          ],
+          "resultado_final": "$$H_0: \\mu = 500, \\; H_1: \\mu < 500; \\quad \\text{Tipo I: rechazar } H_0 \\text{ siendo verdadera}$$"
+        },
+        "trampas_examen": [
+          "Escribir hipótesis sobre el estadístico muestral (ej. $H_0: \\bar{x} = 500$) en lugar del parámetro ($\\mu$).",
+          "Creer que bajar $\\alpha$ (de $0.05$ a $0.01$) con $n$ fijo también baja $\\beta$ (en realidad, con $n$ fijo, bajar $\\alpha$ **aumenta** $\\beta$ y reduce la potencia)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Relación entre Error Tipo II y potencia estadística",
+        "enunciado_latex": "Si una prueba de hipótesis tiene una probabilidad de Error Tipo II igual a $\\beta = 0.18$, ¿cuál es su **potencia estadística** y cómo puede aumentarse sin elevar $\\alpha$?",
+        "opciones": [
+          "Potencia $= 0.82$, y puede aumentarse incrementando el tamaño de muestra $n$",
+          "Potencia $= 0.18$, y aumenta reduciendo $n$",
+          "Potencia $= 0.95$, independientemente de $\\beta$",
+          "Potencia $= 0.82$, y aumenta bajando $\\alpha$ con $n$ fijo"
+        ],
+        "respuesta_correcta": "Potencia $= 0.82$, y puede aumentarse incrementando el tamaño de muestra $n$",
+        "explicacion": "La potencia es $1 - \\beta = 1 - 0.18 = 0.82$, y aumentar $n$ reduce la superposición entre ambas distribuciones."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de potencia a partir de beta",
+        "enunciado_latex": "Un estudio planifica detectar un cambio relevante con una potencia deseada del $85\\%$. ¿Cuál es el valor máximo tolerable de la probabilidad de Error Tipo II ($\\beta$)?",
+        "respuesta_correcta": "0.15",
+        "respuestas_aceptadas": [
+          "0.15",
+          "0,15",
+          "15%"
+        ],
+        "pista": "$\\text{Potencia} = 1 - \\beta = 0.85 \\implies \\beta = 1 - 0.85 = 0.15$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Planteamiento de hipótesis y análisis de errores Tipo I y II en cuaderno",
+        "enunciado_latex": "Una alarma de humo se diseña bajo $H_0$: \"no hay incendio\". En tu cuaderno: (a) identifica qué representa un Error Tipo I y qué representa un Error Tipo II en este contexto, (b) explica cuál error es más grave, y (c) justifica por qué reducir $\\alpha$ al mínimo sin mejorar el sensor aumentaría $\\beta$.",
+        "prerrequisito_evaluado": "Traducción contextual de falso positivo ($\\alpha$) y falso negativo ($\\beta$).",
+        "instrucciones": "Define claramente ambos errores en una tabla $2\\times 2$ y explica el compromiso entre $\\alpha$ y $\\beta$."
+      }
+    },
+    {
+      "id": "esti_valor_p_decision",
+      "ranking_criticidad": 8,
+      "frecuencia_examen": "96%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 3: Fundamentos de Pruebas de Hipótesis",
+      "nombre": "El p-Valor y Regla de Decisión",
+      "area": "Pruebas de Hipótesis",
+      "prerrequisito_id": "esti_hipotesis_errores_potencia",
+      "xp": 105,
+      "tip_auxiliar": "El **$p$-valor NO es** la probabilidad de que $H_0$ sea cierta. Es la probabilidad de obtener datos tan o más extremos que los observados **asumiendo que $H_0$ es cierta**. Regla mnemotécnica: **\"Si $p$ es bajo ($p \\le \\alpha$), $H_0$ se va abajo (se rechaza)\"**.",
+      "guia_aprendizaje": {
+        "idea_clave": "El **$p$-valor** mide cuán sorprendentes son los datos muestrales bajo el supuesto de que $H_0$ es verdadera. Un $p$-valor pequeño ($p \\le \\alpha$) indica que los datos son muy improbables por puro azar bajo $H_0$, justificando su rechazo. En pruebas bilaterales ($\\neq$), el $p$-valor suma **ambas colas**.",
+        "formulas": [
+          {
+            "nombre": "Cálculo del p-valor según cola y regla de decisión",
+            "latex": "$$p\\text{-valor}_{\\text{bilateral}} = 2\\,P(Z \\ge |z_{\\text{obs}}|), \\qquad p \\le \\alpha \\implies \\text{Rechazar } H_0; \\quad p > \\alpha \\implies \\text{No rechazar } H_0$$"
+          }
+        ],
+        "receta": [
+          "Calcula el estadístico de prueba ($z$ o $t$) usando los datos muestrales y el valor de $H_0$.",
+          "Halla el área en la cola según $H_1$: una cola para $>$ o $<$, y **multiplica por $2$** si $H_1$ es bilateral ($\\neq$).",
+          "Compara el $p$-valor contra $\\alpha$: si $p \\le \\alpha$, rechaza $H_0$ (resultado estadísticamente significativo)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En una prueba bilateral ($H_0: \\mu = 100$ vs. $H_1: \\mu \\neq 100$) se obtiene $z_{\\text{obs}} = -1.96$. Sabiendo que $P(Z \\le -1.96) = 0.025$, calcula el $p$-valor y decide con $\\alpha = 0.05$ y con $\\alpha = 0.01$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Multiplicar por 2 por ser prueba bilateral",
+              "expresion": "$$p\\text{-valor} = 2\\,P(Z \\le -1.96) = 2(0.025) = 0.050$$",
+              "explicacion": "La alternativa $\\neq$ considera extremos en ambas colas."
+            },
+            {
+              "titulo": "Paso 2: Decidir para $\\alpha = 0.05$ y $\\alpha = 0.01$",
+              "expresion": "$$\\alpha = 0.05: \\; p = 0.05 \\le 0.05 \\implies \\text{Rechazar } H_0; \\qquad \\alpha = 0.01: \\; p = 0.05 > 0.01 \\implies \\text{No rechazar } H_0$$",
+              "explicacion": "La decisión depende del nivel $\\alpha$ fijado previamente."
+            }
+          ],
+          "resultado_final": "$$p\\text{-valor} = 0.050; \\text{ rechaza al } 5\\%, \\text{ no rechaza al } 1\\%$$"
+        },
+        "trampas_examen": [
+          "Interpretar $p = 0.03$ como \"hay un $3\\%$ de probabilidad de que $H_0$ sea verdadera\".",
+          "Olvidar multiplicar por $2$ el área de la cola cuando la hipótesis alternativa es bilateral ($\\neq$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Definición correcta del p-valor",
+        "enunciado_latex": "Una prueba de hipótesis arroja $p\\text{-valor} = 0.021$ con $\\alpha = 0.05$. ¿Qué afirmación interpreta correctamente este $p$-valor?",
+        "opciones": [
+          "Asumiendo que $H_0$ es cierta, la probabilidad de obtener un resultado tan o más extremo que el observado es $2.1\\%$",
+          "Existe una probabilidad del $2.1\\%$ de que la hipótesis nula $H_0$ sea verdadera",
+          "Existe una probabilidad del $97.9\\%$ de que la hipótesis alternativa sea falsa",
+          "El tamaño del efecto en la población es exactamente $2.1\\%$"
+        ],
+        "respuesta_correcta": "Asumiendo que $H_0$ es cierta, la probabilidad de obtener un resultado tan o más extremo que el observado es $2.1\\%$",
+        "explicacion": "El $p$-valor es siempre una probabilidad condicional sobre los datos dado que $H_0$ es verdadera, nunca la probabilidad de $H_0$."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de p-valor bilateral",
+        "enunciado_latex": "En una prueba bilateral ($H_1: \\mu \\neq \\mu_0$), el estadístico observado fue $z = +2.05$, y se sabe que $P(Z \\ge 2.05) = 0.0202$. ¿Cuál es el $p$-valor exacto de esta prueba bilateral?",
+        "respuesta_correcta": "0.0404",
+        "respuestas_aceptadas": [
+          "0.0404",
+          "0,0404"
+        ],
+        "pista": "Por ser bilateral, multiplica la cola por $2$: $2 \\times 0.0202 = 0.0404$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Dualidad entre prueba bilateral e intervalo de confianza en cuaderno",
+        "enunciado_latex": "Para $H_0: \\mu = 50$ vs. $H_1: \\mu \\neq 50$ con $\\alpha = 0.05$, se obtiene un IC del $95\\%$ para $\\mu$ igual a $[51.2, 58.8]$. Explica en tu cuaderno sin calcular el estadístico $z$ o $t$ cuál es la decisión sobre $H_0$ y si el $p$-valor es mayor o menor que $0.05$.",
+        "prerrequisito_evaluado": "Equivalencia entre IC bilateral al $(1-\\alpha)$ y prueba bilateral de nivel $\\alpha$.",
+        "instrucciones": "Verifica si $50$ cae dentro o fuera de $[51.2, 58.8]$ y concluye sobre el rechazo de $H_0$ y la cota del $p$-valor."
+      }
+    },
+    {
+      "id": "esti_pruebas_una_muestra",
+      "ranking_criticidad": 9,
+      "frecuencia_examen": "92%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 3: Fundamentos de Pruebas de Hipótesis",
+      "nombre": "Pruebas de Hipótesis de Una Muestra",
+      "area": "Pruebas de Hipótesis",
+      "prerrequisito_id": "esti_valor_p_decision",
+      "xp": 105,
+      "tip_auxiliar": "Diferencia vital entre IC y prueba de hipótesis de proporción: en un **IC** no conoces $p$, así que usas $\\hat{p}$ en el error estándar; en una **prueba de hipótesis**, asumes $H_0: p = p_0$ como cierta, por lo que debes usar **$p_0$** en el denominador: $z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1 - p_0)/n}}$.",
+      "guia_aprendizaje": {
+        "idea_clave": "Las pruebas de una muestra contrastan la media $\\mu$ (mediante $Z$ o $t_{n-1}$) o la proporción $p$ (mediante $Z$ bajo $H_0$) frente a un valor de referencia especificado en $H_0$.",
+        "formulas": [
+          {
+            "nombre": "Estadísticos de prueba de una muestra",
+            "latex": "$$t = \\frac{\\bar{x} - \\mu_0}{s / \\sqrt{n}} \\; (gl = n-1), \\qquad z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0(1 - p_0)/n}}$$"
+          }
+        ],
+        "receta": [
+          "Plantea $H_0$ y $H_1$ y fija $\\alpha$ (comúnmente $0.05$).",
+          "Calcula el estadístico de prueba usando $\\mu_0$ o $p_0$ (recuerda usar $p_0$ dentro de la raíz en pruebas de proporción).",
+          "Compara contra el valor crítico (ej. $|t| > t_{\\alpha/2}$) o usa el $p$-valor para concluir en el contexto del problema."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Una plataforma afirma que al menos el $80\\%$ ($p_0 = 0.80$) de sus usuarios completa un módulo. En una muestra de $n = 100$ usuarios, lo completaron $72$ ($\\hat{p} = 0.72$). Prueba si la tasa es menor que $0.80$ con $\\alpha = 0.05$ ($z_{0.05} = -1.645$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el estadístico $z$ usando $p_0 = 0.80$ en el denominador",
+              "expresion": "$$z = \\frac{0.72 - 0.80}{\\sqrt{\\frac{0.80(0.20)}{100}}} = \\frac{-0.08}{\\sqrt{0.0016}} = \\frac{-0.08}{0.04} = -2.00$$",
+              "explicacion": "Usamos $p_0 = 0.80$ porque la prueba asume $H_0$ verdadera."
+            },
+            {
+              "titulo": "Paso 2: Comparar con el valor crítico $z_{0.05} = -1.645$",
+              "expresion": "$$z = -2.00 < -1.645 \\implies \\text{Rechazar } H_0$$",
+              "explicacion": "Hay evidencia estadística al $5\\%$ de que la proporción es menor a $0.80$."
+            }
+          ],
+          "resultado_final": "$$z = -2.00 < -1.645 \\implies \\text{Se rechaza } H_0$$"
+        },
+        "trampas_examen": [
+          "Usar $\\hat{p}(1-\\hat{p})$ en lugar de $p_0(1-p_0)$ en el denominador del estadístico $z$ de una prueba de hipótesis.",
+          "Decir \"se acepta $H_0$ como verdadera\" cuando no se rechaza (lo correcto es \"no hay evidencia suficiente para rechazar $H_0$\")."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Error estándar en prueba de hipótesis de proporción",
+        "enunciado_latex": "Para probar $H_0: p = 0.30$ vs. $H_1: p \\neq 0.30$ con una muestra de $n = 100$ donde se observó $\\hat{p} = 0.40$, ¿qué valor debe ir dentro de la raíz del error estándar $\\sqrt{\\frac{p(1-p)}{n}}$?",
+        "opciones": [
+          "$p_0 = 0.30$ (el valor supuesto bajo $H_0$)",
+          "$\\hat{p} = 0.40$ (el valor muestral observado)",
+          "El promedio $0.35$",
+          "$0.50$ siempre"
+        ],
+        "respuesta_correcta": "$p_0 = 0.30$ (el valor supuesto bajo $H_0$)",
+        "explicacion": "Toda prueba de hipótesis evalúa la evidencia asumiendo que $H_0$ es cierta, por lo que el error estándar bajo $H_0$ usa $p_0$."
+      },
+      "paso2_practica": {
+        "titulo": "Estadístico z para una proporción",
+        "enunciado_latex": "Se prueba $H_0: p = 0.50$ con una muestra de $n = 100$ que arrojó $\\hat{p} = 0.62$. ¿Cuánto vale el estadístico de prueba $z$?",
+        "respuesta_correcta": "2.4",
+        "respuestas_aceptadas": [
+          "2.4",
+          "2.40",
+          "2,4",
+          "+2.4"
+        ],
+        "pista": "$z = \\frac{0.62 - 0.50}{\\sqrt{0.50(0.50)/100}} = \\frac{0.12}{0.05} = 2.4$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Prueba t completa de una muestra en cuaderno",
+        "enunciado_latex": "Un proceso debe producir piezas con longitud media $\\mu = 25.0\\text{ cm}$. En $n = 16$ piezas se mide $\\bar{x} = 24.2\\text{ cm}$ y $s = 1.6\\text{ cm}$. Realiza en tu cuaderno los 5 pasos de la prueba bilateral con $\\alpha = 0.05$ ($t_{0.025, 15} = 2.131$) y redacta la conclusión.",
+        "prerrequisito_evaluado": "Planteamiento de $H_0/H_1$, cálculo de $t$ y comparación con región crítica.",
+        "instrucciones": "Calcula $t = \\frac{24.2 - 25.0}{1.6/4} = -2.00$, compáralo con $\\pm 2.131$ y concluye."
+      }
+    },
+    {
+      "id": "esti_pruebas_dos_muestras_independientes",
+      "ranking_criticidad": 10,
+      "frecuencia_examen": "90%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 4: Comparación de Dos o Más Grupos",
+      "nombre": "Pruebas para Dos Muestras Independientes",
+      "area": "Comparación de Grupos",
+      "prerrequisito_id": "esti_pruebas_una_muestra",
+      "xp": 105,
+      "tip_auxiliar": "Cuando comparas **dos proporciones** bajo $H_0: p_1 = p_2$, debes calcular primero la **proporción combinada (agrupada)** $\\hat{p}_c = \\frac{x_1 + x_2}{n_1 + n_2}$ para el denominador. En cambio, para comparar dos medias con varianzas distintas se prefiere la **prueba $t$ de Welch**.",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando se comparan dos grupos distintos e independientes (ej. grupo control vs. grupo experimental), se contrasta $H_0: \\mu_1 - \\mu_2 = 0$ (mediante $t$ de Welch o $t$ agrupada) o $H_0: p_1 - p_2 = 0$ (mediante $Z$ con proporción combinada $\\hat{p}_c$).",
+        "formulas": [
+          {
+            "nombre": "Prueba t de Welch para dos medias independientes",
+            "latex": "$$t = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\sqrt{\\frac{s_1^2}{n_1} + \\frac{s_2^2}{n_2}}}$$"
+          },
+          {
+            "nombre": "Prueba Z para dos proporciones con proporción combinada",
+            "latex": "$$\\hat{p}_c = \\frac{x_1 + x_2}{n_1 + n_2}, \\qquad z = \\frac{\\hat{p}_1 - \\hat{p}_2}{\\sqrt{\\hat{p}_c(1 - \\hat{p}_c)\\left(\\frac{1}{n_1} + \\frac{1}{n_2}\\right)}}$$"
+          }
+        ],
+        "receta": [
+          "Confirma que las dos muestras provienen de individuos distintos e independientes.",
+          "Para medias sin asumir varianzas iguales, usa $t$ de Welch con $SE = \\sqrt{s_1^2/n_1 + s_2^2/n_2}$.",
+          "Para proporciones bajo $H_0: p_1 = p_2$, calcula $\\hat{p}_c = \\frac{x_1+x_2}{n_1+n_2}$ antes de hallar $z$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un grupo A ($n_1 = 100$) aprobaron $70$ personas; en un grupo B ($n_2 = 100$) aprobaron $50$ personas. Calcula la proporción combinada $\\hat{p}_c$ y el estadístico $z$ para probar $H_0: p_1 = p_2$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular $\\hat{p}_1, \\hat{p}_2$ y la proporción combinada $\\hat{p}_c$",
+              "expresion": "$$\\hat{p}_1 = 0.70, \\quad \\hat{p}_2 = 0.50, \\qquad \\hat{p}_c = \\frac{70 + 50}{100 + 100} = \\frac{120}{200} = 0.60$$",
+              "explicacion": "Bajo $H_0: p_1 = p_2$, ambos grupos comparten la misma proporción poblacional estimada por $\\hat{p}_c$."
+            },
+            {
+              "titulo": "Paso 2: Calcular $SE$ y el estadístico $z$",
+              "expresion": "$$SE = \\sqrt{0.60(0.40)\\left(\\frac{1}{100} + \\frac{1}{100}\\right)} = \\sqrt{0.0048} \\approx 0.0693, \\qquad z = \\frac{0.70 - 0.50}{0.0693} \\approx 2.89$$",
+              "explicacion": "Con $|z| = 2.89 > 1.96$, se rechaza $H_0$ al $5\\%$."
+            }
+          ],
+          "resultado_final": "$$\\hat{p}_c = 0.60, \\qquad z \\approx 2.89$$"
+        },
+        "trampas_examen": [
+          "Olvidar usar $\\hat{p}_c$ en la prueba de hipótesis de dos proporciones (en IC se usan $\\hat{p}_1$ y $\\hat{p}_2$ por separado, pero en la prueba bajo $H_0: p_1=p_2$ se combinan).",
+          "Aplicar esta prueba cuando los mismos sujetos fueron medidos dos veces (eso es diseño pareado)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Selección de Welch vs. t agrupada",
+        "enunciado_latex": "¿Cuándo es más recomendable usar la prueba $t$ de **Welch** en lugar de la prueba $t$ con varianza agrupada al comparar dos medias independientes?",
+        "opciones": [
+          "Cuando no podemos garantizar que las varianzas poblacionales de ambos grupos sean iguales ($\\sigma_1^2 \\neq \\sigma_2^2$)",
+          "Cuando los mismos participantes se miden antes y después",
+          "Cuando comparamos más de tres grupos simultáneamente",
+          "Cuando los datos son frecuencias categóricas"
+        ],
+        "respuesta_correcta": "Cuando no podemos garantizar que las varianzas poblacionales de ambos grupos sean iguales ($\\sigma_1^2 \\neq \\sigma_2^2$)",
+        "explicacion": "La prueba de Welch no exige igualdad de varianzas (homocedasticidad), siendo la opción predeterminada más segura."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de estadístico t para dos medias independientes",
+        "enunciado_latex": "Dos muestras independientes tienen $\\bar{x}_1 = 32, s_1^2 = 18, n_1 = 9$ y $\\bar{x}_2 = 26, s_2^2 = 16, n_2 = 8$. Calcula el estadístico $t$ de Welch.",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "3.0",
+          "+3"
+        ],
+        "pista": "$SE = \\sqrt{\\frac{18}{9} + \\frac{16}{8}} = \\sqrt{2 + 2} = 2$, y $t = \\frac{32 - 26}{2} = 3.0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Prueba de diferencia de medias con Welch en cuaderno",
+        "enunciado_latex": "Se compara el rendimiento de dos baterías independientes: Marca A ($n_1 = 16, \\bar{x}_1 = 48\\text{ h}, s_1 = 4\\text{ h}$) y Marca B ($n_2 = 9, \\bar{x}_2 = 43\\text{ h}, s_2 = 3\\text{ h}$). Calcula en tu cuaderno el estadístico $t$ de Welch y decide para $H_0: \\mu_1 = \\mu_2$ vs. $H_1: \\mu_1 \\neq \\mu_2$ usando el valor crítico conservador $t^* = 2.15$.",
+        "prerrequisito_evaluado": "Cálculo de $SE = \\sqrt{s_1^2/n_1 + s_2^2/n_2}$ y decisión bilateral.",
+        "instrucciones": "Calcula $SE = \\sqrt{16/16 + 9/9} = \\sqrt{2} \\approx 1.414$, halla $t = 5 / 1.414 \\approx 3.54$ y compara con $2.15$."
+      }
+    },
+    {
+      "id": "esti_pruebas_muestras_pareadas",
+      "ranking_criticidad": 11,
+      "frecuencia_examen": "88%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 4: Comparación de Dos o Más Grupos",
+      "nombre": "Pruebas para Muestras Pareadas",
+      "area": "Comparación de Grupos",
+      "prerrequisito_id": "esti_pruebas_dos_muestras_independientes",
+      "xp": 100,
+      "tip_auxiliar": "Si cada observación del Grupo 1 está emparejada naturalmente con una del Grupo 2 (**antes vs. después** en la misma persona, ojo izquierdo vs. derecho, o gemelos), **NO uses prueba de dos muestras independientes**. Resta cada par $d_i = x_i - y_i$ y haz una prueba $t$ de **una sola muestra** sobre $d_i$ ($gl = n_{\\text{pares}} - 1$).",
+      "guia_aprendizaje": {
+        "idea_clave": "En un diseño **pareado (dependiente)**, las dos mediciones pertenecen a la misma unidad experimental o pares emparejados. Al calcular las diferencias $d_i = x_i - y_i$, se elimina la variabilidad individual entre sujetos y el problema se reduce a probar $H_0: \\mu_d = 0$ con $gl = n - 1$.",
+        "formulas": [
+          {
+            "nombre": "Estadístico t para datos pareados",
+            "latex": "$$d_i = x_i - y_i, \\qquad t = \\frac{\\bar{d} - 0}{s_d / \\sqrt{n}} \\sim t_{n-1}$$"
+          }
+        ],
+        "receta": [
+          "Identifica si hay emparejamiento $1\\text{ a }1$ entre ambos conjuntos (mismos sujetos antes/después).",
+          "Calcula la columna de diferencias $d_i = x_i - y_i$ (manteniendo el mismo orden en todos los pares).",
+          "Calcula la media $\\bar{d}$ y la desviación estándar $s_d$ de las diferencias, y aplica $t = \\frac{\\bar{d}}{s_d/\\sqrt{n}}$ con $gl = n - 1$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se midió el tiempo (en seg) de $n = 4$ atletas **antes** y **después** de un entrenamiento: $(52, 48), (60, 58), (55, 51), (49, 47)$. Calcula $\\bar{d}$, $s_d$ y el estadístico $t$ pareado ($d_i = \\text{Antes} - \\text{Después}$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular las diferencias $d_i$ y su media $\\bar{d}$",
+              "expresion": "$$d = \\{4, 2, 4, 2\\} \\implies \\bar{d} = \\frac{4 + 2 + 4 + 2}{4} = 3.0\\text{ s}$$",
+              "explicacion": "Cada atleta redujo su tiempo entre $2$ y $4$ segundos."
+            },
+            {
+              "titulo": "Paso 2: Calcular $s_d$ y el estadístico $t$ ($gl = 3$)",
+              "expresion": "$$s_d^2 = \\frac{1^2 + (-1)^2 + 1^2 + (-1)^2}{4 - 1} = \\frac{4}{3} \\implies s_d = \\frac{2}{\\sqrt{3}}, \\qquad t = \\frac{3.0}{(2/\\sqrt{3})/\\sqrt{4}} = 3\\sqrt{3} \\approx 5.20$$",
+              "explicacion": "Al eliminar la variabilidad entre atletas, el estadístico $t$ detecta con mucha mayor potencia la mejora."
+            }
+          ],
+          "resultado_final": "$$\\bar{d} = 3.0, \\quad s_d \\approx 1.155, \\quad t \\approx 5.20 \\; (gl = 3)$$"
+        },
+        "trampas_examen": [
+          "Aplicar la prueba $t$ de dos muestras independientes ($gl = 2n - 2$) a mediciones antes-después en los mismos sujetos.",
+          "Cambiar el orden de la resta ($x - y$ en un par y $y - x$ en otro)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Reconocimiento de diseño pareado vs. independiente",
+        "enunciado_latex": "¿Cuál de los siguientes estudios debe analizarse con una **prueba $t$ pareada** en lugar de una prueba $t$ para muestras independientes?",
+        "opciones": [
+          "Medir la presión arterial de $20$ pacientes **antes** y **después** de tomar un fármaco",
+          "Comparar la estatura de $30$ hombres elegidos al azar con la de $30$ mujeres elegidas al azar",
+          "Comparar el rendimiento de $25$ estudiantes de la Escuela A contra $25$ de la Escuela B",
+          "Evaluar la proporción de defectos en dos fábricas distintas"
+        ],
+        "respuesta_correcta": "Medir la presión arterial de $20$ pacientes **antes** y **después** de tomar un fármaco",
+        "explicacion": "Las dos mediciones pertenecen al mismo individuo, generando dependencia natural por pares."
+      },
+      "paso2_practica": {
+        "titulo": "Estadístico t pareado",
+        "enunciado_latex": "En un estudio pareado con $n = 9$ parejas, las diferencias $d_i$ tuvieron media $\\bar{d} = 6.0$ y desviación estándar $s_d = 4.5$. ¿Cuánto vale el estadístico $t$?",
+        "respuesta_correcta": "4",
+        "respuestas_aceptadas": [
+          "4",
+          "4.0",
+          "+4"
+        ],
+        "pista": "$t = \\frac{6.0}{4.5 / \\sqrt{9}} = \\frac{6.0}{1.5} = 4.0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Prueba t pareada completa en cuaderno",
+        "enunciado_latex": "Cinco estudiantes hicieron un simulacro antes y después de un taller, con diferencias (Después $-$ Antes): $+8, +4, +6, +2, +5$. Calcula en tu cuaderno $\\bar{d}$, $s_d$, el estadístico $t$ y decide si hubo mejora significativa ($H_1: \\mu_d > 0$) con $\\alpha = 0.05$ ($t_{0.05, 4} = 2.132$).",
+        "prerrequisito_evaluado": "Cálculo de $\\bar{d}$, $s_d$ y prueba unilateral con $gl = n - 1$.",
+        "instrucciones": "Calcula $\\bar{d} = 5.0$, $s_d = \\sqrt{20/4} = \\sqrt{5} \\approx 2.236$ y halla $t = 5 / (2.236/\\sqrt{5}) = 5.0$."
+      }
+    },
+    {
+      "id": "esti_anova_un_factor",
+      "ranking_criticidad": 12,
+      "frecuencia_examen": "87%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 4: Comparación de Dos o Más Grupos",
+      "nombre": "ANOVA de Un Factor",
+      "area": "Comparación de Grupos",
+      "prerrequisito_id": "esti_pruebas_muestras_pareadas",
+      "xp": 110,
+      "tip_auxiliar": "ANOVA compara $k \\ge 3$ medias de una sola vez ($H_0: \\mu_1 = \\mu_2 = \\dots = \\mu_k$) usando la razón $F = \\frac{CM_{\\text{entre}}}{CM_{\\text{dentro}}}$. ¡Recuerda! Si rechazas $H_0$ en ANOVA, solo sabes que **al menos una** media difiere; para saber **cuáles** pares difieren necesitas pruebas post-hoc (como Tukey).",
+      "guia_aprendizaje": {
+        "idea_clave": "Hacer múltiples pruebas $t$ por pares infla rápidamente la probabilidad global de falso positivo (Error Tipo I). El **Análisis de Varianza (ANOVA)** resuelve esto particionando la variabilidad total ($SCT$) en variabilidad **entre grupos** ($SCE$) y variabilidad **dentro de los grupos** ($SCD$).",
+        "formulas": [
+          {
+            "nombre": "Partición ANOVA, cuadrados medios y estadístico F",
+            "latex": "$$SCT = SCE + SCD, \\qquad CM_{\\text{entre}} = \\frac{SCE}{k - 1}, \\qquad CM_{\\text{dentro}} = \\frac{SCD}{N - k}, \\qquad F = \\frac{CM_{\\text{entre}}}{CM_{\\text{dentro}}}$$"
+          }
+        ],
+        "receta": [
+          "Identifica el número de grupos $k$ y el total de observaciones $N$.",
+          "Calcula los grados de libertad: $gl_1 = k - 1$ (entre) y $gl_2 = N - k$ (dentro).",
+          "Divide cada suma de cuadrados entre sus $gl$ para hallar $CM_{\\text{entre}}$ y $CM_{\\text{dentro}}$, y calcula $F = CM_{\\text{entre}}/CM_{\\text{dentro}}$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un experimento compara $k = 4$ dietas con $N = 24$ participantes en total, obteniendo $SCE = 90$ y $SCD = 200$. Completa los cuadrados medios y calcula el estadístico $F$.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular grados de libertad y cuadrados medios",
+              "expresion": "$$gl_1 = 4 - 1 = 3 \\implies CM_{\\text{entre}} = \\frac{90}{3} = 30; \\qquad gl_2 = 24 - 4 = 20 \\implies CM_{\\text{dentro}} = \\frac{200}{20} = 10$$",
+              "explicacion": "Cada suma de cuadrados se divide entre sus propios grados de libertad."
+            },
+            {
+              "titulo": "Paso 2: Calcular la razón $F$",
+              "expresion": "$$F = \\frac{30}{10} = 3.00$$",
+              "explicacion": "La variabilidad entre dietas es $3$ veces mayor que la variabilidad aleatoria interna."
+            }
+          ],
+          "resultado_final": "$$F = 3.00 \\text{ con } (gl_1 = 3, \\; gl_2 = 20)$$"
+        },
+        "trampas_examen": [
+          "Concluir que rechazar $H_0$ en ANOVA demuestra que **todas** las medias son diferentes entre sí (solo indica que **al menos una** difiere).",
+          "Dividir $SCE$ entre $SCD$ directamente sin dividir primero por sus grados de libertad ($k-1$ y $N-k$)."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Interpretación del rechazo de H0 en ANOVA",
+        "enunciado_latex": "Al comparar $4$ métodos de enseñanza mediante un ANOVA de un factor se obtiene $p\\text{-valor} = 0.008 < 0.05$. ¿Qué conclusión es correcta?",
+        "opciones": [
+          "Existe evidencia de que **al menos una** de las $4$ medias difiere de las demás; se requiere una prueba post-hoc para ubicar qué pares difieren",
+          "Las $4$ medias son todas distintas entre sí",
+          "La media del grupo $1$ es necesariamente mayor que la del grupo $4$",
+          "La varianza interna es mayor que la varianza entre grupos"
+        ],
+        "respuesta_correcta": "Existe evidencia de que **al menos una** de las $4$ medias difiere de las demás; se requiere una prueba post-hoc para ubicar qué pares difieren",
+        "explicacion": "ANOVA es una prueba global (omnibus): detecta si hay alguna diferencia entre las $k$ medias, sin señalar cuáles pares específicos difieren."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo de F desde tabla ANOVA",
+        "enunciado_latex": "En un ANOVA de $k = 3$ grupos con $N = 18$ observaciones totales, se obtuvo $SCE = 48$ y $SCD = 60$. ¿Cuánto vale el estadístico $F$?",
+        "respuesta_correcta": "6",
+        "respuestas_aceptadas": [
+          "6",
+          "6.0"
+        ],
+        "pista": "$CM_{\\text{entre}} = 48/(3-1) = 24$; $CM_{\\text{dentro}} = 60/(18-3) = 4$; $F = 24/4 = 6.0$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Reconstrucción de tabla ANOVA completa en cuaderno",
+        "enunciado_latex": "Una tabla ANOVA incompleta para $k = 4$ tratamientos y $N = 28$ datos muestra $SCT = 240$ y $SCD = 144$. Reconstruye toda la tabla ANOVA en tu cuaderno ($SC, gl, CM$ y $F$) y decide si se rechaza $H_0$ usando el valor crítico $F_{0.05; 3, 24} = 3.01$.",
+        "prerrequisito_evaluado": "Identidad $SCT = SCE + SCD$ y cálculo completo de la tabla ANOVA.",
+        "instrucciones": "Halla $SCE = 240 - 144 = 96$, calcula $gl_1 = 3$ y $gl_2 = 24$, obtén $CM_{\\text{entre}} = 32$, $CM_{\\text{dentro}} = 6$ y $F = 5.33$."
+      }
+    },
+    {
+      "id": "esti_chi_cuadrado_bondad_independencia",
+      "ranking_criticidad": 13,
+      "frecuencia_examen": "91%",
+      "prioridad": "🔥 Tema Esencial",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 5: Chi-Cuadrado, Regresión Inferencial y Buenas Prácticas",
+      "nombre": "Pruebas Chi-Cuadrado (Bondad e Independencia)",
+      "area": "Chi-Cuadrado y Regresión",
+      "prerrequisito_id": "esti_anova_un_factor",
+      "xp": 105,
+      "tip_auxiliar": "Las pruebas $\\chi^2$ trabajan siempre con **frecuencias absolutas (conteos)**, ¡nunca con porcentajes! En una tabla de contingencia de $r$ filas por $c$ columnas, la frecuencia esperada de cada celda es $E_{ij} = \\frac{\\text{Total fila}_i \\cdot \\text{Total col}_j}{n}$ y los grados de libertad son $gl = (r-1)(c-1)$.",
+      "guia_aprendizaje": {
+        "idea_clave": "La prueba $\\chi^2$ compara conteos observados ($O$) contra conteos esperados ($E$) bajo $H_0$. Se usa tanto para **bondad de ajuste** (¿los datos siguen una distribución teórica?) como para **independencia** en tablas de contingencia (¿dos variables cualitativas están asociadas?).",
+        "formulas": [
+          {
+            "nombre": "Estadístico Chi-cuadrado y frecuencias esperadas",
+            "latex": "$$\\chi^2 = \\sum \\frac{(O - E)^2}{E}, \\qquad E_{ij} = \\frac{\\text{Total fila}_i \\cdot \\text{Total col}_j}{n}, \\qquad gl_{\\text{indep}} = (r - 1)(c - 1)$$"
+          }
+        ],
+        "receta": [
+          "Verifica que trabajas con conteos absolutos y que todas las frecuencias esperadas cumplan $E \\ge 5$.",
+          "Para bondad de ajuste con $k$ categorías (sin parámetros estimados), usa $gl = k - 1$; para tablas $r \\times c$, usa $gl = (r-1)(c-1)$.",
+          "Suma $\\frac{(O - E)^2}{E}$ sobre todas las categorías o celdas; valores grandes de $\\chi^2$ rechazan $H_0$."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Se lanza un dado $120$ veces y se obtienen las frecuencias para las $6$ caras: $O = \\{15, 22, 18, 25, 16, 24\\}$. Prueba si el dado es equilibrado ($E = 20$ por cara) calculando $\\chi^2$ y sus grados de libertad.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Evaluar $(O_i - E_i)^2 / E_i$ para cada cara",
+              "expresion": "$$\\chi^2 = \\frac{(-5)^2 + 2^2 + (-2)^2 + 5^2 + (-4)^2 + 4^2}{20} = \\frac{25 + 4 + 4 + 25 + 16 + 16}{20} = \\frac{90}{20} = 4.50$$",
+              "explicacion": "Todas las frecuencias esperadas son $20 \\ge 5$."
+            },
+            {
+              "titulo": "Paso 2: Grados de libertad",
+              "expresion": "$$gl = 6 - 1 = 5$$",
+              "explicacion": "Como $4.50$ es menor que la media teórica $5$, no hay evidencia de que el dado esté cargado."
+            }
+          ],
+          "resultado_final": "$$\\chi^2 = 4.50 \\text{ con } gl = 5$$"
+        },
+        "trampas_examen": [
+          "Introducir porcentajes en lugar de conteos absolutos en $\\sum (O - E)^2 / E$.",
+          "Olvidar la condición $E_{ij} \\ge 5$ para que la aproximación $\\chi^2$ sea válida."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Grados de libertad en tabla de contingencia",
+        "enunciado_latex": "Se realiza una prueba $\\chi^2$ de independencia en una tabla de contingencia con $3$ filas y $4$ columnas. ¿Cuántos grados de libertad tiene el estadístico?",
+        "opciones": [
+          "$6$",
+          "$12$",
+          "$11$",
+          "$7$"
+        ],
+        "respuesta_correcta": "$6$",
+        "explicacion": "$gl = (r - 1)(c - 1) = (3 - 1)(4 - 1) = 2 \\times 3 = 6$."
+      },
+      "paso2_practica": {
+        "titulo": "Frecuencia esperada bajo independencia",
+        "enunciado_latex": "En una tabla de contingencia con gran total $n = 200$, la Fila 1 suma $80$ y la Columna 2 suma $50$. ¿Cuál es la frecuencia esperada $E_{12}$ bajo la hipótesis nula de independencia?",
+        "respuesta_correcta": "20",
+        "respuestas_aceptadas": [
+          "20"
+        ],
+        "pista": "$E_{12} = \\frac{80 \\times 50}{200} = \\frac{4000}{200} = 20$."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Prueba Chi-cuadrado completa en tabla 2x2 en cuaderno",
+        "enunciado_latex": "En $n = 100$ personas: Grupo A ($50$ personas: $35$ mejoraron, $15$ no) y Grupo B ($50$ personas: $25$ mejoraron, $25$ no). Calcula en tu cuaderno las cuatro frecuencias esperadas $E_{ij}$, el estadístico $\\chi^2$ y decide con $\\alpha = 0.05$ ($\\chi^2_{0.05, 1} = 3.841$).",
+        "prerrequisito_evaluado": "Cálculo de $E_{ij}$ y suma $\\sum (O-E)^2/E$ en tabla $2\\times 2$.",
+        "instrucciones": "Halla $E = 30$ para mejoraron y $E = 20$ para no mejoraron en cada grupo, evalúa $\\chi^2 = \\frac{25}{30}+\\frac{25}{20}+\\frac{25}{30}+\\frac{25}{20} \\approx 4.17$ y compara con $3.841$."
+      }
+    },
+    {
+      "id": "esti_inferencia_regresion_correlacion",
+      "ranking_criticidad": 14,
+      "frecuencia_examen": "85%",
+      "prioridad": "⭐ Muy frecuente",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 5: Chi-Cuadrado, Regresión Inferencial y Buenas Prácticas",
+      "nombre": "Inferencia en Regresión Lineal",
+      "area": "Chi-Cuadrado y Regresión",
+      "prerrequisito_id": "esti_chi_cuadrado_bondad_independencia",
+      "xp": 105,
+      "tip_auxiliar": "Probar $H_0: \\beta_1 = 0$ (no hay relación lineal) usa una distribución $t$ con **$gl = n - 2$** (se pierden $2$ grados de libertad por estimar $\\beta_0$ y $\\beta_1$). Y recuerda: el **intervalo de predicción** para un valor individual nuevo $y^*$ es siempre **más ancho** que el intervalo de confianza para la media condicional $E[Y \\mid x^*]$.",
+      "guia_aprendizaje": {
+        "idea_clave": "En la regresión lineal poblacional $Y = \\beta_0 + \\beta_1 x + \\varepsilon$, la inferencia evalúa si la pendiente estimada $b_1$ es significativamente distinta de cero ($H_0: \\beta_1 = 0$). Además, los residuos deben mostrar media cero, varianza constante (homocedasticidad) y ausencia de patrón curvo.",
+        "formulas": [
+          {
+            "nombre": "Prueba t e IC para la pendiente poblacional",
+            "latex": "$$t = \\frac{b_1 - 0}{SE(b_1)} \\sim t_{n-2}, \\qquad \\text{IC}(\\beta_1): \\; b_1 \\pm t_{\\alpha/2, \\, n-2}\\,SE(b_1)$$"
+          }
+        ],
+        "receta": [
+          "Para probar si $x$ es un predictor lineal útil de $y$, plantea $H_0: \\beta_1 = 0$ vs. $H_1: \\beta_1 \\neq 0$.",
+          "Calcula $t = b_1 / SE(b_1)$ con $gl = n - 2$.",
+          "Distingue entre estimar la **media** de todos los casos en $x^*$ (IC más estrecho) vs. predecir **un individuo nuevo** en $x^*$ (Intervalo de Predicción más ancho porque incluye la variabilidad individual $\\sigma^2$)."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "En un ajuste lineal con $n = 22$ pares de datos se obtuvo una pendiente estimada $b_1 = 2.40$ con error estándar $SE(b_1) = 0.60$. Calcula el estadístico $t$, sus grados de libertad y el IC del $95\\%$ para $\\beta_1$ ($t_{0.025, 20} = 2.086$).",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el estadístico $t$ con $gl = n - 2 = 20$",
+              "expresion": "$$t = \\frac{2.40}{0.60} = 4.00 \\quad (gl = 20)$$",
+              "explicacion": "Como $4.00 > 2.086$, se rechaza $H_0: \\beta_1 = 0$."
+            },
+            {
+              "titulo": "Paso 2: Construir el IC del $95\\%$ para $\\beta_1$",
+              "expresion": "$$2.40 \\pm 2.086(0.60) = 2.40 \\pm 1.2516 = [1.15, \\; 3.65]$$",
+              "explicacion": "Como el $0$ no está en $[1.15, 3.65]$, confirmamos la significancia de la pendiente."
+            }
+          ],
+          "resultado_final": "$$t = 4.00 \\; (gl = 20), \\qquad \\text{IC}_{95\\%}(\\beta_1) = [1.15, \\; 3.65]$$"
+        },
+        "trampas_examen": [
+          "Usar $gl = n - 1$ en lugar de $gl = n - 2$ en regresión lineal simple.",
+          "Confundir el intervalo de confianza de la recta media con el intervalo de predicción de una observación individual."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Intervalo de confianza de la media vs. intervalo de predicción",
+        "enunciado_latex": "Para un mismo valor $x^*$ en regresión lineal, ¿por qué el **intervalo de predicción** para una observación individual nueva $y^*$ es siempre más ancho que el **intervalo de confianza** para el valor promedio $E[Y \\mid x^*]$?",
+        "opciones": [
+          "Porque predecir un individuo incorpora la variabilidad aleatoria individual ($\\sigma^2$) además de la incertidumbre de la recta estimada",
+          "Porque el intervalo de predicción usa $gl = n - 1$ y el de confianza $gl = n - 2$",
+          "Porque el intervalo de confianza siempre contiene al $0$",
+          "Porque la pendiente $b_1$ cambia al predecir un punto"
+        ],
+        "respuesta_correcta": "Porque predecir un individuo incorpora la variabilidad aleatoria individual ($\\sigma^2$) además de la incertidumbre de la recta estimada",
+        "explicacion": "Un dato individual fluctúa alrededor de la media condicional con varianza $\\sigma^2$, añadiendo un término $+1$ dentro de la raíz del error estándar."
+      },
+      "paso2_practica": {
+        "titulo": "Estadístico t para la pendiente de regresión",
+        "enunciado_latex": "Una regresión con $n = 17$ puntos reporta $b_1 = -3.6$ y $SE(b_1) = 1.2$. ¿Cuál es la magnitud $|t|$ del estadístico de prueba para $H_0: \\beta_1 = 0$?",
+        "respuesta_correcta": "3",
+        "respuestas_aceptadas": [
+          "3",
+          "3.0"
+        ],
+        "pista": "$|t| = \\left|\\frac{-3.6}{1.2}\\right| = 3.0$ (con $gl = 17 - 2 = 15$)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Lectura de salida de regresión e IC para pendiente en cuaderno",
+        "enunciado_latex": "Un resumen de regresión con $n = 12$ observaciones entrega $b_0 = 10.5$, $b_1 = 1.80$ y $SE(b_1) = 0.50$. Calcula en tu cuaderno: (a) los grados de libertad, (b) el estadístico $t$ para $H_0: \\beta_1 = 0$, y (c) el IC del $95\\%$ para $\\beta_1$ usando $t_{0.025, 10} = 2.228$.",
+        "prerrequisito_evaluado": "Uso de $gl = n - 2$ y cálculo de IC para la pendiente.",
+        "instrucciones": "Halla $gl = 10$, $t = 3.60$ y evalúa $1.80 \\pm 2.228(0.50)$."
+      }
+    },
+    {
+      "id": "esti_no_parametricas_buenas_practicas",
+      "ranking_criticidad": 15,
+      "frecuencia_examen": "84%",
+      "prioridad": "📌 Base clave",
+      "materia": "Estadística Inferencial",
+      "unidad": "Unidad 5: Chi-Cuadrado, Regresión Inferencial y Buenas Prácticas",
+      "nombre": "No Paramétricas y Buenas Prácticas",
+      "area": "Chi-Cuadrado y Regresión",
+      "prerrequisito_id": "esti_inferencia_regresion_correlacion",
+      "xp": 110,
+      "tip_auxiliar": "Con muestras enormes ($n = 50\\,000$), hasta una diferencia diminuta e inútil da un $p$-valor $< 0.001$. Distingue siempre **significancia estadística** ($p \\le \\alpha$) de **relevancia práctica** (tamaño del efecto, como $d$ de Cohen). Y si los datos tienen outliers extremos o son ordinales, pasa a **pruebas no paramétricas** (basadas en rangos).",
+      "guia_aprendizaje": {
+        "idea_clave": "Cuando no se cumple la normalidad en muestras pequeñas o los datos son ordinales, se usan **pruebas no paramétricas** basadas en rangos: **Mann-Whitney** (en vez de $t$ independiente), **Wilcoxon** (en vez de $t$ pareada) y **Kruskal-Wallis** (en vez de ANOVA). Además, la ciencia rigurosa exige reportar **tamaños del efecto** y evitar el *p-hacking* (repetir pruebas hasta forzar $p < 0.05$).",
+        "formulas": [
+          {
+            "nombre": "Tamaño del efecto (d de Cohen) y equivalencias no paramétricas",
+            "latex": "$$d = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_{\\text{comb}}}, \\qquad \\begin{cases} t \\text{ indep.} \\to \\text{Mann-Whitney } U \\\\ t \\text{ pareada} \\to \\text{Wilcoxon} \\\\ \\text{ANOVA} \\to \\text{Kruskal-Wallis} \\end{cases}$$"
+          }
+        ],
+        "receta": [
+          "Si $n$ es pequeño y hay fuerte asimetría u outliers (o escala ordinal), selecciona el equivalente no paramétrico por rangos.",
+          "Nunca tomes decisiones basadas solo en $p < 0.05$: evalúa el tamaño del efecto ($d$ de Cohen o intervalo de confianza).",
+          "Define las hipótesis y el plan de análisis **antes** de mirar los datos para evitar *p-hacking*."
+        ],
+        "ejemplo_guiado": {
+          "enunciado": "Un ensayo con $n = 20\\,000$ usuarios encuentra que un cambio de color en un botón aumenta el tiempo de lectura en $0.4\\text{ s}$ ($s = 40\\text{ s}$) con $p = 0.002$. Calcula la $d$ de Cohen aproximada e interpreta significancia estadística vs. relevancia práctica.",
+          "pasos": [
+            {
+              "titulo": "Paso 1: Calcular el tamaño del efecto $d$",
+              "expresion": "$$d = \\frac{0.4}{40} = 0.01$$",
+              "explicacion": "Un desplazamiento de $0.01$ desviaciones estándar es prácticamente nulo en la práctica."
+            },
+            {
+              "titulo": "Paso 2: Contrastar con el $p$-valor",
+              "expresion": "$$p = 0.002 < 0.05 \\text{ (estadísticamente significativo)}, \\quad d = 0.01 \\text{ (irrelevante en la práctica)}$$",
+              "explicacion": "El tamaño muestral enorme ($n = 20\\,000$) hace significativo hasta un efecto minúsculo."
+            }
+          ],
+          "resultado_final": "$$\\text{Estadísticamente significativo } (p=0.002), \\text{ pero tamaño del efecto despreciable } (d=0.01)$$"
+        },
+        "trampas_examen": [
+          "Probar $20$ variables distintas y publicar solo la única que dio $p = 0.04$ (*p-hacking* / sesgo de pruebas múltiples).",
+          "Asumir que un $p$-valor muy pequeño ($p = 0.0001$) demuestra automáticamente un efecto grande."
+        ]
+      },
+      "paso1_concepto": {
+        "titulo": "Selección de prueba no paramétrica",
+        "enunciado_latex": "Deseas comparar los puntajes de satisfacción (escala ordinal de $1$ a $5$ con fuerte sesgo) entre dos grupos independientes de $n_1 = 12$ y $n_2 = 14$ personas. ¿Qué prueba es más adecuada?",
+        "opciones": [
+          "Prueba U de Mann-Whitney",
+          "Prueba de rangos con signo de Wilcoxon",
+          "ANOVA de un factor",
+          "Prueba Z para una proporción"
+        ],
+        "respuesta_correcta": "Prueba U de Mann-Whitney",
+        "explicacion": "Mann-Whitney es el equivalente no paramétrico de la prueba $t$ para dos grupos independientes; Wilcoxon es para pareadas y Kruskal-Wallis para $3+$ grupos."
+      },
+      "paso2_practica": {
+        "titulo": "Cálculo del tamaño del efecto d de Cohen",
+        "enunciado_latex": "Un programa educativo elevó la media de un grupo en $\\bar{x}_1 - \\bar{x}_2 = 12$ puntos respecto al control, con una desviación estándar combinada $s_{\\text{comb}} = 15$ puntos. ¿Cuál es el tamaño del efecto $d$ de Cohen?",
+        "respuesta_correcta": "0.8",
+        "respuestas_aceptadas": [
+          "0.8",
+          "0.80",
+          "0,8"
+        ],
+        "pista": "$d = \\frac{12}{15} = 0.80$ (considerado un efecto grande en ciencias sociales y educación)."
+      },
+      "paso3_reto_foto": {
+        "titulo": "Mapa de decisión de pruebas estadísticas y crítica de p-hacking en cuaderno",
+        "enunciado_latex": "En tu cuaderno: (a) construye una tabla de decisión que relacione: $2$ grupos independientes (normal vs. no normal), $2$ grupos pareados (normal vs. no normal) y $3+$ grupos independientes (normal vs. no normal); y (b) explica por qué probar $20$ hipótesis nulas verdaderas a nivel $\\alpha = 0.05$ espera producir $1$ falso positivo.",
+        "prerrequisito_evaluado": "Criterio de selección entre pruebas paramétricas/no paramétricas y tasa de falsos positivos.",
+        "instrucciones": "Alinea $(t \\leftrightarrow \\text{Mann-Whitney})$, $(t\\text{ pareada} \\leftrightarrow \\text{Wilcoxon})$ y $(\\text{ANOVA} \\leftrightarrow \\text{Kruskal-Wallis})$, y calcula $20 \\times 0.05 = 1$."
+      }
+    }
+  ],
+  "preguntas_examen": [
+    {
+      "id": "exam_esti_1",
+      "skill_id": "esti_muestreo_distribuciones_muestrales",
+      "nivel_nodo": 1,
+      "area": "Muestreo y Estimación",
+      "tema": "Error Estándar de la Media",
+      "enunciado_latex": "Una población tiene desviación estándar $\\sigma = 24$. Si se toma una muestra aleatoria simple de $n = 64$ elementos, ¿cuál es el error estándar de la media muestral $SE(\\bar{X})$?",
+      "opciones": [
+        "$3.0$",
+        "$0.375$",
+        "$24.0$",
+        "$4.0$"
+      ],
+      "respuesta_correcta": "$3.0$",
+      "explicacion_breve": "$SE(\\bar{X}) = \\frac{\\sigma}{\\sqrt{n}} = \\frac{24}{\\sqrt{64}} = \\frac{24}{8} = 3.0$.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_esti_2",
+      "skill_id": "esti_estimacion_puntual_propiedades",
+      "nivel_nodo": 2,
+      "area": "Muestreo y Estimación",
+      "tema": "Propiedades de Estimadores",
+      "enunciado_latex": "Dos estimadores $\\hat{\\theta}_1$ y $\\hat{\\theta}_2$ son ambos insesgados para el parámetro $\\theta$, pero $\\text{Var}(\\hat{\\theta}_1) = 4$ y $\\text{Var}(\\hat{\\theta}_2) = 9$. ¿Qué afirmación es correcta?",
+      "opciones": [
+        "$\\hat{\\theta}_1$ es más eficiente que $\\hat{\\theta}_2$",
+        "$\\hat{\\theta}_2$ es más eficiente que $\\hat{\\theta}_1$",
+        "$\\hat{\\theta}_1$ tiene mayor sesgo que $\\hat{\\theta}_2$",
+        "Ambos son igualmente eficientes porque son insesgados"
+      ],
+      "respuesta_correcta": "$\\hat{\\theta}_1$ es más eficiente que $\\hat{\\theta}_2$",
+      "explicacion_breve": "Entre estimadores insesgados, el más eficiente es el de menor varianza.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_esti_3",
+      "skill_id": "esti_distribuciones_t_chi_f",
+      "nivel_nodo": 3,
+      "area": "Muestreo y Estimación",
+      "tema": "Distribución t vs. Normal Estándar",
+      "enunciado_latex": "¿Cuál es la razón por la que se utiliza la distribución $t$ de Student en lugar de $Z$ al inferir sobre $\\mu$ cuando $\\sigma$ es desconocida?",
+      "opciones": [
+        "Porque estimar $\\sigma$ con $s$ introduce incertidumbre adicional, generando colas más pesadas",
+        "Porque la distribución $t$ es asimétrica y solo toma valores positivos",
+        "Porque la media muestral no puede calcularse sin $\\sigma$",
+        "Porque $t$ siempre produce intervalos más estrechos que $Z$"
+      ],
+      "respuesta_correcta": "Porque estimar $\\sigma$ con $s$ introduce incertidumbre adicional, generando colas más pesadas",
+      "explicacion_breve": "Al sustituir $\\sigma$ por la variable aleatoria $s$, el cociente tiene mayor dispersión en las colas.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_esti_4",
+      "skill_id": "esti_distribuciones_t_chi_f",
+      "nivel_nodo": 3,
+      "area": "Muestreo y Estimación",
+      "tema": "Estadístico Chi-cuadrado para Varianza",
+      "enunciado_latex": "Una muestra de $n = 11$ observaciones de una población normal con $\\sigma^2 = 20$ tiene varianza muestral $s^2 = 26$. ¿Cuánto vale el estadístico $\\chi^2 = \\frac{(n-1)s^2}{\\sigma^2}$?",
+      "opciones": [
+        "$14.3$",
+        "$13.0$",
+        "$10.0$",
+        "$26.0$"
+      ],
+      "respuesta_correcta": "$13.0$",
+      "explicacion_breve": "$\\chi^2 = \\frac{(11 - 1)(26)}{20} = \\frac{260}{20} = 13.0$ con $gl = 10$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_esti_5",
+      "skill_id": "esti_ic_media_z_t",
+      "nivel_nodo": 4,
+      "area": "Intervalos de Confianza",
+      "tema": "Interpretación del Intervalo de Confianza",
+      "enunciado_latex": "Un estudio reporta un intervalo de confianza del $95\\%$ para la estatura media $\\mu$ igual a $[168.2, 173.8]\\text{ cm}$. ¿Cuál es la interpretación correcta?",
+      "opciones": [
+        "El $95\\%$ de las personas de la población mide entre $168.2$ y $173.8\\text{ cm}$",
+        "Hay un $95\\%$ de probabilidad de que la media $\\mu$ cambie para caer en ese intervalo",
+        "Si repitiéramos el muestreo muchas veces, cerca del $95\\%$ de los intervalos construidos con este método contendrían a la verdadera media $\\mu$",
+        "El $95\\%$ de la muestra cayó dentro de ese intervalo"
+      ],
+      "respuesta_correcta": "Si repitiéramos el muestreo muchas veces, cerca del $95\\%$ de los intervalos construidos con este método contendrían a la verdadera media $\\mu$",
+      "explicacion_breve": "El nivel de confianza del $95\\%$ describe la confiabilidad del procedimiento de muestreo, no la distribución de los individuos ni una probabilidad sobre $\\mu$ fijo.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_esti_6",
+      "skill_id": "esti_ic_proporcion_tamano_muestra",
+      "nivel_nodo": 5,
+      "area": "Intervalos de Confianza",
+      "tema": "Error en Tamaño de Muestra",
+      "enunciado_latex": "Para estimar una proporción con $\\hat{p} = 0.5$, $z_{0.025} = 1.96$ y margen de error máximo $E = 0.05$, un estudiante calcula:\nPaso 1: $n = \\frac{(1.96)^2(0.5)(0.5)}{(0.05)^2} = \\frac{0.9604}{0.0025} = 384.16$.\nPaso 2: Redondea al entero más cercano y reporta $n = 384$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: debía dividir entre $0.05$ sin elevar al cuadrado",
+        "En el Paso 2: en cálculo de tamaño muestral siempre se redondea hacia arriba al entero superior ($n = 385$) para no exceder $E$",
+        "En el Paso 1: debía usar $\\hat{p} = 0.05$",
+        "No hay error; $n = 384$ es exacto"
+      ],
+      "respuesta_correcta": "En el Paso 2: en cálculo de tamaño muestral siempre se redondea hacia arriba al entero superior ($n = 385$) para no exceder $E$",
+      "explicacion_breve": "Con $n = 384$ el margen de error supera ligeramente $0.05$; la función techo garantiza $n = 385$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_esti_7",
+      "skill_id": "esti_ic_proporcion_tamano_muestra",
+      "nivel_nodo": 5,
+      "area": "Intervalos de Confianza",
+      "tema": "IC para una Proporción",
+      "enunciado_latex": "En una muestra de $n = 100$ votantes, $64$ apoyan una medida ($\\hat{p} = 0.64$). Usando $z_{0.025} = 1.96$, ¿cuál es el margen de error $E$ del IC del $95\\%$?",
+      "opciones": [
+        "$0.094$",
+        "$0.048$",
+        "$0.196$",
+        "$0.024$"
+      ],
+      "respuesta_correcta": "$0.094$",
+      "explicacion_breve": "$SE = \\sqrt{\\frac{0.64(0.36)}{100}} = \\frac{0.48}{10} = 0.048$; luego $E = 1.96(0.048) \\approx 0.094$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_esti_8",
+      "skill_id": "esti_ic_diferencias_varianza",
+      "nivel_nodo": 6,
+      "area": "Intervalos de Confianza",
+      "tema": "IC de Diferencia de Medias",
+      "enunciado_latex": "Dos muestras independientes tienen $\\bar{x}_1 = 50, SE_1 = 3$ y $\\bar{x}_2 = 44, SE_2 = 4$. Si el valor crítico es $t^* = 2.0$, ¿cuál es el IC para $\\mu_1 - \\mu_2$?",
+      "opciones": [
+        "$[-4, +16]$",
+        "$[+4, +8]$",
+        "$[-8, +20]$",
+        "$[-4, +14]$"
+      ],
+      "respuesta_correcta": "$[-4, +16]$",
+      "explicacion_breve": "$SE_{\\text{dif}} = \\sqrt{3^2 + 4^2} = 5$; $E = 2.0(5) = 10$; IC $= (50-44) \\pm 10 = 6 \\pm 10 = [-4, +16]$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_esti_9",
+      "skill_id": "esti_hipotesis_errores_potencia",
+      "nivel_nodo": 7,
+      "area": "Pruebas de Hipótesis",
+      "tema": "Error Tipo I y Error Tipo II",
+      "enunciado_latex": "Un tribunal penal prueba $H_0$: \"el acusado es inocente\" contra $H_1$: \"el acusado es culpable\". ¿Qué representa un **Error Tipo I**?",
+      "opciones": [
+        "Absolver a una persona culpable",
+        "Condenar a una persona inocente (rechazar $H_0$ siendo cierta)",
+        "Condenar a una persona culpable",
+        "Absolver a una persona inocente"
+      ],
+      "respuesta_correcta": "Condenar a una persona inocente (rechazar $H_0$ siendo cierta)",
+      "explicacion_breve": "El Error Tipo I ocurre cuando se rechaza $H_0$ (inocente) cuando en realidad era verdadera.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_esti_10",
+      "skill_id": "esti_valor_p_decision",
+      "nivel_nodo": 8,
+      "area": "Pruebas de Hipótesis",
+      "tema": "Error de Interpretación del p-Valor",
+      "enunciado_latex": "Al evaluar $H_0: \\mu = 20$ vs. $H_1: \\mu \\neq 20$ con $\\alpha = 0.05$, se obtiene $z = 2.10$ ($P(Z \\ge 2.10) = 0.0179$). Un estudiante escribe:\nPaso 1: Toma el área de una cola $0.0179$ como el $p$-valor.\nPaso 2: Concluye que hay $1.79\\%$ de probabilidad de que $H_0$ sea cierta.\n¿Qué error(es) cometió?",
+      "opciones": [
+        "Ningún error; el procedimiento es correcto",
+        "Cometió dos errores: por ser bilateral debía multiplicar por $2$ ($p = 0.0358$), y el $p$-valor NO es la probabilidad de que $H_0$ sea cierta",
+        "Solo se equivocó al decir que $H_0$ lleva igualdad",
+        "El estadístico $z$ debía dividirse entre $2$"
+      ],
+      "respuesta_correcta": "Cometió dos errores: por ser bilateral debía multiplicar por $2$ ($p = 0.0358$), y el $p$-valor NO es la probabilidad de que $H_0$ sea cierta",
+      "explicacion_breve": "En prueba bilateral se duplican las colas ($2 \\times 0.0179 = 0.0358$) y el $p$-valor mide probabilidad de los datos bajo $H_0$, no de $H_0$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_esti_11",
+      "skill_id": "esti_pruebas_una_muestra",
+      "nivel_nodo": 9,
+      "area": "Pruebas de Hipótesis",
+      "tema": "Error en Prueba de Proporción",
+      "enunciado_latex": "Para probar $H_0: p = 0.20$ vs. $H_1: p > 0.20$ con $n = 100$ y $\\hat{p} = 0.36$, un estudiante calcula:\nPaso 1: Plantea $H_0: p = 0.20$ y $H_1: p > 0.20$.\nPaso 2: Calcula $z = \\frac{0.36 - 0.20}{\\sqrt{0.36(0.64)/100}} = \\frac{0.16}{0.048} = 3.33$.\n¿En qué paso cometió el error?",
+      "opciones": [
+        "En el Paso 1: $H_1$ debe ser bilateral",
+        "En el Paso 2: en el denominador de la prueba debe usar $p_0 = 0.20$ (no $\\hat{p} = 0.36$), dando $SE = \\sqrt{0.20(0.80)/100} = 0.04$ y $z = 4.00$",
+        "En el Paso 2: el numerador debe ser $0.20 - 0.36$",
+        "No hay error; $z = 3.33$"
+      ],
+      "respuesta_correcta": "En el Paso 2: en el denominador de la prueba debe usar $p_0 = 0.20$ (no $\\hat{p} = 0.36$), dando $SE = \\sqrt{0.20(0.80)/100} = 0.04$ y $z = 4.00$",
+      "explicacion_breve": "Las pruebas de hipótesis de proporción evalúan el error estándar bajo $H_0$, usando $p_0$.",
+      "tiempo_segundos": 55
+    },
+    {
+      "id": "exam_esti_12",
+      "skill_id": "esti_pruebas_una_muestra",
+      "nivel_nodo": 9,
+      "area": "Pruebas de Hipótesis",
+      "tema": "Prueba t de Una Muestra",
+      "enunciado_latex": "Una muestra de $n = 25$ datos tiene $\\bar{x} = 18.5$ y $s = 5.0$. Al probar $H_0: \\mu = 20$ vs. $H_1: \\mu \\neq 20$ con $t_{0.025, 24} = 2.064$, ¿cuál es el valor de $t$ y la decisión?",
+      "opciones": [
+        "$t = -1.50$, no se rechaza $H_0$",
+        "$t = -1.50$, se rechaza $H_0$",
+        "$t = -3.00$, se rechaza $H_0$",
+        "$t = -0.30$, no se rechaza $H_0$"
+      ],
+      "respuesta_correcta": "$t = -1.50$, no se rechaza $H_0$",
+      "explicacion_breve": "$t = \\frac{18.5 - 20}{5.0/\\sqrt{25}} = \\frac{-1.5}{1.0} = -1.50$; como $|-1.50| < 2.064$, no se rechaza $H_0$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_esti_13",
+      "skill_id": "esti_pruebas_dos_muestras_independientes",
+      "nivel_nodo": 10,
+      "area": "Comparación de Grupos",
+      "tema": "Proporción Combinada en Dos Muestras",
+      "enunciado_latex": "En una prueba de $H_0: p_1 = p_2$, la Muestra 1 tiene $x_1 = 45$ éxitos en $n_1 = 150$, y la Muestra 2 tiene $x_2 = 55$ éxitos en $n_2 = 100$. ¿Cuánto vale la proporción combinada $\\hat{p}_c$?",
+      "opciones": [
+        "$0.425$",
+        "$0.400$",
+        "$0.500$",
+        "$0.300$"
+      ],
+      "respuesta_correcta": "$0.400$",
+      "explicacion_breve": "$\\hat{p}_c = \\frac{x_1 + x_2}{n_1 + n_2} = \\frac{45 + 55}{150 + 100} = \\frac{100}{250} = 0.400$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_esti_14",
+      "skill_id": "esti_pruebas_muestras_pareadas",
+      "nivel_nodo": 11,
+      "area": "Comparación de Grupos",
+      "tema": "Error de Diseño Independiente vs. Pareado",
+      "enunciado_latex": "Para evaluar un curso intensivo, se mide el puntaje de $15$ alumnos **antes** y **después** del curso. Un analista aplica una prueba $t$ para dos muestras **independientes** con $gl = 28$. ¿Cuál es el error metodológico?",
+      "opciones": [
+        "Debió usar una prueba $Z$ porque $n = 15$",
+        "Las mediciones pertenecen a los mismos $15$ alumnos (datos pareados); debe usar una prueba $t$ pareada sobre las diferencias $d_i$ con $gl = 14$",
+        "Debió usar ANOVA con $3$ grupos",
+        "No hay error; siempre se suman los tamaños $15+15-2 = 28$"
+      ],
+      "respuesta_correcta": "Las mediciones pertenecen a los mismos $15$ alumnos (datos pareados); debe usar una prueba $t$ pareada sobre las diferencias $d_i$ con $gl = 14$",
+      "explicacion_breve": "Las mediciones repetidas en los mismos sujetos son dependientes y requieren análisis por diferencias pareadas.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_esti_15",
+      "skill_id": "esti_pruebas_muestras_pareadas",
+      "nivel_nodo": 11,
+      "area": "Comparación de Grupos",
+      "tema": "Cálculo de t Pareada",
+      "enunciado_latex": "En $n = 16$ pares emparejados, la diferencia media fue $\\bar{d} = 3.0$ con $s_d = 6.0$. ¿Cuánto vale el estadístico $t$ pareado?",
+      "opciones": [
+        "$2.0$",
+        "$0.5$",
+        "$8.0$",
+        "$1.5$"
+      ],
+      "respuesta_correcta": "$2.0$",
+      "explicacion_breve": "$t = \\frac{3.0}{6.0/\\sqrt{16}} = \\frac{3.0}{1.5} = 2.0$.",
+      "tiempo_segundos": 40
+    },
+    {
+      "id": "exam_esti_16",
+      "skill_id": "esti_anova_un_factor",
+      "nivel_nodo": 12,
+      "area": "Comparación de Grupos",
+      "tema": "Grados de Libertad y Razón F en ANOVA",
+      "enunciado_latex": "Un ANOVA de un factor compara $k = 5$ grupos con un total de $N = 35$ observaciones, obteniendo $SCE = 120$ y $SCD = 300$. ¿Cuánto vale el estadístico $F$?",
+      "opciones": [
+        "$0.40$",
+        "$3.00$",
+        "$2.50$",
+        "$1.75$"
+      ],
+      "respuesta_correcta": "$3.00$",
+      "explicacion_breve": "$CM_{\\text{entre}} = 120/(5-1) = 30$; $CM_{\\text{dentro}} = 300/(35-5) = 10$; $F = 30/10 = 3.00$.",
+      "tiempo_segundos": 50
+    },
+    {
+      "id": "exam_esti_17",
+      "skill_id": "esti_chi_cuadrado_bondad_independencia",
+      "nivel_nodo": 13,
+      "area": "Chi-Cuadrado y Regresión",
+      "tema": "Bondad de Ajuste Chi-Cuadrado",
+      "enunciado_latex": "Una ruleta de $4$ colores iguales se gira $80$ veces ($E = 20$ por color) y se observan conteos $O = \\{24, 16, 22, 18\\}$. ¿Cuál es el estadístico $\\chi^2$?",
+      "opciones": [
+        "$1.60$",
+        "$2.00$",
+        "$0.80$",
+        "$3.20$"
+      ],
+      "respuesta_correcta": "$2.00$",
+      "explicacion_breve": "$\\chi^2 = \\frac{4^2 + (-4)^2 + 2^2 + (-2)^2}{20} = \\frac{16 + 16 + 4 + 4}{20} = \\frac{40}{20} = 2.00$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_esti_18",
+      "skill_id": "esti_chi_cuadrado_bondad_independencia",
+      "nivel_nodo": 13,
+      "area": "Chi-Cuadrado y Regresión",
+      "tema": "Tabla de Contingencia e Independencia",
+      "enunciado_latex": "Para probar independencia entre dos variables categóricas en una tabla de $2$ filas y $3$ columnas con $n = 150$, ¿qué grados de libertad tiene $\\chi^2$?",
+      "opciones": [
+        "$6$",
+        "$5$",
+        "$2$",
+        "$3$"
+      ],
+      "respuesta_correcta": "$2$",
+      "explicacion_breve": "$gl = (r - 1)(c - 1) = (2 - 1)(3 - 1) = 2$.",
+      "tiempo_segundos": 35
+    },
+    {
+      "id": "exam_esti_19",
+      "skill_id": "esti_inferencia_regresion_correlacion",
+      "nivel_nodo": 14,
+      "area": "Chi-Cuadrado y Regresión",
+      "tema": "Prueba de Pendiente en Regresión",
+      "enunciado_latex": "En una regresión lineal simple con $n = 14$ observaciones, la pendiente estimada es $b_1 = 4.5$ con $SE(b_1) = 1.5$. ¿Cuáles son el estadístico $t$ y sus grados de libertad para probar $H_0: \\beta_1 = 0$?",
+      "opciones": [
+        "$t = 3.0$ con $gl = 13$",
+        "$t = 3.0$ con $gl = 12$",
+        "$t = 6.75$ con $gl = 12$",
+        "$t = 3.0$ con $gl = 14$"
+      ],
+      "respuesta_correcta": "$t = 3.0$ con $gl = 12$",
+      "explicacion_breve": "$t = 4.5 / 1.5 = 3.0$ y en regresión lineal simple los grados de libertad son $gl = n - 2 = 14 - 2 = 12$.",
+      "tiempo_segundos": 45
+    },
+    {
+      "id": "exam_esti_20",
+      "skill_id": "esti_no_parametricas_buenas_practicas",
+      "nivel_nodo": 15,
+      "area": "Chi-Cuadrado y Regresión",
+      "tema": "Significancia vs. Tamaño del Efecto y No Paramétricas",
+      "enunciado_latex": "Se desea comparar las medianas de $3$ grupos independientes cuyas muestras ($n = 8$ por grupo) presentan valores atípicos extremos y fuerte asimetría. ¿Qué prueba es más adecuada?",
+      "opciones": [
+        "Prueba de Kruskal-Wallis",
+        "ANOVA paramétrico de un factor",
+        "Prueba de rangos con signo de Wilcoxon",
+        "Prueba $Z$ de dos proporciones"
+      ],
+      "respuesta_correcta": "Prueba de Kruskal-Wallis",
+      "explicacion_breve": "Kruskal-Wallis es la alternativa no paramétrica al ANOVA de un factor para $k \\ge 3$ grupos independientes.",
+      "tiempo_segundos": 40
+    }
+  ]
+}
